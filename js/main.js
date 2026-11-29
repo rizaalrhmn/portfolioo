@@ -1,6 +1,6 @@
 /**
  * Rizal Rahman Portfolio — Playful Scrapbook Edition
- * Vanilla JavaScript for 60fps animations, interactive case study modal,
+ * Vanilla JavaScript for 60fps animations, interactive project modal,
  * live IST clock, email copy toast, and dynamic synchronization with Content Store.
  */
 
@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavigationScrollSpy();
   initMobileMenu();
   initDynamicContent();
-  initCaseStudyModal();
+  initProjectDetailModal();
   initProjectsSectionVisibility();
   initCreativeStudioInteractivity();
   initSoftwareSnakeTrack();
@@ -47,7 +47,7 @@ function initStickyHeader() {
 function initNavigationScrollSpy() {
   const navMenu = document.getElementById('nav-menu');
   const navLinks = document.querySelectorAll('.nav-link[data-nav]');
-  const sections = document.querySelectorAll('section[id], [id="case-studies"]');
+  const sections = document.querySelectorAll('section[id]');
 
   // Sliding active pill behind nav text (z-index: 0, text z-index: 1)
   let pill = null;
@@ -349,10 +349,20 @@ function renderDynamicHomeBlogs() {
 }
 
 function renderDynamicProjects() {
-  const container = document.querySelector('.projects-showcase-grid');
+  const container = document.getElementById('projects-grid') || document.querySelector('#projects .projects-showcase-grid');
   if (!container) return;
 
   const projects = getProjects() || [];
+  if (projects.length === 0) {
+    container.innerHTML = `
+      <div style="grid-column: 1 / -1; text-align: center; padding: 3rem 1.25rem; border-radius: 16px; border: 2px dashed rgba(148, 163, 184, 0.45); background: var(--bg-paper);">
+        <div style="font-size: 2.2rem; margin-bottom: 0.4rem;">🚀</div>
+        <h3 style="font-family: var(--font-cutout); font-size: 1.5rem; color: var(--ink-primary);">New projects coming soon.</h3>
+        <p style="color: var(--ink-muted); margin-top: 0.35rem;">Fresh campaign showcases and design work will appear here once published.</p>
+      </div>
+    `;
+    return;
+  }
   const bgClasses = ['card-bg-orange', 'card-bg-purple', 'card-bg-mint', 'card-bg-blue', 'card-bg-pink', 'card-bg-yellow'];
   const tapeClasses = ['tape-tl tape-pink', 'tape-tr tape-yellow', 'tape-tr tape-cream', 'tape-tl tape-yellow', 'tape-tr tape-pink', 'tape-center tape-cream'];
   const fillerHtml = typeof getScrapbookFillerDoodles === 'function' ? getScrapbookFillerDoodles(projects.length, 3) : '';
@@ -383,8 +393,8 @@ function renderDynamicProjects() {
           </p>
           
           <div class="card-footer-action">
-            <span class="btn-view-study">Open Case Study <span>↗</span></span>
-            <span class="card-study-pill">${p.impact || 'Case Study ✦'}</span>
+            <span class="btn-view-study">Open Project <span>↗</span></span>
+            <span class="card-study-pill">${p.impact || 'Project ✦'}</span>
           </div>
         </div>
       </article>
@@ -463,10 +473,10 @@ function renderDynamicProfile() {
 }
 
 /* ==========================================================================
-   4. CASE STUDY MODAL & NOTEBOOK POPUP
+   4. PROJECT DETAIL MODAL & NOTEBOOK POPUP
    ========================================================================== */
-function initCaseStudyModal() {
-  const modal = document.getElementById('case-study-modal');
+function initProjectDetailModal() {
+  const modal = document.getElementById('project-detail-modal');
   const closeBtn = document.getElementById('modal-close-btn');
   if (!modal || !closeBtn) return;
 
@@ -488,7 +498,7 @@ function initCaseStudyModal() {
 }
 
 function closeModal() {
-  const modal = document.getElementById('case-study-modal');
+  const modal = document.getElementById('project-detail-modal');
   if (modal) {
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
@@ -497,8 +507,8 @@ function closeModal() {
 }
 
 function bindModalTriggers() {
-  const modal = document.getElementById('case-study-modal');
-  const projectCards = document.querySelectorAll('.scrapbook-project-card');
+  const modal = document.getElementById('project-detail-modal');
+  const projectCards = document.querySelectorAll('#projects .scrapbook-project-card');
   if (!modal) return;
 
   const titleEl = document.getElementById('modal-project-title');

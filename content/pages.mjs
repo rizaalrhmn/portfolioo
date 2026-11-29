@@ -186,64 +186,6 @@ export const ABOUT = {
   credentials: [],
 };
 
-// ── Case studies (/case-studies/<slug>/) ─────────────────────
-// Fill every TODO with REAL, client-approved numbers. Pages stay noindex until no TODO remains.
-// Get written permission from each client before publishing their name.
-export const CASE_STUDIES = [
-  {
-    slug: 'rpm-medical-complex-meta-lead-generation',
-    client: 'Response Plus Medical Complex (RPM)',
-    industry: 'Healthcare',
-    location: 'Saudi Arabia',
-    channels: ['Meta Ads', 'Facebook & Instagram', 'Lead forms'],
-    summary: 'Meta lead-generation campaigns for a multi-speciality medical complex, including a dedicated homecare campaign.',
-    problem: 'TODO: describe the baseline — e.g. cost per lead, lead volume and lead quality before you started.',
-    execution: [
-      'Rebuilt campaign structure by service line (clinic visits, homecare).',
-      'Designed bilingual Arabic/English ad creative.',
-      'TODO: tracking or lead-form changes you made.',
-    ],
-    results: [['Cost per lead', 'TODO'], ['Leads per month', 'TODO'], ['Period', 'TODO']],
-    quote: null, // { text: '...', name: 'Real name', role: 'Real role' } — only with permission
-  },
-  {
-    slug: 'prometheus-training-center-cpr-course-leads',
-    client: 'Prometheus Training Center KSA',
-    industry: 'Training & Education',
-    location: 'Saudi Arabia',
-    channels: ['Meta Ads', 'Lead generation'],
-    summary: 'Lead generation for CPR and first-aid training programmes.',
-    problem: 'TODO: baseline problem.',
-    execution: ['TODO: what you did.'],
-    results: [['Cost per lead', 'TODO'], ['Course enrolments', 'TODO'], ['Period', 'TODO']],
-    quote: null,
-  },
-  {
-    slug: 'al-kharj-sofa-tiktok-snapchat-leads',
-    client: 'Al Kharj sofa & furniture retailer',
-    industry: 'Retail / Furniture',
-    location: 'Al Kharj, Saudi Arabia',
-    channels: ['TikTok Ads', 'Snapchat Lead Ads', 'WhatsApp'],
-    summary: 'TikTok and Snapchat lead campaigns driving WhatsApp enquiries for a furniture showroom.',
-    problem: 'TODO: baseline problem.',
-    execution: ['TODO: what you did.'],
-    results: [['Cost per lead', 'TODO'], ['WhatsApp enquiries', 'TODO'], ['Period', 'TODO']],
-    quote: null,
-  },
-  {
-    slug: 'mihdab-luxury-perfume-packaging-branding',
-    client: 'MIHDAB',
-    industry: 'Luxury Fragrance',
-    location: 'TODO: client location',
-    channels: ['Brand identity', 'Packaging design'],
-    summary: 'Packaging and brand identity design for a luxury perfume brand.',
-    problem: 'TODO: the brief and challenge.',
-    execution: ['TODO: design process and deliverables.'],
-    results: [['Deliverables', 'TODO'], ['Business outcome', 'TODO']],
-    quote: null,
-  },
-];
-
 // ── Planned Malta guides (publish via your Supabase blog admin) ──
 export const PLANNED_GUIDES = [
   'Malta SME Digitalisation Grant Guide 2026–2027 (Digitalise Your SME Call 2)',

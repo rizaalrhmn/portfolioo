@@ -87,7 +87,6 @@ html {
 }
 
 section[id],
-[id="case-studies"],
 [id="blog"],
 [id="resume"] {
   scroll-margin-top: 96px;
@@ -2405,7 +2404,7 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   12. CASE STUDY & INTRO VIDEO MODALS
+   12. PROJECT DETAIL & INTRO VIDEO MODALS
    -------------------------------------------------------------------------- */
 .scrapbook-modal-backdrop {
   position: fixed;

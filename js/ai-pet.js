@@ -185,7 +185,7 @@
     const addInitialGreeting = () => {
       messagesList.innerHTML = '';
       appendBotMessage(
-        `Hi there! 👋 I'm **Rizz AI**, Rizal Rahman's personal mini robot & voice assistant (powered like ChatGPT, Siri & Gemini).\n\nI can tell you all about **Rizal's work at Monochrome FX**, his **software stack**, his **case studies**, or read his new **1,250-word Digital Marketing Guide for Small Businesses**! Tap 🎙️ to talk with your voice or ask me anything below.`,
+        `Hi there! 👋 I'm **Rizz AI**, Rizal Rahman's personal mini robot & voice assistant.\n\nI can tell you all about **Rizal's digital marketing services**, his **projects**, or his **blog guides**! Tap 🎙️ to talk with your voice or ask me anything below.`,
         false
       );
     };
@@ -556,14 +556,14 @@
           return;
         }
 
-        // Projects / Case Studies / Portfolio
-        if (q.includes('project') || q.includes('work') || q.includes('case stud') || q.includes('portfolio') || q.includes('rpm')) {
+        // Projects / Portfolio
+        if (q.includes('project') || q.includes('work') || q.includes('portfolio') || q.includes('rpm')) {
           appendBotMessage(
-            `Explore Rizal's **Lead Generation Case Studies** across healthcare, training, and retail — covering Meta Ads, TikTok Ads, and Snapchat Lead Ads.`,
+            `Explore Rizal's **Selected Projects** across paid social advertising, lead generation, and brand creative.`,
             true,
             {
-              label: '🚀 View Case Studies ↓',
-              onClick: () => scrollToSection('case-studies')
+              label: '🚀 View Projects ↓',
+              onClick: () => scrollToSection('projects')
             }
           );
           return;
@@ -584,7 +584,7 @@
 
         // Greeting / Default smart response
         appendBotMessage(
-          `I'm **Rizz AI** 🤖✨! Ask me about Rizal's **Meta, TikTok & Snapchat Ads services**, **Case Studies**, **Blog Articles**, or how to get in touch via **rizalrahman8055@gmail.com**.`,
+          `I'm **Rizz AI** 🤖✨! Ask me about Rizal's **Meta, TikTok & Snapchat Ads services**, **Projects**, **Blog Articles**, or how to get in touch via **rizalrahman8055@gmail.com**.`,
           true,
           {
             label: '📖 Open Blogs ↗',

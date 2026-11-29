@@ -9,9 +9,8 @@
 //  4. Pre-renders every published Supabase blog post to /insights/<slug>/
 //     (real HTML for Googlebot, Bingbot and AI crawlers) and extracts
 //     base64 cover images to real files
-//  5. Generates /services/*, /pricing-malta/, /about/, /contact/,
-//     /case-studies/*, /insights/, 404.html, robots.txt, sitemap.xml,
-//     and the IndexNow key file
+//  5. Generates /about/, /contact/, /insights/, 404.html,
+//     robots.txt, sitemap.xml, and the IndexNow key file
 //  6. Marks any page containing "TODO" as noindex + keeps it out of the sitemap
 // ─────────────────────────────────────────────────────────────
 import fs from 'node:fs/promises';
@@ -19,7 +18,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from '../site.config.mjs';
 import {
-  SERVICES, COMPARISON, INDUSTRIES, HOME_FAQS, ABOUT, CASE_STUDIES, LOCALITIES,
+  SERVICES, COMPARISON, INDUSTRIES, HOME_FAQS, ABOUT, LOCALITIES,
 } from '../content/pages.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -118,11 +117,10 @@ const ldScript = (graph) => `<script type="application/ld+json">${JSON.stringify
 // ── layout ───────────────────────────────────────────────────
 const NAV = [
   ['/#home', 'Home'],
-  ['/#services', 'Services'],
-  ['/#case-studies', 'Case Studies'],
-  ['/#blog', 'Blog'],
   ['/#about', 'About'],
+  ['/#services', 'Services'],
   ['/#projects', 'Projects'],
+  ['/#blog', 'Blog'],
   ['/#contact', 'Contact'],
 ];
 
@@ -235,10 +233,11 @@ function footer() {
         ${SERVICES.map((s) => `<li><a href="/#services">${esc(s.h1)}</a></li>`).join('')}
       </ul>
       <ul>
-        <li><a href="/#services">Services</a></li>
-        <li><a href="/#case-studies">Case studies</a></li>
-        <li><a href="/#blog">Blog</a></li>
+        <li><a href="/#home">Home</a></li>
         <li><a href="/#about">About</a></li>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#projects">Projects</a></li>
+        <li><a href="/#blog">Blog</a></li>
         <li><a href="/#contact">Contact</a></li>
       </ul>
     </div>
@@ -293,28 +292,6 @@ var w=document.getElementById('wa-send');if(w)w.addEventListener('click',functio
 </script>`;
   const graph = [{ '@type': 'ContactPage', url: abs(p), name: 'Contact Rizal Rahman', about: { '@id': serviceId } }, serviceLd()];
   write('contact/index.html', layout({ pathName: p, title: 'Contact | Hire a Freelance Digital Marketer in Malta', description: 'Book a free 15-minute digital marketing audit. Freelance SEO, Google Ads and Meta Ads for Maltese businesses — reply within 1 business day, Malta time.', body, graph, crumbs: [['Home', '/'], ['Contact', p]] }));
-}
-
-function caseStudyPages() {
-  const live = [];
-  for (const c of CASE_STUDIES) {
-    const p = `/case-studies/${c.slug}/`;
-    const draft = hasTodo(c);
-    if (!draft) live.push(c);
-    const title = `${c.client}: ${c.channels[0]} Case Study | Rizal Rahman`;
-    const body = `<article class="wrap"><header class="page-hero"><p class="eyebrow">${esc(c.industry)} · ${esc(c.location)}</p><h1>${esc(c.client)} — ${esc(c.summary)}</h1><p class="chips">${c.channels.map((x) => `<span>${esc(x)}</span>`).join('')}</p></header>
-<section class="results"><h2>Results</h2><div class="grid">${c.results.map(([k, v]) => `<div class="card stat"><p class="stat-v">${esc(v)}</p><p>${esc(k)}</p></div>`).join('')}</div></section>
-<section><h2>The challenge</h2><p>${esc(c.problem)}</p></section>
-<section><h2>What I did</h2><ul>${c.execution.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
-${c.quote ? `<blockquote><p>“${esc(c.quote.text)}”</p><cite>${esc(c.quote.name)}, ${esc(c.quote.role)}</cite></blockquote>` : ''}
-${ctaBlock('Want results like these for your Maltese business?')}</article>`;
-    const graph = [{ '@type': 'Article', headline: `${c.client} case study`, about: c.industry, author: { '@id': personId }, publisher: { '@id': personId }, url: abs(p), dateModified: today }, personLd()];
-    write(`case-studies/${c.slug}/index.html`, layout({ pathName: p, title, description: `${c.summary} Channels: ${c.channels.join(', ')}.`.slice(0, 158), body, graph, crumbs: [['Home', '/'], ['Case Studies', '/case-studies/'], [c.client, p]], noindex: draft }));
-  }
-  const list = (live.length ? live : CASE_STUDIES);
-  const body = `<div class="wrap"><header class="page-hero"><h1>Digital Marketing Case Studies</h1><p class="lead">Real campaigns, real numbers: the problem, what I changed and what happened next.</p></header>
-<div class="grid">${list.map((c) => `<a class="card card-link" href="/case-studies/${c.slug}/"><p class="eyebrow">${esc(c.industry)}</p><h2>${esc(c.client)}</h2><p>${esc(c.summary)}</p><span>Read case study →</span></a>`).join('')}</div>${ctaBlock()}</div>`;
-  write('case-studies/index.html', layout({ pathName: '/case-studies/', title: 'Digital Marketing Case Studies | Rizal Rahman', description: 'Meta Ads, TikTok, Snapchat and branding case studies with measured results: cost per lead, enquiries and ROAS.', body, graph: [personLd()], crumbs: [['Home', '/'], ['Case Studies', '/case-studies/']], noindex: live.length === 0 }));
 }
 
 // ── blog posts from Supabase ─────────────────────────────────
@@ -496,7 +473,6 @@ try { await fs.access(seoCss); } catch { warnings.push('css/seo-pages.css missin
 const posts = await fetchPosts();
 aboutPage();
 contactPage();
-caseStudyPages();
 const cards = await insightPages(posts);
 await notFoundPage();
 await thankYouPage();
