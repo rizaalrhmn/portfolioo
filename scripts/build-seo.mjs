@@ -94,10 +94,7 @@ const serviceLd = () => ({
   founder: { '@id': personId },
   priceRange: '€€',
   currenciesAccepted: 'EUR',
-  areaServed: [
-    { '@type': 'Country', name: 'Malta' },
-    { '@type': 'AdministrativeArea', name: 'Gozo' },
-  ],
+  areaServed: ['Malta', 'Saudi Arabia', 'India'],
   // No "address": remote business serving Malta (never invent a local address).
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
@@ -383,11 +380,21 @@ async function patchExistingHtml(cards) {
     if (rel === 'index.html') {
       // Cache-bust /css/ and /js/ links on every build so browsers never serve stale 24h cached assets
       s = s.replace(/(href|src)="(\/(?:css|js)\/[^"?]+)"/g, `$1="$2?v=${ASSET_V}"`);
+      const faqLd = {
+        '@type': 'FAQPage',
+        '@id': abs('/#faq'),
+        mainEntity: HOME_FAQS.map(([q, a]) => ({
+          '@type': 'Question',
+          name: q,
+          acceptedAnswer: { '@type': 'Answer', text: a },
+        })),
+      };
       const graph = [
         { '@type': 'WebSite', '@id': websiteId, url: abs('/'), name: SITE.brand, inLanguage: 'en', publisher: { '@id': personId } },
-        { '@type': 'ProfilePage', '@id': abs('/#profilepage'), url: abs('/'), name: 'Freelance Digital Marketing in Malta | ' + SITE.name, isPartOf: { '@id': websiteId }, mainEntity: { '@id': personId } },
+        { '@type': 'ProfilePage', '@id': abs('/#profilepage'), url: abs('/'), name: 'Rizal Rahman | Freelance Digital Marketer & Designer – Malta', isPartOf: { '@id': websiteId }, mainEntity: { '@id': personId } },
         personLd(),
         serviceLd(),
+        faqLd,
       ];
       const ld = ldScript(graph);
       s = /<script type="application\/ld\+json">[\s\S]*?<\/script>/i.test(s)

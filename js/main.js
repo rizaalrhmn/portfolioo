@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initLiveIndiaClock();
   initContactForm();
   initServicesTabs();
+  initFaqAccordion();
 });
 
 /* ==========================================================================
@@ -1003,6 +1004,27 @@ function initServicesTabs() {
         const match = layer.getAttribute('data-doodle-set') === target;
         layer.classList.toggle('is-active', match);
       });
+    });
+  });
+}
+
+/* ==========================================================================
+   11. FAQ ACCORDION (ONE OPEN AT A TIME)
+   ========================================================================== */
+function initFaqAccordion() {
+  const accordion = document.getElementById('faq-accordion');
+  if (!accordion) return;
+
+  const items = accordion.querySelectorAll('details.faq-accordion-item');
+  items.forEach((item) => {
+    item.addEventListener('toggle', () => {
+      if (item.open) {
+        items.forEach((other) => {
+          if (other !== item && other.open) {
+            other.open = false;
+          }
+        });
+      }
     });
   });
 }

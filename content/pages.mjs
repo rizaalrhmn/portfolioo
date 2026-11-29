@@ -148,23 +148,22 @@ export const COMPARISON = {
 
 // ── Industries (homepage section) ──
 export const INDUSTRIES = [
-  ['Tourism & Hospitality', 'Hotels, farmhouses, restaurants and tour operators shifting bookings from OTAs to direct.'],
-  ['Retail & e-Commerce', 'Shopify and WooCommerce stores selling across Malta, Gozo and the EU.'],
-  ['Professional & Financial Services', 'Advisory, legal, accounting and fintech firms winning B2B leads on Google and LinkedIn.'],
-  ['Real Estate', 'Agencies and developers generating qualified buyer and tenant enquiries.'],
-  ['Healthcare & Training', 'Clinics and training centres — the sector where I have run the most lead-generation campaigns.'],
-  ['iGaming & B2B suppliers', 'Compliant B2B marketing for suppliers and service providers (no gambling consumer ads).'],
+  ['Healthcare & Medical', 'Clinics, medical complexes, and homecare services generating patient enquiries via Meta and Google Ads.'],
+  ['Training & Education', 'CPR, medical, and professional training centres scaling course enrolments with targeted lead generation.'],
+  ['Furniture & Home Décor', 'Showrooms and home brands driving store visits and WhatsApp enquiries via TikTok and Snapchat Ads.'],
+  ['Food & Beverage', 'Consumer beverage and packaged food brands building awareness, social engagement, and repeat sales.'],
+  ['Creative Studios & Media', 'Creative studios and media teams growing their brand presence with bold visuals and social campaigns.'],
+  ['Retail & E-commerce', 'Local and online retailers across Malta, Saudi Arabia, and India turning ad clicks into measurable orders.'],
 ];
 
-// ── Homepage FAQ (visible Q&A, no FAQPage schema — Google limits FAQ rich results) ──
+// ── Homepage FAQ ──
 export const HOME_FAQS = [
-  ['Why hire a freelance digital marketer in Malta instead of an agency?', 'You work directly with the person doing the work, so decisions are faster and nothing is lost in hand-offs. Freelance retainers in Malta are typically lower than full-agency fees, and you can scale up or down month by month without long contracts.'],
-  ['You are based in India — how does working with Malta clients work?', 'I work remotely and keep fixed overlap hours with Malta, Monday to Friday 09:00–17:00 CET/CEST. Calls run on Google Meet or Zoom, communication is by email or WhatsApp, and I reply within one business day Malta time. Invoices are in euro.'],
-  ['How long until I see results?', 'Paid ads on Google or Meta can bring enquiries within days of launch. SEO is slower: most Maltese SMEs see meaningful organic traction in 3 to 6 months. Every plan starts with a timeline so expectations are clear from day one.'],
-  ['How do you invoice Maltese companies for VAT?', 'Prices are in EUR. For VAT-registered Maltese and EU businesses, B2B services are normally invoiced under the reverse-charge mechanism, so no VAT is added to the invoice. I verify your VAT number on VIES first. Your accountant should confirm your own treatment.'],
-  ['Is my data GDPR-compliant?', 'Yes. I set up GA4, Meta and Google Ads tracking with consent mode, work only in your own accounts, and sign a data processing agreement where needed. You keep ownership of all accounts and data.'],
-  ['Do you cover Gozo as well as Malta?', 'Yes. I work with businesses across Malta and Gozo, including Valletta, Sliema, St. Julian’s, Birkirkara, the Mrieħel CBD, St. Paul’s Bay and Victoria.'],
-  ['Can you help with the Digitalise Your SME grant?', 'I can help plan and deliver eligible digital marketing, analytics and e-commerce upgrades. Grant eligibility and applications are handled by the scheme and your adviser, and spending must not start before official approval.'],
+  ['What services do you offer?', 'I run paid ad campaigns (Meta, Google, TikTok, and Snapchat Ads), lead generation, SEO, social media marketing, and graphic design (ad creatives, branding, and social templates).'],
+  ['Which platforms do you run ads on?', 'Meta (Facebook and Instagram), Google Ads (Search and Shopping), TikTok Ads, and Snapchat Ads.'],
+  ['Do you work with clients outside India?', 'Yes. I have worked with brands in Saudi Arabia and India, and I now help businesses in Malta and internationally grow online remotely.'],
+  ['How soon can we start?', 'Usually within 2 to 3 business days after our initial discovery chat and account access setup.'],
+  ['How much does it cost?', 'Depends on your goals – message me for a free quote.'],
+  ['How do I contact you?', 'You can message me directly on WhatsApp or use the "Send a Quick Note" contact form at the bottom of this page.'],
 ];
 
 // ── About (/about/) ──
