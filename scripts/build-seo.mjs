@@ -35,7 +35,7 @@ const today = new Date().toISOString().slice(0, 10);
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const abs = (p) => SITE.url + p;
 const slugify = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-const hasTodo = (v) => JSON.stringify(v).includes('TODO');
+const hasTodo = (v) => { const s = JSON.stringify(v); return s.includes('TODO') || s.includes('[ADD '); };
 const wa = (msg) => SITE.whatsapp ? `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg)}` : '';
 
 async function copyDir(src, dest) {
@@ -78,8 +78,7 @@ const personLd = () => ({
   url: abs('/'),
   image: abs(SITE.portrait),
   email: `mailto:${SITE.email}`,
-  worksFor: { '@type': 'Organization', name: 'Monochrome FX' },
-  knowsAbout: ['Search Engine Optimization', 'Google Ads', 'Meta Advertising', 'LinkedIn Advertising', 'TikTok Advertising', 'Conversion Rate Optimization', 'Google Analytics 4', 'Graphic Design', 'Brand Identity'],
+  knowsAbout: ['Meta Ads', 'TikTok Ads', 'Snapchat Ads', 'Lead Generation', 'Social Media Marketing', 'Google Ads', 'Search Engine Optimization', 'Conversion Rate Optimization', 'Google Analytics 4'],
   ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
 });
 
@@ -117,12 +116,13 @@ const ldScript = (graph) => `<script type="application/ld+json">${JSON.stringify
 
 // ── layout ───────────────────────────────────────────────────
 const NAV = [
-  ['/services/', 'Services'],
-  ['/case-studies/', 'Case Studies'],
-  ['/pricing-malta/', 'Pricing'],
+  ['/#home', 'Home'],
+  ['/#services', 'Services'],
+  ['/#case-studies', 'Case Studies'],
+  ['/#pricing', 'Pricing'],
+  ['/products/', 'Products'],
   ['/insights/', 'Blogs'],
-  ['/about/', 'About'],
-  ['/contact/', 'Contact'],
+  ['/#contact', 'Contact'],
 ];
 
 function layout({ pathName, title, description, body, graph = [], crumbs = null, ogImage = null, ogType = 'website', noindex = false, robots = null, extraHead = '' }) {
@@ -200,7 +200,7 @@ ${crumbHtml}
 ${body}
 </main>
 ${footer()}
-<script>(function(){var t=document.getElementById('mobile-toggle'),m=document.getElementById('nav-menu');if(t&&m){t.addEventListener('click',function(){var o=m.classList.toggle('open');t.classList.toggle('active',o);t.setAttribute('aria-expanded',String(o));});}})();</script>
+<script>(function(){var t=document.getElementById('mobile-toggle'),m=document.getElementById('nav-menu');if(t&&m){t.addEventListener('click',function(){var o=m.classList.toggle('open');t.classList.toggle('active',o);t.setAttribute('aria-expanded',String(o));});m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('open');t.classList.remove('active');t.setAttribute('aria-expanded','false');});});}})();</script>
 </body>
 </html>`;
 }
@@ -390,12 +390,14 @@ async function insightPages(posts) {
     const tags = Array.isArray(row.tags) ? row.tags : [];
     const dateLabel = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(published));
     const body = `<article class="wrap post">
+<div style="margin:1rem 0 0.25rem;"><a href="/insights/" style="font-weight:700;text-decoration:none;">← Back to Blog</a></div>
 <header class="page-hero"><p class="eyebrow">${esc(row.category || 'Digital Marketing')} · <time datetime="${published}">${dateLabel}</time> · ${Math.max(1, Math.round(words / 220))} min read</p>
 <h1>${esc(row.title)}</h1><p class="byline">By <a href="/about/" rel="author">${esc(row.author || SITE.name)}</a></p></header>
 ${cover ? `<img class="cover" src="${esc(cover)}" alt="${esc(row.title)}" width="1200" height="630" fetchpriority="high">` : ''}
 <div class="prose">${row.content || ''}</div>
 ${tags.length ? `<p class="chips">${tags.map((t) => `<span>${esc(t)}</span>`).join('')}</p>` : ''}
-<aside class="card"><h2>Need help applying this in Malta?</h2><p>See my <a href="/services/seo-malta/">SEO</a>, <a href="/services/google-ads-malta/">Google Ads</a> and <a href="/services/social-media-ads-malta/">Meta Ads</a> services, or <a href="/">read more about freelance digital marketing in Malta</a>.</p></aside>
+<div style="margin:1.75rem 0;"><a class="btn-scrapbook-secondary" href="/insights/">← Back to Blog</a></div>
+<aside class="card"><h2>Need help applying this?</h2><p>See my <a href="/#services">digital marketing services</a> (Meta Ads, TikTok Ads, Snapchat Ads &amp; lead generation) or <a href="/#contact">get in touch</a>.</p></aside>
 ${ctaBlock()}</article>`;
     const graph = [{
       '@type': 'BlogPosting', '@id': abs(p) + '#article', headline: row.title, description, url: abs(p), mainEntityOfPage: abs(p),
@@ -461,6 +463,28 @@ async function patchExistingHtml(cards) {
     }
     if (s !== before) await fs.writeFile(f, s);
   }
+}
+
+function productsPage() {
+  const p = '/products/';
+  const body = `<div class="wrap" style="padding-top:2.5rem;padding-bottom:4rem;">
+  <section class="card" style="max-width:680px;margin:0 auto;text-align:center;padding:3rem 2rem;">
+    <p class="eyebrow">Digital Resources</p>
+    <h1>Products — Coming Soon</h1>
+    <p class="lead" style="margin:0.75rem auto 1.5rem;">Practical ad templates, lead-generation checklists, and marketing guides are on the way.</p>
+    <div class="cta-row" style="justify-content:center;">
+      <a class="btn-scrapbook-primary" href="/#services">View Services <span>→</span></a>
+      <a class="btn-scrapbook-secondary" href="/">Back to Home</a>
+    </div>
+  </section>
+</div>`;
+  write('products/index.html', layout({
+    pathName: p,
+    title: 'Products — Coming Soon | Rizal Rahman',
+    description: 'Digital marketing templates, guides and resources by Rizal Rahman — coming soon.',
+    body,
+    crumbs: [['Home', '/'], ['Products', p]],
+  }));
 }
 
 function thankYouPage() {
@@ -532,6 +556,7 @@ aboutPage();
 contactPage();
 caseStudyPages();
 const cards = await insightPages(posts);
+productsPage();
 await notFoundPage();
 await thankYouPage();
 await Promise.all(pending);

@@ -533,10 +533,10 @@
         // Who is Rizal / About
         if (q.includes('who is') || q.includes('about') || q.includes('rizal') || q.includes('experience') || q.includes('monochrome')) {
           appendBotMessage(
-            `**Rizal Rahman** is a multidisciplinary **Digital Marketer and Graphic Designer** based in India, currently serving as **Manager & Creative Lead at Monochrome FX**.\n\nWith **4+ years of experience**, he blends bold brand identity, generative AI workflows (**Higgsfield AI**), motion graphics, and high-converting **Meta Ads** strategies (averaging **4.8x ROAS**).`,
+            `**Rizal Rahman** is a **Freelance Digital Marketer** specialising in **Meta Ads, TikTok Ads, Snapchat Ads, lead generation, and social media marketing**.\n\nHe helps businesses generate consistent, qualified enquiries with clean conversion tracking, scroll-stopping ad creatives, and transparent reporting.`,
             true,
             {
-              label: '✦ View About & Resume ↓',
+              label: '✦ View About Section ↓',
               onClick: () => scrollToSection('about')
             }
           );
@@ -544,26 +544,26 @@
         }
 
         // Software Stack / Tools
-        if (q.includes('software') || q.includes('tool') || q.includes('stack') || q.includes('higgsfield') || q.includes('meta') || q.includes('photoshop') || q.includes('snake')) {
+        if (q.includes('software') || q.includes('tool') || q.includes('stack') || q.includes('meta') || q.includes('tiktok') || q.includes('snapchat') || q.includes('snake')) {
           appendBotMessage(
-            `Rizal masters **8 core industry tools** featured in the interactive Snake & Ladder stack:\n\n• **Meta Ads Manager** (Advanced Strategy)\n• **Adobe Photoshop & Illustrator** (Expert)\n• **Adobe After Effects & Figma** (Advanced)\n• **Higgsfield AI** (Expert • Gen-AI Video)\n• **Google Analytics (GA4) & Blender 3D**`,
+            `Rizal focuses on performance marketing & analytics tools:\n\n• **Meta Ads Manager** (Facebook & Instagram Lead Gen)\n• **TikTok Ads & Snapchat Ads Manager**\n• **Google Analytics (GA4) & Google Tag Manager**\n• **Meta Pixel, Conversions API & Landing Page CRO**`,
             true,
             {
-              label: '🛠️ Inspect Software Stack ↓',
-              onClick: () => scrollToSection('resume')
+              label: '🛠️ View Services ↓',
+              onClick: () => scrollToSection('services')
             }
           );
           return;
         }
 
         // Projects / Case Studies / Portfolio
-        if (q.includes('project') || q.includes('work') || q.includes('case stud') || q.includes('portfolio') || q.includes('mihdab') || q.includes('rpm') || q.includes('zviz')) {
+        if (q.includes('project') || q.includes('work') || q.includes('case stud') || q.includes('portfolio') || q.includes('rpm')) {
           appendBotMessage(
-            `Here are Rizal's **6 signature case studies**:\n\n1. **RPM Healthcare Rescue** (+240% Growth)\n2. **MIHDAB Luxury Perfume** (Arabic Calligraphy & 3D Packaging)\n3. **ZVIZ Kinetic Nutrition** (120K+ Pouches Sold)\n4. **AURA Synthetic Intelligence** (Higgsfield AI Visuals)\n5. **KINETIX Dynamic Broadcast** (60fps Motion)\n6. **Monochrome FX Showreel**`,
+            `Explore Rizal's **Lead Generation Case Studies** across healthcare, training, and retail — covering Meta Ads, TikTok Ads, and Snapchat Lead Ads.`,
             true,
             {
-              label: '🚀 Explore Selected Projects ↓',
-              onClick: () => scrollToSection('projects')
+              label: '🚀 View Case Studies ↓',
+              onClick: () => scrollToSection('case-studies')
             }
           );
           return;
@@ -572,10 +572,10 @@
         // Contact / Hire / Email
         if (q.includes('contact') || q.includes('hire') || q.includes('email') || q.includes('reach') || q.includes('talk') || q.includes('price')) {
           appendBotMessage(
-            `You can reach **Rizal Rahman** directly anytime!\n\n📧 **Email:** **rizalrahman8055@gmail.com**\n📍 **Role:** Manager at Monochrome FX (India)\n🟢 **Status:** Available for select consulting, performance marketing & brand design.`,
+            `You can reach **Rizal Rahman** directly anytime!\n\n📧 **Email:** **rizalrahman8055@gmail.com**\n🟢 **Services:** Meta Ads, TikTok Ads, Snapchat Ads, Lead Generation & Social Media Marketing.`,
             true,
             {
-              label: '📩 Go to Contact Notebook ↓',
+              label: '📩 Go to Contact Section ↓',
               onClick: () => scrollToSection('contact')
             }
           );
@@ -584,16 +584,12 @@
 
         // Greeting / Default smart response
         appendBotMessage(
-          `I'm **Rizz AI** 🤖✨! I can help you explore Rizal's **1,250-word Digital Marketing Guide**, inspect his **8-tool Software Stack**, open his **Case Studies**, or connect you via **rizalrahman8055@gmail.com**. What would you like to see first?`,
+          `I'm **Rizz AI** 🤖✨! Ask me about Rizal's **Meta, TikTok & Snapchat Ads services**, **Case Studies**, **Blog Articles**, or how to get in touch via **rizalrahman8055@gmail.com**.`,
           true,
           {
-            label: '📖 Open Digital Marketing Blog ↗',
+            label: '📖 Open Blogs ↗',
             onClick: () => {
-              if (typeof window.openHomeBlogArticle === 'function') {
-                window.openHomeBlogArticle('post-digital-marketing-guide');
-              } else {
-                window.location.href = '/insights/';
-              }
+              window.location.href = '/insights/';
             }
           }
         );

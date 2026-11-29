@@ -79,13 +79,20 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
-  scroll-padding-top: 85px;
+  scroll-padding-top: 96px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
   overflow-x: clip;
+}
+
+section[id],
+[id="case-studies"],
+[id="pricing"],
+[id="resume"] {
+  scroll-margin-top: 96px;
 }
 
 body {
