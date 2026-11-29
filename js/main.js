@@ -45,7 +45,7 @@ function initStickyHeader() {
 
 function initNavigationScrollSpy() {
   const navLinks = document.querySelectorAll('.nav-link[data-nav]');
-  const sections = document.querySelectorAll('section[id], [id="case-studies"], [id="pricing"]');
+  const sections = document.querySelectorAll('section[id], [id="case-studies"]');
 
   const observerOptions = {
     root: null,
@@ -568,12 +568,45 @@ function initContactForm() {
   const form = document.getElementById('contact-form');
   if (!form) return;
 
+  // TODO: Replace with your WhatsApp number (digits only, with country code, e.g. '919876543210')
+  const WHATSAPP_NUMBER = window.RIZAL_WHATSAPP || 'YOUR_WHATSAPP_NUMBER';
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const name = (document.getElementById('contact-name')?.value || '').trim();
+    const nameEl = document.getElementById('contact-name');
+    const contactEl = document.getElementById('contact-email');
+    const messageEl = document.getElementById('contact-message');
+
+    const name = (nameEl?.value || '').trim();
+    const contact = (contactEl?.value || '').trim();
+    const message = (messageEl?.value || '').trim();
+
+    if (!name || !contact || !message) {
+      form.reportValidity();
+      return;
+    }
+
+    const services = Array.from(form.querySelectorAll('input[name="services"]:checked'))
+      .map((cb) => cb.parentElement ? cb.parentElement.textContent.trim() : cb.value);
+
+    const lines = [
+      `Hi Rizal, I'm ${name}.`,
+      `Email/Phone: ${contact}`,
+      services.length ? `Services: ${services.join(', ')}` : null,
+      '',
+      message
+    ].filter((l) => l !== null);
+
+    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+    const returnUrl = `${window.location.pathname}${window.location.search}#contact`;
+    try {
+      sessionStorage.setItem('rizal_return_url', returnUrl);
+    } catch (_) {}
+
     form.reset();
-    const query = name ? `?name=${encodeURIComponent(name)}` : '';
-    window.location.href = `/thank-you/${query}`;
+    window.location.href = `/thank-you/?return=${encodeURIComponent(returnUrl)}`;
   });
 }
 
