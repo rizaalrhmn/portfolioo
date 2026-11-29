@@ -103,7 +103,7 @@ const serviceLd = () => ({
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Digital marketing services in Malta',
-    itemListElement: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.h1, url: abs(`/services/${s.slug}/`) } })),
+    itemListElement: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.h1, url: abs('/#services') } })),
   },
   ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
 });
@@ -117,11 +117,13 @@ const ldScript = (graph) => `<script type="application/ld+json">${JSON.stringify
 
 // ── layout ───────────────────────────────────────────────────
 const NAV = [
-  ['/services/', 'Services'],
-  ['/case-studies/', 'Case Studies'],
-  ['/insights/', 'Blogs'],
-  ['/about/', 'About'],
-  ['/contact/', 'Contact'],
+  ['/#home', 'Home'],
+  ['/#services', 'Services'],
+  ['/#case-studies', 'Case Studies'],
+  ['/#blog', 'Blog'],
+  ['/#about', 'About'],
+  ['/#projects', 'Projects'],
+  ['/#contact', 'Contact'],
 ];
 
 function layout({ pathName, title, description, body, graph = [], crumbs = null, ogImage = null, ogType = 'website', noindex = false, robots = null, extraHead = '' }) {
@@ -230,13 +232,14 @@ function footer() {
         <p><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>${SITE.whatsapp ? ` · <a href="${wa('Hi Rizal')}" rel="nofollow">WhatsApp</a>` : ''}</p>
       </div>
       <ul>
-        ${SERVICES.map((s) => `<li><a href="/services/${s.slug}/">${esc(s.h1)}</a></li>`).join('')}
+        ${SERVICES.map((s) => `<li><a href="/#services">${esc(s.h1)}</a></li>`).join('')}
       </ul>
       <ul>
-        <li><a href="/case-studies/">Case studies</a></li>
-        <li><a href="/insights/">Malta marketing insights</a></li>
-        <li><a href="/about/">About</a></li>
-        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#case-studies">Case studies</a></li>
+        <li><a href="/#blog">Blog</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#contact">Contact</a></li>
       </ul>
     </div>
     <p class="f-copy">© ${new Date().getFullYear()} ${esc(SITE.name)}. Prices in EUR.</p>
@@ -249,32 +252,6 @@ const faqHtml = (faqs, heading) => `<section class="faq"><h2>${esc(heading)}</h2
 const comparisonHtml = (heading = 'Freelance digital marketer vs. a traditional Malta agency') => `<section><h2>${esc(heading)}</h2>
 <div class="table-wrap"><table><thead><tr>${COMPARISON.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
 <tbody>${COMPARISON.rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div></section>`;
-
-// ── page builders ────────────────────────────────────────────
-function servicePages() {
-  for (const s of SERVICES) {
-    const p = `/services/${s.slug}/`;
-    const others = SERVICES.filter((o) => o.slug !== s.slug);
-    const body = `<article class="wrap">
-<header class="page-hero"><p class="eyebrow">Freelance · Malta &amp; Gozo · EUR pricing</p><h1>${esc(s.h1)}</h1>${s.intro.map((t) => `<p class="lead">${esc(t)}</p>`).join('')}</header>
-<section><h2>What’s included</h2><div class="grid">${s.included.map(([h, t]) => `<div class="card"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}</div></section>
-<section><h2>How we’ll work</h2><ol class="steps">${s.process.map(([w, t]) => `<li><strong>${esc(w)}</strong> ${esc(t)}</li>`).join('')}</ol></section>
-<section><h2>Who this is for</h2><p>Maltese SMEs, hospitality venues, e-commerce brands and B2B firms across ${esc(LOCALITIES.join(', '))}. You can see real campaign work in the <a href="/case-studies/">case studies</a> or <a href="/contact/">get in touch</a>.</p></section>
-${faqHtml(s.faqs, `${s.short} in Malta: frequently asked questions`)}
-<section><h2>Related services</h2><ul class="links">${others.map((o) => `<li><a href="/services/${o.slug}/">${esc(o.h1)}</a></li>`).join('')}</ul></section>
-${ctaBlock()}
-</article>`;
-    const graph = [{
-      '@type': 'Service', '@id': abs(p) + '#service', name: s.h1, description: s.description, url: abs(p),
-      provider: { '@id': serviceId }, areaServed: [{ '@type': 'Country', name: 'Malta' }], serviceType: s.short,
-    }, serviceLd(), personLd()];
-    write(`services/${s.slug}/index.html`, layout({ pathName: p, title: s.title, description: s.description, body, graph, crumbs: [['Home', '/'], ['Services', '/services/'], [s.short, p]] }));
-  }
-  const body = `<div class="wrap"><header class="page-hero"><h1>Freelance Digital Marketing Services in Malta</h1><p class="lead">Four focused services, delivered directly by me, priced in euro and measured on enquiries and revenue.</p></header>
-<div class="grid">${SERVICES.map((s) => `<a class="card card-link" href="/services/${s.slug}/"><h2>${esc(s.h1)}</h2><p>${esc(s.card)}</p><span>Learn more →</span></a>`).join('')}</div>
-${comparisonHtml()}${ctaBlock()}</div>`;
-  write('services/index.html', layout({ pathName: '/services/', title: 'Digital Marketing Services in Malta | Rizal Rahman', description: 'SEO, Google Ads, Meta & LinkedIn Ads and web design/CRO for Maltese businesses — freelance, senior-led and priced transparently in EUR.', body, graph: [serviceLd()], crumbs: [['Home', '/'], ['Services', '/services/']] }));
-}
 
 function aboutPage() {
   const p = '/about/';
@@ -384,7 +361,7 @@ async function insightPages(posts) {
 ${cover ? `<img class="cover" src="${esc(cover)}" alt="${esc(row.title)}" width="1200" height="630" fetchpriority="high">` : ''}
 <div class="prose">${row.content || ''}</div>
 ${tags.length ? `<p class="chips">${tags.map((t) => `<span>${esc(t)}</span>`).join('')}</p>` : ''}
-<aside class="card"><h2>Need help applying this in Malta?</h2><p>See my <a href="/services/seo-malta/">SEO</a>, <a href="/services/google-ads-malta/">Google Ads</a> and <a href="/services/social-media-ads-malta/">Meta Ads</a> services, or <a href="/">read more about freelance digital marketing in Malta</a>.</p></aside>
+<aside class="card"><h2>Need help applying this in Malta?</h2><p>See my <a href="/#services">Digital Marketing &amp; Graphic Design services</a> or <a href="/#contact">get in touch</a>.</p></aside>
 ${ctaBlock()}</article>`;
     const graph = [{
       '@type': 'BlogPosting', '@id': abs(p) + '#article', headline: row.title, description, url: abs(p), mainEntityOfPage: abs(p),
@@ -517,7 +494,6 @@ const seoCss = path.join(ROOT, 'css', 'seo-pages.css');
 try { await fs.access(seoCss); } catch { warnings.push('css/seo-pages.css missing — generated pages will be unstyled.'); }
 
 const posts = await fetchPosts();
-servicePages();
 aboutPage();
 contactPage();
 caseStudyPages();

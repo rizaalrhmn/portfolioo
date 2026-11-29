@@ -10,8 +10,13 @@
     { "source": "/blog", "destination": "/#blog", "permanent": true },
     { "source": "/insights", "destination": "/#blog", "permanent": true },
     { "source": "/insights/", "destination": "/#blog", "permanent": true },
-    { "source": "/pricing-malta", "destination": "/services/", "permanent": true },
-    { "source": "/pricing-malta/", "destination": "/services/", "permanent": true },
+    { "source": "/services", "destination": "/#services", "permanent": true },
+    { "source": "/services/", "destination": "/#services", "permanent": true },
+    { "source": "/services.html", "destination": "/#services", "permanent": true },
+    { "source": "/services/:slug", "destination": "/#services", "permanent": true },
+    { "source": "/services/:slug/", "destination": "/#services", "permanent": true },
+    { "source": "/pricing-malta", "destination": "/#services", "permanent": true },
+    { "source": "/pricing-malta/", "destination": "/#services", "permanent": true },
     { "source": "/blog/:slug", "destination": "/insights/:slug/", "permanent": true }
   ],
   "headers": [
