@@ -1068,51 +1068,148 @@
     </section>
 
     <!-- ==========================================================================
-         MALTA SEO SECTIONS (USING EXISTING SCRAPBOOK THEME CLASSES)
+         SERVICES SECTION (TABBED DIGITAL MARKETING & GRAPHIC DESIGN GRID)
          ========================================================================== -->
     <section class="scrapbook-projects" id="services" aria-labelledby="services-h">
       <div class="container">
-        <div class="projects-header-group reveal-on-scroll">
-          <div class="projects-header-lead">Malta Digital Growth ✦</div>
-          <h2 class="section-marker-title blue" id="services-h">Core Freelance Digital Marketing Services in Malta</h2>
+        <div class="projects-header-group reveal-on-scroll" style="margin-bottom: 1.8rem;">
+          <div class="projects-header-lead" style="letter-spacing: 0.12em; text-transform: uppercase;">WHAT I DO</div>
+          <h2 class="section-marker-title blue" id="services-h">Services That Grow Your Brand</h2>
           <p style="font-family: var(--font-body); color: var(--ink-secondary); font-size: 1.05rem;">
-            Senior, hands-on execution for Maltese SMEs — one specialist from strategy to reporting, priced in euro.
+            Data-driven digital marketing and eye-catching design, all in one place.
           </p>
         </div>
 
-        <div class="projects-showcase-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
-          <a class="scrapbook-project-card" href="/services/seo-malta/"
-            style="padding: 1.8rem; display: flex; flex-direction: column; gap: 0.7rem;">
-            <h3 style="font-family: var(--font-cutout); font-size: 1.35rem; color: var(--ink-primary);">Freelance SEO
-              Consultant in Malta</h3>
-            <p style="font-size: 0.94rem; color: var(--ink-secondary); flex: 1;">Technical SEO, local SEO and AI-search
-              readiness with a realistic 3–6 month roadmap.</p>
-            <span class="btn-view-study">Explore SEO →</span>
-          </a>
-          <a class="scrapbook-project-card" href="/services/google-ads-malta/"
-            style="padding: 1.8rem; display: flex; flex-direction: column; gap: 0.7rem;">
-            <h3 style="font-family: var(--font-cutout); font-size: 1.35rem; color: var(--ink-primary);">Freelance Google
-              Ads Specialist in Malta</h3>
-            <p style="font-size: 0.94rem; color: var(--ink-secondary); flex: 1;">Search &amp; Shopping campaigns with
-              clean GA4 tracking and monthly ROAS/CPA reports.</p>
-            <span class="btn-view-study">Explore Google Ads →</span>
-          </a>
-          <a class="scrapbook-project-card" href="/services/social-media-ads-malta/"
-            style="padding: 1.8rem; display: flex; flex-direction: column; gap: 0.7rem;">
-            <h3 style="font-family: var(--font-cutout); font-size: 1.35rem; color: var(--ink-primary);">Meta Ads &amp;
-              LinkedIn Ads Freelancer in Malta</h3>
-            <p style="font-size: 0.94rem; color: var(--ink-secondary); flex: 1;">Facebook, Instagram and LinkedIn
-              campaigns with Pixel + CAPI tracking and scroll-stopping creative.</p>
-            <span class="btn-view-study">Explore Meta &amp; LinkedIn Ads →</span>
-          </a>
-          <a class="scrapbook-project-card" href="/services/web-design-cro-malta/"
-            style="padding: 1.8rem; display: flex; flex-direction: column; gap: 0.7rem;">
-            <h3 style="font-family: var(--font-cutout); font-size: 1.35rem; color: var(--ink-primary);">SEO-Ready Web
-              Design &amp; CRO in Malta</h3>
-            <p style="font-size: 0.94rem; color: var(--ink-secondary); flex: 1;">Fast landing pages that pass Core Web
-              Vitals and turn visitors into enquiries.</p>
-            <span class="btn-view-study">Explore Web Design &amp; CRO →</span>
-          </a>
+        <!-- Category Filter Tabs -->
+        <div class="services-tabs" role="tablist" aria-label="Service Categories">
+          <button type="button" class="services-tab-btn is-active" role="tab" aria-selected="true"
+            aria-controls="services-panel-marketing" id="tab-marketing" data-service-tab="marketing">
+            Digital Marketing
+          </button>
+          <button type="button" class="services-tab-btn" role="tab" aria-selected="false"
+            aria-controls="services-panel-design" id="tab-design" data-service-tab="design">
+            Graphic Design
+          </button>
+        </div>
+
+        <!-- Panel 1: Digital Marketing (Default) -->
+        <div class="services-cards-grid is-visible" id="services-panel-marketing" role="tabpanel"
+          aria-labelledby="tab-marketing" data-service-panel="marketing">
+
+          <article class="service-grid-card">
+            <div class="service-icon-badge badge-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+            </div>
+            <h3>Meta Ads (Facebook &amp; Instagram)</h3>
+            <p>Targeted lead-generation and sales campaigns with Meta Pixel, Conversions API tracking, and structured testing.</p>
+            <a class="service-card-cta" href="#contact">Get Started <span>→</span></a>
+          </article>
+
+          <article class="service-grid-card">
+            <div class="service-icon-badge badge-pink" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <h3>TikTok Ads</h3>
+            <p>Scroll-stopping short-form video campaigns built to capture attention and drive WhatsApp or instant-form leads.</p>
+            <a class="service-card-cta" href="#contact">Get Started <span>→</span></a>
+          </article>
+
+          <article class="service-grid-card">
+            <div class="service-icon-badge badge-yellow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-6 6v3l-2 2h16l-2-2V9a6 6 0 0 0-6-6Z"/><path d="M9 17a3 3 0 0 0 6 0"/></svg>
+            </div>
+            <h3>Snapchat Ads</h3>
+            <p>High-reach local and regional lead-gen campaigns tailored for mobile-first audiences with clear cost-per-lead tracking.</p>
+            <a class="service-card-cta" href="#contact">Get Started <span>→</span></a>
+          </article>
+
+          <article class="service-grid-card">
+            <div class="service-icon-badge badge-mint" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <h3>Google Ads (Search &amp; Shopping)</h3>
+            <p>High-intent search campaigns with clean GA4 and GTM conversion tracking, negative keyword hygiene, and monthly reporting.</p>
+            <a class="service-card-cta" href="#contact">Get Started <span>→</span></a>
+          </article>
+
+          <article class="service-grid-card">
+            <div class="service-icon-badge badge-purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+            </div>
+            <h3>SEO &amp; Local Search</h3>
+            <p>Technical audits, on-page optimisation, and local search visibility to grow steady organic enquiries over time.</p>
+            <a class="service-card-cta" href="#contact">Get Started <span>→</span></a>
+          </article>
+
+          <article class="service-grid-card">
+            <div class="service-icon-badge badge-orange" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3>Social Media &amp; Lead Funnels</h3>
+            <p>Content strategy, WhatsApp click-to-chat flows, and landing page optimisation that turns clicks into qualified leads.</p>
+            <a class="service-card-cta" href="#contact">Get Started <span>→</span></a>
+          </article>
+
+        </div>
+
+        <!-- Panel 2: Graphic Design -->
+        <div class="services-cards-grid" id="services-panel-design" role="tabpanel"
+          aria-labelledby="tab-design" data-service-panel="design" hidden>
+
+          <article class="service-grid-card">
+            <div class="service-icon-badge badge-pink" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            </div>
+            <h3>Ad Creatives &amp; Social Graphics</h3>
+            <p>High-converting static, carousel, and story visuals designed specifically to stop thumbs on Meta, TikTok, and Snapchat.</p>
+            <a class="service-card-cta" href="#contact">Get Started <span>→</span></a>
+          </article>
+
+          <article class="service-grid-card">
+            <div class="service-icon-badge badge-purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.2L18.5 21 12 16.8 5.5 21l2-7.8L2 9h7z"/></svg>
+            </div>
+            <h3>Brand Identity &amp; Logos</h3>
+            <p>Memorable logos, colour palettes, and typography systems that give your business a clear, cohesive look everywhere.</p>
+            <a class="service-card-cta" href="#contact">Get Started <span>→</span></a>
+          </article>
+
+          <article class="service-grid-card">
+            <div class="service-icon-badge badge-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            </div>
+            <h3>Social Media Templates</h3>
+            <p>Reusable post, story, and reel cover kits so your team can publish consistently without starting from scratch.</p>
+            <a class="service-card-cta" href="#contact">Get Started <span>→</span></a>
+          </article>
+
+          <article class="service-grid-card">
+            <div class="service-icon-badge badge-mint" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/></svg>
+            </div>
+            <h3>Landing Page &amp; Web Visuals</h3>
+            <p>Conversion-focused hero banners, promo graphics, and clean UI visuals designed to support your paid campaigns.</p>
+            <a class="service-card-cta" href="#contact">Get Started <span>→</span></a>
+          </article>
+
+          <article class="service-grid-card">
+            <div class="service-icon-badge badge-yellow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <h3>Brochures, Flyers &amp; Print</h3>
+            <p>Print-ready promotional layouts, menus, and event collateral crafted with crisp typography and visual clarity.</p>
+            <a class="service-card-cta" href="#contact">Get Started <span>→</span></a>
+          </article>
+
+          <article class="service-grid-card">
+            <div class="service-icon-badge badge-orange" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="15" height="12" rx="2"/><path d="m17 10 5-3v10l-5-3"/></svg>
+            </div>
+            <h3>Thumbnails &amp; Video Graphics</h3>
+            <p>Eye-catching thumbnails, title cards, and visual hooks that lift click-through rates and keep viewers watching.</p>
+            <a class="service-card-cta" href="#contact">Get Started <span>→</span></a>
+          </article>
+
         </div>
 
         <!-- Comparison Table -->

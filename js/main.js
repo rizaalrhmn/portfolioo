@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initEmailCopy();
   initLiveIndiaClock();
   initContactForm();
+  initServicesTabs();
 });
 
 /* ==========================================================================
@@ -911,4 +912,41 @@ function initSoftwareSnakeTrack() {
 
   // Initialize with Meta Ads (1st) active
   activateSoftware(0, true);
+}
+
+/* ==========================================================================
+   10. SERVICES CATEGORY FILTER TABS (SMOOTH FADE SWITCH)
+   ========================================================================== */
+function initServicesTabs() {
+  const tabs = document.querySelectorAll('[data-service-tab]');
+  const panels = document.querySelectorAll('[data-service-panel]');
+  if (!tabs.length || !panels.length) return;
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.getAttribute('data-service-tab');
+      if (tab.classList.contains('is-active')) return;
+
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+
+      panels.forEach((panel) => {
+        const match = panel.getAttribute('data-service-panel') === target;
+        if (match) {
+          panel.hidden = false;
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              panel.classList.add('is-visible');
+            });
+          });
+        } else {
+          panel.classList.remove('is-visible');
+          panel.hidden = true;
+        }
+      });
+    });
+  });
 }
