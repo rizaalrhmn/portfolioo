@@ -22,11 +22,21 @@
   text-underline-offset: 3px;
 }
 
-.seo-page .scrapbook-header a,
+.seo-page .scrapbook-header a:not(.active),
 .seo-page .scrapbook-footer .footer-home-link,
 .seo-page .btn-scrapbook-primary,
 .seo-page .btn-scrapbook-secondary {
   color: inherit;
+}
+
+.seo-page .scrapbook-header .nav-link.active {
+  background-color: var(--ink-primary);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .seo-page .scrapbook-header .nav-link.active {
+  background-color: var(--ink-primary);
+  color: #111318;
 }
 
 .seo-page .btn-scrapbook-primary {

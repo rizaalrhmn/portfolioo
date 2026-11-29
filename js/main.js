@@ -45,8 +45,38 @@ function initStickyHeader() {
 }
 
 function initNavigationScrollSpy() {
+  const navMenu = document.getElementById('nav-menu');
   const navLinks = document.querySelectorAll('.nav-link[data-nav]');
   const sections = document.querySelectorAll('section[id], [id="case-studies"]');
+
+  // Sliding active pill behind nav text (z-index: 0, text z-index: 1)
+  let pill = null;
+  if (navMenu) {
+    pill = document.createElement('span');
+    pill.className = 'nav-active-pill';
+    pill.setAttribute('aria-hidden', 'true');
+    navMenu.prepend(pill);
+    navMenu.classList.add('has-sliding-pill');
+  }
+
+  function positionActivePill() {
+    if (!pill || !navMenu) return;
+    if (window.innerWidth <= 768) {
+      pill.style.opacity = '0';
+      return;
+    }
+    const activeLink = navMenu.querySelector('.nav-link.active');
+    if (!activeLink) {
+      pill.style.opacity = '0';
+      return;
+    }
+    pill.style.width = `${activeLink.offsetWidth}px`;
+    pill.style.height = `${activeLink.offsetHeight}px`;
+    pill.style.transform = `translate3d(${activeLink.offsetLeft}px, ${activeLink.offsetTop}px, 0)`;
+    pill.style.opacity = '1';
+  }
+
+  window.updateNavActivePill = positionActivePill;
 
   const observerOptions = {
     root: null,
@@ -61,11 +91,15 @@ function initNavigationScrollSpy() {
         navLinks.forEach((link) => {
           link.classList.toggle('active', link.getAttribute('data-nav') === id);
         });
+        positionActivePill();
       }
     });
   }, observerOptions);
 
   sections.forEach((section) => observer.observe(section));
+  window.addEventListener('resize', positionActivePill, { passive: true });
+  window.addEventListener('load', positionActivePill);
+  requestAnimationFrame(positionActivePill);
 }
 
 /* ==========================================================================
@@ -129,6 +163,9 @@ function initProjectsSectionVisibility() {
     document.querySelectorAll('.nav-link[data-nav]').forEach((link) => {
       link.classList.toggle('active', link.getAttribute('data-nav') === navId);
     });
+    if (typeof window.updateNavActivePill === 'function') {
+      window.updateNavActivePill();
+    }
   }
 
   // Smooth scroll for all in-page anchor links (nav, hero CTAs, section buttons)

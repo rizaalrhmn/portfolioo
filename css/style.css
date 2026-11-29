@@ -350,13 +350,32 @@ button {
 }
 
 .nav-links-list {
+  position: relative;
   display: flex;
   align-items: center;
   list-style: none;
-  gap: 0.6rem;
+  gap: 0.5rem;
+}
+
+.nav-active-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 0;
+  width: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--ink-primary);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), width 0.28s cubic-bezier(0.16, 1, 0.3, 1), height 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s ease;
 }
 
 .nav-link {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  white-space: nowrap;
   font-family: var(--font-mono);
   font-size: 0.84rem;
   font-weight: 700;
@@ -366,8 +385,7 @@ button {
   border-radius: var(--radius-pill);
   color: var(--ink-secondary);
   border: 1px dashed transparent;
-  transition: var(--transition);
-  position: relative;
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
 }
 
 .nav-link:hover {
@@ -379,9 +397,33 @@ button {
 
 .nav-link.active {
   background-color: var(--ink-primary);
-  color: #FFFFFF;
+  color: #FFFFFF !important;
   border-color: var(--ink-primary);
   transform: rotate(0deg);
+}
+
+.nav-links-list.has-sliding-pill .nav-link.active {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+[data-theme="dark"] .nav-link.active,
+[data-theme="dark"] .nav-links-list.has-sliding-pill .nav-link.active {
+  color: #111318 !important;
+}
+
+[data-theme="dark"] .nav-links-list.has-sliding-pill .nav-link.active {
+  background-color: transparent;
+}
+
+@media (max-width: 768px) {
+  .nav-active-pill {
+    display: none !important;
+  }
+  .nav-links-list.has-sliding-pill .nav-link.active {
+    background-color: var(--ink-primary);
+    border-color: var(--ink-primary);
+  }
 }
 
 .header-cta-btn {
@@ -3353,8 +3395,106 @@ textarea:focus-visible,
 }
 
 /* ==========================================================================
-   SERVICES SECTION — FILTER TABS & 3/2/1 RESPONSIVE CARD GRID
+   SERVICES SECTION — SCRAPBOOK GRID PAPER, DOODLES & 3/2/1 CARD GRID
    ========================================================================== */
+#services.services-scrapbook-section {
+  position: relative;
+  background-color: var(--bg-paper);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border-top: 2px dashed rgba(24, 24, 27, 0.14);
+  border-bottom: 2px dashed rgba(24, 24, 27, 0.14);
+  padding: 5.5rem 0;
+}
+
+[data-theme="dark"] #services.services-scrapbook-section {
+  border-top-color: rgba(255, 255, 255, 0.12);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.services-eyebrow-sticker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-primary);
+  background: var(--washi-yellow);
+  border: 2px solid var(--ink-primary);
+  border-radius: var(--radius-pill);
+  padding: 0.3rem 1rem;
+  margin-bottom: 0.9rem;
+  transform: rotate(-1.5deg);
+  box-shadow: 2px 3px 0 var(--ink-primary);
+}
+
+.services-heading-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 0.75rem;
+}
+
+.services-heading-doodle {
+  display: block;
+  width: min(320px, 75%);
+  height: 16px;
+  margin: 0.15rem auto 0;
+  color: var(--color-yellow);
+}
+
+.services-doodle-sparkle {
+  position: absolute;
+  pointer-events: none;
+  font-family: var(--font-handwriting);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.services-doodle-sparkle.left {
+  left: -2.2rem;
+  top: 0.15rem;
+  color: var(--color-blue);
+  transform: rotate(-14deg);
+}
+
+.services-doodle-sparkle.right {
+  right: -2.2rem;
+  top: -0.2rem;
+  color: var(--color-yellow);
+  transform: rotate(12deg);
+}
+
+@media (max-width: 640px) {
+  .services-doodle-sparkle { display: none; }
+}
+
+.service-grid-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 2rem 1.6rem 1.65rem;
+  background: var(--bg-paper-aged);
+  border: 2px solid var(--ink-primary);
+  border-radius: var(--radius-card);
+  box-shadow: 4px 5px 0 var(--ink-primary);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.service-grid-card:hover {
+  transform: translateY(-6px) rotate(-0.6deg);
+  box-shadow: 6px 8px 0 var(--ink-primary);
+}
+
+.service-grid-card .washi-tape {
+  width: 68px;
+  height: 20px;
+  top: -10px;
+}
 .services-tabs {
   display: flex;
   justify-content: center;
@@ -3403,24 +3543,6 @@ textarea:focus-visible,
 
 .services-cards-grid[hidden] {
   display: none;
-}
-
-.service-grid-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  height: 100%;
-  padding: 1.75rem 1.6rem;
-  background: var(--bg-paper);
-  border: 2px solid var(--ink-primary);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-paper);
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
-}
-
-.service-grid-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-paper-float);
 }
 
 .service-icon-badge {
