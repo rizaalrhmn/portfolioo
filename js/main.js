@@ -987,6 +987,12 @@ function initServicesTabs() {
           panel.hidden = true;
         }
       });
+
+      // Fade out old doodles and fade in matching tab's doodles (300ms)
+      document.querySelectorAll('.services-doodle-layer[data-doodle-set]').forEach((layer) => {
+        const match = layer.getAttribute('data-doodle-set') === target;
+        layer.classList.toggle('is-active', match);
+      });
     });
   });
 }
