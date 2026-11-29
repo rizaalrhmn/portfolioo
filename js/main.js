@@ -44,12 +44,12 @@ function initStickyHeader() {
 }
 
 function initNavigationScrollSpy() {
-  const navLinks = document.querySelectorAll('.nav-link');
-  const sections = document.querySelectorAll('section[id], header[id]');
+  const navLinks = document.querySelectorAll('.nav-link[data-nav]');
+  const sections = document.querySelectorAll('section[id], [id="case-studies"]');
 
   const observerOptions = {
     root: null,
-    rootMargin: '-20% 0px -70% 0px',
+    rootMargin: '-20% 0px -65% 0px',
     threshold: 0
   };
 
@@ -58,11 +58,7 @@ function initNavigationScrollSpy() {
       if (entry.isIntersecting) {
         const id = entry.target.getAttribute('id');
         navLinks.forEach((link) => {
-          if (link.getAttribute('data-nav') === id) {
-            link.classList.add('active');
-          } else {
-            link.classList.remove('active');
-          }
+          link.classList.toggle('active', link.getAttribute('data-nav') === id);
         });
       }
     });
@@ -103,9 +99,6 @@ function initMobileMenu() {
    2B. PROJECTS SECTION VISIBILITY & NAVIGATION STATE
    ========================================================================== */
 function initProjectsSectionVisibility() {
-  const projectsSection = document.getElementById('projects');
-  if (!projectsSection) return;
-
   const header = document.getElementById('site-header');
   const navMenu = document.getElementById('nav-menu');
   const toggleBtn = document.getElementById('mobile-toggle');
@@ -123,8 +116,8 @@ function initProjectsSectionVisibility() {
 
   function scrollToElement(el, instant) {
     if (!el) return;
-    const headerHeight = header ? header.offsetHeight : 80;
-    const targetTop = Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerHeight - 8);
+    const headerHeight = header ? header.offsetHeight : 84;
+    const targetTop = Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerHeight - 12);
     window.scrollTo({
       top: targetTop,
       behavior: instant ? 'instant' : 'smooth'
@@ -132,62 +125,21 @@ function initProjectsSectionVisibility() {
   }
 
   function setActiveNavLink(navId) {
-    document.querySelectorAll('.nav-link').forEach((link) => {
+    document.querySelectorAll('.nav-link[data-nav]').forEach((link) => {
       link.classList.toggle('active', link.getAttribute('data-nav') === navId);
     });
   }
 
-  function setProjectsVisible(visible) {
-    if (visible) {
-      projectsSection.hidden = false;
-      projectsSection.setAttribute('aria-hidden', 'false');
-      if (typeof window.refreshScrapbookAnimations === 'function') {
-        window.refreshScrapbookAnimations();
-      }
-      requestAnimationFrame(() => {
-        projectsSection.querySelectorAll('.reveal-on-scroll, .reveal-stamp, .reveal-from-left, .reveal-from-right, .reveal-pop')
-          .forEach((el) => el.classList.add('is-revealed'));
-      });
-    } else {
-      projectsSection.hidden = true;
-      projectsSection.setAttribute('aria-hidden', 'true');
-    }
-  }
-
-  function showProjectsAndScroll(options = {}) {
-    const { updateHistory = true, instant = false } = options;
-    closeMobileDrawer();
-    setProjectsVisible(true);
-    setActiveNavLink('projects');
-    if (updateHistory && window.location.hash !== '#projects') {
-      history.pushState({ section: 'projects' }, '', '#projects');
-    }
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        scrollToElement(projectsSection, instant);
-      });
-    });
-  }
-
-  // Handle all #projects triggers (top nav, mobile drawer, hero CTA)
-  document.querySelectorAll('a[href="#projects"]').forEach((trigger) => {
-    trigger.addEventListener('click', (e) => {
-      e.preventDefault();
-      showProjectsAndScroll({ updateHistory: true, instant: false });
-    });
-  });
-
-  // Handle other main navigation links: hide Projects again & scroll cleanly
-  document.querySelectorAll('.nav-link[href^="#"], .header-cta-btn[href^="#"]').forEach((link) => {
+  // Smooth scroll for all in-page anchor links (nav, hero CTAs, section buttons)
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
     const href = link.getAttribute('href');
-    if (!href || href === '#projects') return;
+    if (!href || href === '#') return;
 
     link.addEventListener('click', (e) => {
       const target = document.querySelector(href);
       if (!target) return;
       e.preventDefault();
       closeMobileDrawer();
-      setProjectsVisible(false);
       setActiveNavLink(href.slice(1));
       if (window.location.hash !== href) {
         history.pushState({ section: href.slice(1) }, '', href);
@@ -198,29 +150,20 @@ function initProjectsSectionVisibility() {
     });
   });
 
-  // Sync state on direct /#projects load, refresh, and browser back/forward
+  // Handle cross-page hash navigation (e.g. /#services or /#contact from a blog post)
   function syncFromLocation(isInitialLoad) {
     const hash = window.location.hash;
-    if (hash === '#projects') {
-      showProjectsAndScroll({ updateHistory: false, instant: isInitialLoad });
-    } else {
-      setProjectsVisible(false);
-      if (!isInitialLoad) {
-        if (hash && hash.startsWith('#')) {
-          const target = document.querySelector(hash);
-          if (target) {
-            requestAnimationFrame(() => scrollToElement(target, false));
-          }
-        } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+    if (hash && hash.startsWith('#')) {
+      const target = document.querySelector(hash);
+      if (target) {
+        setActiveNavLink(hash.slice(1));
+        setTimeout(() => scrollToElement(target, false), isInitialLoad ? 80 : 0);
       }
     }
   }
 
   window.addEventListener('popstate', () => syncFromLocation(false));
   window.addEventListener('hashchange', () => syncFromLocation(false));
-
   syncFromLocation(true);
 }
 
@@ -263,11 +206,11 @@ function renderDynamicHomeBlogs() {
     const slug = post.slug || (typeof window.slugifyBlogTitle === 'function' ? window.slugifyBlogTitle(post.title) : post.id);
     const articleUrl = `/insights/${encodeURIComponent(slug)}/`;
     return `
-      <article class="blog-card" onclick="if(!event.target.closest('a,button')) window.openHomeBlogArticle('${post.id}')">
+      <article class="blog-card" onclick="if(!event.target.closest('a,button')) window.location.href='${articleUrl}'">
         <div class="blog-card-media">
           <span class="blog-badge-category">${post.category}</span>
           <div class="washi-tape tape-tr ${tapeClass}"></div>
-          <img src="${post.coverImage || '/assets/images/project-1-art.jpg'}" alt="${post.title}" loading="lazy" decoding="async">
+          <img src="${post.coverImage || '/images/og-default.jpg'}" alt="${post.title}" loading="lazy" decoding="async">
         </div>
         <div class="blog-card-content">
           <div class="blog-meta-row">
@@ -275,10 +218,10 @@ function renderDynamicHomeBlogs() {
             <span class="blog-meta-dot">✦</span>
             <span>${post.readTime}</span>
           </div>
-          <h3 class="blog-card-title"><a href="${articleUrl}" onclick="if(!event.metaKey && !event.ctrlKey && !event.shiftKey && event.button === 0){ event.preventDefault(); window.openHomeBlogArticle('${post.id}'); }">${post.title}</a></h3>
+          <h3 class="blog-card-title"><a href="${articleUrl}">${post.title}</a></h3>
           <p class="blog-card-excerpt">${post.excerpt}</p>
           <div class="blog-card-footer">
-            <a class="btn-read-entry" href="${articleUrl}" onclick="if(!event.metaKey && !event.ctrlKey && !event.shiftKey && event.button === 0){ event.preventDefault(); window.openHomeBlogArticle('${post.id}'); }">Read Entry <span>↗</span></a>
+            <a class="btn-read-entry" href="${articleUrl}">Read Entry <span>↗</span></a>
             <div style="display: inline-flex; align-items: center; gap: 0.45rem;">
               <button type="button" class="btn-admin-action" onclick="event.stopPropagation(); window.shareBlogArticle && window.shareBlogArticle('${post.id}')" title="Share this blog post">🔗 Share</button>
               <span class="blog-views-count">👁 ${post.views || 0}</span>
@@ -625,12 +568,45 @@ function initContactForm() {
   const form = document.getElementById('contact-form');
   if (!form) return;
 
+  // TODO: Replace with your WhatsApp number (digits only, with country code, e.g. '919876543210')
+  const WHATSAPP_NUMBER = window.RIZAL_WHATSAPP || 'YOUR_WHATSAPP_NUMBER';
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const name = (document.getElementById('contact-name')?.value || '').trim();
+    const nameEl = document.getElementById('contact-name');
+    const contactEl = document.getElementById('contact-email');
+    const messageEl = document.getElementById('contact-message');
+
+    const name = (nameEl?.value || '').trim();
+    const contact = (contactEl?.value || '').trim();
+    const message = (messageEl?.value || '').trim();
+
+    if (!name || !contact || !message) {
+      form.reportValidity();
+      return;
+    }
+
+    const services = Array.from(form.querySelectorAll('input[name="services"]:checked'))
+      .map((cb) => cb.parentElement ? cb.parentElement.textContent.trim() : cb.value);
+
+    const lines = [
+      `Hi Rizal, I'm ${name}.`,
+      `Email/Phone: ${contact}`,
+      services.length ? `Services: ${services.join(', ')}` : null,
+      '',
+      message
+    ].filter((l) => l !== null);
+
+    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+    const returnUrl = `${window.location.pathname}${window.location.search}#contact`;
+    try {
+      sessionStorage.setItem('rizal_return_url', returnUrl);
+    } catch (_) {}
+
     form.reset();
-    const query = name ? `?name=${encodeURIComponent(name)}` : '';
-    window.location.href = `/thank-you/${query}`;
+    window.location.href = `/thank-you/?return=${encodeURIComponent(returnUrl)}`;
   });
 }
 

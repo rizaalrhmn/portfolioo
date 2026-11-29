@@ -79,13 +79,18 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
-  scroll-padding-top: 85px;
+  scroll-padding-top: 96px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
-  overflow-x: clip;
+}
+
+section[id],
+[id="case-studies"],
+[id="blog"],
+[id="resume"] {
+  scroll-margin-top: 96px;
 }
 
 body {
@@ -95,7 +100,6 @@ body {
   line-height: 1.6;
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
   overflow-x: clip;
   position: relative;
   /* Subtle tactile sketchbook texture */

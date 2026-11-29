@@ -4,9 +4,8 @@
 // ─────────────────────────────────────────────────────────────
 
 export const SITE = {
-  // After you buy a domain, set SITE_URL in Vercel → Settings → Environment Variables
-  // (e.g. https://rizalrahman.mt) and redeploy. No trailing slash.
-  url: (process.env.SITE_URL || 'https://rizalrhmn.vercel.app').replace(/\/$/, ''),
+  // Primary production domain (no trailing slash).
+  url: (process.env.SITE_URL || 'https://rizalrhmn.com').replace(/\/$/, ''),
 
   // The old host. The build rewrites it to `url` in every copied HTML file.
   legacyHost: 'https://rizalrhmn.vercel.app',
@@ -26,8 +25,8 @@ export const SITE = {
   // Optional: Calendly / Cal.com link for the free 15-minute audit. '' hides it.
   calendarUrl: '',
 
-  // Portrait image & default Open Graph preview image (1200x630 JPEG)
-  portrait: '/assets/images/freelance-digital-marketing-in-malta.png',
+  // Portrait image & default Open Graph preview image
+  portrait: '/images/freelance-digital-marketing-in-malta.jpg',
   ogImage: '/images/og-default.jpg',
 
   // TODO: add each profile URL once it exists (LinkedIn, Clutch, Tminta, BeBee, Sortlist…)

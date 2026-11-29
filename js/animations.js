@@ -109,8 +109,8 @@
 
     const observerOptions = {
       root: null,
-      rootMargin: '0px 0px -60px 0px',
-      threshold: 0.12
+      rootMargin: '0px 0px 40px 0px',
+      threshold: 0.01
     };
 
     const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -374,92 +374,8 @@
      8. CUSTOM ULTRA-SMOOTH SCROLL ANIMATION (EASE-IN-OUT CUBIC)
      ========================================================================== */
   function initCustomSmoothScroll() {
-    document.addEventListener('click', (e) => {
-      const link = e.target.closest('a[href*="#"]');
-      if (!link) return;
-
-      const href = link.getAttribute('href');
-      if (!href || href === '#' || href.startsWith('javascript:')) return;
-
-      // Check if link points to an ID on current page
-      let hash = '';
-      if (href.startsWith('#')) {
-        hash = href;
-      } else {
-        try {
-          const url = new URL(link.href, window.location.href);
-          if (url.pathname === window.location.pathname || url.pathname.endsWith('/' + window.location.pathname.split('/').pop())) {
-            hash = url.hash;
-          }
-        } catch (_) {
-          return;
-        }
-      }
-
-      if (!hash || hash.length <= 1) return;
-
-      const targetEl = document.querySelector(hash);
-      if (!targetEl) return;
-
-      e.preventDefault();
-
-      // Close mobile drawer if open
-      const navMenu = document.getElementById('nav-menu');
-      const mobileToggle = document.getElementById('mobile-toggle');
-      if (navMenu && navMenu.classList.contains('open')) {
-        navMenu.classList.remove('open');
-        if (mobileToggle) {
-          mobileToggle.classList.remove('active');
-          mobileToggle.setAttribute('aria-expanded', 'false');
-        }
-        document.body.style.overflow = '';
-      }
-
-      const header = document.getElementById('site-header');
-      const headerHeight = header ? header.offsetHeight : 75;
-      const targetPosition = Math.max(0, targetEl.getBoundingClientRect().top + window.pageYOffset - (headerHeight + 15));
-      const startPosition = window.pageYOffset;
-      const distance = targetPosition - startPosition;
-
-      if (Math.abs(distance) < 5) return;
-
-      // Dynamic duration based on travel distance (500ms min, 1000ms max)
-      const duration = Math.min(Math.max(Math.abs(distance) * 0.55, 500), 1000);
-      let startTime = null;
-
-      // Easing curve: easeInOutCubic for cinematic deceleration
-      const easeInOutCubic = (t) => {
-        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      };
-
-      const animateScroll = (currentTime) => {
-        if (!startTime) startTime = currentTime;
-        const timeElapsed = currentTime - startTime;
-        const progress = Math.min(timeElapsed / duration, 1);
-        const ease = easeInOutCubic(progress);
-
-        window.scrollTo(0, startPosition + distance * ease);
-
-        if (timeElapsed < duration) {
-          requestAnimationFrame(animateScroll);
-        } else {
-          window.scrollTo(0, targetPosition);
-          if (history.pushState) {
-            history.pushState(null, null, hash);
-          } else {
-            window.location.hash = hash;
-          }
-
-          // Subtle landing pulse on target
-          targetEl.classList.add('scroll-landed-pulse');
-          setTimeout(() => {
-            targetEl.classList.remove('scroll-landed-pulse');
-          }, 1200);
-        }
-      };
-
-      requestAnimationFrame(animateScroll);
-    });
+    // Disabled custom rAF scroll-jacking to prevent scroll skipping;
+    // native CSS scroll-behavior: smooth + js/main.js handle anchor scrolling cleanly.
   }
 
   // Export utility for dynamic renders (e.g. after adding projects or blog posts)
