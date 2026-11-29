@@ -99,6 +99,9 @@ function initNavigationScrollSpy() {
   sections.forEach((section) => observer.observe(section));
   window.addEventListener('resize', positionActivePill, { passive: true });
   window.addEventListener('load', positionActivePill);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(positionActivePill);
+  }
   requestAnimationFrame(positionActivePill);
 }
 

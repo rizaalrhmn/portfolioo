@@ -30,6 +30,7 @@ const EXCLUDE_FILES = /^(site\.config\.mjs|package(-lock)?\.json|vercel(\.after-
 const sitemap = []; // { loc, lastmod }
 const warnings = [];
 const today = new Date().toISOString().slice(0, 10);
+const ASSET_V = Date.now().toString(36);
 
 // ── helpers ──────────────────────────────────────────────────
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -165,9 +166,9 @@ ${SITE.bingVerification ? `<meta name="msvalidate.01" content="${esc(SITE.bingVe
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${SITE.fontsHref}">
-<link rel="stylesheet" href="/css/style.css">
-<link rel="stylesheet" href="/css/seo-pages.css">
-<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/style.css?v=${ASSET_V}">
+<link rel="stylesheet" href="/css/seo-pages.css?v=${ASSET_V}">
+<script src="/js/theme.js?v=${ASSET_V}"></script>
 ${extraHead}
 ${graph.length ? ldScript(graph) : ''}
 </head>
@@ -426,6 +427,8 @@ async function patchExistingHtml(cards) {
     const rel = path.relative(DIST, f).replace(/\\/g, '/');
 
     if (rel === 'index.html') {
+      // Cache-bust /css/ and /js/ links on every build so browsers never serve stale 24h cached assets
+      s = s.replace(/(href|src)="(\/(?:css|js)\/[^"?]+)"/g, `$1="$2?v=${ASSET_V}"`);
       const graph = [
         { '@type': 'WebSite', '@id': websiteId, url: abs('/'), name: SITE.brand, inLanguage: 'en', publisher: { '@id': personId } },
         { '@type': 'ProfilePage', '@id': abs('/#profilepage'), url: abs('/'), name: 'Freelance Digital Marketing in Malta | ' + SITE.name, isPartOf: { '@id': websiteId }, mainEntity: { '@id': personId } },

@@ -3485,9 +3485,44 @@ textarea:focus-visible,
   transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
+.service-grid-card:nth-child(odd) {
+  transform: rotate(-0.5deg);
+}
+
+.service-grid-card:nth-child(even) {
+  transform: rotate(0.5deg);
+}
+
+.service-grid-card::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 72px;
+  height: 20px;
+  background: var(--washi-yellow);
+  box-shadow: var(--shadow-tape);
+  pointer-events: none;
+}
+
+.service-grid-card:nth-child(2n)::before {
+  background: var(--washi-pink);
+  transform: translateX(-50%) rotate(2deg);
+}
+
+.service-grid-card:nth-child(3n)::before {
+  background: var(--washi-blue);
+  transform: translateX(-50%) rotate(-1.5deg);
+}
+
 .service-grid-card:hover {
-  transform: translateY(-6px) rotate(-0.6deg);
+  transform: translateY(-6px) rotate(0deg);
   box-shadow: 6px 8px 0 var(--ink-primary);
+}
+
+@media (max-width: 760px) {
+  .services-curly-arrow { display: none; }
 }
 
 .service-grid-card .washi-tape {

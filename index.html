@@ -1087,8 +1087,11 @@
           </p>
         </div>
 
-        <!-- Category Filter Tabs -->
-        <div class="services-tabs" role="tablist" aria-label="Service Categories">
+        <!-- Category Filter Tabs + Curly Arrow Doodle -->
+        <div class="services-tabs" role="tablist" aria-label="Service Categories" style="position: relative;">
+          <svg class="services-curly-arrow" viewBox="0 0 80 48" fill="none" aria-hidden="true" style="position:absolute;left:calc(50% - 255px);top:-14px;width:62px;height:38px;color:var(--ink-primary);pointer-events:none;">
+            <path d="M6 10 C 26 2, 18 36, 42 32 C 56 30, 64 24, 72 26 M 64 19 L 73 26 L 64 33" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
           <button type="button" class="services-tab-btn is-active" role="tab" aria-selected="true"
             aria-controls="services-panel-marketing" id="tab-marketing" data-service-tab="marketing">
             Digital Marketing
@@ -1270,17 +1273,24 @@
         </div>
 
         <!-- Proven Campaign Results -->
-        <div id="case-studies" style="margin-top: 4rem;" aria-labelledby="proof-h">
+        <div id="case-studies" style="margin-top: 4rem; position: relative;" aria-labelledby="proof-h">
           <div class="projects-header-group" style="margin-bottom: 2rem;">
-            <h2 class="section-marker-title purple" id="proof-h"
-              style="font-size: clamp(1.8rem, 3.8vw, 2.7rem); margin-bottom: 0.8rem;">Proven Campaign Results &amp;
-              Client Case Studies</h2>
+            <div class="services-eyebrow-sticker" style="background: var(--washi-pink); transform: rotate(1.5deg);">★ RESULTS</div>
+            <div class="services-heading-wrap">
+              <h2 class="section-marker-title purple" id="proof-h"
+                style="font-size: clamp(1.8rem, 3.8vw, 2.7rem); margin-bottom: 0.2rem;">Proven Campaign Results &amp;
+                Client Case Studies</h2>
+              <svg class="services-heading-doodle" viewBox="0 0 320 18" fill="none" aria-hidden="true" style="color: var(--color-pink);">
+                <path d="M6 12 Q 80 2, 160 11 T 314 8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+              </svg>
+            </div>
             <p style="color: var(--ink-secondary);">Lead-generation and brand work for healthcare, training, retail and
               luxury clients. Full write-ups show the baseline, what changed and the measured outcome.</p>
           </div>
           <div class="projects-showcase-grid">
             <a class="scrapbook-project-card" href="/case-studies/rpm-medical-complex-meta-lead-generation/"
-              style="padding: 1.8rem; display: flex; flex-direction: column; gap: 0.65rem;">
+              style="position: relative; padding: 2rem 1.8rem 1.8rem; display: flex; flex-direction: column; gap: 0.65rem;">
+              <div class="washi-tape tape-tl tape-yellow" aria-hidden="true"></div>
               <span class="contact-label" style="color: var(--color-pink);">Healthcare</span>
               <h3 style="font-family: var(--font-cutout); font-size: 1.3rem;">Response Plus Medical Complex (RPM)</h3>
               <p style="font-size: 0.92rem; color: var(--ink-secondary); flex: 1;">Meta lead-generation campaigns for a
@@ -1288,7 +1298,8 @@
               <span class="btn-view-study">Read the case study →</span>
             </a>
             <a class="scrapbook-project-card" href="/case-studies/prometheus-training-center-cpr-course-leads/"
-              style="padding: 1.8rem; display: flex; flex-direction: column; gap: 0.65rem;">
+              style="position: relative; padding: 2rem 1.8rem 1.8rem; display: flex; flex-direction: column; gap: 0.65rem;">
+              <div class="washi-tape tape-tr tape-pink" aria-hidden="true"></div>
               <span class="contact-label" style="color: var(--color-blue);">Training &amp; Education</span>
               <h3 style="font-family: var(--font-cutout); font-size: 1.3rem;">Prometheus Training Center KSA</h3>
               <p style="font-size: 0.92rem; color: var(--ink-secondary); flex: 1;">Lead generation for CPR and first-aid
@@ -1296,7 +1307,8 @@
               <span class="btn-view-study">Read the case study →</span>
             </a>
             <a class="scrapbook-project-card" href="/case-studies/al-kharj-sofa-tiktok-snapchat-leads/"
-              style="padding: 1.8rem; display: flex; flex-direction: column; gap: 0.65rem;">
+              style="position: relative; padding: 2rem 1.8rem 1.8rem; display: flex; flex-direction: column; gap: 0.65rem;">
+              <div class="washi-tape tape-center tape-blue" aria-hidden="true"></div>
               <span class="contact-label" style="color: var(--color-purple);">Retail / Furniture</span>
               <h3 style="font-family: var(--font-cutout); font-size: 1.3rem;">Al Kharj sofa &amp; furniture retailer
               </h3>
@@ -1458,13 +1470,24 @@
     <!-- ==========================================================================
          PUBLIC JOURNAL & BLOG NOTES (IN EXACT NAVBAR SCROLL ORDER AFTER PROJECTS)
          ========================================================================== -->
-    <section class="scrapbook-projects" id="blog" style="padding-top: 2rem;">
+    <section class="scrapbook-projects" id="blog" style="padding-top: 3rem;">
       <div class="container">
         <div class="projects-header-group reveal-on-scroll" style="margin-bottom: 2.2rem;">
-          <div class="projects-header-lead">Rizal's Notebook & Field Essays ✎</div>
-          <h2 class="section-marker-title blue">Blog</h2>
+          <div class="services-eyebrow-sticker" style="background: var(--washi-blue); transform: rotate(-1deg);">FIELD NOTES ✎</div>
+          <div class="services-heading-wrap">
+            <h2 class="section-marker-title blue" style="margin-bottom: 0; display: inline-flex; align-items: center; gap: 0.55rem;">
+              Blog
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" style="color: var(--color-pink); pointer-events: none; flex-shrink: 0;">
+                <path d="M6 26 L10 17 L22 5 L27 10 L15 22 L6 26 Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" fill="var(--washi-yellow)" />
+                <path d="M19 8 L24 13" stroke="currentColor" stroke-width="2.2" />
+              </svg>
+            </h2>
+            <svg class="services-heading-doodle" viewBox="0 0 220 16" fill="none" aria-hidden="true" style="width: 180px; color: var(--color-blue);">
+              <path d="M4 10 Q 30 2, 56 9 T 110 9 T 164 9 T 216 8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+            </svg>
+          </div>
           <p style="font-family: var(--font-body); color: var(--ink-secondary); font-size: 1.05rem;">
-            Click any article below to read the full guide in the interactive notebook.
+            Practical guides on Meta Ads, TikTok Ads, SEO, and growth.
           </p>
         </div>
 
