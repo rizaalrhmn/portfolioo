@@ -98,7 +98,6 @@ const serviceLd = () => ({
     { '@type': 'AdministrativeArea', name: 'Gozo' },
   ],
   // No "address": remote business serving Malta (never invent a local address).
-  serviceType: ['Freelance Digital Marketing', 'SEO Consultancy', 'Google Ads Management', 'Social Media Advertising', 'Web Design & CRO'],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Digital marketing services in Malta',
