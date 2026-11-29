@@ -134,7 +134,7 @@ export const SERVICES = [
   },
 ];
 
-// ── Freelancer vs agency comparison (used on homepage) ──
+// ── Freelancer vs agency comparison ──
 export const COMPARISON = {
   head: ['', 'Freelance digital marketer', 'Traditional Malta agency'],
   rows: [
@@ -169,50 +169,53 @@ export const HOME_FAQS = [
 
 // ── About (/about/) ──
 export const ABOUT = {
-  title: 'Rizal Rahman — Freelance Digital Marketer | About',
-  description: 'About Rizal Rahman: freelance digital marketer specialising in Meta Ads, TikTok Ads, Snapchat Ads, lead generation and social media marketing.',
-  h1: 'Rizal Rahman — Freelance Digital Marketer',
+  title: 'Rizal Rahman — Freelance Digital Marketer for Malta | About',
+  description: 'About Rizal Rahman: freelance digital marketer and graphic designer with 4+ years of performance marketing, Meta Ads and brand design experience, serving Maltese businesses remotely.',
+  h1: 'Rizal Rahman — Freelance Digital Marketer Serving Malta',
   paragraphs: [
-    'I am a freelance digital marketer specialising in paid social advertising (Meta Ads, TikTok Ads and Snapchat Ads), lead generation and social media marketing for service businesses, clinics, training centres and retail brands.',
-    'I work directly with founders and marketing teams — no account-manager hand-offs, clear reporting focused on qualified leads and cost per acquisition, and campaigns built around real business goals.',
-    'My approach is simple: set up clean tracking you can trust, test creatives and audiences systematically, and scale what actually brings in enquiries and revenue.',
+    'I am a digital marketer and graphic designer, currently Manager at Monochrome FX in Kerala, India. For the past four years I have planned and run performance campaigns on Meta, TikTok, Snapchat and Google for healthcare providers, training centres, furniture retailers and consumer brands, and designed the creative those campaigns run on.',
+    'I work with Maltese businesses remotely, with fixed working hours that overlap with the Malta business day. That means senior, hands-on execution without agency overheads, clear euro pricing and reporting you can verify.',
+    'My approach is simple: start with tracking you can trust, fix what is costing you money first, and report on enquiries and revenue rather than vanity metrics. I do not sell guaranteed rankings.',
   ],
   timeline: [
-    ['Present', 'Freelance Digital Marketer — Meta, TikTok & Snapchat Ads, Lead Generation'],
-    ['[ADD YEARS]', '[ADD PREVIOUS ROLE & COMPANY]'],
+    ['2023 — Present', 'Manager & Creative Lead, Monochrome FX'],
+    ['2021 — 2023', 'Senior Digital Strategist & Designer, Apex Digital Studio'],
+    ['2019 — 2021', 'Brand & Graphic Designer, Vanguard Media'],
   ],
+  // TODO: add certificates you actually hold, e.g. 'Google Ads Search Certification'. Leave empty if none.
   credentials: [],
 };
 
 // ── Case studies (/case-studies/<slug>/) ─────────────────────
-// Fill every [ADD ...] with REAL, client-approved numbers. Pages stay noindex until filled.
+// Fill every TODO with REAL, client-approved numbers. Pages stay noindex until no TODO remains.
+// Get written permission from each client before publishing their name.
 export const CASE_STUDIES = [
   {
     slug: 'rpm-medical-complex-meta-lead-generation',
     client: 'Response Plus Medical Complex (RPM)',
     industry: 'Healthcare',
     location: 'Saudi Arabia',
-    channels: ['Meta Ads', 'Facebook & Instagram', 'Lead Generation'],
+    channels: ['Meta Ads', 'Facebook & Instagram', 'Lead forms'],
     summary: 'Meta lead-generation campaigns for a multi-speciality medical complex, including a dedicated homecare campaign.',
-    problem: '[ADD BASELINE PROBLEM — e.g. cost per lead and lead volume before starting]',
+    problem: 'TODO: describe the baseline — e.g. cost per lead, lead volume and lead quality before you started.',
     execution: [
-      'Rebuilt campaign structure by service line (clinic visits and homecare).',
-      'Created targeted ad creatives and lead-form flows for each speciality.',
-      '[ADD TRACKING / OPTIMISATION CHANGES]',
+      'Rebuilt campaign structure by service line (clinic visits, homecare).',
+      'Designed bilingual Arabic/English ad creative.',
+      'TODO: tracking or lead-form changes you made.',
     ],
-    results: [['Cost per lead', '[ADD RESULT]'], ['Leads per month', '[ADD RESULT]'], ['Period', '[ADD RESULT]']],
-    quote: null,
+    results: [['Cost per lead', 'TODO'], ['Leads per month', 'TODO'], ['Period', 'TODO']],
+    quote: null, // { text: '...', name: 'Real name', role: 'Real role' } — only with permission
   },
   {
     slug: 'prometheus-training-center-cpr-course-leads',
     client: 'Prometheus Training Center KSA',
     industry: 'Training & Education',
     location: 'Saudi Arabia',
-    channels: ['Meta Ads', 'Lead Generation'],
+    channels: ['Meta Ads', 'Lead generation'],
     summary: 'Lead generation for CPR and first-aid training programmes.',
-    problem: '[ADD BASELINE PROBLEM]',
-    execution: ['[ADD EXECUTION STEPS]'],
-    results: [['Cost per lead', '[ADD RESULT]'], ['Course enrolments', '[ADD RESULT]'], ['Period', '[ADD RESULT]']],
+    problem: 'TODO: baseline problem.',
+    execution: ['TODO: what you did.'],
+    results: [['Cost per lead', 'TODO'], ['Course enrolments', 'TODO'], ['Period', 'TODO']],
     quote: null,
   },
   {
@@ -222,9 +225,21 @@ export const CASE_STUDIES = [
     location: 'Al Kharj, Saudi Arabia',
     channels: ['TikTok Ads', 'Snapchat Lead Ads', 'WhatsApp'],
     summary: 'TikTok and Snapchat lead campaigns driving WhatsApp enquiries for a furniture showroom.',
-    problem: '[ADD BASELINE PROBLEM]',
-    execution: ['[ADD EXECUTION STEPS]'],
-    results: [['Cost per lead', '[ADD RESULT]'], ['WhatsApp enquiries', '[ADD RESULT]'], ['Period', '[ADD RESULT]']],
+    problem: 'TODO: baseline problem.',
+    execution: ['TODO: what you did.'],
+    results: [['Cost per lead', 'TODO'], ['WhatsApp enquiries', 'TODO'], ['Period', 'TODO']],
+    quote: null,
+  },
+  {
+    slug: 'mihdab-luxury-perfume-packaging-branding',
+    client: 'MIHDAB',
+    industry: 'Luxury Fragrance',
+    location: 'TODO: client location',
+    channels: ['Brand identity', 'Packaging design'],
+    summary: 'Packaging and brand identity design for a luxury perfume brand.',
+    problem: 'TODO: the brief and challenge.',
+    execution: ['TODO: design process and deliverables.'],
+    results: [['Deliverables', 'TODO'], ['Business outcome', 'TODO']],
     quote: null,
   },
 ];
