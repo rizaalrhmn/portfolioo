@@ -136,12 +136,14 @@ function layout({ pathName, title, description, body, graph = [], crumbs = null,
   const crumbHtml = crumbs ? `<nav class="crumbs" aria-label="Breadcrumb"><ol>${crumbs.map(([n, p], i) => i === crumbs.length - 1 ? `<li aria-current="page">${esc(n)}</li>` : `<li><a href="${p}">${esc(n)}</a></li>`).join('')}</ol></nav>` : '';
   if (crumbs) graph = [...graph, breadcrumbLd(crumbs)];
   const img = ogImage || abs(SITE.ogImage || SITE.portrait);
+  const gtmHead = SITE.gtmId ? `<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${esc(SITE.gtmId)}');</script>\n<!-- End Google Tag Manager -->\n` : '';
+  const gtmBody = SITE.gtmId ? `<!-- Google Tag Manager (noscript) -->\n<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${esc(SITE.gtmId)}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n<!-- End Google Tag Manager (noscript) -->\n` : '';
   return `<!DOCTYPE html>
 <html lang="en-MT">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)}</title>
+${gtmHead}<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
 <meta name="robots" content="${robotsValue}">
@@ -172,7 +174,7 @@ ${extraHead}
 ${graph.length ? ldScript(graph) : ''}
 </head>
 <body class="seo-page">
-<a class="skip" href="#main">Skip to content</a>
+${gtmBody}<a class="skip" href="#main">Skip to content</a>
 <header class="scrapbook-header" id="site-header">
   <div class="container">
     <div class="header-nav-row">

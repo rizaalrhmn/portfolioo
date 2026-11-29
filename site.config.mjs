@@ -42,9 +42,10 @@ export const SITE = {
   workingOverlap: 'Mon–Fri, 09:00–17:00 CET/CEST (Malta time)',
   responseSla: 'Reply within 1 business day (Malta time)',
 
-  // Search engine verification codes (paste only the content="" value).
+  // Search engine verification & analytics codes
   googleVerification: '', // Google Search Console → HTML tag method
   bingVerification: '',   // Bing Webmaster Tools → meta tag method
+  gtmId: 'GTM-PRQG6RKG',  // Google Tag Manager container ID
 
   // IndexNow key (Bing, Yandex, Seznam…). The build writes /<key>.txt automatically.
   indexNowKey: '6450663701d9cf6dc2c8d9734b4e4e6c',
