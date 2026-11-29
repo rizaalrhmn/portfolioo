@@ -19,7 +19,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from '../site.config.mjs';
 import {
-  SERVICES, PRICING, COMPARISON, INDUSTRIES, HOME_FAQS, ABOUT, CASE_STUDIES, LOCALITIES,
+  SERVICES, COMPARISON, INDUSTRIES, HOME_FAQS, ABOUT, CASE_STUDIES, LOCALITIES,
 } from '../content/pages.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -119,9 +119,8 @@ const NAV = [
   ['/#home', 'Home'],
   ['/#services', 'Services'],
   ['/#case-studies', 'Case Studies'],
-  ['/#pricing', 'Pricing'],
   ['/products/', 'Products'],
-  ['/insights/', 'Blogs'],
+  ['/#blog', 'Blog'],
   ['/#contact', 'Contact'],
 ];
 
@@ -234,11 +233,11 @@ function footer() {
         ${SERVICES.map((s) => `<li><a href="/services/${s.slug}/">${esc(s.h1)}</a></li>`).join('')}
       </ul>
       <ul>
-        <li><a href="/case-studies/">Case studies</a></li>
-        <li><a href="/pricing-malta/">Pricing</a></li>
-        <li><a href="/insights/">Malta marketing insights</a></li>
+        <li><a href="/#case-studies">Case studies</a></li>
+        <li><a href="/products/">Products</a></li>
+        <li><a href="/#blog">Blog</a></li>
         <li><a href="/about/">About</a></li>
-        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/#contact">Contact</a></li>
       </ul>
     </div>
     <p class="f-copy">© ${new Date().getFullYear()} ${esc(SITE.name)}. Prices in EUR.</p>
@@ -261,7 +260,7 @@ function servicePages() {
 <header class="page-hero"><p class="eyebrow">Freelance · Malta &amp; Gozo · EUR pricing</p><h1>${esc(s.h1)}</h1>${s.intro.map((t) => `<p class="lead">${esc(t)}</p>`).join('')}</header>
 <section><h2>What’s included</h2><div class="grid">${s.included.map(([h, t]) => `<div class="card"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}</div></section>
 <section><h2>How we’ll work</h2><ol class="steps">${s.process.map(([w, t]) => `<li><strong>${esc(w)}</strong> ${esc(t)}</li>`).join('')}</ol></section>
-<section><h2>Who this is for</h2><p>Maltese SMEs, hospitality venues, e-commerce brands and B2B firms across ${esc(LOCALITIES.join(', '))}. Pricing starts from the tiers on the <a href="/pricing-malta/">pricing page</a>, and you can see real campaign work in the <a href="/case-studies/">case studies</a>.</p></section>
+<section><h2>Who this is for</h2><p>Businesses across ${esc(LOCALITIES.join(', '))} and international markets. See real campaign work in the <a href="/#case-studies">case studies</a> or <a href="/#contact">get in touch</a>.</p></section>
 ${faqHtml(s.faqs, `${s.short} in Malta: frequently asked questions`)}
 <section><h2>Related services</h2><ul class="links">${others.map((o) => `<li><a href="/services/${o.slug}/">${esc(o.h1)}</a></li>`).join('')}</ul></section>
 ${ctaBlock()}
@@ -276,15 +275,6 @@ ${ctaBlock()}
 <div class="grid">${SERVICES.map((s) => `<a class="card card-link" href="/services/${s.slug}/"><h2>${esc(s.h1)}</h2><p>${esc(s.card)}</p><span>Learn more →</span></a>`).join('')}</div>
 ${comparisonHtml()}${ctaBlock()}</div>`;
   write('services/index.html', layout({ pathName: '/services/', title: 'Digital Marketing Services in Malta | Rizal Rahman', description: 'SEO, Google Ads, Meta & LinkedIn Ads and web design/CRO for Maltese businesses — freelance, senior-led and priced transparently in EUR.', body, graph: [serviceLd()], crumbs: [['Home', '/'], ['Services', '/services/']] }));
-}
-
-function pricingPage() {
-  const p = '/pricing-malta/';
-  const body = `<div class="wrap"><header class="page-hero"><h1>Freelance Digital Marketing Pricing in Malta</h1><p class="lead">Transparent EUR pricing with no long lock-in. For context, published Maltese agency rates typically run from around €300–€800 a month for local SEO to €1,500–€4,000 a month for full-scale programmes.</p></header>
-<div class="grid tiers">${PRICING.tiers.map((t) => `<div class="card tier${t.featured ? ' featured' : ''}"><h2>${esc(t.name)}</h2><p class="price">${esc(t.price)} <span>${esc(t.period)}</span></p><ul>${t.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><a class="btn" href="/contact/">Get a quote</a></div>`).join('')}</div>
-<section><h2>VAT, invoicing and ad spend</h2><ul class="notes">${PRICING.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul><p class="small">This is general information, not tax advice.</p></section>
-${comparisonHtml()}${ctaBlock('Not sure which plan fits? Start with a free audit')}</div>`;
-  write('pricing-malta/index.html', layout({ pathName: p, title: 'Digital Marketing Pricing Malta (EUR) | Rizal Rahman', description: 'Freelance digital marketing prices in Malta: audits from €290, retainers from €600/month. EUR invoicing, EU reverse-charge VAT for B2B, no long contracts.', body, graph: [serviceLd()], crumbs: [['Home', '/'], ['Pricing', p]] }));
 }
 
 function aboutPage() {
@@ -390,13 +380,13 @@ async function insightPages(posts) {
     const tags = Array.isArray(row.tags) ? row.tags : [];
     const dateLabel = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(published));
     const body = `<article class="wrap post">
-<div style="margin:1rem 0 0.25rem;"><a href="/insights/" style="font-weight:700;text-decoration:none;">← Back to Blog</a></div>
+<div style="margin:1rem 0 0.25rem;"><a href="/#blog" style="font-weight:700;text-decoration:none;">← Back to Blog</a></div>
 <header class="page-hero"><p class="eyebrow">${esc(row.category || 'Digital Marketing')} · <time datetime="${published}">${dateLabel}</time> · ${Math.max(1, Math.round(words / 220))} min read</p>
 <h1>${esc(row.title)}</h1><p class="byline">By <a href="/about/" rel="author">${esc(row.author || SITE.name)}</a></p></header>
 ${cover ? `<img class="cover" src="${esc(cover)}" alt="${esc(row.title)}" width="1200" height="630" fetchpriority="high">` : ''}
 <div class="prose">${row.content || ''}</div>
 ${tags.length ? `<p class="chips">${tags.map((t) => `<span>${esc(t)}</span>`).join('')}</p>` : ''}
-<div style="margin:1.75rem 0;"><a class="btn-scrapbook-secondary" href="/insights/">← Back to Blog</a></div>
+<div style="margin:1.75rem 0;"><a class="btn-scrapbook-secondary" href="/#blog">← Back to Blog</a></div>
 <aside class="card"><h2>Need help applying this?</h2><p>See my <a href="/#services">digital marketing services</a> (Meta Ads, TikTok Ads, Snapchat Ads &amp; lead generation) or <a href="/#contact">get in touch</a>.</p></aside>
 ${ctaBlock()}</article>`;
     const graph = [{
@@ -407,7 +397,7 @@ ${ctaBlock()}</article>`;
     }, personLd()];
     write(`insights/${slug}/index.html`, layout({
       pathName: p, title: `${row.title} | Rizal Rahman`, description, body, graph, ogImage: coverAbs, ogType: 'article',
-      crumbs: [['Home', '/'], ['Insights', '/insights/'], [row.title, p]],
+      crumbs: [['Home', '/'], ['Blog', '/#blog'], [row.title, p]],
       extraHead: `<meta property="article:published_time" content="${published}"><meta property="article:modified_time" content="${modified}">`,
     }));
     sitemap[sitemap.length - 1].lastmod = modified.slice(0, 10);
@@ -451,7 +441,7 @@ async function patchExistingHtml(cards) {
         ? s.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, ld)
         : s.replace('</head>', `${ld}\n</head>`);
       // Crawlable list of latest articles at the marker inside #blog
-      const list = `<ul class="seo-latest" style="list-style:none;padding:0;margin:1.75rem auto 0;max-width:780px;display:flex;flex-wrap:wrap;justify-content:center;gap:0.65rem 1.25rem;font-size:0.95rem;">${cards.slice(0, 6).map((c) => `<li><a href="/insights/${c.slug}/" style="color:var(--ink-primary);text-decoration:underline;font-weight:600;">${esc(c.title)}</a></li>`).join('')}<li><a href="/insights/" style="color:var(--color-pink);text-decoration:underline;font-weight:700;">All Malta marketing insights →</a></li></ul>`;
+      const list = cards.length ? `<ul class="seo-latest" style="list-style:none;padding:0;margin:1.75rem auto 0;max-width:780px;display:flex;flex-wrap:wrap;justify-content:center;gap:0.65rem 1.25rem;font-size:0.95rem;">${cards.slice(0, 6).map((c) => `<li><a href="/insights/${c.slug}/" style="color:var(--ink-primary);text-decoration:underline;font-weight:600;">${esc(c.title)}</a></li>`).join('')}</ul>` : '';
       s = s.replace('<!-- SEO:LATEST_POSTS -->', list);
       if (SITE.googleVerification && !s.includes('google-site-verification')) s = s.replace('</head>', `<meta name="google-site-verification" content="${esc(SITE.googleVerification)}">\n</head>`);
       if (SITE.bingVerification && !s.includes('msvalidate.01')) s = s.replace('</head>', `<meta name="msvalidate.01" content="${esc(SITE.bingVerification)}">\n</head>`);
@@ -489,30 +479,33 @@ function productsPage() {
 
 function thankYouPage() {
   const body = `<div class="wrap" style="padding-top:3rem;padding-bottom:4rem;">
-  <section class="card" style="max-width:640px;margin:0 auto;text-align:center;padding:2.5rem 2rem;">
-    <p class="eyebrow">Message Delivered ✈</p>
-    <h1 id="ty-heading">Thank you for your note!</h1>
-    <p class="lead" style="margin:0.75rem auto 1.25rem;">Your message has been sent to Rizal Rahman. ${esc(SITE.responseSla)}.</p>
-    <p class="small" style="margin-bottom:1.5rem;">Redirecting you back to the homepage in <strong id="ty-countdown">5</strong> seconds…</p>
-    <a class="btn-scrapbook-primary" href="/">Return to Homepage Now <span>→</span></a>
+  <section class="card" style="max-width:600px;margin:0 auto;text-align:center;padding:2.5rem 2rem;">
+    <p class="eyebrow">Message Sent ✈</p>
+    <h1>Thank you! I'll get back to you soon.</h1>
+    <p class="lead" style="margin:0.75rem auto 1.25rem;">Your message opened in WhatsApp so it reaches me directly.</p>
+    <p class="small" style="margin-bottom:1.5rem;">Returning you automatically in <strong id="ty-countdown">3</strong> seconds…</p>
+    <a class="btn-scrapbook-primary" id="ty-back-link" href="/">Back now <span>→</span></a>
   </section>
 </div>
 <script>
 (function(){
-  var params = new URLSearchParams(window.location.search);
-  var name = (params.get('name') || '').trim();
-  if (name) {
-    var h = document.getElementById('ty-heading');
-    if (h) h.textContent = 'Thank you, ' + name + '!';
-  }
-  var secs = 5;
+  var target = '/';
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var cand = params.get('return') || sessionStorage.getItem('rizal_return_url') || '';
+    if (cand && cand.startsWith('/') && !cand.startsWith('//')) target = cand;
+    sessionStorage.removeItem('rizal_return_url');
+  } catch (_) {}
+  var backLink = document.getElementById('ty-back-link');
+  if (backLink) backLink.setAttribute('href', target);
+  var secs = 3;
   var el = document.getElementById('ty-countdown');
   var timer = setInterval(function(){
     secs -= 1;
     if (el && secs >= 0) el.textContent = String(secs);
     if (secs <= 0) {
       clearInterval(timer);
-      window.location.replace('/');
+      window.location.replace(target);
     }
   }, 1000);
 })();
@@ -524,7 +517,7 @@ function thankYouPage() {
     body,
     noindex: true,
     robots: 'noindex, nofollow',
-    extraHead: '<meta http-equiv="refresh" content="5; url=/">',
+    extraHead: '<meta http-equiv="refresh" content="3; url=/">',
   }).replace(/<link rel="canonical"[^>]*>\n/, ''));
 }
 
@@ -551,7 +544,6 @@ try { await fs.access(seoCss); } catch { warnings.push('css/seo-pages.css missin
 
 const posts = await fetchPosts();
 servicePages();
-pricingPage();
 aboutPage();
 contactPage();
 caseStudyPages();
