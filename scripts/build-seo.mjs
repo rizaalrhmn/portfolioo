@@ -19,7 +19,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from '../site.config.mjs';
 import {
-  SERVICES, PRICING, COMPARISON, INDUSTRIES, HOME_FAQS, ABOUT, CASE_STUDIES, LOCALITIES,
+  SERVICES, COMPARISON, INDUSTRIES, HOME_FAQS, ABOUT, CASE_STUDIES, LOCALITIES,
 } from '../content/pages.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -118,7 +118,6 @@ const ldScript = (graph) => `<script type="application/ld+json">${JSON.stringify
 const NAV = [
   ['/services/', 'Services'],
   ['/case-studies/', 'Case Studies'],
-  ['/pricing-malta/', 'Pricing'],
   ['/insights/', 'Blogs'],
   ['/about/', 'About'],
   ['/contact/', 'Contact'],
@@ -234,7 +233,6 @@ function footer() {
       </ul>
       <ul>
         <li><a href="/case-studies/">Case studies</a></li>
-        <li><a href="/pricing-malta/">Pricing</a></li>
         <li><a href="/insights/">Malta marketing insights</a></li>
         <li><a href="/about/">About</a></li>
         <li><a href="/contact/">Contact</a></li>
@@ -260,7 +258,7 @@ function servicePages() {
 <header class="page-hero"><p class="eyebrow">Freelance · Malta &amp; Gozo · EUR pricing</p><h1>${esc(s.h1)}</h1>${s.intro.map((t) => `<p class="lead">${esc(t)}</p>`).join('')}</header>
 <section><h2>What’s included</h2><div class="grid">${s.included.map(([h, t]) => `<div class="card"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}</div></section>
 <section><h2>How we’ll work</h2><ol class="steps">${s.process.map(([w, t]) => `<li><strong>${esc(w)}</strong> ${esc(t)}</li>`).join('')}</ol></section>
-<section><h2>Who this is for</h2><p>Maltese SMEs, hospitality venues, e-commerce brands and B2B firms across ${esc(LOCALITIES.join(', '))}. Pricing starts from the tiers on the <a href="/pricing-malta/">pricing page</a>, and you can see real campaign work in the <a href="/case-studies/">case studies</a>.</p></section>
+<section><h2>Who this is for</h2><p>Maltese SMEs, hospitality venues, e-commerce brands and B2B firms across ${esc(LOCALITIES.join(', '))}. You can see real campaign work in the <a href="/case-studies/">case studies</a> or <a href="/contact/">get in touch</a>.</p></section>
 ${faqHtml(s.faqs, `${s.short} in Malta: frequently asked questions`)}
 <section><h2>Related services</h2><ul class="links">${others.map((o) => `<li><a href="/services/${o.slug}/">${esc(o.h1)}</a></li>`).join('')}</ul></section>
 ${ctaBlock()}
@@ -275,15 +273,6 @@ ${ctaBlock()}
 <div class="grid">${SERVICES.map((s) => `<a class="card card-link" href="/services/${s.slug}/"><h2>${esc(s.h1)}</h2><p>${esc(s.card)}</p><span>Learn more →</span></a>`).join('')}</div>
 ${comparisonHtml()}${ctaBlock()}</div>`;
   write('services/index.html', layout({ pathName: '/services/', title: 'Digital Marketing Services in Malta | Rizal Rahman', description: 'SEO, Google Ads, Meta & LinkedIn Ads and web design/CRO for Maltese businesses — freelance, senior-led and priced transparently in EUR.', body, graph: [serviceLd()], crumbs: [['Home', '/'], ['Services', '/services/']] }));
-}
-
-function pricingPage() {
-  const p = '/pricing-malta/';
-  const body = `<div class="wrap"><header class="page-hero"><h1>Freelance Digital Marketing Pricing in Malta</h1><p class="lead">Transparent EUR pricing with no long lock-in. For context, published Maltese agency rates typically run from around €300–€800 a month for local SEO to €1,500–€4,000 a month for full-scale programmes.</p></header>
-<div class="grid tiers">${PRICING.tiers.map((t) => `<div class="card tier${t.featured ? ' featured' : ''}"><h2>${esc(t.name)}</h2><p class="price">${esc(t.price)} <span>${esc(t.period)}</span></p><ul>${t.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><a class="btn" href="/contact/">Get a quote</a></div>`).join('')}</div>
-<section><h2>VAT, invoicing and ad spend</h2><ul class="notes">${PRICING.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul><p class="small">This is general information, not tax advice.</p></section>
-${comparisonHtml()}${ctaBlock('Not sure which plan fits? Start with a free audit')}</div>`;
-  write('pricing-malta/index.html', layout({ pathName: p, title: 'Digital Marketing Pricing Malta (EUR) | Rizal Rahman', description: 'Freelance digital marketing prices in Malta: audits from €290, retainers from €600/month. EUR invoicing, EU reverse-charge VAT for B2B, no long contracts.', body, graph: [serviceLd()], crumbs: [['Home', '/'], ['Pricing', p]] }));
 }
 
 function aboutPage() {
@@ -526,7 +515,6 @@ try { await fs.access(seoCss); } catch { warnings.push('css/seo-pages.css missin
 
 const posts = await fetchPosts();
 servicePages();
-pricingPage();
 aboutPage();
 contactPage();
 caseStudyPages();

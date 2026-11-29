@@ -134,38 +134,7 @@ export const SERVICES = [
   },
 ];
 
-// ── Pricing (/pricing-malta/) — edit numbers to your real rates ──
-export const PRICING = {
-  tiers: [
-    {
-      name: 'Growth Audit',
-      price: 'from €290',
-      period: 'one-off',
-      points: ['Technical SEO + tracking audit', 'Ads account review (Google or Meta)', 'Prioritised 90-day action plan', '45-minute walkthrough call'],
-    },
-    {
-      name: 'Focused Retainer',
-      price: 'from €600',
-      period: 'per month',
-      featured: true,
-      points: ['One core channel: SEO, Google Ads or Meta Ads', 'Monthly optimisation & creative refresh', 'Monthly KPI report', 'No long lock-in: 30 days’ notice'],
-    },
-    {
-      name: 'Multi-Channel Growth',
-      price: 'from €1,100',
-      period: 'per month',
-      points: ['SEO + paid ads working together', 'Landing page CRO', 'Ad creative production included', 'Fortnightly check-ins'],
-    },
-  ],
-  notes: [
-    'Ad spend is paid directly by you to Google, Meta or LinkedIn and is never bundled into my fee.',
-    'All prices are in euro (EUR) and exclude VAT where applicable.',
-    'B2B services for VAT-registered Maltese and EU businesses are normally invoiced under the reverse-charge mechanism: no VAT is added to my invoice and you account for it locally. I check your VAT number on the EU VIES system before invoicing. Please confirm your own treatment with your accountant.',
-    'Private individuals and non-VAT-registered businesses: please ask before ordering so the correct VAT treatment can be confirmed.',
-  ],
-};
-
-// ── Freelancer vs agency comparison (used on homepage + pricing) ──
+// ── Freelancer vs agency comparison ──
 export const COMPARISON = {
   head: ['', 'Freelance digital marketer', 'Traditional Malta agency'],
   rows: [
