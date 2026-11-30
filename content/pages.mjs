@@ -1,198 +1,235 @@
 // ─────────────────────────────────────────────────────────────
-//  PAGE CONTENT — British/EU English, EUR pricing, Malta context.
-//  Edit text freely. Anything containing "TODO" marks the page as
-//  a draft: it gets noindex and is left out of the sitemap until fixed.
+//  SHARED PAGE CONTENT — Multi-page portfolio (rizalrhmn.com)
 // ─────────────────────────────────────────────────────────────
 
-export const LOCALITIES = ['Valletta', 'Sliema', "St. Julian's", 'Gżira', 'Birkirkara', 'Mrieħel CBD', "St. Paul's Bay", 'Mosta', 'Gozo'];
+export const LOCALITIES = [
+  'Valletta',
+  'Sliema',
+  "St. Julian's",
+  'Gżira',
+  'Birkirkara',
+  'Mrieħel CBD',
+  "St. Paul's Bay",
+  'Mosta',
+  'Gozo',
+];
 
-// ── Services (/services/<slug>/) ─────────────────────────────
-export const SERVICES = [
+export const BRANDS = [
   {
-    slug: 'seo-malta',
-    short: 'SEO',
-    title: 'Freelance SEO Consultant Malta | Rizal Rahman',
-    description: 'Freelance SEO consultant for Maltese businesses: technical audits, Core Web Vitals, local SEO and AI-search (GEO) readiness. Realistic 3–6 month roadmap, EUR pricing.',
-    h1: 'Freelance SEO Consultant in Malta',
-    card: 'Technical SEO, local SEO and AI-search readiness with a realistic 3–6 month roadmap.',
-    intro: [
-      'Most Maltese websites do not lose rankings because of one big mistake. They lose them to dozens of small ones: slow pages on mobile, thin service pages, missing structured data and no presence on the directories that already rank on page one. I work as a freelance SEO consultant for SMEs across Malta and Gozo, fixing those issues in order of revenue impact.',
-      'You get senior, hands-on work — no account managers, no junior hand-offs — and a reporting pack that ties rankings to enquiries, not vanity metrics. I do not promise guaranteed first-page rankings. Google itself warns against anyone who does. I promise a clear plan, transparent progress and work you can audit.',
-    ],
-    included: [
-      ['Technical & Core Web Vitals audit', 'Crawlability, indexing, redirects, canonicals, sitemaps, LCP ≤ 2.5 s, INP ≤ 200 ms and CLS fixes.'],
-      ['Keyword & intent mapping', 'One primary keyword per URL, mapped to Maltese buyer intent across Google and Bing.'],
-      ['On-page optimisation', 'Titles, meta descriptions, headings, internal links and copy written for people first.'],
-      ['Local SEO', 'Google Business Profile (where eligible), Malta citations such as Yellow, Tminta and Tech.mt, and locality pages.'],
-      ['Structured data', 'Organisation, Person, Service, Article and Breadcrumb JSON-LD validated in the Rich Results Test.'],
-      ['AI search / GEO', 'Direct answers, comparison tables and entity corroboration so AI Overviews and ChatGPT can cite you.'],
-    ],
-    process: [
-      ['Weeks 1–2', 'Audit and quick wins: fix indexing blockers and broken pages.'],
-      ['Weeks 3–6', 'Rebuild key service pages and the internal-link structure.'],
-      ['Months 2–3', 'Local citations, reviews and the first Malta-specific guides.'],
-      ['Months 4–6', 'Link earning, refresh content stuck at positions 4–10, monthly reporting.'],
-    ],
-    faqs: [
-      ['How long does SEO take to work in Malta?', 'For most Maltese SMEs, meaningful organic traction takes 3 to 6 months. Technical fixes can show results in weeks, but competitive commercial keywords need consistent content, reviews and local links. I share a month-by-month plan so you know what to expect before you commit.'],
-      ['Do you guarantee first-page rankings?', 'No. Nobody controls Google’s results, and Google advises businesses to be cautious of anyone promising guaranteed rankings. What I do commit to is transparent work, agreed KPIs such as enquiries and qualified traffic, and monthly reports you can verify in Search Console.'],
-      ['Do you optimise for Bing as well?', 'Yes. Bing holds roughly a tenth of Malta’s search market, around double its global share, largely due to corporate desktop use. I verify Bing Webmaster Tools and set up IndexNow so new pages are discovered quickly.'],
-    ],
+    name: 'RPM – Response Plus Medical Complex',
+    country: 'Saudi Arabia',
+    flag: '🇸🇦',
+    industry: 'Healthcare & Medical',
+    services: 'Meta Ads (Facebook & Instagram) lead generation and Homecare campaign',
+    result: '[ADD RESULT]',
+    accent: 'pink',
+    tapeClass: 'tape-pink',
+    doodle: 'megaphone',
   },
   {
-    slug: 'google-ads-malta',
-    short: 'Google Ads',
-    title: 'Freelance Google Ads Specialist Malta | Rizal Rahman',
-    description: 'Google Ads management for Maltese SMEs: Search and Shopping campaigns, GA4/GTM conversion tracking, negative keyword hygiene and monthly ROAS/CPA reporting in EUR.',
-    h1: 'Freelance Google Ads Specialist in Malta',
-    card: 'Search & Shopping campaigns with clean GA4 tracking and monthly ROAS/CPA reports.',
-    intro: [
-      'Google Ads is the fastest way to put a Maltese business in front of people searching right now — but in a small market, wasted clicks add up quickly. I build and manage Search and Shopping campaigns for SMEs, hospitality venues and e-commerce brands, with every euro tracked back to a lead or sale.',
-      'You keep full ownership of the account and the data. Ad spend is paid directly by you to Google; my fee is transparent and never hidden inside your budget.',
-    ],
-    included: [
-      ['Account structure', 'Search and Shopping campaigns organised by intent, location and margin.'],
-      ['Conversion tracking', 'GA4, Google Tag Manager, enhanced conversions and call/WhatsApp tracking.'],
-      ['Keyword hygiene', 'Weekly search-term reviews and negative keyword lists to stop wasted spend.'],
-      ['Ads & assets', 'Responsive search ads, sitelinks, callouts and image assets written for Maltese buyers.'],
-      ['Landing page CRO', 'Clear offers, fast pages and short forms that turn clicks into enquiries.'],
-      ['Reporting', 'A monthly report on spend, CPA, ROAS and next actions — in plain English.'],
-    ],
-    process: [
-      ['Week 1', 'Audit the existing account and tracking, or set up from scratch.'],
-      ['Week 2', 'Launch the restructured campaigns with conversion tracking verified.'],
-      ['Weeks 3–8', 'Bid, keyword and ad testing; landing page improvements.'],
-      ['Ongoing', 'Monthly optimisation and reporting against agreed CPA/ROAS targets.'],
-    ],
-    faqs: [
-      ['How much should a Maltese business spend on Google Ads?', 'It depends on your sector and the cost per click, but many Maltese SMEs start testing with €500–€1,500 a month in ad spend, paid directly to Google. I recommend a budget after looking at keyword costs and your profit per customer.'],
-      ['How quickly will I see results?', 'Ads can generate enquiries within days of launch. The first 4–8 weeks are about learning which keywords and messages convert, so performance usually improves steadily after the first month.'],
-      ['Who owns the Google Ads account?', 'You do. Campaigns are built in your own account, with me added as a manager. If we stop working together, you keep everything: campaigns, history and data.'],
-    ],
+    name: 'Prometheus Training Center KSA',
+    country: 'Saudi Arabia',
+    flag: '🇸🇦',
+    industry: 'CPR & Medical Training',
+    services: 'Meta Ads lead generation for CPR and medical training programs',
+    result: '[ADD RESULT]',
+    accent: 'blue',
+    tapeClass: 'tape-blue',
+    doodle: 'target',
   },
   {
-    slug: 'social-media-ads-malta',
-    short: 'Meta & LinkedIn Ads',
-    title: 'Meta Ads & LinkedIn Ads Freelancer Malta | Rizal Rahman',
-    description: 'Facebook, Instagram and LinkedIn ads for Maltese businesses: lead generation, Meta Pixel and Conversions API tracking, creative that converts and clear EUR reporting.',
-    h1: 'Meta Ads & LinkedIn Ads Freelancer in Malta',
-    card: 'Facebook, Instagram and LinkedIn campaigns with Pixel + CAPI tracking and scroll-stopping creative.',
-    intro: [
-      'Paid social is where I have spent most of my career: running lead-generation and sales campaigns on Facebook, Instagram, TikTok and Snapchat for healthcare, training, furniture and consumer brands. I combine media buying with in-house creative, so the ads are designed and tested by the same person who manages the budget.',
-      'For Maltese B2B firms, LinkedIn reaches a large share of the country’s professionals. For hospitality and retail, Meta remains the most efficient way to drive direct bookings and sales.',
-    ],
-    included: [
-      ['Campaign strategy', 'Objectives, audiences and budget split across Meta, LinkedIn and TikTok.'],
-      ['Tracking', 'Meta Pixel, Conversions API, lead-form CRM sync and UTM discipline.'],
-      ['Creative production', 'Static, carousel, video and AI-assisted visuals designed for each placement.'],
-      ['Lead generation', 'Instant forms, WhatsApp click-to-chat and landing pages with lead quality checks.'],
-      ['Testing', 'Structured creative and audience tests, so decisions are based on data.'],
-      ['Reporting', 'Cost per lead, cost per acquisition and ROAS in EUR, every month.'],
-    ],
-    process: [
-      ['Week 1', 'Audit pixel, events and past results; agree KPIs.'],
-      ['Week 2', 'Produce the first creative batch and launch test campaigns.'],
-      ['Weeks 3–6', 'Scale winners, cut losers, refresh creative.'],
-      ['Ongoing', 'Monthly reporting and creative rotation to avoid ad fatigue.'],
-    ],
-    faqs: [
-      ['Is Meta or LinkedIn better for my Maltese business?', 'Meta (Facebook and Instagram) usually wins for hospitality, retail and consumer services because of its lower cost per lead. LinkedIn is more expensive per click but reaches decision-makers directly, so it suits B2B services, financial firms and corporate advisory.'],
-      ['Do you create the ads as well?', 'Yes. I am a graphic designer as well as a media buyer, so static, carousel and short video creative is included. You do not need a separate design agency.'],
-      ['What tracking do you set up?', 'The Meta Pixel plus the Conversions API, so conversions are still measured when browsers block cookies. Leads can be synced to your CRM or a Google Sheet automatically.'],
-    ],
+    name: 'Al Kharj Furniture',
+    country: 'Saudi Arabia',
+    flag: '🇸🇦',
+    industry: 'Sofas & Furniture',
+    services: 'Full TikTok Ads management (strategy, creatives, campaigns) + Snapchat lead ads',
+    result: '[ADD RESULT]',
+    accent: 'yellow',
+    tapeClass: 'tape-yellow',
+    doodle: 'phone',
   },
   {
-    slug: 'web-design-cro-malta',
-    short: 'Web Design & CRO',
-    title: 'SEO-Ready Web Design & CRO Malta | Rizal Rahman',
-    description: 'Fast, SEO-ready landing pages and websites for Maltese businesses, built to pass Core Web Vitals on mobile and desktop and designed to convert visitors into enquiries.',
-    h1: 'SEO-Ready Web Design & CRO in Malta',
-    card: 'Fast landing pages that pass Core Web Vitals and turn visitors into enquiries.',
-    intro: [
-      'Traffic is only useful if the page converts. I design landing pages and small business websites that load fast, read clearly and make it easy to get in touch — built with clean, crawlable HTML so they rank as well as they convert.',
-      'Malta is unusual: around half of web traffic is on desktop. Every layout I build is tested on both desktop and mobile, not just one.',
-    ],
-    included: [
-      ['Conversion-focused design', 'Clear offer, proof, pricing and a single strong call to action per page.'],
-      ['Core Web Vitals', 'Optimised images, minimal scripts and self-hosted fonts to hit Google’s “Good” thresholds.'],
-      ['SEO foundations', 'Semantic headings, metadata, structured data, sitemap and robots rules from day one.'],
-      ['Brand & visual design', 'Typography, colour and graphics aligned with your brand identity.'],
-      ['Analytics', 'GA4, consent-aware tracking and event setup for forms, calls and WhatsApp.'],
-      ['A/B testing', 'Headline, offer and form tests once traffic allows.'],
-    ],
-    process: [
-      ['Week 1', 'Goals, sitemap and wireframes.'],
-      ['Weeks 2–3', 'Design, copy and build.'],
-      ['Week 4', 'Speed testing, tracking checks and launch.'],
-      ['After launch', 'Conversion reviews and iterative improvements.'],
-    ],
-    faqs: [
-      ['Which platform do you build on?', 'It depends on what you need to manage yourself. For simple sites I build static or Next.js pages for speed; for teams that edit content often, WordPress with a lightweight theme works well.'],
-      ['What are Core Web Vitals?', 'Google’s page-experience metrics: Largest Contentful Paint (loading, good at 2.5 seconds or less), Interaction to Next Paint (responsiveness, good at 200 ms or less) and Cumulative Layout Shift (visual stability).'],
-      ['Can you improve my existing website instead of rebuilding it?', 'Often, yes. A conversion and speed audit usually finds quick wins — compressing images, removing unused scripts, rewriting the hero section and shortening forms — before a rebuild is needed.'],
-    ],
+    name: 'Liyan Studio',
+    country: 'Saudi Arabia',
+    flag: '🇸🇦',
+    industry: 'Creative Studio',
+    services: '[ADD SERVICES]',
+    result: '[ADD RESULT]',
+    accent: 'mint',
+    tapeClass: 'tape-pink',
+    doodle: 'palette',
+  },
+  {
+    name: 'Zviz',
+    country: 'India',
+    flag: '🇮🇳',
+    industry: 'Coconut Water Powder Brand',
+    services: '[ADD SERVICES]',
+    result: '[ADD RESULT]',
+    accent: 'purple',
+    tapeClass: 'tape-blue',
+    doodle: 'package',
   },
 ];
 
-// ── Freelancer vs agency comparison ──
-export const COMPARISON = {
-  head: ['', 'Freelance digital marketer', 'Traditional Malta agency'],
-  rows: [
-    ['Who does the work', 'Senior specialist, directly', 'Often junior staff via an account manager'],
-    ['Typical monthly cost', '€600–€1,500', '€1,500–€4,000+'],
-    ['Turnaround', 'Days', 'Weeks, depending on queue'],
-    ['Reporting', 'Plain-English KPIs: leads, CPA, ROAS', 'Varies; often traffic and impressions'],
-    ['Contract', 'Monthly, 30 days’ notice', 'Often 6–12 month lock-in'],
-  ],
-};
+export const PLATFORMS = [
+  { name: 'Meta Ads', detail: 'Facebook & Instagram Lead Gen', accent: 'pink' },
+  { name: 'Google Ads', detail: 'High-Intent Search & PMax', accent: 'blue' },
+  { name: 'TikTok Ads', detail: 'Vertical Hooks & Full Strategy', accent: 'yellow' },
+  { name: 'Snapchat Ads', detail: 'Mobile-First Lead Campaigns', accent: 'mint' },
+];
 
-// ── Industries (homepage section) ──
 export const INDUSTRIES = [
-  ['Healthcare & Medical', 'Clinics, medical complexes, and homecare services generating patient enquiries via Meta and Google Ads.'],
-  ['Training & Education', 'CPR, medical, and professional training centres scaling course enrolments with targeted lead generation.'],
-  ['Furniture & Home Décor', 'Showrooms and home brands driving store visits and WhatsApp enquiries via TikTok and Snapchat Ads.'],
-  ['Food & Beverage', 'Consumer beverage and packaged food brands building awareness, social engagement, and repeat sales.'],
-  ['Creative Studios & Media', 'Creative studios and media teams growing their brand presence with bold visuals and social campaigns.'],
-  ['Retail & E-commerce', 'Local and online retailers across Malta, Saudi Arabia, and India turning ad clicks into measurable orders.'],
+  [
+    'Healthcare & Medical',
+    'Clinics, medical complexes, and homecare services generating patient enquiries via Meta and Google Ads.',
+  ],
+  [
+    'Training & Education',
+    'CPR, medical, and professional training centres scaling course enrolments with targeted lead generation.',
+  ],
+  [
+    'Furniture & Home Décor',
+    'Showrooms and home brands driving enquiries via TikTok and Snapchat Ads.',
+  ],
+  [
+    'Food & Beverage',
+    'Consumer beverage and packaged food brands building shelf appeal, social engagement, and demand.',
+  ],
+  [
+    'Creative Studios & Media',
+    'Creative studios and media teams strengthening visual identity and campaign rollouts.',
+  ],
+  [
+    'Retail & E-commerce',
+    'Local and online retailers across Malta, Saudi Arabia, and India turning ad clicks into measurable orders.',
+  ],
 ];
 
-// ── Homepage FAQ ──
+export const WHY_WORK_WITH_ME = [
+  {
+    title: 'Strategy & Design Under One Roof',
+    detail:
+      'Paid ads and ad creatives are built by the same person—no hand-off delays or disconnected messaging.',
+    accent: 'pink',
+    doodle: 'brush',
+  },
+  {
+    title: 'Tracked From Click to Enquiry',
+    detail:
+      'Clean Meta Pixel, CAPI, GA4, and WhatsApp tracking first, so every campaign decision is grounded in real leads.',
+    accent: 'blue',
+    doodle: 'target',
+  },
+  {
+    title: 'Direct Senior Execution',
+    detail:
+      'You speak directly with the person running your ads and designing your visuals—fast feedback, zero agency bloat.',
+    accent: 'yellow',
+    doodle: 'sparkle',
+  },
+  {
+    title: 'Malta Business-Hour Overlap',
+    detail:
+      'Remote collaboration from Kerala aligned with Mon–Fri 09:00–17:00 CET/CEST (Malta time) for quick day-to-day replies.',
+    accent: 'mint',
+    doodle: 'rocket',
+  },
+];
+
+export const HOW_I_WORK = [
+  {
+    step: '01',
+    title: 'Quick Audit & Offer Check',
+    detail: 'We review your business goals, current ad account or brand assets, and what makes a good lead.',
+    accent: 'pink',
+  },
+  {
+    step: '02',
+    title: 'Clean Setup & Creative Plan',
+    detail: 'Verify tracking (Pixel, GA4, WhatsApp), organize campaign structure, and craft visual hooks.',
+    accent: 'blue',
+  },
+  {
+    step: '03',
+    title: 'Launch & Disciplined Testing',
+    detail: 'Deploy ads or brand deliverables, monitor early signals closely, and cut what wastes budget.',
+    accent: 'yellow',
+  },
+  {
+    step: '04',
+    title: 'Refine, Report & Grow',
+    detail: 'Rotate fresh creatives before fatigue hits and deliver straightforward updates focused on real enquiries.',
+    accent: 'mint',
+  },
+];
+
+// Compact 4-item FAQ for Home page
 export const HOME_FAQS = [
-  ['What services do you offer?', 'I run paid ad campaigns (Meta, Google, TikTok, and Snapchat Ads), lead generation, SEO, social media marketing, and graphic design (ad creatives, branding, and social templates).'],
-  ['Which platforms do you run ads on?', 'Meta (Facebook and Instagram), Google Ads (Search and Shopping), TikTok Ads, and Snapchat Ads.'],
-  ['Do you work with clients outside India?', 'Yes. I have worked with brands in Saudi Arabia and India, and I now help businesses in Malta and internationally grow online remotely.'],
-  ['How soon can we start?', 'Usually within 2 to 3 business days after our initial discovery chat and account access setup.'],
-  ['How much does it cost?', 'Depends on your goals – message me for a free quote.'],
-  ['How do I contact you?', 'You can message me directly on WhatsApp or use the "Send a Quick Note" contact form at the bottom of this page.'],
+  [
+    'What services do you offer?',
+    'Paid ads (Meta, Google, TikTok, and Snapchat), SEO, lead generation funnels, social media management, and graphic design (ad creatives, social posts, brand identity, and packaging).',
+  ],
+  [
+    'Do you work with businesses in Malta remotely?',
+    'Yes. I work remotely from India with fixed Mon–Fri 09:00–17:00 CET/CEST working hours that match the Malta business day, alongside clients in Saudi Arabia and India.',
+  ],
+  [
+    'How soon can we start?',
+    'Usually within 2 to 3 business days after an initial WhatsApp or email discovery chat and ad account/brand asset access.',
+  ],
+  [
+    'How much does it cost?',
+    'Pricing depends on your scope, platforms, and deliverables—send a quick note or WhatsApp message for a custom quote.',
+  ],
 ];
 
-// ── About (/about/) ──
+// Full 6-item FAQ for Contact page
+export const CONTACT_FAQS = [
+  [
+    'What services do you offer?',
+    'I run paid ad campaigns (Meta, Google, TikTok, and Snapchat Ads), lead generation, SEO, social media management, and graphic design (ad creatives, social media design, branding, and packaging).',
+  ],
+  [
+    'Which platforms do you run ads on?',
+    'Meta (Facebook and Instagram), Google Ads (Search and Performance Max), TikTok Ads, and Snapchat Ads.',
+  ],
+  [
+    'Do you work with clients outside India?',
+    'Yes. I have worked with brands in Saudi Arabia and India, and I help businesses in Malta and internationally grow online remotely.',
+  ],
+  [
+    'How soon can we start?',
+    'Usually within 2 to 3 business days after our initial discovery chat and account access setup.',
+  ],
+  [
+    'How much does it cost?',
+    'Depends on your goals and channels—message me on WhatsApp or send the quick form above for a free custom quote.',
+  ],
+  [
+    'How do I contact you?',
+    'Message me directly on WhatsApp or submit the "Send a Quick Note" form on this page. I reply within one business day (Malta time).',
+  ],
+];
+
 export const ABOUT = {
-  title: 'Rizal Rahman — Freelance Digital Marketer for Malta | About',
-  description: 'About Rizal Rahman: freelance digital marketer and graphic designer with 4+ years of performance marketing, Meta Ads and brand design experience, serving Maltese businesses remotely.',
-  h1: 'Rizal Rahman — Freelance Digital Marketer Serving Malta',
+  title: 'About Rizal Rahman | Digital Marketer & Designer for Malta',
+  description:
+    'Meet Rizal Rahman: freelance digital marketer and graphic designer serving Malta remotely across Meta Ads, Google Ads, TikTok, SEO, and brand design.',
+  h1: 'Hi, I’m Rizal Rahman — Marketer & Designer',
+  lead:
+    'I help businesses in Malta, Saudi Arabia, and India grow online by pairing performance marketing with purposeful graphic design.',
   paragraphs: [
-    'I am a digital marketer and graphic designer, currently Manager at Monochrome FX in Kerala, India. For the past four years I have planned and run performance campaigns on Meta, TikTok, Snapchat and Google for healthcare providers, training centres, furniture retailers and consumer brands, and designed the creative those campaigns run on.',
-    'I work with Maltese businesses remotely, with fixed working hours that overlap with the Malta business day. That means senior, hands-on execution without agency overheads, clear euro pricing and reporting you can verify.',
-    'My approach is simple: start with tracking you can trust, fix what is costing you money first, and report on enquiries and revenue rather than vanity metrics. I do not sell guaranteed rankings.',
+    'Most businesses hire one freelancer for ads and another for visuals—and end up with disjointed campaigns. I handle both sides together: planning paid acquisition across Meta, Google, TikTok, and Snapchat while designing the creatives, carousels, and brand assets that win attention in the feed.',
+    'From healthcare complexes and medical training institutes in Saudi Arabia to FMCG packaging in India, my focus stays consistent: clean tracking, clear offers, tested visuals, and steady enquiries.',
+    'Based in Kerala, India, I work with Malta businesses remotely with dedicated Monday–Friday working hours matching 09:00–17:00 CET/CEST (Malta time), giving you direct senior execution and fast turnaround without agency layers.',
+  ],
+  skills: [
+    { group: 'Paid Acquisition & Growth', items: ['Meta Ads (FB & IG)', 'Google Search & PMax', 'TikTok Ads', 'Snapchat Lead Ads', 'Lead Generation Funnels', 'Technical & Local SEO'] },
+    { group: 'Design & Creative Tools', items: ['Ad Creative Systems', 'Social Media Feeds', 'Brand Identity', 'Packaging & Dielines', 'Adobe Photoshop & Illustrator', 'Figma, After Effects & Blender'] },
   ],
   timeline: [
-    ['2023 — Present', 'Manager & Creative Lead, Monochrome FX'],
-    ['2021 — 2023', 'Senior Digital Strategist & Designer, Apex Digital Studio'],
-    ['2019 — 2021', 'Brand & Graphic Designer, Vanguard Media'],
+    ['Present', 'Manager & Creative Lead — Monochrome FX (Kerala, India) & Freelance Partner for Malta'],
+    ['[ADD PREVIOUS ROLE & YEARS]', '[ADD COMPANY / LOCATION]'],
   ],
-  // TODO: add certificates you actually hold, e.g. 'Google Ads Search Certification'. Leave empty if none.
-  credentials: [],
 };
-
-// ── Planned Malta guides (publish via your Supabase blog admin) ──
-export const PLANNED_GUIDES = [
-  'Malta SME Digitalisation Grant Guide 2026–2027 (Digitalise Your SME Call 2)',
-  'Digital Marketing Pricing in Malta: 2026–2027 Benchmark',
-  'Local SEO Across Malta’s Business Hubs (Valletta to Gozo)',
-  'Capturing Malta’s 10% Bing Search Audience with IndexNow',
-  'Hospitality & Direct-Booking SEO in Malta',
-  'LinkedIn B2B Demand Generation in Malta',
-  'Malta Web Speed & SEO Benchmark Study (50 sites)',
-  'AI Overviews & ChatGPT Search Readiness for Maltese SMEs',
-];

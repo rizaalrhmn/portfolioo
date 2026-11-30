@@ -26,7 +26,7 @@
           "value": "(?<slug>[a-z0-9-]+)"
         }
       ],
-      "destination": "/insights/:slug/",
+      "destination": "/blog/:slug/",
       "permanent": true
     },
     {
@@ -43,92 +43,82 @@
           "value": "(?<slug>[a-z0-9-]+)"
         }
       ],
-      "destination": "/insights/:slug/",
+      "destination": "/blog/:slug/",
       "permanent": true
     },
     {
       "source": "/blog.html",
-      "destination": "/#blog",
-      "permanent": true
-    },
-    {
-      "source": "/blog",
-      "destination": "/#blog",
+      "destination": "/blog/",
       "permanent": true
     },
     {
       "source": "/insights",
-      "destination": "/#blog",
+      "destination": "/blog/",
       "permanent": true
     },
     {
       "source": "/insights/",
-      "destination": "/#blog",
+      "destination": "/blog/",
       "permanent": true
     },
     {
-      "source": "/services",
-      "destination": "/#services",
+      "source": "/insights/:slug",
+      "destination": "/blog/:slug/",
       "permanent": true
     },
     {
-      "source": "/services/",
-      "destination": "/#services",
+      "source": "/insights/:slug/",
+      "destination": "/blog/:slug/",
       "permanent": true
     },
     {
       "source": "/services.html",
-      "destination": "/#services",
-      "permanent": true
-    },
-    {
-      "source": "/services/:slug",
-      "destination": "/#services",
-      "permanent": true
-    },
-    {
-      "source": "/services/:slug/",
-      "destination": "/#services",
+      "destination": "/services/",
       "permanent": true
     },
     {
       "source": "/case-studies",
-      "destination": "/#projects",
+      "destination": "/projects/",
       "permanent": true
     },
     {
       "source": "/case-studies/",
-      "destination": "/#projects",
+      "destination": "/projects/",
       "permanent": true
     },
     {
       "source": "/case-studies.html",
-      "destination": "/#projects",
+      "destination": "/projects/",
       "permanent": true
     },
     {
       "source": "/case-studies/:slug",
-      "destination": "/#projects",
+      "destination": "/projects/",
       "permanent": true
     },
     {
       "source": "/case-studies/:slug/",
-      "destination": "/#projects",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/pricing",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/pricing/",
+      "destination": "/services/",
       "permanent": true
     },
     {
       "source": "/pricing-malta",
-      "destination": "/#services",
+      "destination": "/services/",
       "permanent": true
     },
     {
       "source": "/pricing-malta/",
-      "destination": "/#services",
-      "permanent": true
-    },
-    {
-      "source": "/blog/:slug",
-      "destination": "/insights/:slug/",
+      "destination": "/services/",
       "permanent": true
     }
   ],
