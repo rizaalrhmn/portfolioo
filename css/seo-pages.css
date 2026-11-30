@@ -986,27 +986,34 @@
   }
 }
 
-.seo-page .scrapbook-form label {
-  display: grid;
+.seo-page .scrapbook-form label:not(.service-check-item) {
+  display: flex;
+  flex-direction: column;
   gap: 0.35rem;
   font-family: var(--font-mono);
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--ink-primary);
-  margin-bottom: 1rem;
+  color: var(--ink-secondary);
+  margin-bottom: 0;
 }
 
-.seo-page .scrapbook-form input,
+.seo-page .scrapbook-form label.service-check-item {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0;
+}
+
+.seo-page .scrapbook-form input:not([type="checkbox"]),
 .seo-page .scrapbook-form select,
 .seo-page .scrapbook-form textarea {
   width: 100%;
-  font-family: var(--font-body);
-  font-size: 0.96rem;
-  padding: 0.72rem 0.9rem;
-  border: 2px solid var(--ink-primary);
-  border-radius: 12px;
-  background: var(--bg-canvas);
-  color: var(--ink-primary);
+}
+
+.seo-page h1.contact-lead-doodle {
+  font-size: clamp(2.1rem, 4vw, 2.8rem);
+  margin: 0 0 0.5rem;
 }
 
 .seo-page .form-error-box {

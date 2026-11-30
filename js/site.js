@@ -164,33 +164,28 @@
   });
 
   // ── 7. Contact "Send a Quick Note" Form -> WhatsApp + Thank You ──
-  const contactForm = document.getElementById('quickContactForm');
+  const contactForm = document.getElementById('contact-form') || document.getElementById('quickContactForm');
   if (contactForm) {
-    const statusBox = document.getElementById('quickFormStatus');
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!contactForm.reportValidity()) return;
 
-      const name = (document.getElementById('qf-name') && document.getElementById('qf-name').value || '').trim();
-      const email = (document.getElementById('qf-email') && document.getElementById('qf-email').value || '').trim();
-      const service = (document.getElementById('qf-service') && document.getElementById('qf-service').value || '').trim();
-      const budget = (document.getElementById('qf-budget') && document.getElementById('qf-budget').value || '').trim();
-      const message = (document.getElementById('qf-message') && document.getElementById('qf-message').value || '').trim();
-
-      if (!name || !email || !message) {
-        if (statusBox) {
-          statusBox.textContent = 'Please fill in your name, email, and project details.';
-          statusBox.hidden = false;
-        }
-        return;
-      }
+      const nameEl = document.getElementById('contact-name') || document.getElementById('qf-name');
+      const emailEl = document.getElementById('contact-email') || document.getElementById('qf-email');
+      const msgEl = document.getElementById('contact-message') || document.getElementById('qf-message');
+      const name = (nameEl && nameEl.value || '').trim();
+      const email = (emailEl && emailEl.value || '').trim();
+      const message = (msgEl && msgEl.value || '').trim();
+      const selectedServices = Array.from(contactForm.querySelectorAll('input[name="services"]:checked'))
+        .map(function (cb) {
+          return cb.parentElement ? cb.parentElement.textContent.trim() : cb.value;
+        });
 
       const lines = [
         'Hi Rizal, I sent a quick note via rizalrhmn.com:',
         'Name: ' + name,
         'Email: ' + email,
-        service ? 'Service: ' + service : '',
-        budget ? 'Monthly Budget: ' + budget : '',
+        selectedServices.length ? 'Services: ' + selectedServices.join(', ') : '',
         'Message: ' + message,
       ].filter(Boolean);
 
@@ -198,12 +193,40 @@
 
       try {
         sessionStorage.setItem('thankYouReturnUrl', window.location.pathname || '/contact/');
-      } catch (err) {
-        // Ignore storage restriction errors
-      }
+      } catch (err) {}
 
       window.open(waUrl, '_blank', 'noopener,noreferrer');
+      contactForm.reset();
       window.location.href = '/thank-you/';
     });
+  }
+
+  // ── 8. Copy Email Button & Live Malta Clock (/contact/) ────
+  const copyEmailBtn = document.getElementById('copy-email-btn');
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', function () {
+      const email = 'rizalrahman8055@gmail.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(function () {
+          copyEmailBtn.textContent = 'Copied ✓';
+          window.setTimeout(function () {
+            copyEmailBtn.textContent = 'Copy';
+          }, 2000);
+        });
+      }
+    });
+  }
+
+  const maltaClockEl = document.getElementById('malta-clock');
+  if (maltaClockEl) {
+    const tickClock = function () {
+      maltaClockEl.textContent = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Malta',
+        hour: '2-digit',
+        minute: '2-digit',
+      }).format(new Date());
+    };
+    tickClock();
+    window.setInterval(tickClock, 30000);
   }
 })();

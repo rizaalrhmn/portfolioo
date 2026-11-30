@@ -1360,56 +1360,119 @@ ${ctaBandHtml()}${filterScript}`;
 
 // ── 7. Contact Page (/contact/) ──────────────────────────────
 function buildContactPage() {
-  const serviceOptions = SERVICES.map((s) => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('');
-
   const body = `
-<section class="page-section">
-  <div class="wrap">
-    <div class="section-head-center">
-      <span class="eyebrow-pill pink">Get in Touch</span>
-      <h1>Contact Rizal Rahman</h1>
-      <p class="lead">Send a quick note to discuss ads, design, or SEO for your business. ${esc(SITE.responseSla)}.</p>
-    </div>
+<section class="scrapbook-contact" style="padding-top: 2.2rem;">
+  <div class="container">
+    <div class="contact-card-frame">
+      <div class="washi-tape tape-tl tape-pink"></div>
+      <div class="washi-tape tape-tr tape-blue"></div>
 
-    <div class="contact-grid-2">
-      <div class="paper-card">
-        <div class="washi-tape tape-tl tape-yellow"></div>
-        <h2>Send a Quick Note</h2>
-        <p style="margin-bottom:1.15rem;">Fill this in and it opens your message directly in WhatsApp so we can reply quickly.</p>
-        <form id="quickContactForm" class="scrapbook-form" novalidate>
-          <label>Your Name *<input id="qf-name" name="name" autocomplete="name" required placeholder="e.g. Alex Borg"></label>
-          <label>Email Address *<input id="qf-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></label>
-          <label>Service Needed
-            <select id="qf-service" name="service">
-              ${serviceOptions}
-              <option value="Multiple Services / Not Sure Yet">Multiple Services / Not Sure Yet</option>
-            </select>
-          </label>
-          <label>Estimated Monthly Budget
-            <select id="qf-budget" name="budget">
-              <option value="">Prefer to discuss on chat</option>
-              <option value="Under €500 / mo">Under €500 / mo</option>
-              <option value="€500 – €1,500 / mo">€500 – €1,500 / mo</option>
-              <option value="€1,500+ / mo">€1,500+ / mo</option>
-            </select>
-          </label>
-          <label>Project Details *<textarea id="qf-message" name="message" rows="4" required placeholder="Tell me briefly about your business and what you want to achieve..."></textarea></label>
-          <button type="submit" class="btn-scrapbook-primary">Send Note on WhatsApp →</button>
-          <div id="quickFormStatus" class="form-error-box" hidden></div>
-        </form>
+      <div class="contact-split-grid">
+        <div class="contact-info-col">
+          <div class="contact-title-group">
+            <h1 class="contact-lead-doodle">
+              Contact Me
+              <svg class="curly-phone-icon" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" aria-hidden="true">
+                <path d="M 10 30 Q 30 10 50 30 T 90 30" />
+              </svg>
+            </h1>
+            <div class="contact-sub-note">
+              Have an exciting project, campaign, or idea? Let's build it together.
+            </div>
+          </div>
+
+          <div class="contact-details-list">
+            <div class="contact-detail-row">
+              <span class="contact-label">Direct Email</span>
+              <span class="contact-val">
+                <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>
+                <button type="button" class="btn-copy-email" id="copy-email-btn" title="Copy to clipboard">Copy</button>
+              </span>
+            </div>
+
+            <div class="contact-detail-row">
+              <span class="contact-label">WhatsApp</span>
+              <span class="contact-val">
+                <a href="${waLink('Hi Rizal, I found your portfolio.')}" target="_blank" rel="noopener noreferrer">Message on WhatsApp →</a>
+              </span>
+            </div>
+
+            <div class="contact-detail-row">
+              <span class="contact-label">Location &amp; Malta Overlap</span>
+              <span class="contact-val" style="flex-direction: column; align-items: flex-start; gap: 0.2rem;">
+                <span><strong>Remote, serving Malta &amp; Gozo</strong></span>
+                <span style="font-size: 0.84rem; font-weight: 500; color: var(--ink-secondary);">Live overlap: ${esc(SITE.workingOverlap)}</span>
+                <span style="font-size: 0.84rem;">Malta time now: <span id="malta-clock">—</span></span>
+              </span>
+            </div>
+
+            <div class="contact-detail-row">
+              <span class="contact-label">Current Role</span>
+              <span class="contact-val">Manager at Monochrome FX</span>
+            </div>
+
+            <div class="contact-detail-row">
+              <span class="contact-label">Availability</span>
+              <span class="contact-val" style="color: var(--color-mint);">
+                ● Available for select consulting &amp; brand design
+              </span>
+            </div>
+          </div>
+
+          <div class="phone-doodle-container">
+            <svg class="phone-svg-art" viewBox="0 0 280 220" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M 40 50 C 35 25 60 10 85 25 C 100 35 90 60 75 75 C 65 85 70 105 85 120 C 100 135 120 140 130 130 C 145 115 170 105 180 120 C 195 145 180 170 155 165 C 115 160 55 110 40 50 Z" fill="#FFFFFF" />
+              <path d="M 85 120 C 60 145 60 175 80 190 C 105 205 125 180 115 160 C 105 140 85 155 90 175 C 95 195 130 200 150 185 C 175 165 170 130 150 115 C 130 100 115 120 125 140 C 135 160 185 170 210 140 C 235 110 240 70 270 40" stroke="#18181B" stroke-dasharray="6 6" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="contact-form-notepad ruled-paper">
+          <div class="washi-tape tape-tl tape-yellow"></div>
+          <div class="washi-tape tape-tr tape-pink"></div>
+
+          <h2 class="notepad-form-title">Send a Quick Note ✎</h2>
+
+          <form class="scrapbook-form" id="contact-form">
+            <div class="form-group">
+              <label for="contact-name" class="form-label">Your Name</label>
+              <input type="text" id="contact-name" class="form-input" placeholder="e.g. Maya Lin" required>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-email" class="form-label">Email Address</label>
+              <input type="email" id="contact-email" class="form-input" placeholder="maya@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <span class="form-label">Services You Need</span>
+              <div class="services-checkbox-grid">
+                <label class="service-check-item">
+                  <input type="checkbox" name="services" value="branding"> Branding &amp; Design
+                </label>
+                <label class="service-check-item">
+                  <input type="checkbox" name="services" value="marketing"> Digital Marketing
+                </label>
+                <label class="service-check-item">
+                  <input type="checkbox" name="services" value="ai-visuals"> AI Visuals &amp; Art
+                </label>
+                <label class="service-check-item">
+                  <input type="checkbox" name="services" value="motion"> Motion &amp; Video
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message" class="form-label">Tell Me About Your Project</label>
+              <textarea id="contact-message" class="form-textarea" rows="4" placeholder="Briefly describe your goals, timeline, and vision..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-send-message">
+              Deliver Message <span>✈</span>
+            </button>
+          </form>
+        </div>
       </div>
-
-      <aside class="paper-card">
-        <div class="washi-tape tape-tr tape-blue"></div>
-        <h2>Direct Channels</h2>
-        <p><strong>WhatsApp:</strong><br><a href="${waLink('Hi Rizal, I have a question about working together.')}" target="_blank" rel="noopener noreferrer" style="color:var(--color-pink);font-weight:700;">Message on WhatsApp →</a></p>
-        <p style="margin-top:0.85rem;"><strong>Email:</strong><br><a href="mailto:${esc(SITE.email)}" style="color:var(--ink-primary);font-weight:700;">${esc(SITE.email)}</a></p>
-        <hr style="border:0;border-top:1.5px dashed rgba(148,163,184,0.4);margin:1.1rem 0;">
-        <h3>Working Hours (Malta Overlap)</h3>
-        <p>${esc(SITE.workingOverlap)}</p>
-        <p style="margin-top:0.65rem;"><strong>Location:</strong> Based in ${esc(SITE.basedIn)}, partnering remotely with teams across Malta, Saudi Arabia, and India.</p>
-        <p style="margin-top:0.65rem;"><strong>Response time:</strong> ${esc(SITE.responseSla)}.</p>
-      </aside>
     </div>
   </div>
 </section>
@@ -1520,6 +1583,40 @@ function buildNotFoundPage() {
   );
 }
 
+async function patchHomeHtml(cards) {
+  const homePath = path.join(DIST, 'index.html');
+  let s = await fs.readFile(homePath, 'utf8');
+  if (SITE.url !== SITE.legacyHost) s = s.split(SITE.legacyHost).join(SITE.url);
+  if (!/data-wa="/.test(s)) {
+    s = s.replace('<body', `<body data-wa="${esc(WA_NUMBER)}"`);
+  }
+  s = s.replace(/(href|src)="(\/(?:css|js)\/[^"?]+)"/g, `$1="$2?v=${ASSET_V}"`);
+  const graph = [
+    { '@type': 'WebSite', '@id': websiteId, url: abs('/'), name: SITE.brand, inLanguage: 'en', publisher: { '@id': personId } },
+    { '@type': 'ProfilePage', '@id': abs('/#profilepage'), url: abs('/'), name: 'Freelance Digital Marketing in Malta | Rizal Rahman', isPartOf: { '@id': websiteId }, mainEntity: { '@id': personId } },
+    personLd(),
+    professionalServiceLd(),
+    faqLd('/#faq', HOME_FAQS),
+  ];
+  const ld = ldScript(graph);
+  s = /<script type="application\/ld\+json">[\s\S]*?<\/script>/i.test(s)
+    ? s.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, ld)
+    : s.replace('</head>', `${ld}\n</head>`);
+  const list = `<ul class="seo-latest" style="list-style:none;padding:0;margin:1.75rem auto 0;max-width:780px;display:flex;flex-wrap:wrap;justify-content:center;gap:0.65rem 1.25rem;font-size:0.95rem;">${cards
+    .slice(0, 6)
+    .map((c) => `<li><a href="/blog/${c.slug}/" style="color:var(--ink-primary);text-decoration:underline;font-weight:600;">${esc(c.title)}</a></li>`)
+    .join('')}<li><a href="/blog/" style="color:var(--color-pink);text-decoration:underline;font-weight:700;">All digital marketing blog posts →</a></li></ul>`;
+  s = s.replace('<!-- SEO:LATEST_POSTS -->', list);
+  if (SITE.googleVerification && !s.includes('google-site-verification')) {
+    s = s.replace('</head>', `<meta name="google-site-verification" content="${esc(SITE.googleVerification)}">\n</head>`);
+  }
+  if (SITE.bingVerification && !s.includes('msvalidate.01')) {
+    s = s.replace('</head>', `<meta name="msvalidate.01" content="${esc(SITE.bingVerification)}">\n</head>`);
+  }
+  await fs.writeFile(homePath, s);
+  sitemap.unshift({ loc: abs('/'), lastmod: today });
+}
+
 async function patchCopiedAssets() {
   const files = (await walk(DIST)).filter((f) => /\.(html|xml|txt|webmanifest|json)$/i.test(f));
   for (const f of files) {
@@ -1554,7 +1651,6 @@ await copyDir(ROOT, DIST);
 
 const posts = await fetchPosts();
 const blogCards = await buildBlogPages(posts);
-await buildHomePage(blogCards);
 await buildAboutPage();
 await buildServicesOverviewPage();
 buildServiceDetailPages();
@@ -1564,6 +1660,7 @@ await buildThankYouPage();
 await buildNotFoundPage();
 
 await Promise.all(pending);
+await patchHomeHtml(blogCards);
 await patchCopiedAssets();
 const count = await seoFiles();
 
