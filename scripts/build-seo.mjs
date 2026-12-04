@@ -69,6 +69,17 @@ const esc = (s = '') =>
 
 const abs = (p) => SITE.url + p;
 
+function projectThumbHtml(pr) {
+  if (pr.isLogo) {
+    const bgAttr = pr.logoBg ? ` style="background-color:${esc(pr.logoBg)};"` : '';
+    const dimAttrs = pr.logoWidth && pr.logoHeight ? ` width="${pr.logoWidth}" height="${pr.logoHeight}"` : '';
+    return `<div class="project-thumb project-thumb--logo"${bgAttr}>
+      <img src="${esc(pr.image)}" alt="${esc(pr.imageAlt)}" class="project-logo-img"${dimAttrs} loading="lazy" decoding="async">
+    </div>`;
+  }
+  return `<img src="${esc(pr.image)}" alt="${esc(pr.imageAlt)}" class="project-thumb" width="600" height="375" loading="lazy">`;
+}
+
 const slugify = (s) =>
   String(s)
     .toLowerCase()
@@ -557,14 +568,14 @@ function buildHomePage(latestPosts) {
 
   const projectsGrid = FEATURED_PROJECTS.map(
     (pr) => `<article class="paper-card">
-      <img src="${esc(pr.image)}" alt="${esc(pr.imageAlt)}" class="project-thumb" width="600" height="375" loading="lazy">
+      ${projectThumbHtml(pr)}
       <div class="card-top-row">
         <span class="eyebrow-pill">${esc(pr.country)}</span>
         <span class="chip-tag">${esc(pr.categoryLabel)}</span>
       </div>
       <h3>${esc(pr.client)}</h3>
-      <p>${esc(pr.summary)}</p>
-      <div class="project-result-pill">Result: ${esc(pr.result)}</div>
+      ${isRealValue(pr.summary) ? `<p>${esc(pr.summary)}</p>` : ''}
+      ${isRealValue(pr.result) ? `<div class="project-result-pill">Result: ${esc(pr.result)}</div>` : ''}
     </article>`
   ).join('');
 
@@ -995,7 +1006,7 @@ function buildServiceDetailPages() {
             ${related
               .map(
                 (pr) => `<article class="paper-card">
-              <img src="${esc(pr.image)}" alt="${esc(pr.imageAlt)}" class="project-thumb" width="600" height="375" loading="lazy">
+              ${projectThumbHtml(pr)}
               <span class="eyebrow-pill">${esc(pr.country)}</span>
               <h3>${esc(pr.client)}</h3>
               ${isRealValue(pr.summary) ? `<p>${esc(pr.summary)}</p>` : ''}
@@ -1149,7 +1160,7 @@ function buildProjectsPage() {
   const cards = PROJECTS.map(
     (pr) => `<article class="paper-card" data-project-category="${esc(pr.category)}">
       <div class="washi-tape tape-tr tape-yellow"></div>
-      <img src="${esc(pr.image)}" alt="${esc(pr.imageAlt)}" class="project-thumb" width="600" height="375" loading="lazy">
+      ${projectThumbHtml(pr)}
       <div class="card-top-row">
         <span class="eyebrow-pill">${esc(pr.country)}</span>
         <span class="chip-tag">${esc(pr.categoryLabel)}</span>

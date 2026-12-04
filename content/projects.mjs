@@ -1,48 +1,76 @@
 export const PROJECTS = [
   {
-    id: 'rpm-homecare',
-    title: 'Homecare & Clinic Lead Generation',
-    client: 'RPM – Response Plus Medical Complex',
+    id: 'saudi-rpm',
+    title: 'Healthcare Lead Generation & SEO',
+    client: 'Response Plus Medical (Saudi RPM)',
     country: 'Saudi Arabia 🇸🇦',
     category: 'ads',
     categoryLabel: 'Ads',
-    image: '/assets/images/project-1-art.jpg',
-    imageAlt: 'Meta Ads healthcare lead generation campaign preview for RPM Response Plus Medical Complex',
-    tags: ['Meta Ads', 'Lead Generation', 'Healthcare'],
-    serviceSlugs: ['meta-ads', 'lead-generation'],
+    image: '/assets/images/project-saudi-rpm.png',
+    imageAlt: 'Saudi RPM logo',
+    isLogo: true,
+    logoWidth: 800,
+    logoHeight: 138,
+    tags: ['Meta Ads', 'Lead Generation', 'SEO', 'Healthcare'],
+    serviceSlugs: ['meta-ads', 'lead-generation', 'seo'],
     summary:
-      'Targeted Facebook and Instagram lead generation campaigns promoting specialist clinic consultations and an in-home medical care campaign.',
-    result: '', // pending real client metric
+      'Lead-generation ads on Meta (Facebook and Instagram) and other platforms, plus SEO for saudirpm.com.',
+    result: '', // TODO: add verified client metric if available
   },
   {
     id: 'prometheus-training',
-    title: 'CPR & Clinical Course Admissions',
+    title: 'CPR & Medical Training Meta Ads',
     client: 'Prometheus Training Center KSA',
     country: 'Saudi Arabia 🇸🇦',
     category: 'ads',
     categoryLabel: 'Ads',
-    image: '/assets/images/project-2-art.jpg',
-    imageAlt: 'Meta Ads medical training campaign artwork for Prometheus Training Center KSA',
-    tags: ['Meta Ads', 'Lead Generation', 'Education'],
+    image: '/assets/images/project-prometheus-medical-international.png',
+    imageAlt: 'Prometheus Training Center KSA logo',
+    isLogo: true,
+    logoWidth: 800,
+    logoHeight: 241,
+    logoBg: '#ffffff',
+    tags: ['Meta Ads', 'CPR & Medical Training'],
     serviceSlugs: ['meta-ads', 'lead-generation'],
     summary:
-      'Meta Ads enrolment funnels reaching healthcare professionals across Saudi Arabia for certified CPR and emergency training cohorts.',
-    result: '', // pending real client metric
+      'Meta Ads campaigns for CPR and medical training programs across Saudi Arabia.',
+    result: '', // TODO: add verified client metric if available
   },
   {
     id: 'al-kharj-furniture',
-    title: 'TikTok & Snapchat Furniture Growth',
+    title: 'TikTok & Snapchat Lead Ads for Furniture',
     client: 'Al Kharj Furniture',
     country: 'Saudi Arabia 🇸🇦',
     category: 'ads',
     categoryLabel: 'Ads',
-    image: '/assets/images/project-3-art.jpg',
-    imageAlt: 'TikTok and Snapchat furniture campaign showcase for Al Kharj Furniture',
-    tags: ['TikTok Ads', 'Snapchat Ads', 'Ad Creatives'],
-    serviceSlugs: ['tiktok-snapchat-ads', 'ad-creatives'],
+    image: '/assets/images/project-al-kharj-furniture.png',
+    imageAlt: 'Al Kharj Furniture logo',
+    isLogo: true,
+    logoWidth: 693,
+    logoHeight: 800,
+    tags: ['TikTok Ads', 'Snapchat Lead Ads', 'Furniture'],
+    serviceSlugs: ['tiktok-snapchat-ads'],
     summary:
-      'End-to-end TikTok Ads strategy, visual creatives, and campaign optimization paired with Snapchat lead generation for sofas and home collections.',
-    result: '', // pending real client metric
+      'TikTok ads and Snapchat lead ads for a sofa and furniture store in Al Kharj, Saudi Arabia.',
+    result: '', // TODO: add verified client metric if available
+  },
+  {
+    id: 'zviz',
+    title: 'Coconut Water Powder Brand',
+    client: 'Zviz',
+    country: 'India 🇮🇳',
+    category: 'design',
+    categoryLabel: 'Design',
+    image: '/assets/images/project-zviz.png',
+    imageAlt: 'Zviz logo',
+    isLogo: true,
+    logoWidth: 800,
+    logoHeight: 575,
+    logoBg: '#87c47f',
+    tags: ['Coconut Water Powder', 'TODO: add services'],
+    serviceSlugs: [],
+    summary: 'Coconut water powder brand in India. TODO: add services and deliverables.',
+    result: '', // TODO: add verified client metric if available
   },
   {
     id: 'liyan-studio',
@@ -55,22 +83,8 @@ export const PROJECTS = [
     imageAlt: 'Brand identity and studio visual design work for Liyan Studio',
     tags: ['Brand Identity', 'Social Media Design'],
     serviceSlugs: ['brand-identity', 'social-media-design'],
-    summary: '', // pending real services description
-    result: '', // pending real client metric
-  },
-  {
-    id: 'zviz-packaging',
-    title: 'Coconut Water Powder Packaging & Brand',
-    client: 'Zviz',
-    country: 'India 🇮🇳',
-    category: 'design',
-    categoryLabel: 'Design',
-    image: '/assets/images/project-5-card.jpg',
-    imageAlt: 'Packaging design and visual identity concept for Zviz coconut water powder',
-    tags: ['Packaging Design', 'Brand Identity'],
-    serviceSlugs: ['packaging-design', 'brand-identity'],
-    summary: '', // pending real services description
-    result: '', // pending real client metric
+    summary: 'TODO: add services and project overview.',
+    result: '', // TODO: add verified client metric if available
   },
   {
     id: 'malta-seo-architecture',
@@ -85,7 +99,7 @@ export const PROJECTS = [
     serviceSlugs: ['seo', 'google-ads'],
     summary:
       'Clean service-by-service URL taxonomy, self-referencing canonicals, JSON-LD structured data, and search-intent landing templates for local visibility.',
-    result: '', // pending real client metric
+    result: '', // TODO: add verified client metric if available
   },
 ];
 
