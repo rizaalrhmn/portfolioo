@@ -20,6 +20,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from '../site.config.mjs';
 import { SERVICE_GROUPS, SERVICES, HOME_SERVICES } from '../content/services.mjs';
+import { KEYWORD_PAGES, ARABIC_HOME } from '../content/keyword-pages.mjs';
 import { PROJECTS, FEATURED_PROJECTS } from '../content/projects.mjs';
 import {
   BRANDS,
@@ -170,20 +171,28 @@ const professionalServiceLd = () => ({
   email: SITE.email,
   ...(SITE.whatsapp ? { telephone: '+' + SITE.whatsapp } : {}),
   founder: { '@id': personId },
-  priceRange: '€€',
-  currenciesAccepted: 'EUR',
-  areaServed: ['Malta', 'Saudi Arabia', 'India'],
+  areaServed: ['Malta', 'Gozo', 'Saudi Arabia', 'India'],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Digital Marketing & Graphic Design Services',
-    itemListElement: SERVICES.map((s) => ({
-      '@type': 'Offer',
-      itemOffered: {
-        '@type': 'Service',
-        name: s.name,
-        url: abs(`/services/${s.slug}/`),
-      },
-    })),
+    itemListElement: [
+      ...KEYWORD_PAGES.map((kp) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: kp.h1,
+          url: abs(`/${kp.slug}/`),
+        },
+      })),
+      ...SERVICES.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: s.name,
+          url: abs(`/services/${s.slug}/`),
+        },
+      })),
+    ],
   },
   ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
 });
@@ -348,10 +357,10 @@ function footerHtml() {
         </ul>
       </div>
       <div>
-        <h4>Popular Services</h4>
+        <h4>Core Service Pages</h4>
         <ul>
-          ${featuredServices.map((s) => `<li><a href="/services/${s.slug}/">${esc(s.name)}</a></li>`).join('')}
-          <li><a href="/services/" style="color:var(--color-pink);font-weight:700;">All Services →</a></li>
+          ${KEYWORD_PAGES.map((kp) => `<li><a href="/${kp.slug}/">${esc(kp.h1.replace(/ in Malta$/, ''))}</a></li>`).join('')}
+          <li><a href="/ar/" hreflang="ar" style="color:var(--color-pink);font-weight:700;">النسخة العربية (AR) →</a></li>
         </ul>
       </div>
     </div>
@@ -371,6 +380,10 @@ function layout({
   crumbs = null,
   ogImage = null,
   ogType = 'website',
+  ogLocale = 'en_GB',
+  htmlLang = 'en-MT',
+  dir = '',
+  alternateLinks = [],
   noindex = false,
   robots = null,
   extraHead = '',
@@ -385,6 +398,9 @@ function layout({
 
   const canonical = abs(pathName);
   const robotsValue = robots || (noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large');
+  const hreflangTags = alternateLinks
+    .map(([langCode, hrefUrl]) => `<link rel="alternate" hreflang="${esc(langCode)}" href="${esc(hrefUrl)}">`)
+    .join('\n');
   const crumbHtml = crumbs
     ? `<nav class="crumbs" aria-label="Breadcrumb"><ol>${crumbs
         .map(([n, p], i) =>
@@ -405,16 +421,16 @@ function layout({
     : '';
 
   return `<!DOCTYPE html>
-<html lang="en-MT">
+<html lang="${esc(htmlLang)}"${dir ? ` dir="${esc(dir)}"` : ''}>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ${gtmHead}<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-${pathName !== '/thank-you/' && pathName !== '/404' ? `<link rel="canonical" href="${canonical}">\n` : ''}<meta name="robots" content="${robotsValue}">
+${pathName !== '/thank-you/' && pathName !== '/404' ? `<link rel="canonical" href="${canonical}">\n` : ''}${hreflangTags ? hreflangTags + '\n' : ''}<meta name="robots" content="${robotsValue}">
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="${esc(SITE.brand)}">
-<meta property="og:locale" content="en_GB">
+<meta property="og:locale" content="${esc(ogLocale)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
@@ -1500,7 +1516,11 @@ function buildContactPage() {
         'Send a quick note or message Rizal Rahman on WhatsApp for Meta Ads, Google Ads, TikTok, SEO, or graphic design for your Malta business.',
       body,
       crumbs: [['Home', '/'], ['Contact', '/contact/']],
-      graph: [{ '@type': 'ContactPage', url: abs('/contact/'), name: 'Contact Rizal Rahman', about: { '@id': serviceId } }, professionalServiceLd()],
+      graph: [
+        { '@type': 'ContactPage', url: abs('/contact/'), name: 'Contact Rizal Rahman', about: { '@id': serviceId } },
+        professionalServiceLd(),
+        faqLd('/contact/#faq', CONTACT_FAQS),
+      ],
     })
   );
 }
@@ -1586,6 +1606,321 @@ function buildNotFoundPage() {
   );
 }
 
+// ── 9. Dedicated Root Keyword Service Pages (Step 2) ──────────
+function buildKeywordPages() {
+  for (const kp of KEYWORD_PAGES) {
+    const p = `/${kp.slug}/`;
+    const sectionsHtml = kp.sections
+      .map(
+        (sec) => `<article class="longform-block">
+      <h2>${esc(sec.heading)}</h2>
+      ${sec.paragraphs.map((para) => `<p>${esc(para)}</p>`).join('')}
+    </article>`
+      )
+      .join('');
+
+    const includedHtml = `<ul class="checklist-ul">
+      ${kp.included.map((item) => `<li><span class="check-dot">✓</span><span>${esc(item)}</span></li>`).join('')}
+    </ul>`;
+
+    const whoForHtml = `<div class="mp-grid-3">
+      ${kp.whoFor
+        .map(
+          (w, idx) => `<div class="paper-card">
+        <span class="eyebrow-pill ${esc(kp.accent)}">Ideal Fit 0${idx + 1}</span>
+        <p style="color:var(--ink-primary);font-weight:600;">${esc(w)}</p>
+      </div>`
+        )
+        .join('')}
+    </div>`;
+
+    const processHtml = `<div class="process-steps-row">
+      ${kp.process
+        .map(
+          (step, idx) => `<div class="process-step-card">
+        <span class="process-step-num ${esc(kp.accent)}">0${idx + 1}</span>
+        <h3>${esc(step.title)}</h3>
+        <p style="margin:0;color:var(--ink-secondary);font-size:0.92rem;line-height:1.55;">${esc(step.detail)}</p>
+      </div>`
+        )
+        .join('')}
+    </div>`;
+
+    const toolsHtml = `<div class="tools-chip-row">
+      ${kp.tools
+        .map(
+          (t) => `<span class="tool-chip"><img src="${esc(t.icon)}" alt="" width="22" height="22"><span>${esc(t.label)}</span></span>`
+        )
+        .join('')}
+    </div>`;
+
+    const relatedHtml = `<div class="mp-grid-2" style="margin-top:1rem;">
+      ${kp.related
+        .map(
+          (rel) => `<a href="${esc(rel.href)}" class="paper-card">
+        <h3>${esc(rel.label)}</h3>
+        <span class="paper-card-link-cta">Explore Service →</span>
+      </a>`
+        )
+        .join('')}
+    </div>`;
+
+    const faqPairs = kp.faqs.map((f) => [f.q, f.a]);
+
+    const body = `
+<section class="page-section">
+  <div class="wrap">
+    <div class="mp-hero-grid">
+      <div>
+        <span class="eyebrow-pill ${esc(kp.accent)}">${esc(kp.eyebrow)}</span>
+        <h1>${esc(kp.h1)}</h1>
+        <p class="lead">${esc(kp.lead)}</p>
+        <div class="cta-row">
+          <a href="${waLink(kp.whatsappText)}" target="_blank" rel="noopener noreferrer" class="btn-scrapbook-primary">Message on WhatsApp →</a>
+          <a href="/contact/" class="btn-scrapbook-secondary">Contact Form ✎</a>
+          <a href="/" class="btn-scrapbook-secondary">← Back to Homepage</a>
+        </div>
+      </div>
+      <div class="paper-card" style="transform:rotate(1deg);">
+        <div class="washi-tape tape-tr ${esc(kp.tapeClass)}"></div>
+        <div class="card-top-row">
+          <span class="eyebrow-pill">Malta &amp; GCC</span>
+          <span class="card-doodle-badge ${esc(kp.accent)}">${doodleSvg(kp.doodle, 28)}</span>
+        </div>
+        <h2>Direct Specialist Execution</h2>
+        <p>Remote partner based in Kerala, India with fixed Monday–Friday overlap hours (09:00–17:00 CET/CEST Malta time). You own every ad account, pixel, and asset.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section page-section-alt">
+  <div class="wrap">
+    <div class="longform-prose">
+      ${sectionsHtml}
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="wrap">
+    <div style="max-width:860px;">
+      <span class="eyebrow-pill">Deliverables</span>
+      <h2>What Is Included</h2>
+      <div class="paper-card" style="margin-top:1.1rem;">${includedHtml}</div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section page-section-alt">
+  <div class="wrap">
+    <span class="eyebrow-pill blue">Best Fit</span>
+    <h2>Who This Is Built For</h2>
+    <div style="margin-top:1.1rem;">${whoForHtml}</div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="wrap">
+    <span class="eyebrow-pill">Workflow</span>
+    <h2>How Campaigns Launch &amp; Scale</h2>
+    <div style="margin-top:1.25rem;">${processHtml}</div>
+  </div>
+</section>
+
+<section class="page-section page-section-alt">
+  <div class="wrap">
+    <span class="eyebrow-pill">Platforms &amp; Software</span>
+    <h2>Core Tools Used</h2>
+    <div style="margin-top:1rem;">${toolsHtml}</div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="wrap">
+    <div class="section-head-center">
+      <span class="eyebrow-pill">FAQ</span>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    ${faqAccordionHtml(faqPairs)}
+  </div>
+</section>
+
+${ctaBandHtml(
+  `Ready to get started with ${kp.h1}?`,
+  'Message me directly on WhatsApp or send a quick note via Contact to review your goals and next steps.',
+  kp.whatsappText,
+  kp.doodle
+)}
+
+<section class="page-section page-section-alt">
+  <div class="wrap">
+    <div class="section-head-row">
+      <div>
+        <h2>Related Services &amp; Pages</h2>
+        <p class="lead">Explore complementary channels or return to the <a href="/" style="color:var(--color-pink);font-weight:700;">main homepage</a>.</p>
+      </div>
+      <a href="/services/" class="btn-scrapbook-secondary">All Services Overview →</a>
+    </div>
+    ${relatedHtml}
+  </div>
+</section>`;
+
+    const graph = [
+      {
+        '@type': 'Service',
+        '@id': abs(p + '#service'),
+        name: kp.h1,
+        description: kp.metaDescription,
+        url: abs(p),
+        provider: { '@id': personId },
+        areaServed: ['Malta', 'Gozo', 'Saudi Arabia'],
+      },
+      personLd(),
+      faqLd(p + '#faq', faqPairs),
+    ];
+
+    write(
+      `${kp.slug}/index.html`,
+      layout({
+        pathName: p,
+        activeNav: '/services/',
+        title: kp.title,
+        description: kp.metaDescription,
+        body,
+        crumbs: [['Home', '/'], ['Services', '/services/'], [kp.h1, p]],
+        graph,
+      })
+    );
+  }
+}
+
+// ── 10. Arabic Homepage (/ar/) with hreflang (Step 4) ─────────
+function buildArabicHomePage() {
+  const ar = ARABIC_HOME;
+  const hreflangs = [
+    ['en', abs('/')],
+    ['ar', abs('/ar/')],
+    ['x-default', abs('/')],
+  ];
+
+  const brandChips = BRANDS.map(
+    (b) => `<li class="brands-strip-chip"><span>${b.flag}</span><span>${esc(b.name)}</span></li>`
+  ).join('');
+
+  const servicesHtml = `<div class="mp-grid-3">
+    ${ar.servicesList
+      .map(
+        (item, idx) => `<a href="${esc(item.href)}" class="paper-card">
+      <div class="washi-tape tape-tr ${idx % 2 === 0 ? 'tape-pink' : 'tape-blue'}"></div>
+      <h3>${esc(item.name)}</h3>
+      <p>${esc(item.desc)}</p>
+      <span class="paper-card-link-cta">عرض التفاصيل ←</span>
+    </a>`
+      )
+      .join('')}
+  </div>`;
+
+  const body = `
+<section class="mp-hero">
+  <div class="wrap">
+    <div class="mp-hero-grid">
+      <div>
+        <span class="eyebrow-pill">${esc(ar.eyebrow)}</span>
+        <h1>${esc(ar.h1)}</h1>
+        <p class="lead" style="font-weight:700;color:var(--ink-primary);">${esc(ar.tagline)}</p>
+        <p class="lead">${esc(ar.intro)}</p>
+        <div class="cta-row">
+          <a href="${waLink('مرحباً ريزال، أود مناقشة حملات التسويق أو التصميم.')}" target="_blank" rel="noopener noreferrer" class="btn-scrapbook-primary">${esc(ar.ctaWhatsapp)} ←</a>
+          <a href="/contact/" class="btn-scrapbook-secondary">${esc(ar.ctaContact)} ✎</a>
+          <a href="/" hreflang="en" class="btn-scrapbook-secondary">English (EN)</a>
+        </div>
+      </div>
+      <div class="mp-hero-card">
+        <div class="washi-tape tape-tl tape-yellow"></div>
+        <img src="${esc(SITE.portrait)}" alt="ريزال رحمن — تسويق رقمي وتصميم جرافيك" class="mp-hero-photo" width="480" height="500" loading="eager" fetchpriority="high">
+        <div class="mp-hero-caption">
+          <span>مالطا والسعودية والخليج</span>
+          <span>Meta · Google · TikTok · Snap</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section page-section-alt">
+  <div class="wrap">
+    <div class="brands-strip-box">
+      <div style="text-align:center;">
+        <span class="eyebrow-pill blue">${esc(ar.brandsHeading)}</span>
+      </div>
+      <ul class="brands-strip-list">${brandChips}</ul>
+      <p class="brands-strip-sub">${esc(ar.brandsSub)}</p>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="wrap">
+    <div class="section-head-center">
+      <h2>${esc(ar.servicesHeading)}</h2>
+      <p class="lead">${esc(ar.aboutBody)}</p>
+    </div>
+    ${servicesHtml}
+  </div>
+</section>
+
+<section class="page-section page-section-alt">
+  <div class="wrap">
+    <div class="section-head-center">
+      <h2>${esc(ar.faqsHeading)}</h2>
+    </div>
+    ${faqAccordionHtml(ar.faqs)}
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="wrap">
+    <div class="cta-band">
+      <div class="washi-tape tape-tr tape-pink"></div>
+      <div style="max-width:720px;">
+        <h2>${esc(ar.ctaHeading)}</h2>
+        <p class="lead" style="color:#111827;">${esc(ar.ctaBody)}</p>
+        <div class="cta-row">
+          <a class="btn-scrapbook-primary" href="${waLink('مرحباً ريزال، أود البدء بمشروع تسويق أو تصميم.')}" target="_blank" rel="noopener noreferrer">${esc(ar.ctaWhatsapp)} ←</a>
+          <a class="btn-scrapbook-secondary" href="/contact/">${esc(ar.ctaContact)} ✎</a>
+          <a class="btn-scrapbook-secondary" href="/" hreflang="en">العودة للنسخة الإنجليزية (EN)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>`;
+
+  const graph = [
+    { '@type': 'WebSite', '@id': websiteId + '-ar', url: abs('/ar/'), name: ar.title, inLanguage: 'ar', publisher: { '@id': personId } },
+    personLd(),
+    professionalServiceLd(),
+    faqLd('/ar/#faq', ar.faqs),
+  ];
+
+  return write(
+    'ar/index.html',
+    layout({
+      pathName: '/ar/',
+      activeNav: '/',
+      title: ar.title,
+      description: ar.metaDescription,
+      body,
+      graph,
+      htmlLang: 'ar',
+      dir: 'rtl',
+      ogLocale: 'ar_AR',
+      alternateLinks: hreflangs,
+      extraHead: `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap">\n<style>[dir="rtl"] body, [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 { font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; }</style>`,
+    })
+  );
+}
+
 async function patchHomeHtml(cards) {
   const homePath = path.join(DIST, 'index.html');
   let s = await fs.readFile(homePath, 'utf8');
@@ -1594,6 +1929,14 @@ async function patchHomeHtml(cards) {
     s = s.replace('<body', `<body data-wa="${esc(WA_NUMBER)}"`);
   }
   s = s.replace(/(href|src)="(\/(?:css|js)\/[^"?]+)"/g, `$1="$2?v=${ASSET_V}"`);
+  const hreflangHead = [
+    `<link rel="alternate" hreflang="en" href="${abs('/')}">`,
+    `<link rel="alternate" hreflang="ar" href="${abs('/ar/')}">`,
+    `<link rel="alternate" hreflang="x-default" href="${abs('/')}">`,
+  ].join('\n  ');
+  if (!/<link[^>]+rel="alternate"[^>]+hreflang="ar"/i.test(s)) {
+    s = s.replace(/<link\s+rel="canonical"\s+href="https:\/\/rizalrhmn\.com\/"\s*>/i, `<link rel="canonical" href="https://rizalrhmn.com/">\n  ${hreflangHead}`);
+  }
   const graph = [
     { '@type': 'WebSite', '@id': websiteId, url: abs('/'), name: SITE.brand, inLanguage: 'en', publisher: { '@id': personId } },
     { '@type': 'ProfilePage', '@id': abs('/#profilepage'), url: abs('/'), name: 'Freelance Digital Marketing in Malta | Rizal Rahman', isPartOf: { '@id': websiteId }, mainEntity: { '@id': personId } },
@@ -1657,6 +2000,8 @@ const blogCards = await buildBlogPages(posts);
 await buildAboutPage();
 await buildServicesOverviewPage();
 buildServiceDetailPages();
+buildKeywordPages();
+await buildArabicHomePage();
 await buildProjectsPage();
 await buildContactPage();
 await buildThankYouPage();

@@ -33,20 +33,19 @@
 }
 
 .seo-page .skip {
-  position: absolute;
-  left: -9999px;
+  position: fixed;
+  top: -120px;
+  left: 1rem;
+  z-index: 300;
 }
 
 .seo-page .skip:focus {
-  position: fixed;
-  left: 1rem;
   top: 1rem;
   background: var(--card);
   color: var(--ink);
   padding: 0.55rem 1rem;
   border: 2px solid var(--line);
   border-radius: 8px;
-  z-index: 300;
 }
 
 /* ── Header, Pill & Desktop Services Dropdown ── */
@@ -1190,6 +1189,43 @@
 .seo-page .insights-pills .pill.active {
   background: var(--color-pink);
   color: #FFFFFF;
+}
+
+/* ── Long-form prose blocks for dedicated SEO pages ── */
+.seo-page .longform-prose {
+  display: grid;
+  gap: 2rem;
+  max-width: 860px;
+}
+
+.seo-page .longform-block p {
+  color: var(--ink-secondary);
+  font-size: 1.02rem;
+  line-height: 1.78;
+  margin: 0.65rem 0 0;
+}
+
+/* ── RTL Arabic (/ar/) layout support ── */
+[dir="rtl"] .seo-page .seo-footer-grid {
+  text-align: right;
+}
+
+[dir="rtl"] .seo-page .nav-dropdown-links a:hover,
+[dir="rtl"] .seo-page .nav-dropdown-links a.active {
+  transform: translateX(-3px);
+}
+
+[dir="rtl"] .seo-page .crumbs li + li::before {
+  margin-right: 0;
+  margin-left: 0.4rem;
+}
+
+[dir="rtl"] .seo-page .mobile-services-panel {
+  margin: 0.35rem 0.75rem 0.5rem 0;
+  padding-left: 0;
+  padding-right: 0.85rem;
+  border-left: 0;
+  border-right: 2px dashed var(--color-pink);
 }
 
 @media (prefers-reduced-motion: reduce) {

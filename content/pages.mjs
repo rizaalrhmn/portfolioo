@@ -164,31 +164,43 @@ export const HOW_I_WORK = [
   },
 ];
 
-// Compact 4-item FAQ for Home page
+// Synced with visible homepage FAQ items (pricing-free)
 export const HOME_FAQS = [
   [
-    'What services do you offer?',
-    'Paid ads (Meta, Google, TikTok, and Snapchat), SEO, lead generation funnels, social media management, and graphic design (ad creatives, social posts, brand identity, and packaging).',
+    'Why hire a freelance digital marketer in Malta instead of an agency?',
+    'You work directly with the person doing the work, so decisions are faster and nothing is lost in hand-offs, with flexible month-to-month collaboration instead of rigid agency lock-ins.',
   ],
   [
-    'Do you work with businesses in Malta remotely?',
-    'Yes. I work remotely from India with fixed Mon–Fri 09:00–17:00 CET/CEST working hours that match the Malta business day, alongside clients in Saudi Arabia and India.',
+    'You are based in India — how does working with Malta clients work?',
+    'I work remotely and keep fixed overlap hours with Malta, Monday to Friday 09:00–17:00 CET/CEST. Calls run on Google Meet or Zoom, communication is by email or WhatsApp, and I reply within one business day Malta time.',
   ],
   [
-    'How soon can we start?',
-    'Usually within 2 to 3 business days after an initial WhatsApp or email discovery chat and ad account/brand asset access.',
+    'How long until I see results?',
+    'Paid ads on Google or Meta can bring enquiries within days of launch. SEO is slower: most Maltese SMEs see meaningful organic traction in 3 to 6 months. Every plan starts with a timeline so expectations are clear from day one.',
   ],
   [
-    'How much does it cost?',
-    'Pricing depends on your scope, platforms, and deliverables—send a quick note or WhatsApp message for a custom quote.',
+    'Do you manage TikTok & Snapchat Ads as well as Meta and Google?',
+    'Yes. Alongside Meta Ads and Google Ads, I manage end-to-end TikTok Ads strategy, vertical motion and static creatives, and Snapchat lead generation campaigns.',
+  ],
+  [
+    'Is my data GDPR-compliant?',
+    'Yes. I set up GA4, Meta and Google Ads tracking with consent mode, work only in your own accounts, and sign a data processing agreement where needed. You keep ownership of all accounts and data.',
+  ],
+  [
+    'Do you cover Gozo as well as Malta?',
+    'Yes. I work with businesses across Malta and Gozo, including Valletta, Sliema, St. Julian’s, Birkirkara, the Mrieħel CBD, St. Paul’s Bay and Victoria.',
+  ],
+  [
+    'Can you help with the Digitalise Your SME grant?',
+    'I can help plan and deliver eligible digital marketing, analytics and e-commerce upgrades. Grant eligibility and applications are handled by the scheme and your adviser, and spending must not start before official approval.',
   ],
 ];
 
-// Full 6-item FAQ for Contact page
+// Full FAQ for Contact page (pricing-free)
 export const CONTACT_FAQS = [
   [
     'What services do you offer?',
-    'I run paid ad campaigns (Meta, Google, TikTok, and Snapchat Ads), lead generation, SEO, social media management, and graphic design (ad creatives, social media design, branding, and packaging).',
+    'I run paid ad campaigns (Meta, Google, TikTok, and Snapchat Ads), lead generation for clinics, SEO, social media management, and graphic design (ad creatives, social media design, branding, and packaging).',
   ],
   [
     'Which platforms do you run ads on?',
@@ -203,8 +215,8 @@ export const CONTACT_FAQS = [
     'Usually within 2 to 3 business days after our initial discovery chat and account access setup.',
   ],
   [
-    'How much does it cost?',
-    'Depends on your goals and channels—message me on WhatsApp or send the quick form above for a free custom quote.',
+    'Do you handle both the ad strategy and the design creatives?',
+    'Yes. Campaign planning, media buying, and visual design are handled together so ad angles and creatives stay aligned.',
   ],
   [
     'How do I contact you?',
