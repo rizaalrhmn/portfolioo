@@ -958,6 +958,27 @@
   display: block;
 }
 
+.seo-page .film-thumb {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.seo-page .film-thumb--top {
+  object-position: top;
+}
+
+.seo-page .film-thumb--center {
+  object-position: center;
+}
+
+.seo-page .film-role-line {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 0;
+}
+
 .seo-page .chips-row {
   display: flex;
   flex-wrap: wrap;

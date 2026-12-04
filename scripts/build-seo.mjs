@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { SITE } from '../site.config.mjs';
 import { SERVICE_GROUPS, SERVICES, HOME_SERVICES } from '../content/services.mjs';
 import { KEYWORD_PAGES, ARABIC_HOME } from '../content/keyword-pages.mjs';
-import { PROJECTS, FEATURED_PROJECTS } from '../content/projects.mjs';
+import { PROJECTS, FEATURED_PROJECTS, FILM_PRODUCTION, FILM_PRODUCTION_AR } from '../content/projects.mjs';
 import {
   BRANDS,
   PLATFORMS,
@@ -239,6 +239,7 @@ const NAV_LINKS = [
   ['/about/', 'About'],
   ['/services/', 'Services'],
   ['/projects/', 'Projects'],
+  ['/projects/#film-production', 'Film & Production'],
   ['/blog/', 'Blog'],
   ['/contact/', 'Contact'],
 ];
@@ -247,8 +248,12 @@ function headerHtml(activeNav, activeServiceSlug = '', isArabic = false) {
   const dmServices = SERVICES.filter((s) => s.group === 'digital-marketing');
   const gdServices = SERVICES.filter((s) => s.group === 'graphic-design');
   const navWa = isArabic ? waLinkAr() : waLink();
+  const resolvedLinks = NAV_LINKS.map(([href, label]) => [
+    isArabic && href === '/projects/#film-production' ? '/ar/#film-production' : href,
+    label,
+  ]);
 
-  const desktopNav = NAV_LINKS.map(([href, label]) => {
+  const desktopNav = resolvedLinks.map(([href, label]) => {
     const isActive = activeNav === href;
     if (href === '/services/') {
       return `<li class="nav-dropdown-item" data-nav-dropdown>
@@ -290,7 +295,7 @@ function headerHtml(activeNav, activeServiceSlug = '', isArabic = false) {
     return `<li><a href="${href}" class="nav-link${isActive ? ' active' : ''}"${isActive ? ' aria-current="page"' : ''}>${esc(label)}</a></li>`;
   }).join('');
 
-  const mobileLinks = NAV_LINKS.map(([href, label]) => {
+  const mobileLinks = resolvedLinks.map(([href, label]) => {
     const isActive = activeNav === href;
     if (href === '/services/') {
       return `<li>
@@ -1148,6 +1153,49 @@ ${ctaBandHtml(
   }
 }
 
+function filmProductionSectionHtml({
+  id = 'film-production',
+  eyebrow = 'VFX & Supervision',
+  heading = 'Film & Production',
+  subheading = 'VFX and production work on feature films, TV and ad films.',
+  items = FILM_PRODUCTION,
+  roleLabel = 'Role',
+  sectionClass = 'page-section page-section-alt',
+} = {}) {
+  const cards = items
+    .map(
+      (item) => `<article class="paper-card" data-film-id="${esc(item.id)}">
+      <div class="washi-tape tape-tr tape-yellow"></div>
+      <picture>
+        <source srcset="${esc(item.imageBase)}.webp" type="image/webp">
+        <img src="${esc(item.imageBase)}.jpg" alt="${esc(item.imageAlt)}" class="project-thumb film-thumb film-thumb--${esc(item.imagePosition)}" width="${item.width}" height="${item.height}" loading="lazy" decoding="async">
+      </picture>
+      <div class="card-top-row">
+        <span class="eyebrow-pill blue">${esc(item.type)}</span>
+      </div>
+      <h3>${esc(item.title)}</h3>
+      <p class="film-role-line"><strong>${esc(roleLabel)}:</strong> ${esc(item.role)}</p>
+      <p>${esc(item.description)}</p>
+      <div class="chips-row">
+        ${item.tags.map((t) => `<span class="chip-tag">${esc(t)}</span>`).join('')}
+      </div>
+      <!-- TODO: add trailer/video link -->
+    </article>`
+    )
+    .join('');
+
+  return `<section class="${esc(sectionClass)}" id="${esc(id)}">
+  <div class="wrap">
+    <div class="section-head-center">
+      <span class="eyebrow-pill purple">${esc(eyebrow)}</span>
+      <h2>${esc(heading)}</h2>
+      <p class="lead">${esc(subheading)}</p>
+    </div>
+    <div class="mp-grid-3">${cards}</div>
+  </div>
+</section>`;
+}
+
 // ── 5. Projects Page (/projects/) ────────────────────────────
 function buildProjectsPage() {
   const filterButtons = [
@@ -1203,6 +1251,8 @@ function buildProjectsPage() {
     <div class="mp-grid-3">${cards}</div>
   </div>
 </section>
+
+${filmProductionSectionHtml()}
 
 ${ctaBandHtml(
   'Have a campaign or brand rollout coming up?',
@@ -1900,7 +1950,17 @@ function buildArabicHomePage() {
   </div>
 </section>
 
-<section class="page-section page-section-alt">
+${filmProductionSectionHtml({
+  id: 'film-production',
+  eyebrow: 'الأفلام والمؤثرات البصرية',
+  heading: 'الأفلام والإنتاج',
+  subheading: 'أعمال المؤثرات البصرية (VFX) والإشراف الإنتاجي في الأفلام السينمائية والأعمال التلفزيونية والإعلانات.',
+  items: FILM_PRODUCTION_AR,
+  roleLabel: 'الدور',
+  sectionClass: 'page-section page-section-alt',
+})}
+
+<section class="page-section">
   <div class="wrap">
     <div class="section-head-center">
       <h2>${esc(ar.faqsHeading)}</h2>
@@ -1909,7 +1969,7 @@ function buildArabicHomePage() {
   </div>
 </section>
 
-<section class="page-section">
+<section class="page-section page-section-alt">
   <div class="wrap">
     <div class="cta-band">
       <div class="washi-tape tape-tr tape-pink"></div>

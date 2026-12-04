@@ -104,3 +104,129 @@ export const PROJECTS = [
 ];
 
 export const FEATURED_PROJECTS = PROJECTS.slice(0, 3);
+
+export const FILM_PRODUCTION = [
+  {
+    id: 'sarkeet',
+    title: 'Sarkeet',
+    type: 'Malayalam feature film, 2025',
+    role: 'VFX Artist & VFX Supervisor',
+    description:
+      'VFX work on the Malayalam feature film "Sarkeet", directed by Thamar K.V. and starring Asif Ali. Created VFX shots and supervised the VFX workflow through to final delivery.',
+    tags: ['VFX', 'VFX Supervision', 'Feature Film'],
+    imageBase: '/assets/images/sarkeet',
+    imageAlt: 'Sarkeet Malayalam feature film poster',
+    imagePosition: 'top',
+    width: 1280,
+    height: 1600,
+    link: '', // TODO: add trailer/video link
+  },
+  {
+    id: 'shabab-al-bomb-2',
+    title: 'Shabab Al Bomb 2',
+    type: 'Saudi feature film, 2025',
+    role: 'VFX Artist & VFX Supervisor',
+    description:
+      'VFX work on the Saudi comedy feature "Shabab Al Bomb 2" (Rotana Studios). Created and supervised VFX shots through to final delivery.',
+    tags: ['VFX', 'VFX Supervision', 'Feature Film', 'Saudi Arabia'],
+    imageBase: '/assets/images/shabab-al-bomb-2-film',
+    imageAlt: 'Shabab Al Bomb 2 Saudi feature film poster',
+    imagePosition: 'top',
+    width: 463,
+    height: 662,
+    link: '', // TODO: add trailer/video link
+  },
+  {
+    id: 'shabab-al-bomb',
+    title: 'Shabab Al Bomb',
+    type: 'Saudi feature film, 2024',
+    role: 'VFX Artist & VFX Supervisor',
+    description:
+      'VFX work on "Shabab Al Bomb", the feature film based on the popular Saudi comedy series. Created and supervised VFX shots through to final delivery.',
+    tags: ['VFX', 'VFX Supervision', 'Feature Film', 'Saudi Arabia'],
+    imageBase: '/assets/images/shabab-al-bomb-film',
+    imageAlt: 'Shabab Al Bomb Saudi feature film poster',
+    imagePosition: 'top',
+    width: 463,
+    height: 662,
+    link: '', // TODO: add trailer/video link
+  },
+  {
+    id: 'saudi-rpm-aster-hajj-ad',
+    title: 'Saudi RPM x Aster - Hajj Ad Film',
+    type: 'Healthcare ad film',
+    role: 'Production Supervisor',
+    description:
+      'Production supervisor for a Hajj medical-services ad film made by Saudi RPM (Response Plus Medical) in collaboration with Aster. Handled shoot planning, crew coordination, schedules and delivery.',
+    tags: ['Ad Film', 'Production Management', 'Healthcare'],
+    imageBase: '/assets/images/rpm-aster-hajj-ad',
+    imageAlt: 'Saudi RPM x Aster Hajj healthcare ad film still',
+    imagePosition: 'center',
+    width: 1179,
+    height: 583,
+    link: '', // TODO: add trailer/video link
+  },
+];
+
+export const FILM_PRODUCTION_AR = [
+  {
+    id: 'sarkeet',
+    title: 'Sarkeet (سركيت)',
+    type: 'فيلم سينمائي مالايالامي، 2025',
+    role: 'فنان مؤثرات بصرية ومشرف VFX',
+    description:
+      'أعمال المؤثرات البصرية للفيلم السينمائي المالايالامي "Sarkeet" من إخراج Thamar K.V وبطولة Asif Ali، مع تنفيذ اللقطات والإشراف على سير العمل حتى التسليم النهائي.',
+    tags: ['مؤثرات بصرية VFX', 'إشراف VFX', 'فيلم سينمائي'],
+    imageBase: '/assets/images/sarkeet',
+    imageAlt: 'ملصق فيلم Sarkeet السينمائي',
+    imagePosition: 'top',
+    width: 1280,
+    height: 1600,
+    link: '', // TODO: add trailer/video link
+  },
+  {
+    id: 'shabab-al-bomb-2',
+    title: 'شباب البومب 2 (Shabab Al Bomb 2)',
+    type: 'فيلم سينمائي سعودي، 2025',
+    role: 'فنان مؤثرات بصرية ومشرف VFX',
+    description:
+      'أعمال المؤثرات البصرية للفيلم الكوميدي السعودي "شباب البومب 2" (استوديوهات روتانا)، مع تنفيذ اللقطات والإشراف على المؤثرات البصرية حتى التسليم النهائي.',
+    tags: ['مؤثرات بصرية VFX', 'إشراف VFX', 'فيلم سينمائي', 'السعودية'],
+    imageBase: '/assets/images/shabab-al-bomb-2-film',
+    imageAlt: 'ملصق فيلم شباب البومب 2',
+    imagePosition: 'top',
+    width: 463,
+    height: 662,
+    link: '', // TODO: add trailer/video link
+  },
+  {
+    id: 'shabab-al-bomb',
+    title: 'شباب البومب (Shabab Al Bomb)',
+    type: 'فيلم سينمائي سعودي، 2024',
+    role: 'فنان مؤثرات بصرية ومشرف VFX',
+    description:
+      'أعمال المؤثرات البصرية لفيلم "شباب البومب" المقتبس من المسلسل الكوميدي السعودي الشهير، مع تنفيذ اللقطات والإشراف على المؤثرات البصرية حتى التسليم النهائي.',
+    tags: ['مؤثرات بصرية VFX', 'إشراف VFX', 'فيلم سينمائي', 'السعودية'],
+    imageBase: '/assets/images/shabab-al-bomb-film',
+    imageAlt: 'ملصق فيلم شباب البومب',
+    imagePosition: 'top',
+    width: 463,
+    height: 662,
+    link: '', // TODO: add trailer/video link
+  },
+  {
+    id: 'saudi-rpm-aster-hajj-ad',
+    title: 'Saudi RPM x Aster — فيلم إعلاني لموسم الحج',
+    type: 'فيلم إعلاني طبي',
+    role: 'مشرف إنتاج (Production Supervisor)',
+    description:
+      'الإشراف الإنتاجي على الفيلم الإعلاني للخدمات الطبية في موسم الحج لـ Saudi RPM (Response Plus Medical) بالتعاون مع Aster، ويشمل تخطيط التصوير وتنسيق الطاقم والجداول الزمنية والتسليم.',
+    tags: ['فيلم إعلاني', 'إدارة الإنتاج', 'الرعاية الصحية'],
+    imageBase: '/assets/images/rpm-aster-hajj-ad',
+    imageAlt: 'لقطة من الفيلم الإعلاني لموسم الحج Saudi RPM x Aster',
+    imagePosition: 'center',
+    width: 1179,
+    height: 583,
+    link: '', // TODO: add trailer/video link
+  },
+];
