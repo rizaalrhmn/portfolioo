@@ -230,6 +230,6 @@ export const ABOUT = {
   ],
   timeline: [
     ['Present', 'Manager & Creative Lead — Monochrome FX (Kerala, India) & Freelance Partner for Malta'],
-    ['[ADD PREVIOUS ROLE & YEARS]', '[ADD COMPANY / LOCATION]'],
+    ['2021 — 2022', 'Video Editor — Optic Forex'],
   ],
 };
