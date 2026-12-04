@@ -225,23 +225,24 @@ export const CONTACT_FAQS = [
 ];
 
 export const ABOUT = {
-  title: 'About Rizal Rahman | Digital Marketer & Designer for Malta',
+  title: 'About Rizal Rahman | Manager, Monochrome FX & Digital Marketer',
   description:
-    'Meet Rizal Rahman: freelance digital marketer and graphic designer serving Malta remotely across Meta Ads, Google Ads, TikTok, SEO, and brand design.',
-  h1: 'Hi, I’m Rizal Rahman — Marketer & Designer',
+    'About Rizal Rahman — Manager at Monochrome FX and digital marketer: paid social ads, social media management and creative production.',
+  h1: 'Hi, I’m Rizal Rahman — Manager, Monochrome FX',
   lead:
-    'I help businesses in Malta, Saudi Arabia, and India grow online by pairing performance marketing with purposeful graphic design.',
+    'Manager at Monochrome FX in Kerala, India — pairing 4+ years in creative production and client management with paid social ads and social media management.',
   paragraphs: [
-    'Most businesses hire one freelancer for ads and another for visuals—and end up with disjointed campaigns. I handle both sides together: planning paid acquisition across Meta, Google, TikTok, and Snapchat while designing the creatives, carousels, and brand assets that win attention in the feed.',
-    'From healthcare complexes and medical training institutes in Saudi Arabia to FMCG packaging in India, my focus stays consistent: clean tracking, clear offers, tested visuals, and steady enquiries.',
-    'Based in Kerala, India, I work with Malta businesses remotely with dedicated Monday–Friday working hours matching 09:00–17:00 CET/CEST (Malta time), giving you direct senior execution and fast turnaround without agency layers.',
+    'I\'m Rizal Rahman, Manager at Monochrome FX, a creative production studio in Kerala, India. For over 4 years I\'ve run the studio\'s work end to end: handling clients, leading projects from brief to delivery, and managing our VFX, motion design and graphic design teams on films, ad campaigns and brand work.',
+    'For the past year I\'ve also been running paid ads on Meta, TikTok and Snapchat and managing social media for clients in Saudi Arabia and India, including healthcare, training, furniture and FMCG brands. Running a studio means I understand both sides: the business and strategy behind a campaign, and what it takes to produce the creative that runs in it.',
+    'Today I help businesses with paid social ads, social media management and creative production, from planning and design to launch and reporting.',
   ],
   skills: [
     { group: 'Paid Acquisition & Growth', items: ['Meta Ads (FB & IG)', 'Google Search & PMax', 'TikTok Ads', 'Snapchat Lead Ads', 'Lead Generation Funnels', 'Technical & Local SEO'] },
     { group: 'Design & Creative Tools', items: ['Ad Creative Systems', 'Social Media Feeds', 'Brand Identity', 'Packaging & Dielines', 'Adobe Photoshop & Illustrator', 'Figma, After Effects & Blender'] },
   ],
   timeline: [
-    ['Present', 'Manager & Creative Lead — Monochrome FX (Kerala, India) & Freelance Partner for Malta'],
+    ['4+ Years', 'Manager, Monochrome FX (Kerala, India) — Studio Operations, Creative Production & Client Management'],
+    ['1+ Year', 'Paid Social Ads (Meta, TikTok, Snapchat) & Social Media Management — Saudi Arabia & India'],
     ['2021 — 2022', 'Video Editor — Optic Forex'],
   ],
 };

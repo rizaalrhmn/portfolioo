@@ -12,7 +12,7 @@ export const SITE = {
 
   name: 'Rizal Rahman',
   brand: 'Rizal Rahman — Freelance Digital Marketing in Malta',
-  jobTitle: 'Freelance Digital Marketing Consultant',
+  jobTitle: 'Manager',
   tagline: 'Freelance Digital Marketing in Malta Built for Measurable Pipeline',
 
   // Single source of truth for contact email (change here to switch to @rizalrhmn.com later).

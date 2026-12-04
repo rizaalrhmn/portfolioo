@@ -817,10 +817,46 @@ button {
 }
 
 /* Right: Ruled notebook paper card (Slide 2 Top) */
-.about-notepad-card {
+.about-notepad-card.ruled-paper {
+  --rule-gap: 34px;
+  --rule-baseline: 24px;
+  --margin-line-x: 34px;
+  --about-font-size: 1.24rem;
   position: relative;
-  padding: 2.2rem 2.2rem 2.2rem 3.4rem;
+  padding: var(--rule-gap) 2.2rem var(--rule-gap) calc(var(--margin-line-x) + 1.35rem);
   border-radius: 12px;
+  text-align: left;
+  background-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--rule-baseline) - 1px),
+    var(--notebook-line) calc(var(--rule-baseline) - 1px),
+    var(--notebook-line) var(--rule-baseline),
+    transparent var(--rule-baseline)
+  );
+  background-size: 100% var(--rule-gap);
+  background-origin: content-box;
+  background-clip: padding-box;
+  background-position: 0 0;
+}
+
+.about-notepad-card.ruled-paper::before {
+  left: var(--margin-line-x);
+  right: auto;
+}
+
+[dir="rtl"] .about-notepad-card.ruled-paper {
+  --rule-baseline: 25px;
+  text-align: right;
+  padding: var(--rule-gap) calc(var(--margin-line-x) + 1.35rem) var(--rule-gap) 2.2rem;
+}
+
+[dir="rtl"] .about-notepad-card.ruled-paper::before {
+  left: auto;
+  right: var(--margin-line-x);
+}
+
+.about-notepad-card .washi-tape {
+  position: absolute;
 }
 
 .about-notepad-card .washi-tape.tape-tl {
@@ -837,41 +873,49 @@ button {
 
 .about-notepad-heading {
   font-family: var(--font-cutout);
-  font-size: 2.2rem;
+  font-size: 1.85rem;
+  line-height: var(--rule-gap);
   color: var(--ink-primary);
-  margin-bottom: 1.2rem;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
+  margin: 0 0 var(--rule-gap) 0;
+  padding: 0;
+  display: block;
+  text-align: inherit;
+}
+
+[dir="rtl"] .about-notepad-heading {
+  font-size: 1.75rem;
 }
 
 .about-notepad-heading .about-pin {
   color: var(--color-pink);
-  font-size: 1.6rem;
+  font-size: 1.45rem;
+  line-height: 1;
+  vertical-align: middle;
 }
 
 .about-notepad-body {
   font-family: var(--font-handwriting);
-  font-size: 1.32rem;
+  font-size: var(--about-font-size);
   color: var(--ink-secondary);
-  line-height: 34px;
+  line-height: var(--rule-gap);
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
+  gap: var(--rule-gap);
+  margin: 0;
+  padding: 0;
+  text-align: inherit;
+}
+
+[dir="rtl"] .about-notepad-body {
+  font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
 }
 
 .about-notepad-body p {
   position: relative;
-  padding-left: 1.45rem;
-}
-
-.about-notepad-body p::before {
-  content: '✦';
-  position: absolute;
-  left: 0;
-  top: 0;
-  color: var(--color-pink);
-  font-size: 0.95rem;
+  margin: 0;
+  padding: 0;
+  line-height: var(--rule-gap);
+  text-align: inherit;
 }
 
 .about-points-list {
@@ -911,7 +955,8 @@ button {
 .signature-stamp {
   width: 210px;
   height: auto;
-  margin-top: 1.2rem;
+  margin-top: 0;
+  display: block;
   opacity: 0.92;
   transform: rotate(-2deg);
   display: block;
@@ -2610,6 +2655,13 @@ button {
     grid-template-columns: 1fr;
     gap: 2.5rem;
   }
+
+  .about-notepad-card.ruled-paper {
+    --rule-gap: 32px;
+    --rule-baseline: 23px;
+    --margin-line-x: 26px;
+    --about-font-size: 1.18rem;
+  }
   
   .resume-columns-grid {
     grid-template-columns: 1fr;
@@ -2628,6 +2680,55 @@ button {
   
   .header-meta-bar {
     font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 980px) {
+  .header-nav-row {
+    padding: 0.7rem 0;
+  }
+
+  .header-actions {
+    margin-left: auto;
+    gap: 0.5rem;
+  }
+
+  .nav-links-list {
+    position: fixed;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    background-color: #FFFFFF;
+    flex-direction: column;
+    padding: 1.5rem;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    border-bottom: 2px dashed rgba(24, 24, 27, 0.1);
+    transform: translateY(-120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition);
+    z-index: 99;
+  }
+
+  .nav-links-list.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mobile-nav-toggle {
+    display: flex;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    padding: 7px 4px;
+    margin-left: 0.25rem;
+  }
+
+  .header-cta-btn {
+    display: none;
   }
 }
 
@@ -2804,19 +2905,36 @@ button {
     left: 16px;
   }
 
-  .about-notepad-card {
-    padding: 1.85rem 1.1rem 1.85rem 2.2rem;
+  .about-notepad-card.ruled-paper {
+    --rule-gap: 30px;
+    --rule-baseline: 22px;
+    --margin-line-x: 18px;
+    --about-font-size: 1.1rem;
+    padding: var(--rule-gap) 1.15rem var(--rule-gap) calc(var(--margin-line-x) + 1rem);
     width: 100%;
   }
 
+  [dir="rtl"] .about-notepad-card.ruled-paper {
+    padding: var(--rule-gap) calc(var(--margin-line-x) + 1rem) var(--rule-gap) 1.15rem;
+  }
+
+  .about-notepad-card.ruled-paper::before {
+    left: var(--margin-line-x);
+    right: auto;
+  }
+
+  [dir="rtl"] .about-notepad-card.ruled-paper::before {
+    left: auto;
+    right: var(--margin-line-x);
+  }
+
   .about-notepad-heading {
-    font-size: clamp(1.65rem, 6.5vw, 2.2rem);
+    font-size: 1.65rem;
+    line-height: var(--rule-gap);
   }
 
   .about-notepad-body {
-    font-size: 1.15rem;
-    line-height: 30px;
-    gap: 0.9rem;
+    gap: var(--rule-gap);
   }
 
   .signature-stamp {

@@ -845,10 +845,10 @@ function buildAboutPage() {
 </section>
 
 <section class="page-section">
-  <div class="wrap" style="max-width:820px;">
+  <div class="wrap" style="max-width:960px;">
     <span class="eyebrow-pill">Experience</span>
     <h2>Background</h2>
-    <div class="mp-grid-2" style="margin-top:1.1rem;">
+    <div class="mp-grid-3" style="margin-top:1.1rem;">
       ${ABOUT.timeline
         .map(
           ([yr, role]) => `<div class="paper-card">
@@ -1940,7 +1940,22 @@ function buildArabicHomePage() {
   </div>
 </section>
 
-<section class="page-section">
+<section class="page-section" id="about">
+  <div class="wrap" style="max-width:860px;">
+    <div class="about-notepad-card ruled-paper">
+      <div class="washi-tape tape-tl tape-yellow"></div>
+      <div class="washi-tape tape-tr tape-pink"></div>
+      <h2 class="about-notepad-heading">
+        ${esc(ar.aboutHeading)} <span class="about-pin" aria-hidden="true">★</span>
+      </h2>
+      <div class="about-notepad-body">
+        ${ar.aboutParagraphs.map((p) => `<p>${esc(p)}</p>`).join('')}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section page-section-alt">
   <div class="wrap">
     <div class="section-head-center">
       <h2>${esc(ar.servicesHeading)}</h2>
@@ -1957,10 +1972,10 @@ ${filmProductionSectionHtml({
   subheading: 'أعمال المؤثرات البصرية (VFX) والإشراف الإنتاجي في الأفلام السينمائية والأعمال التلفزيونية والإعلانات.',
   items: FILM_PRODUCTION_AR,
   roleLabel: 'الدور',
-  sectionClass: 'page-section page-section-alt',
+  sectionClass: 'page-section',
 })}
 
-<section class="page-section">
+<section class="page-section page-section-alt">
   <div class="wrap">
     <div class="section-head-center">
       <h2>${esc(ar.faqsHeading)}</h2>
@@ -1969,7 +1984,7 @@ ${filmProductionSectionHtml({
   </div>
 </section>
 
-<section class="page-section page-section-alt">
+<section class="page-section">
   <div class="wrap">
     <div class="cta-band">
       <div class="washi-tape tape-tr tape-pink"></div>

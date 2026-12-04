@@ -1244,6 +1244,31 @@
 }
 
 /* ── RTL Arabic (/ar/) layout support ── */
+.seo-page .about-notepad-heading {
+  font-size: 1.85rem;
+  line-height: var(--rule-gap);
+  margin: 0 0 var(--rule-gap) 0;
+  color: var(--ink-primary);
+}
+
+[dir="rtl"] .seo-page .about-notepad-heading {
+  font-size: 1.75rem;
+}
+
+.seo-page .about-notepad-body p {
+  font-size: var(--about-font-size);
+  line-height: var(--rule-gap);
+  margin: 0;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 768px) {
+  .seo-page .about-notepad-heading {
+    font-size: 1.65rem;
+    line-height: var(--rule-gap);
+  }
+}
+
 [dir="rtl"] .seo-page .seo-footer-grid {
   text-align: right;
 }

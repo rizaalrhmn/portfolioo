@@ -533,7 +533,7 @@
         // Who is Rizal / About
         if (q.includes('who is') || q.includes('about') || q.includes('rizal') || q.includes('experience') || q.includes('monochrome')) {
           appendBotMessage(
-            `**Rizal Rahman** is a multidisciplinary **Digital Marketer and Graphic Designer** based in India, currently serving as **Manager & Creative Lead at Monochrome FX**.\n\nWith **4+ years of experience**, he blends bold brand identity, generative AI workflows (**Higgsfield AI**), motion graphics, and high-converting **Meta Ads** strategies (averaging **4.8x ROAS**).`,
+            `**Rizal Rahman** is **Manager at Monochrome FX**, a creative production studio in Kerala, India.\n\nHe has **4+ years of experience** managing creative production and client projects (VFX, motion design, and graphic design), plus **1+ year running paid social ads** on **Meta, TikTok, and Snapchat** and social media management for clients in Saudi Arabia and India.`,
             true,
             {
               label: '✦ View About & Resume ↓',

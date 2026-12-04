@@ -29,9 +29,9 @@ const DEFAULT_PROFILE = {
   name: 'Rizal Rahman',
   roleBadge: '★ Freelance Digital Marketer',
   tagline: '“Performance-driven Meta, TikTok, and Snapchat Ads built for qualified leads and measurable growth.”',
-  bioP1: 'Hi, I’m Rizal Rahman — a freelance digital marketer and graphic designer serving businesses across Malta, Saudi Arabia, and India. I trained at CDA Academy, Kerala’s first agency-based digital marketing academy, and currently work as Manager at Monochrome FX in Kerala. There, I coordinate our creative and marketing team and lead multiple client projects end to end — covering planning, client communication, campaign delivery, and quality control.',
-  bioP2: 'With 4+ years of experience across branding, performance ads, motion graphics, and AI video, I pair design and media buying together so campaigns and creatives work as one system. As a Meta ads specialist delivering digital marketing Malta businesses trust, I run lead generation across Meta (Facebook and Instagram), Google, TikTok, and Snapchat — spanning Saudi healthcare clinics, homecare, CPR and first-aid training, retail furniture brands, consumer packaging, and faster AI ad creatives with Higgsfield AI.',
-  bioP3: 'You get direct communication, fast replies, transparent reporting, and campaigns focused on qualified leads and ROI rather than vanity metrics. Ready to grow your brand? Send a quick note below or message me directly on WhatsApp.',
+  bioP1: 'I\'m Rizal Rahman, Manager at Monochrome FX, a creative production studio in Kerala, India. For over 4 years I\'ve run the studio\'s work end to end: handling clients, leading projects from brief to delivery, and managing our VFX, motion design and graphic design teams on films, ad campaigns and brand work.',
+  bioP2: 'For the past year I\'ve also been running paid ads on Meta, TikTok and Snapchat and managing social media for clients in Saudi Arabia and India, including healthcare, training, furniture and FMCG brands. Running a studio means I understand both sides: the business and strategy behind a campaign, and what it takes to produce the creative that runs in it.',
+  bioP3: 'Today I help businesses with paid social ads, social media management and creative production, from planning and design to launch and reporting.',
   email: (typeof document !== 'undefined' && document.body && document.body.getAttribute('data-email')) || 'rizalrahman8055@gmail.com',
   location: 'Remote, serving Malta & international clients'
 };
