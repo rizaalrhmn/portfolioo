@@ -466,7 +466,7 @@ function renderDynamicProfile() {
 
   // Tagline
   const taglineEl = document.querySelector('.hero-description-note');
-  if (taglineEl && p.tagline) {
+  if (taglineEl && p.tagline && p.isCustomized) {
     taglineEl.textContent = p.tagline;
   }
 
@@ -483,12 +483,14 @@ function renderDynamicProfile() {
     emailLink.textContent = p.email;
   }
 
-  // About me paragraphs
-  const bodyPars = document.querySelectorAll('.about-notepad-body p');
-  if (bodyPars.length >= 3) {
-    if (p.bioP1) bodyPars[0].textContent = p.bioP1;
-    if (p.bioP2) bodyPars[1].textContent = p.bioP2;
-    if (p.bioP3) bodyPars[2].textContent = p.bioP3;
+  // About me paragraphs (preserve HTML markup such as the CDA Academy link unless explicitly customized via Admin)
+  if (p.isCustomized) {
+    const bodyPars = document.querySelectorAll('.about-notepad-body p');
+    if (bodyPars.length >= 3) {
+      if (p.bioP1) bodyPars[0].textContent = p.bioP1;
+      if (p.bioP2) bodyPars[1].textContent = p.bioP2;
+      if (p.bioP3) bodyPars[2].textContent = p.bioP3;
+    }
   }
 }
 

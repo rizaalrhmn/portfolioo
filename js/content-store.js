@@ -29,9 +29,9 @@ const DEFAULT_PROFILE = {
   name: 'Rizal Rahman',
   roleBadge: '★ Freelance Digital Marketer',
   tagline: '“Performance-driven Meta, TikTok, and Snapchat Ads built for qualified leads and measurable growth.”',
-  bioP1: 'Hi! I\'m Rizal Rahman, a freelance digital marketer specialising in Meta Ads, TikTok Ads, Snapchat Ads, lead generation, and social media marketing.',
-  bioP2: 'I help service businesses, clinics, training centres, and retail brands generate consistent, qualified enquiries with clean tracking, scroll-stopping ad creatives, and transparent reporting.',
-  bioP3: 'No account-manager layers or vanity metrics — you work directly with the specialist managing your campaigns from strategy and pixel setup to daily optimisation.',
+  bioP1: 'Hi, I’m Rizal Rahman — a freelance digital marketer and graphic designer serving businesses across Malta, Saudi Arabia, and India. I trained at CDA Academy, Kerala’s first agency-based digital marketing academy, and currently work as Manager at Monochrome FX in Kerala. There, I coordinate our creative and marketing team and lead multiple client projects end to end — covering planning, client communication, campaign delivery, and quality control.',
+  bioP2: 'With 4+ years of experience across branding, performance ads, motion graphics, and AI video, I pair design and media buying together so campaigns and creatives work as one system. As a Meta ads specialist delivering digital marketing Malta businesses trust, I run lead generation across Meta (Facebook and Instagram), Google, TikTok, and Snapchat — spanning Saudi healthcare clinics, homecare, CPR and first-aid training, retail furniture brands, consumer packaging, and faster AI ad creatives with Higgsfield AI.',
+  bioP3: 'You get direct communication, fast replies, transparent reporting, and campaigns focused on qualified leads and ROI rather than vanity metrics. Ready to grow your brand? Send a quick note below or message me directly on WhatsApp.',
   email: 'rizalrahman8055@gmail.com',
   location: 'Remote, serving Malta & international clients'
 };
@@ -260,7 +260,7 @@ function getProfileData() {
 
 function saveProfileData(profileData) {
   const current = getProfileData();
-  const updated = { ...current, ...profileData };
+  const updated = { ...current, ...profileData, isCustomized: true };
   localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(updated));
   return true;
 }
