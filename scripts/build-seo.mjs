@@ -239,7 +239,6 @@ const NAV_LINKS = [
   ['/about/', 'About'],
   ['/services/', 'Services'],
   ['/projects/', 'Projects'],
-  ['/projects/#film-production', 'Film & Production'],
   ['/blog/', 'Blog'],
   ['/contact/', 'Contact'],
 ];
@@ -248,12 +247,8 @@ function headerHtml(activeNav, activeServiceSlug = '', isArabic = false) {
   const dmServices = SERVICES.filter((s) => s.group === 'digital-marketing');
   const gdServices = SERVICES.filter((s) => s.group === 'graphic-design');
   const navWa = isArabic ? waLinkAr() : waLink();
-  const resolvedLinks = NAV_LINKS.map(([href, label]) => [
-    isArabic && href === '/projects/#film-production' ? '/ar/#film-production' : href,
-    label,
-  ]);
 
-  const desktopNav = resolvedLinks.map(([href, label]) => {
+  const desktopNav = NAV_LINKS.map(([href, label]) => {
     const isActive = activeNav === href;
     if (href === '/services/') {
       return `<li class="nav-dropdown-item" data-nav-dropdown>
@@ -295,7 +290,7 @@ function headerHtml(activeNav, activeServiceSlug = '', isArabic = false) {
     return `<li><a href="${href}" class="nav-link${isActive ? ' active' : ''}"${isActive ? ' aria-current="page"' : ''}>${esc(label)}</a></li>`;
   }).join('');
 
-  const mobileLinks = resolvedLinks.map(([href, label]) => {
+  const mobileLinks = NAV_LINKS.map(([href, label]) => {
     const isActive = activeNav === href;
     if (href === '/services/') {
       return `<li>
