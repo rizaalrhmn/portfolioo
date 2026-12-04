@@ -21,7 +21,7 @@ export const BRANDS = [
     flag: '🇸🇦',
     industry: 'Healthcare & Medical',
     services: 'Meta Ads (Facebook & Instagram) lead generation and Homecare campaign',
-    result: '[ADD RESULT]',
+    result: '', // pending real client metric
     accent: 'pink',
     tapeClass: 'tape-pink',
     doodle: 'megaphone',
@@ -32,7 +32,7 @@ export const BRANDS = [
     flag: '🇸🇦',
     industry: 'CPR & Medical Training',
     services: 'Meta Ads lead generation for CPR and medical training programs',
-    result: '[ADD RESULT]',
+    result: '', // pending real client metric
     accent: 'blue',
     tapeClass: 'tape-blue',
     doodle: 'target',
@@ -43,7 +43,7 @@ export const BRANDS = [
     flag: '🇸🇦',
     industry: 'Sofas & Furniture',
     services: 'Full TikTok Ads management (strategy, creatives, campaigns) + Snapchat lead ads',
-    result: '[ADD RESULT]',
+    result: '', // pending real client metric
     accent: 'yellow',
     tapeClass: 'tape-yellow',
     doodle: 'phone',
@@ -53,8 +53,8 @@ export const BRANDS = [
     country: 'Saudi Arabia',
     flag: '🇸🇦',
     industry: 'Creative Studio',
-    services: '[ADD SERVICES]',
-    result: '[ADD RESULT]',
+    services: '', // pending real services description
+    result: '', // pending real client metric
     accent: 'mint',
     tapeClass: 'tape-pink',
     doodle: 'palette',
@@ -64,8 +64,8 @@ export const BRANDS = [
     country: 'India',
     flag: '🇮🇳',
     industry: 'Coconut Water Powder Brand',
-    services: '[ADD SERVICES]',
-    result: '[ADD RESULT]',
+    services: '', // pending real services description
+    result: '', // pending real client metric
     accent: 'purple',
     tapeClass: 'tape-blue',
     doodle: 'package',

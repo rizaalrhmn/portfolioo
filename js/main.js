@@ -590,10 +590,10 @@ function initEmailCopy() {
   if (!copyBtn || !toast) return;
 
   copyBtn.addEventListener('click', async () => {
-    let email = 'rizalrahman8055@gmail.com';
+    let email = document.body.getAttribute('data-email') || 'rizalrahman8055@gmail.com';
     if (typeof getProfileData === 'function') {
       const p = getProfileData();
-      if (p && p.email) email = p.email;
+      if (p && p.email && p.isCustomized) email = p.email;
     }
 
     try {
@@ -651,7 +651,7 @@ function initContactForm() {
     const selectedServices = Array.from(form.querySelectorAll('input[name="services"]:checked'))
       .map((cb) => cb.parentElement ? cb.parentElement.textContent.trim() : cb.value);
 
-    const waNum = document.body.getAttribute('data-wa') || 'YOUR_WHATSAPP_NUMBER';
+    const waNum = document.body.getAttribute('data-wa') || '919633710746';
     const lines = [
       'Hi Rizal, I sent a quick note via rizalrhmn.com:',
       'Name: ' + name,
@@ -660,13 +660,28 @@ function initContactForm() {
       'Message: ' + message,
     ].filter(Boolean);
 
-    try {
-      sessionStorage.setItem('thankYouReturnUrl', window.location.pathname || '/');
-    } catch (err) {}
+    const waUrl = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(lines.join('\n')).replace(/'/g, '%27');
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
 
-    window.open('https://wa.me/' + waNum + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener,noreferrer');
+    const statusEl = document.getElementById('contact-form-status');
+    if (statusEl) {
+      statusEl.innerHTML = '';
+      const msgText = document.createTextNode(
+        `Thanks${name ? ', ' + name : ''}! Your message is ready to send on WhatsApp — `
+      );
+      const waAnchor = document.createElement('a');
+      waAnchor.href = waUrl;
+      waAnchor.target = '_blank';
+      waAnchor.rel = 'noopener noreferrer';
+      waAnchor.textContent = 'open WhatsApp chat';
+      waAnchor.style.textDecoration = 'underline';
+      waAnchor.style.color = 'inherit';
+      statusEl.appendChild(msgText);
+      statusEl.appendChild(waAnchor);
+      statusEl.appendChild(document.createTextNode('.'));
+      statusEl.hidden = false;
+    }
     form.reset();
-    window.location.href = '/thank-you/';
   });
 }
 

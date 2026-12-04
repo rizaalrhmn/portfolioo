@@ -15,12 +15,13 @@ export const SITE = {
   jobTitle: 'Freelance Digital Marketing Consultant',
   tagline: 'Freelance Digital Marketing in Malta Built for Measurable Pipeline',
 
-  // TODO(domain): switch to hello@yourdomain.mt once the domain + mailbox exist.
+  // Single source of truth for contact email (change here to switch to @rizalrhmn.com later).
   email: 'rizalrahman8055@gmail.com',
 
-  // TODO: digits only, with country code, no + or spaces. e.g. '919876543210'
-  // Leave '' to hide WhatsApp buttons.
-  whatsapp: '',
+  // Digits only, with country code, no + or spaces.
+  whatsapp: '919633710746',
+  whatsappDefaultEn: "Hi Rizal, I found you on rizalrhmn.com and I'd like to discuss a project.",
+  whatsappDefaultAr: 'مرحباً ريزال، وجدت موقعك rizalrhmn.com وأود مناقشة مشروع.',
 
   // Optional: Calendly / Cal.com link for the free 15-minute audit. '' hides it.
   calendarUrl: '',

@@ -570,9 +570,10 @@
         }
 
         // Contact / Hire / Email
+        const contactEmail = document.body.getAttribute('data-email') || 'rizalrahman8055@gmail.com';
         if (q.includes('contact') || q.includes('hire') || q.includes('email') || q.includes('reach') || q.includes('talk') || q.includes('price')) {
           appendBotMessage(
-            `You can reach **Rizal Rahman** directly anytime!\n\n📧 **Email:** **rizalrahman8055@gmail.com**\n📍 **Role:** Manager at Monochrome FX (India)\n🟢 **Status:** Available for select consulting, performance marketing & brand design.`,
+            `You can reach **Rizal Rahman** directly anytime!\n\n📧 **Email:** **${contactEmail}**\n📍 **Role:** Manager at Monochrome FX (India)\n🟢 **Status:** Available for select consulting, performance marketing & brand design.`,
             true,
             {
               label: '📩 Go to Contact Notebook ↓',
@@ -584,7 +585,7 @@
 
         // Greeting / Default smart response
         appendBotMessage(
-          `I'm **Rizz AI** 🤖✨! I can help you explore Rizal's **1,250-word Digital Marketing Guide**, inspect his **8-tool Software Stack**, open his **Case Studies**, or connect you via **rizalrahman8055@gmail.com**. What would you like to see first?`,
+          `I'm **Rizz AI** 🤖✨! I can help you explore Rizal's **Digital Marketing Blog**, inspect his **8-tool Software Stack**, open his **Projects**, or connect you via **${contactEmail}**. What would you like to see first?`,
           true,
           {
             label: '📖 Open Digital Marketing Blog ↗',
@@ -592,7 +593,7 @@
               if (typeof window.openHomeBlogArticle === 'function') {
                 window.openHomeBlogArticle('post-digital-marketing-guide');
               } else {
-                window.location.href = '/insights/';
+                window.location.href = '/blog/';
               }
             }
           }

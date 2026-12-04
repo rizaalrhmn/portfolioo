@@ -32,7 +32,7 @@ const DEFAULT_PROFILE = {
   bioP1: 'Hi, I’m Rizal Rahman — a freelance digital marketer and graphic designer serving businesses across Malta, Saudi Arabia, and India. I trained at CDA Academy, Kerala’s first agency-based digital marketing academy, and currently work as Manager at Monochrome FX in Kerala. There, I coordinate our creative and marketing team and lead multiple client projects end to end — covering planning, client communication, campaign delivery, and quality control.',
   bioP2: 'With 4+ years of experience across branding, performance ads, motion graphics, and AI video, I pair design and media buying together so campaigns and creatives work as one system. As a Meta ads specialist delivering digital marketing Malta businesses trust, I run lead generation across Meta (Facebook and Instagram), Google, TikTok, and Snapchat — spanning Saudi healthcare clinics, homecare, CPR and first-aid training, retail furniture brands, consumer packaging, and faster AI ad creatives with Higgsfield AI.',
   bioP3: 'You get direct communication, fast replies, transparent reporting, and campaigns focused on qualified leads and ROI rather than vanity metrics. Ready to grow your brand? Send a quick note below or message me directly on WhatsApp.',
-  email: 'rizalrahman8055@gmail.com',
+  email: (typeof document !== 'undefined' && document.body && document.body.getAttribute('data-email')) || 'rizalrahman8055@gmail.com',
   location: 'Remote, serving Malta & international clients'
 };
 

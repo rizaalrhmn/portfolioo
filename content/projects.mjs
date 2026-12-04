@@ -12,7 +12,7 @@ export const PROJECTS = [
     serviceSlugs: ['meta-ads', 'lead-generation'],
     summary:
       'Targeted Facebook and Instagram lead generation campaigns promoting specialist clinic consultations and an in-home medical care campaign.',
-    result: '[ADD RESULT]',
+    result: '', // pending real client metric
   },
   {
     id: 'prometheus-training',
@@ -27,7 +27,7 @@ export const PROJECTS = [
     serviceSlugs: ['meta-ads', 'lead-generation'],
     summary:
       'Meta Ads enrolment funnels reaching healthcare professionals across Saudi Arabia for certified CPR and emergency training cohorts.',
-    result: '[ADD RESULT]',
+    result: '', // pending real client metric
   },
   {
     id: 'al-kharj-furniture',
@@ -42,7 +42,7 @@ export const PROJECTS = [
     serviceSlugs: ['tiktok-snapchat-ads', 'ad-creatives'],
     summary:
       'End-to-end TikTok Ads strategy, visual creatives, and campaign optimization paired with Snapchat lead generation for sofas and home collections.',
-    result: '[ADD RESULT]',
+    result: '', // pending real client metric
   },
   {
     id: 'liyan-studio',
@@ -55,8 +55,8 @@ export const PROJECTS = [
     imageAlt: 'Brand identity and studio visual design work for Liyan Studio',
     tags: ['Brand Identity', 'Social Media Design'],
     serviceSlugs: ['brand-identity', 'social-media-design'],
-    summary: '[ADD SERVICES]',
-    result: '[ADD RESULT]',
+    summary: '', // pending real services description
+    result: '', // pending real client metric
   },
   {
     id: 'zviz-packaging',
@@ -69,8 +69,8 @@ export const PROJECTS = [
     imageAlt: 'Packaging design and visual identity concept for Zviz coconut water powder',
     tags: ['Packaging Design', 'Brand Identity'],
     serviceSlugs: ['packaging-design', 'brand-identity'],
-    summary: '[ADD SERVICES]',
-    result: '[ADD RESULT]',
+    summary: '', // pending real services description
+    result: '', // pending real client metric
   },
   {
     id: 'malta-seo-architecture',
@@ -85,7 +85,7 @@ export const PROJECTS = [
     serviceSlugs: ['seo', 'google-ads'],
     summary:
       'Clean service-by-service URL taxonomy, self-referencing canonicals, JSON-LD structured data, and search-intent landing templates for local visibility.',
-    result: '[ADD RESULT]',
+    result: '', // pending real client metric
   },
 ];
 

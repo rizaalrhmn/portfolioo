@@ -49,7 +49,11 @@ const EXCLUDE = new Set([
 ]);
 const EXCLUDE_FILES = /^(site\.config\.mjs|package(-lock)?\.json|vercel(\.after-domain)?\.json|.*\.md|\.env.*|\.gitignore)$/i;
 
-const WA_NUMBER = SITE.whatsapp ? String(SITE.whatsapp).replace(/\D/g, '') : 'YOUR_WHATSAPP_NUMBER';
+const WA_NUMBER = String(SITE.whatsapp || '919633710746').replace(/\D/g, '');
+const encodeWa = (s) => encodeURIComponent(s).replace(/'/g, '%27');
+const waLink = (msg = SITE.whatsappDefaultEn) => `https://wa.me/${WA_NUMBER}?text=${encodeWa(msg)}`;
+const waLinkAr = (msg = SITE.whatsappDefaultAr) => `https://wa.me/${WA_NUMBER}?text=${encodeWa(msg)}`;
+const isRealValue = (v) => Boolean(v && !/\[ADD\b/i.test(String(v)));
 const sitemap = [];
 const warnings = [];
 const today = new Date().toISOString().slice(0, 10);
@@ -72,8 +76,6 @@ const slugify = (s) =>
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
-
-const waLink = (msg) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
 
 async function copyDir(src, dest) {
   await fs.mkdir(dest, { recursive: true });
@@ -230,9 +232,10 @@ const NAV_LINKS = [
   ['/contact/', 'Contact'],
 ];
 
-function headerHtml(activeNav, activeServiceSlug = '') {
+function headerHtml(activeNav, activeServiceSlug = '', isArabic = false) {
   const dmServices = SERVICES.filter((s) => s.group === 'digital-marketing');
   const gdServices = SERVICES.filter((s) => s.group === 'graphic-design');
+  const navWa = isArabic ? waLinkAr() : waLink();
 
   const desktopNav = NAV_LINKS.map(([href, label]) => {
     const isActive = activeNav === href;
@@ -268,7 +271,7 @@ function headerHtml(activeNav, activeServiceSlug = '') {
           </div>
           <div class="nav-dropdown-footer">
             <a href="/services/" class="nav-dropdown-all-link">All Services Overview →</a>
-            <a href="${waLink("Hi Rizal, I'd like a free consultation.")}" target="_blank" rel="noopener noreferrer" class="nav-dropdown-all-link" style="color:var(--color-pink);">Free Consultation ✎</a>
+            <a href="${navWa}" target="_blank" rel="noopener noreferrer" class="nav-dropdown-all-link" style="color:var(--color-pink);">Free Consultation ✎</a>
           </div>
         </div>
       </li>`;
@@ -318,7 +321,7 @@ function headerHtml(activeNav, activeServiceSlug = '') {
           <span class="theme-icon-sun" aria-hidden="true">☀️</span>
           <span class="theme-icon-moon" aria-hidden="true">🌙</span>
         </button>
-        <a href="${waLink("Hi Rizal, I'd like a free consultation.")}" target="_blank" rel="noopener noreferrer" class="header-cta-btn">Get a Quote <span>✎</span></a>
+        <a href="${navWa}" target="_blank" rel="noopener noreferrer" class="header-cta-btn">Get a Quote <span>✎</span></a>
       </div>
       <button type="button" class="mobile-nav-toggle" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -330,14 +333,14 @@ function headerHtml(activeNav, activeServiceSlug = '') {
       ${mobileLinks}
     </ul>
     <div style="margin-top:1rem;">
-      <a href="${waLink("Hi Rizal, I'd like a free consultation.")}" target="_blank" rel="noopener noreferrer" class="btn-scrapbook-primary" style="width:100%;">Get a Free Consultation →</a>
+      <a href="${navWa}" target="_blank" rel="noopener noreferrer" class="btn-scrapbook-primary" style="width:100%;">Get a Free Consultation →</a>
     </div>
   </div>
 </header>`;
 }
 
-function footerHtml() {
-  const featuredServices = SERVICES.slice(0, 6);
+function footerHtml(isArabic = false) {
+  const footWa = isArabic ? waLinkAr() : waLink();
   return `<footer class="scrapbook-footer">
   <div class="container">
     <div class="seo-footer-grid">
@@ -348,7 +351,7 @@ function footerHtml() {
         <p style="font-weight:700;color:var(--ink-primary);">Freelance Digital Marketing &amp; Graphic Design</p>
         <p>Based in ${esc(SITE.basedIn)} · Remote partner for businesses in Malta, Saudi Arabia &amp; India.</p>
         <p>Working hours: ${esc(SITE.workingOverlap)}</p>
-        <p><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a> · <a href="${waLink('Hi Rizal, I found your portfolio.')}" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+        <p><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a> · <a href="${footWa}" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
       </div>
       <div>
         <h4>Navigation</h4>
@@ -438,6 +441,8 @@ ${pathName !== '/thank-you/' && pathName !== '/404' ? `<link rel="canonical" hre
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${img}">
 ${SITE.googleVerification ? `<meta name="google-site-verification" content="${esc(SITE.googleVerification)}">` : ''}
 ${SITE.bingVerification ? `<meta name="msvalidate.01" content="${esc(SITE.bingVerification)}">` : ''}
@@ -455,14 +460,14 @@ ${SITE.bingVerification ? `<meta name="msvalidate.01" content="${esc(SITE.bingVe
 ${extraHead}
 ${graph.length ? ldScript(graph) : ''}
 </head>
-<body class="seo-page" data-wa="${esc(WA_NUMBER)}">
+<body class="seo-page" data-wa="${esc(WA_NUMBER)}" data-email="${esc(SITE.email)}">
 ${gtmBody}<a class="skip" href="#main">Skip to content</a>
-${headerHtml(activeNav, activeServiceSlug)}
+${headerHtml(activeNav, activeServiceSlug, dir === 'rtl')}
 <main id="main">
 ${crumbHtml}
 ${body}
 </main>
-${footerHtml()}
+${footerHtml(dir === 'rtl')}
 ${extraScripts}
 <script src="/js/lenis.min.js?v=${ASSET_V}" defer></script>
 <script src="/js/lenis-init.js?v=${ASSET_V}" defer></script>
@@ -474,7 +479,7 @@ ${extraScripts}
 function ctaBandHtml(
   heading = 'Ready to grow your brand?',
   sub = 'Tell me what you are working on—paid ads, creative systems, or SEO—and I will share clear next steps.',
-  waText = "Hi Rizal, I'm ready to discuss growing my brand.",
+  _unusedWaText = '',
   doodle = 'rocket'
 ) {
   return `<section class="page-section">
@@ -486,7 +491,7 @@ function ctaBandHtml(
           <h2>${esc(heading)}</h2>
           <p class="lead" style="color:#111827;">${esc(sub)}</p>
           <div class="cta-row">
-            <a class="btn-scrapbook-primary" href="${waLink(waText)}" target="_blank" rel="noopener noreferrer">Get a Free Consultation →</a>
+            <a class="btn-scrapbook-primary" href="${waLink()}" target="_blank" rel="noopener noreferrer">Get a Free Consultation →</a>
             <a class="btn-scrapbook-secondary" href="/contact/">Send a Quick Note ✎</a>
           </div>
         </div>
@@ -733,8 +738,8 @@ function buildAboutPage() {
       </div>
       <h3>${esc(b.name)}</h3>
       <p style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--color-pink);margin:0;">${esc(b.industry)}</p>
-      <p style="margin:0;font-size:0.94rem;color:var(--ink-secondary);line-height:1.55;"><strong>Services:</strong> ${esc(b.services)}</p>
-      <div class="project-result-pill">Result: ${esc(b.result)}</div>
+      ${isRealValue(b.services) ? `<p style="margin:0;font-size:0.94rem;color:var(--ink-secondary);line-height:1.55;"><strong>Services:</strong> ${esc(b.services)}</p>` : ''}
+      ${isRealValue(b.result) ? `<div class="project-result-pill">Result: ${esc(b.result)}</div>` : ''}
     </article>`
   ).join('');
 
@@ -993,8 +998,8 @@ function buildServiceDetailPages() {
               <img src="${esc(pr.image)}" alt="${esc(pr.imageAlt)}" class="project-thumb" width="600" height="375" loading="lazy">
               <span class="eyebrow-pill">${esc(pr.country)}</span>
               <h3>${esc(pr.client)}</h3>
-              <p>${esc(pr.summary)}</p>
-              <div class="project-result-pill">Result: ${esc(pr.result)}</div>
+              ${isRealValue(pr.summary) ? `<p>${esc(pr.summary)}</p>` : ''}
+              ${isRealValue(pr.result) ? `<div class="project-result-pill">Result: ${esc(pr.result)}</div>` : ''}
             </article>`
               )
               .join('')}
@@ -1014,7 +1019,7 @@ function buildServiceDetailPages() {
         <h1>${esc(s.name)} in Malta</h1>
         <p class="lead">${esc(s.promise)}</p>
         <div class="cta-row">
-          <a href="${waLink(s.whatsappText)}" target="_blank" rel="noopener noreferrer" class="btn-scrapbook-primary">Get a ${esc(s.shortName)} Quote on WhatsApp →</a>
+          <a href="${waLink()}" target="_blank" rel="noopener noreferrer" class="btn-scrapbook-primary">Get a ${esc(s.shortName)} Quote on WhatsApp →</a>
           <a href="/contact/" class="btn-scrapbook-secondary">Send Project Brief ✎</a>
         </div>
       </div>
@@ -1150,11 +1155,11 @@ function buildProjectsPage() {
         <span class="chip-tag">${esc(pr.categoryLabel)}</span>
       </div>
       <h3>${esc(pr.client)}</h3>
-      <p>${esc(pr.summary)}</p>
+      ${isRealValue(pr.summary) ? `<p>${esc(pr.summary)}</p>` : ''}
       <div class="chips-row">
         ${pr.tags.map((t) => `<span class="chip-tag">${esc(t)}</span>`).join('')}
       </div>
-      <div class="project-result-pill">Result: ${esc(pr.result)}</div>
+      ${isRealValue(pr.result) ? `<div class="project-result-pill">Result: ${esc(pr.result)}</div>` : ''}
       <div style="margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.65rem;">
         ${pr.serviceSlugs
           .map((slug) => {
@@ -1412,7 +1417,7 @@ function buildContactPage() {
             <div class="contact-detail-row">
               <span class="contact-label">WhatsApp</span>
               <span class="contact-val">
-                <a href="${waLink('Hi Rizal, I found your portfolio.')}" target="_blank" rel="noopener noreferrer">Message on WhatsApp →</a>
+                <a href="${waLink()}" target="_blank" rel="noopener noreferrer">+91 96337 10746 →</a>
               </span>
             </div>
 
@@ -1467,16 +1472,28 @@ function buildContactPage() {
               <span class="form-label">Services You Need</span>
               <div class="services-checkbox-grid">
                 <label class="service-check-item">
-                  <input type="checkbox" name="services" value="branding"> Branding &amp; Design
+                  <input type="checkbox" name="services" value="Meta Ads"> Meta Ads
                 </label>
                 <label class="service-check-item">
-                  <input type="checkbox" name="services" value="marketing"> Digital Marketing
+                  <input type="checkbox" name="services" value="Google Ads"> Google Ads
                 </label>
                 <label class="service-check-item">
-                  <input type="checkbox" name="services" value="ai-visuals"> AI Visuals &amp; Art
+                  <input type="checkbox" name="services" value="TikTok & Snapchat Ads"> TikTok &amp; Snapchat Ads
                 </label>
                 <label class="service-check-item">
-                  <input type="checkbox" name="services" value="motion"> Motion &amp; Video
+                  <input type="checkbox" name="services" value="SEO"> SEO
+                </label>
+                <label class="service-check-item">
+                  <input type="checkbox" name="services" value="Social Media Management"> Social Media Management
+                </label>
+                <label class="service-check-item">
+                  <input type="checkbox" name="services" value="Lead Generation"> Lead Generation
+                </label>
+                <label class="service-check-item">
+                  <input type="checkbox" name="services" value="Graphic Design & Ad Creatives"> Graphic Design &amp; Ad Creatives
+                </label>
+                <label class="service-check-item">
+                  <input type="checkbox" name="services" value="Other"> Other
                 </label>
               </div>
             </div>
@@ -1489,6 +1506,8 @@ function buildContactPage() {
             <button type="submit" class="btn-send-message">
               Deliver Message <span>✈</span>
             </button>
+
+            <div id="contact-form-status" class="contact-form-status" role="status" aria-live="polite" hidden style="margin-top: 0.75rem; padding: 0.75rem 1rem; border-radius: 10px; border: 1.5px solid var(--color-mint); background: var(--color-mint-soft); color: #064E3B; font-size: 0.9rem; font-weight: 600;"></div>
           </form>
         </div>
       </div>
@@ -1676,7 +1695,7 @@ function buildKeywordPages() {
         <h1>${esc(kp.h1)}</h1>
         <p class="lead">${esc(kp.lead)}</p>
         <div class="cta-row">
-          <a href="${waLink(kp.whatsappText)}" target="_blank" rel="noopener noreferrer" class="btn-scrapbook-primary">Message on WhatsApp →</a>
+          <a href="${waLink()}" target="_blank" rel="noopener noreferrer" class="btn-scrapbook-primary">Message on WhatsApp →</a>
           <a href="/contact/" class="btn-scrapbook-secondary">Contact Form ✎</a>
           <a href="/" class="btn-scrapbook-secondary">← Back to Homepage</a>
         </div>
@@ -1831,7 +1850,7 @@ function buildArabicHomePage() {
         <p class="lead" style="font-weight:700;color:var(--ink-primary);">${esc(ar.tagline)}</p>
         <p class="lead">${esc(ar.intro)}</p>
         <div class="cta-row">
-          <a href="${waLink('مرحباً ريزال، أود مناقشة حملات التسويق أو التصميم.')}" target="_blank" rel="noopener noreferrer" class="btn-scrapbook-primary">${esc(ar.ctaWhatsapp)} ←</a>
+          <a href="${waLinkAr()}" target="_blank" rel="noopener noreferrer" class="btn-scrapbook-primary">${esc(ar.ctaWhatsapp)} ←</a>
           <a href="/contact/" class="btn-scrapbook-secondary">${esc(ar.ctaContact)} ✎</a>
           <a href="/" hreflang="en" class="btn-scrapbook-secondary">English (EN)</a>
         </div>
@@ -1887,7 +1906,7 @@ function buildArabicHomePage() {
         <h2>${esc(ar.ctaHeading)}</h2>
         <p class="lead" style="color:#111827;">${esc(ar.ctaBody)}</p>
         <div class="cta-row">
-          <a class="btn-scrapbook-primary" href="${waLink('مرحباً ريزال، أود البدء بمشروع تسويق أو تصميم.')}" target="_blank" rel="noopener noreferrer">${esc(ar.ctaWhatsapp)} ←</a>
+          <a class="btn-scrapbook-primary" href="${waLinkAr()}" target="_blank" rel="noopener noreferrer">${esc(ar.ctaWhatsapp)} ←</a>
           <a class="btn-scrapbook-secondary" href="/contact/">${esc(ar.ctaContact)} ✎</a>
           <a class="btn-scrapbook-secondary" href="/" hreflang="en">العودة للنسخة الإنجليزية (EN)</a>
         </div>
@@ -1925,8 +1944,9 @@ async function patchHomeHtml(cards) {
   const homePath = path.join(DIST, 'index.html');
   let s = await fs.readFile(homePath, 'utf8');
   if (SITE.url !== SITE.legacyHost) s = s.split(SITE.legacyHost).join(SITE.url);
+  s = s.split('rizalrahman8055@gmail.com').join(SITE.email);
   if (!/data-wa="/.test(s)) {
-    s = s.replace('<body', `<body data-wa="${esc(WA_NUMBER)}"`);
+    s = s.replace('<body', `<body data-wa="${esc(WA_NUMBER)}" data-email="${esc(SITE.email)}"`);
   }
   s = s.replace(/(href|src)="(\/(?:css|js)\/[^"?]+)"/g, `$1="$2?v=${ASSET_V}"`);
   const hreflangHead = [

@@ -1,7 +1,10 @@
 // Shared interactive behaviour across all multi-page routes
 (function () {
   function getWaNumber() {
-    return document.body.getAttribute('data-wa') || 'YOUR_WHATSAPP_NUMBER';
+    return document.body.getAttribute('data-wa') || '919633710746';
+  }
+  function getContactEmail() {
+    return document.body.getAttribute('data-email') || 'rizalrahman8055@gmail.com';
   }
 
   // ── 1. Sticky Navbar scroll state ──────────────────────────
@@ -189,15 +192,28 @@
         'Message: ' + message,
       ].filter(Boolean);
 
-      const waUrl = 'https://wa.me/' + getWaNumber() + '?text=' + encodeURIComponent(lines.join('\n'));
-
-      try {
-        sessionStorage.setItem('thankYouReturnUrl', window.location.pathname || '/contact/');
-      } catch (err) {}
-
+      const waUrl = 'https://wa.me/' + getWaNumber() + '?text=' + encodeURIComponent(lines.join('\n')).replace(/'/g, '%27');
       window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+      const statusEl = document.getElementById('contact-form-status');
+      if (statusEl) {
+        statusEl.innerHTML = '';
+        const msgText = document.createTextNode(
+          'Thanks' + (name ? ', ' + name : '') + '! Your message is ready to send on WhatsApp — '
+        );
+        const waAnchor = document.createElement('a');
+        waAnchor.href = waUrl;
+        waAnchor.target = '_blank';
+        waAnchor.rel = 'noopener noreferrer';
+        waAnchor.textContent = 'open WhatsApp chat';
+        waAnchor.style.textDecoration = 'underline';
+        waAnchor.style.color = 'inherit';
+        statusEl.appendChild(msgText);
+        statusEl.appendChild(waAnchor);
+        statusEl.appendChild(document.createTextNode('.'));
+        statusEl.hidden = false;
+      }
       contactForm.reset();
-      window.location.href = '/thank-you/';
     });
   }
 
@@ -205,7 +221,7 @@
   const copyEmailBtn = document.getElementById('copy-email-btn');
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener('click', function () {
-      const email = 'rizalrahman8055@gmail.com';
+      const email = getContactEmail();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(email).then(function () {
           copyEmailBtn.textContent = 'Copied ✓';

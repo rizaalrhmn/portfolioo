@@ -336,7 +336,7 @@ export const SERVICES = [
       'Businesses launching a new offer that needs validated demand quickly',
     ],
     process: [
-      { title: 'Map Buyer Journey', detail: 'Clarify what makes a lead qualified for your team before spending €1.' },
+      { title: 'Map Buyer Journey', detail: 'Clarify what makes a lead qualified for your team before launching ads.' },
       { title: 'Build Capture Flow', detail: 'Design the ad angle, qualifying questions, and landing/form experience.' },
       { title: 'Launch & Track', detail: 'Connect ads with verified form/WhatsApp tracking events.' },
       { title: 'Filter & Optimize', detail: 'Tune targeting and form friction based on real sales feedback.' },
