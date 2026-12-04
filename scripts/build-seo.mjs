@@ -434,6 +434,7 @@ ${SITE.bingVerification ? `<meta name="msvalidate.01" content="${esc(SITE.bingVe
 <link rel="stylesheet" href="${SITE.fontsHref}">
 <link rel="stylesheet" href="/css/style.css?v=${ASSET_V}">
 <link rel="stylesheet" href="/css/seo-pages.css?v=${ASSET_V}">
+<link rel="stylesheet" href="/css/lenis.css?v=${ASSET_V}">
 <script src="/js/theme.js?v=${ASSET_V}"></script>
 ${extraHead}
 ${graph.length ? ldScript(graph) : ''}
@@ -447,6 +448,8 @@ ${body}
 </main>
 ${footerHtml()}
 ${extraScripts}
+<script src="/js/lenis.min.js?v=${ASSET_V}" defer></script>
+<script src="/js/lenis-init.js?v=${ASSET_V}" defer></script>
 <script src="/js/site.js?v=${ASSET_V}" defer></script>
 </body>
 </html>`;

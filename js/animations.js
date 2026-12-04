@@ -350,10 +350,14 @@
       e.preventDefault();
       btn.classList.add('is-launching');
 
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      });
+      if (window.lenis) {
+        window.lenis.scrollTo(0);
+      } else {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      }
 
       setTimeout(() => {
         btn.classList.remove('is-launching');
@@ -365,7 +369,11 @@
     if (footerBtt && footerBtt !== btn) {
       footerBtt.addEventListener('click', (e) => {
         e.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (window.lenis) {
+          window.lenis.scrollTo(0);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       });
     }
   }

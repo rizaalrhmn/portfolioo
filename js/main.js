@@ -36,9 +36,13 @@ function initStickyHeader() {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  if (backToTopBtn) {
+    if (backToTopBtn) {
     backToTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.lenis) {
+        window.lenis.scrollTo(0);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     });
   }
 }
@@ -126,6 +130,10 @@ function initProjectsSectionVisibility() {
   function scrollToElement(el, instant) {
     if (!el) return;
     const headerHeight = header ? header.offsetHeight : 80;
+    if (window.lenis) {
+      window.lenis.scrollTo(el, { offset: -(headerHeight + 8), immediate: Boolean(instant) });
+      return;
+    }
     const targetTop = Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerHeight - 8);
     window.scrollTo({
       top: targetTop,
@@ -214,7 +222,11 @@ function initProjectsSectionVisibility() {
             requestAnimationFrame(() => scrollToElement(target, false));
           }
         } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (window.lenis) {
+            window.lenis.scrollTo(0);
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
         }
       }
     }
