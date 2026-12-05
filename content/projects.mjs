@@ -107,6 +107,22 @@ export const FEATURED_PROJECTS = PROJECTS.slice(0, 3);
 
 export const FILM_PRODUCTION = [
   {
+    id: 'vanitha-mess',
+    title: 'Vanitha Mess (വനിത മെസ്സ്)',
+    type: 'Malayalam feature film (upcoming)',
+    role: 'VFX Coordinator',
+    badge: 'Upcoming',
+    description:
+      'VFX coordination for the upcoming Malayalam feature film "Vanitha Mess", directed by Gireesh VC and produced by Shaheen M Sherief & Thamar, with VFX by Monochrome. Coordinated the VFX work between the production and the VFX team: shot planning, schedules, reviews and delivery.',
+    tags: ['VFX Coordination', 'Feature Film', 'Upcoming'],
+    imageBase: '/assets/images/vanitha-mess',
+    imageAlt: 'Vanitha Mess movie poster',
+    imagePosition: 'top',
+    width: 900,
+    height: 1600,
+    link: '', // TODO: add trailer/video link
+  },
+  {
     id: 'sarkeet',
     title: 'Sarkeet',
     type: 'Malayalam feature film, 2025',
@@ -169,6 +185,22 @@ export const FILM_PRODUCTION = [
 ];
 
 export const FILM_PRODUCTION_AR = [
+  {
+    id: 'vanitha-mess',
+    title: 'Vanitha Mess (വനിത മെസ്സ്)',
+    type: 'فيلم سينمائي مالايالامي (قريباً)',
+    role: 'منسّق مؤثرات بصرية (VFX Coordinator)',
+    badge: 'قريباً',
+    description:
+      'تنسيق المؤثرات البصرية للفيلم السينمائي المالايالامي القادم "Vanitha Mess" من إخراج Gireesh VC وإنتاج Shaheen M Sherief وThamar، مع تنفيذ المؤثرات البصرية عبر Monochrome. شمل العمل التنسيق بين فريق الإنتاج وفريق المؤثرات البصرية: تخطيط اللقطات والجداول الزمنية والمراجعات والتسليم النهائي.',
+    tags: ['تنسيق VFX', 'فيلم سينمائي', 'قريباً'],
+    imageBase: '/assets/images/vanitha-mess',
+    imageAlt: 'ملصق فيلم Vanitha Mess',
+    imagePosition: 'top',
+    width: 900,
+    height: 1600,
+    link: '', // TODO: add trailer/video link
+  },
   {
     id: 'sarkeet',
     title: 'Sarkeet (سركيت)',
