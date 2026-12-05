@@ -346,20 +346,20 @@
 
                 <div>
                   <label class="form-label" for="blog-image">Cover Artwork (URL or Upload up to 5MB)</label>
-                  <input type="text" id="blog-image" class="admin-input" value="assets/images/project-2-art.jpg" oninput="updateAdminPreview('blog-image', 'blog-image-preview')" required>
+                  <input type="text" id="blog-image" class="admin-input" value="assets/images/project-2-art.webp" oninput="updateAdminPreview('blog-image', 'blog-image-preview')" required>
                   <div style="display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.4rem;">
                     <label class="btn-admin-action" style="cursor: pointer; margin: 0; background: var(--color-pink-soft); color: var(--color-pink); border-color: var(--color-pink);">
                       📷 Upload (Max 5MB)
                       <input type="file" id="blog-image-file" accept="image/*" style="display: none;" onchange="handleAdminImageUpload(this, 'blog-image', 'blog-image-preview', 'blog-image-status')">
                     </label>
-                    <button type="button" class="btn-admin-action" onclick="setBlogImage('assets/images/project-1-art.jpg')">Mihdab</button>
-                    <button type="button" class="btn-admin-action" onclick="setBlogImage('assets/images/project-2-art.jpg')">RPM</button>
-                    <button type="button" class="btn-admin-action" onclick="setBlogImage('assets/images/project-3-art.jpg')">Zviz</button>
-                    <button type="button" class="btn-admin-action" onclick="setBlogImage('assets/images/project-4-card.jpg')">Aura</button>
-                    <button type="button" class="btn-admin-action" onclick="setBlogImage('assets/images/project-5-card.jpg')">Kinetix</button>
+                    <button type="button" class="btn-admin-action" onclick="setBlogImage('assets/images/project-1-art.webp')">Mihdab</button>
+                    <button type="button" class="btn-admin-action" onclick="setBlogImage('assets/images/project-2-art.webp')">RPM</button>
+                    <button type="button" class="btn-admin-action" onclick="setBlogImage('assets/images/project-3-art.webp')">Zviz</button>
+                    <button type="button" class="btn-admin-action" onclick="setBlogImage('assets/images/project-4-card.webp')">Aura</button>
+                    <button type="button" class="btn-admin-action" onclick="setBlogImage('assets/images/project-5-card.webp')">Kinetix</button>
                   </div>
                   <div id="blog-image-status" style="font-size: 0.78rem; color: var(--ink-muted); margin-top: 0.3rem;"></div>
-                  <img id="blog-image-preview" src="assets/images/project-2-art.jpg" alt="Blog cover preview" style="margin-top: 0.45rem; width: 100%; max-height: 110px; object-fit: cover; border-radius: 8px; border: 1px solid #CBD5E1;">
+                  <img id="blog-image-preview" src="assets/images/project-2-art.webp" alt="Blog cover preview" style="margin-top: 0.45rem; width: 100%; max-height: 110px; object-fit: cover; border-radius: 8px; border: 1px solid #CBD5E1;">
                 </div>
 
                 <div>
@@ -499,20 +499,20 @@
 
                 <div>
                   <label class="form-label" for="project-image">Artwork Image (URL or Upload up to 5MB)</label>
-                  <input type="text" id="project-image" class="admin-input" value="assets/images/project-1-art.jpg" oninput="updateAdminPreview('project-image', 'project-image-preview')" required>
+                  <input type="text" id="project-image" class="admin-input" value="assets/images/project-1-art.webp" oninput="updateAdminPreview('project-image', 'project-image-preview')" required>
                   <div style="display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.4rem;">
                     <label class="btn-admin-action" style="cursor: pointer; margin: 0; background: var(--color-pink-soft); color: var(--color-pink); border-color: var(--color-pink);">
                       📷 Upload (Max 5MB)
                       <input type="file" id="project-image-file" accept="image/*" style="display: none;" onchange="handleAdminImageUpload(this, 'project-image', 'project-image-preview', 'project-image-status')">
                     </label>
-                    <button type="button" class="btn-admin-action" onclick="setProjImage('assets/images/project-1-art.jpg')">Art 1</button>
-                    <button type="button" class="btn-admin-action" onclick="setProjImage('assets/images/project-2-art.jpg')">Art 2</button>
-                    <button type="button" class="btn-admin-action" onclick="setProjImage('assets/images/project-3-art.jpg')">Art 3</button>
-                    <button type="button" class="btn-admin-action" onclick="setProjImage('assets/images/project-4-card.jpg')">Card 4</button>
-                    <button type="button" class="btn-admin-action" onclick="setProjImage('assets/images/project-5-card.jpg')">Card 5</button>
+                    <button type="button" class="btn-admin-action" onclick="setProjImage('assets/images/project-1-art.webp')">Art 1</button>
+                    <button type="button" class="btn-admin-action" onclick="setProjImage('assets/images/project-2-art.webp')">Art 2</button>
+                    <button type="button" class="btn-admin-action" onclick="setProjImage('assets/images/project-3-art.webp')">Art 3</button>
+                    <button type="button" class="btn-admin-action" onclick="setProjImage('assets/images/project-4-card.webp')">Card 4</button>
+                    <button type="button" class="btn-admin-action" onclick="setProjImage('assets/images/project-5-card.webp')">Card 5</button>
                   </div>
                   <div id="project-image-status" style="font-size: 0.78rem; color: var(--ink-muted); margin-top: 0.3rem;"></div>
-                  <img id="project-image-preview" src="assets/images/project-1-art.jpg" alt="Project artwork preview" style="margin-top: 0.45rem; width: 100%; max-height: 110px; object-fit: cover; border-radius: 8px; border: 1px solid #CBD5E1;">
+                  <img id="project-image-preview" src="assets/images/project-1-art.webp" alt="Project artwork preview" style="margin-top: 0.45rem; width: 100%; max-height: 110px; object-fit: cover; border-radius: 8px; border: 1px solid #CBD5E1;">
                 </div>
 
                 <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.6rem;">
@@ -966,7 +966,7 @@
       document.getElementById('blog-edit-id').value = '';
       document.getElementById('blog-post-form').reset();
       document.getElementById('blog-form-heading').textContent = 'Add New Article ✎';
-      document.getElementById('blog-image').value = 'assets/images/project-2-art.jpg';
+      document.getElementById('blog-image').value = 'assets/images/project-2-art.webp';
       document.getElementById('blog-read-time').value = '5 min read';
       document.getElementById('blog-editor-card').style.display = 'block';
       document.getElementById('blog-editor-card').scrollIntoView({ behavior: 'smooth' });
@@ -988,7 +988,7 @@
       document.getElementById('blog-content').value = post.content || post.excerpt;
       document.getElementById('blog-category').value = post.category;
       document.getElementById('blog-read-time').value = post.readTime || '5 min read';
-      document.getElementById('blog-image').value = post.coverImage || 'assets/images/project-2-art.jpg';
+      document.getElementById('blog-image').value = post.coverImage || 'assets/images/project-2-art.webp';
       document.getElementById('blog-status').value = post.status || 'published';
 
       document.getElementById('blog-form-heading').textContent = 'Edit Article: ' + post.title;
@@ -1122,7 +1122,7 @@
         return `
           <div class="admin-item-card">
             <div style="height:140px; border-radius:8px; overflow:hidden; margin-bottom:1rem; background:#f4f4f5;">
-              <img src="${proj.image || 'assets/images/project-1-art.jpg'}" alt="${proj.title}" style="width:100%; height:100%; object-fit:cover;">
+              <img src="${proj.image || 'assets/images/project-1-art.webp'}" alt="${proj.title}" style="width:100%; height:100%; object-fit:cover;">
             </div>
             <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--color-pink); text-transform:uppercase; font-weight:700;">
               ${proj.category}
@@ -1149,7 +1149,7 @@
       document.getElementById('project-edit-id').value = '';
       document.getElementById('project-form').reset();
       document.getElementById('project-form-heading').textContent = 'Add New Project 🎨';
-      document.getElementById('project-image').value = 'assets/images/project-1-art.jpg';
+      document.getElementById('project-image').value = 'assets/images/project-1-art.webp';
       document.getElementById('project-editor-card').style.display = 'block';
       document.getElementById('project-editor-card').scrollIntoView({ behavior: 'smooth' });
     }
@@ -1175,7 +1175,7 @@
       document.getElementById('project-excerpt').value = proj.excerpt;
       document.getElementById('project-challenge').value = proj.challenge || '';
       document.getElementById('project-solution').value = proj.solution || '';
-      document.getElementById('project-image').value = proj.image || 'assets/images/project-1-art.jpg';
+      document.getElementById('project-image').value = proj.image || 'assets/images/project-1-art.webp';
 
       document.getElementById('project-form-heading').textContent = 'Edit Project: ' + proj.title;
       document.getElementById('project-editor-card').style.display = 'block';

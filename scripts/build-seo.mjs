@@ -46,6 +46,7 @@ const EXCLUDE = new Set([
   'docs',
   '.antigravity',
   '.github',
+  'image-backup-originals',
 ]);
 const EXCLUDE_FILES = /^(site\.config\.mjs|package(-lock)?\.json|vercel(\.after-domain)?\.json|.*\.md|\.env.*|\.gitignore)$/i;
 
@@ -70,24 +71,20 @@ const esc = (s = '') =>
 const abs = (p) => SITE.url + p;
 
 function projectThumbHtml(pr) {
-  const webp = pr.image.replace(/\.(png|jpe?g)$/i, '.webp');
-  const hasWebp = webp !== pr.image;
   if (pr.isLogo) {
     const bgAttr = pr.logoBg ? ` style="background-color:${esc(pr.logoBg)};"` : '';
     const dimAttrs = pr.logoWidth && pr.logoHeight ? ` width="${pr.logoWidth}" height="${pr.logoHeight}"` : '';
-    const imgTag = `<img src="${esc(pr.image)}" alt="${esc(pr.imageAlt)}" class="project-logo-img"${dimAttrs} loading="lazy" decoding="async">`;
     return `<div class="project-thumb project-thumb--logo"${bgAttr}>
-      ${hasWebp ? `<picture><source srcset="${esc(webp)}" type="image/webp">${imgTag}</picture>` : imgTag}
+      <img src="${esc(pr.image)}" alt="${esc(pr.imageAlt)}" class="project-logo-img"${dimAttrs} loading="lazy" decoding="async">
     </div>`;
   }
-  const imgTag = `<img src="${esc(pr.image)}" alt="${esc(pr.imageAlt)}" class="project-thumb" width="400" height="500" loading="lazy" decoding="async">`;
-  return hasWebp ? `<picture><source srcset="${esc(webp)}" type="image/webp">${imgTag}</picture>` : imgTag;
+  return `<img src="${esc(pr.image)}" alt="${esc(pr.imageAlt)}" class="project-thumb" width="400" height="500" loading="lazy" decoding="async">`;
 }
 
 function portraitPictureHtml({ alt, className = 'mp-hero-photo', eager = true } = {}) {
-  const webp = SITE.portrait.replace(/\.(png|jpe?g)$/i, '.webp');
+  const webp480 = SITE.portrait.replace(/\.webp$/i, '-480w.webp');
   const attrs = eager ? 'loading="eager" fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
-  return `<picture><source srcset="${esc(webp)}" type="image/webp"><img src="${esc(SITE.portrait)}" alt="${esc(alt)}" class="${esc(className)}" width="800" height="1067" ${attrs}></picture>`;
+  return `<img src="${esc(SITE.portrait)}" srcset="${esc(webp480)} 480w, ${esc(SITE.portrait)} 800w" sizes="(max-width: 860px) 92vw, 440px" alt="${esc(alt)}" class="${esc(className)}" width="800" height="1067" ${attrs}>`;
 }
 
 const slugify = (s) =>
@@ -1173,14 +1170,8 @@ function filmProductionSectionHtml({
       (item) => `<article class="paper-card" data-film-id="${esc(item.id)}">
       <div class="washi-tape tape-tr tape-yellow"></div>
       <div class="film-thumb-wrap">
-        <picture class="film-thumb-bg-picture" aria-hidden="true">
-          <source srcset="${esc(item.imageBase)}.webp" type="image/webp">
-          <img src="${esc(item.imageBase)}.jpg" alt="" aria-hidden="true" class="film-thumb-bg" loading="lazy" decoding="async">
-        </picture>
-        <picture class="film-thumb-fg-picture">
-          <source srcset="${esc(item.imageBase)}.webp" type="image/webp">
-          <img src="${esc(item.imageBase)}.jpg" alt="${esc(item.imageAlt)}" class="film-thumb" width="${item.width}" height="${item.height}" loading="lazy" decoding="async">
-        </picture>
+        <img src="${esc(item.imageBase)}.webp" alt="" aria-hidden="true" class="film-thumb-bg" loading="lazy" decoding="async">
+        <img src="${esc(item.imageBase)}.webp" alt="${esc(item.imageAlt)}" class="film-thumb" width="${item.width}" height="${item.height}" loading="lazy" decoding="async">
         ${item.badge ? `<span class="film-status-badge">${esc(item.badge)}</span>` : ''}
       </div>
       <div class="card-top-row">

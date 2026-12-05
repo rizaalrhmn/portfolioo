@@ -665,7 +665,7 @@ function mapPostToSupabaseRow(post) {
     published_at: post.publishedAt || new Date().toISOString(),
     status: post.status === 'draft' ? 'draft' : 'published',
     views: Number(post.views) || 0,
-    cover_image: String(post.coverImage || 'assets/images/project-1-art.jpg').trim(),
+    cover_image: String(post.coverImage || 'assets/images/project-1-art.webp').trim(),
     tags: Array.isArray(post.tags) ? post.tags : [],
     excerpt: String(post.excerpt || '').trim(),
     content: String(post.content || '').trim(),
