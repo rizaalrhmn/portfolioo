@@ -1173,9 +1173,13 @@ function filmProductionSectionHtml({
       (item) => `<article class="paper-card" data-film-id="${esc(item.id)}">
       <div class="washi-tape tape-tr tape-yellow"></div>
       <div class="film-thumb-wrap">
-        <picture>
+        <picture class="film-thumb-bg-picture" aria-hidden="true">
           <source srcset="${esc(item.imageBase)}.webp" type="image/webp">
-          <img src="${esc(item.imageBase)}.jpg" alt="${esc(item.imageAlt)}" class="project-thumb film-thumb film-thumb--${esc(item.imagePosition)}" width="${item.width}" height="${item.height}" loading="lazy" decoding="async">
+          <img src="${esc(item.imageBase)}.jpg" alt="" aria-hidden="true" class="film-thumb-bg" loading="lazy" decoding="async">
+        </picture>
+        <picture class="film-thumb-fg-picture">
+          <source srcset="${esc(item.imageBase)}.webp" type="image/webp">
+          <img src="${esc(item.imageBase)}.jpg" alt="${esc(item.imageAlt)}" class="film-thumb" width="${item.width}" height="${item.height}" loading="lazy" decoding="async">
         </picture>
         ${item.badge ? `<span class="film-status-badge">${esc(item.badge)}</span>` : ''}
       </div>
