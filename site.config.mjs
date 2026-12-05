@@ -27,8 +27,8 @@ export const SITE = {
   calendarUrl: '',
 
   // Portrait image & default Open Graph preview image
-  portrait: '/images/freelance-digital-marketing-in-malta.webp',
-  ogImage: '/images/og-default.jpg',
+  portrait: '/images/rizal-rahman-freelance-digital-marketer-malta.webp',
+  ogImage: '/images/rizal-rahman-digital-marketing-malta-og.jpg',
 
   // TODO: add each profile URL once it exists (LinkedIn, Clutch, Tminta, BeBee, Sortlist…)
   sameAs: [

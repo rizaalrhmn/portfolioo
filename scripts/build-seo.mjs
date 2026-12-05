@@ -458,6 +458,7 @@ ${pathName !== '/thank-you/' && pathName !== '/404' ? `<link rel="canonical" hre
 <meta property="og:image" content="${img}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rizal Rahman, freelance digital marketer and graphic designer serving Malta">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
@@ -619,7 +620,7 @@ function buildHomePage(latestPosts) {
       <div class="mp-hero-card">
         <div class="washi-tape tape-tl tape-yellow"></div>
         <div class="mp-hero-star">${doodleSvg('sparkle', 42)}</div>
-        ${portraitPictureHtml({ alt: 'Rizal Rahman, freelance digital marketer and graphic designer serving Malta' })}
+        ${portraitPictureHtml({ alt: 'Rizal Rahman, freelance digital marketer for Malta businesses' })}
         <div class="mp-hero-caption">
           <span>Mon–Fri · Malta Hours</span>
           <span>Meta · Google · TikTok · Design</span>
@@ -804,7 +805,7 @@ function buildAboutPage() {
       </div>
       <div class="mp-hero-card">
         <div class="washi-tape tape-tl tape-pink"></div>
-        ${portraitPictureHtml({ alt: 'Portrait of Rizal Rahman' })}
+        ${portraitPictureHtml({ alt: 'Rizal Rahman, freelance digital marketer for Malta businesses' })}
         <div class="mp-hero-caption">
           <span>Kerala, India → Malta Remote</span>
           <span>Monochrome FX</span>
@@ -879,7 +880,7 @@ ${ctaBandHtml(
       body,
       crumbs: [['Home', '/'], ['About', '/about/']],
       ogType: 'profile',
-      extraHead: `<link rel="preload" as="image" type="image/webp" href="${esc(SITE.portrait.replace(/\.(png|jpe?g)$/i, '.webp'))}">`,
+      extraHead: `<link rel="preload" as="image" type="image/webp" href="${esc(SITE.portrait)}" imagesrcset="${esc(SITE.portrait.replace(/\.webp$/i, '-480w.webp'))} 480w, ${esc(SITE.portrait)} 800w" imagesizes="(max-width: 860px) 92vw, 440px" fetchpriority="high">`,
       graph: [
         { '@type': 'ProfilePage', '@id': abs('/about/#profilepage'), url: abs('/about/'), name: ABOUT.title, mainEntity: { '@id': personId } },
         personLd(),
@@ -995,7 +996,7 @@ function buildServiceDetailPages() {
     const toolsHtml = `<div class="tools-chip-row">
       ${s.tools
         .map(
-          (t) => `<span class="tool-chip"><img src="${esc(t.icon)}" alt="" width="22" height="22" loading="lazy" decoding="async"><span>${esc(t.label)}</span></span>`
+          (t) => `<span class="tool-chip"><img src="${esc(t.icon)}" alt="" aria-hidden="true" width="22" height="22" loading="lazy" decoding="async"><span>${esc(t.label)}</span></span>`
         )
         .join('')}
     </div>`;
@@ -1170,7 +1171,7 @@ function filmProductionSectionHtml({
       (item) => `<article class="paper-card" data-film-id="${esc(item.id)}">
       <div class="washi-tape tape-tr tape-yellow"></div>
       <div class="film-thumb-wrap">
-        <img src="${esc(item.imageBase)}.webp" alt="" aria-hidden="true" class="film-thumb-bg" loading="lazy" decoding="async">
+        <img src="${esc(item.imageBase)}.webp" alt="" aria-hidden="true" class="film-thumb-bg" width="${item.width}" height="${item.height}" loading="lazy" decoding="async">
         <img src="${esc(item.imageBase)}.webp" alt="${esc(item.imageAlt)}" class="film-thumb" width="${item.width}" height="${item.height}" loading="lazy" decoding="async">
         ${item.badge ? `<span class="film-status-badge">${esc(item.badge)}</span>` : ''}
       </div>
@@ -1733,7 +1734,7 @@ function buildKeywordPages() {
     const toolsHtml = `<div class="tools-chip-row">
       ${kp.tools
         .map(
-          (t) => `<span class="tool-chip"><img src="${esc(t.icon)}" alt="" width="22" height="22" loading="lazy" decoding="async"><span>${esc(t.label)}</span></span>`
+          (t) => `<span class="tool-chip"><img src="${esc(t.icon)}" alt="" aria-hidden="true" width="22" height="22" loading="lazy" decoding="async"><span>${esc(t.label)}</span></span>`
         )
         .join('')}
     </div>`;
@@ -1922,7 +1923,7 @@ function buildArabicHomePage() {
       </div>
       <div class="mp-hero-card">
         <div class="washi-tape tape-tl tape-yellow"></div>
-        ${portraitPictureHtml({ alt: 'ريزال رحمن — تسويق رقمي وتصميم جرافيك' })}
+        ${portraitPictureHtml({ alt: 'ريزال رحمن، مسوّق رقمي مستقل ومصمم جرافيك' })}
         <div class="mp-hero-caption">
           <span>مالطا والسعودية والخليج</span>
           <span>Meta · Google · TikTok · Snap</span>
@@ -2025,7 +2026,7 @@ ${filmProductionSectionHtml({
       dir: 'rtl',
       ogLocale: 'ar_AR',
       alternateLinks: hreflangs,
-      extraHead: `<link rel="preload" as="image" type="image/webp" href="${esc(SITE.portrait.replace(/\.(png|jpe?g)$/i, '.webp'))}">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap">\n<style>[dir="rtl"] body, [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 { font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; }</style>`,
+      extraHead: `<link rel="preload" as="image" type="image/webp" href="${esc(SITE.portrait)}" imagesrcset="${esc(SITE.portrait.replace(/\.webp$/i, '-480w.webp'))} 480w, ${esc(SITE.portrait)} 800w" imagesizes="(max-width: 860px) 92vw, 440px" fetchpriority="high">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap">\n<style>[dir="rtl"] body, [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 { font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; }</style>`,
     })
   );
 }

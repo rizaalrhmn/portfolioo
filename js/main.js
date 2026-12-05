@@ -36,7 +36,7 @@ function initStickyHeader() {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-    if (backToTopBtn) {
+  if (backToTopBtn) {
     backToTopBtn.addEventListener('click', () => {
       if (window.lenis) {
         window.lenis.scrollTo(0);
@@ -281,7 +281,7 @@ function renderDynamicHomeBlogs() {
         <div class="blog-card-media">
           <span class="blog-badge-category">${post.category}</span>
           <div class="washi-tape tape-tr ${tapeClass}"></div>
-          <img src="${post.coverImage || '/assets/images/project-1-art.webp'}" alt="${post.title}" loading="lazy" decoding="async">
+          <img src="${post.coverImage || '/assets/images/mihdab-perfume-brand-identity-design.webp'}" alt="${post.title}" loading="lazy" decoding="async">
         </div>
         <div class="blog-card-content">
           <div class="blog-meta-row">
@@ -400,7 +400,7 @@ function renderDynamicProjects() {
           <div class="washi-tape ${tape}"></div>
           
           <div class="card-mockup-frame">
-            <img src="${p.image || 'assets/images/project-1-art.webp'}" alt="${p.title}" class="card-mockup-img" loading="lazy">
+            <img src="${p.image || 'assets/images/mihdab-perfume-brand-identity-design.webp'}" alt="${p.title}" class="card-mockup-img" loading="lazy">
           </div>
         </div>
 
@@ -557,7 +557,7 @@ function bindModalTriggers() {
     if (subtitleEl) subtitleEl.textContent = data.subtitle || '';
     if (categoryEl) categoryEl.textContent = data.category;
     if (imageEl) {
-      imageEl.src = data.image || 'assets/images/project-1-art.webp';
+      imageEl.src = data.image || 'assets/images/mihdab-perfume-brand-identity-design.webp';
       imageEl.alt = data.title;
     }
     if (challengeEl) challengeEl.textContent = data.challenge || data.excerpt;
