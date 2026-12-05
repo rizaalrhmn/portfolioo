@@ -70,14 +70,24 @@ const esc = (s = '') =>
 const abs = (p) => SITE.url + p;
 
 function projectThumbHtml(pr) {
+  const webp = pr.image.replace(/\.(png|jpe?g)$/i, '.webp');
+  const hasWebp = webp !== pr.image;
   if (pr.isLogo) {
     const bgAttr = pr.logoBg ? ` style="background-color:${esc(pr.logoBg)};"` : '';
     const dimAttrs = pr.logoWidth && pr.logoHeight ? ` width="${pr.logoWidth}" height="${pr.logoHeight}"` : '';
+    const imgTag = `<img src="${esc(pr.image)}" alt="${esc(pr.imageAlt)}" class="project-logo-img"${dimAttrs} loading="lazy" decoding="async">`;
     return `<div class="project-thumb project-thumb--logo"${bgAttr}>
-      <img src="${esc(pr.image)}" alt="${esc(pr.imageAlt)}" class="project-logo-img"${dimAttrs} loading="lazy" decoding="async">
+      ${hasWebp ? `<picture><source srcset="${esc(webp)}" type="image/webp">${imgTag}</picture>` : imgTag}
     </div>`;
   }
-  return `<img src="${esc(pr.image)}" alt="${esc(pr.imageAlt)}" class="project-thumb" width="600" height="375" loading="lazy">`;
+  const imgTag = `<img src="${esc(pr.image)}" alt="${esc(pr.imageAlt)}" class="project-thumb" width="400" height="500" loading="lazy" decoding="async">`;
+  return hasWebp ? `<picture><source srcset="${esc(webp)}" type="image/webp">${imgTag}</picture>` : imgTag;
+}
+
+function portraitPictureHtml({ alt, className = 'mp-hero-photo', eager = true } = {}) {
+  const webp = SITE.portrait.replace(/\.(png|jpe?g)$/i, '.webp');
+  const attrs = eager ? 'loading="eager" fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
+  return `<picture><source srcset="${esc(webp)}" type="image/webp"><img src="${esc(SITE.portrait)}" alt="${esc(alt)}" class="${esc(className)}" width="800" height="1067" ${attrs}></picture>`;
 }
 
 const slugify = (s) =>
@@ -585,7 +595,7 @@ function buildHomePage(latestPosts) {
           .slice(0, 3)
           .map(
             (c) => `<a href="/blog/${c.slug}/" class="paper-card">
-          ${c.cover ? `<img src="${esc(c.cover)}" alt="${esc(c.title)}" class="project-thumb" width="600" height="315" loading="lazy">` : ''}
+          ${c.cover ? `<img src="${esc(c.cover)}" alt="${esc(c.title)}" class="project-thumb" width="600" height="315" loading="lazy" decoding="async">` : ''}
           <span class="eyebrow-pill pink">${esc(c.category)}</span>
           <h3>${esc(c.title)}</h3>
           <p>${esc(c.description)}</p>
@@ -612,7 +622,7 @@ function buildHomePage(latestPosts) {
       <div class="mp-hero-card">
         <div class="washi-tape tape-tl tape-yellow"></div>
         <div class="mp-hero-star">${doodleSvg('sparkle', 42)}</div>
-        <img src="${esc(SITE.portrait)}" alt="Rizal Rahman, freelance digital marketer and graphic designer serving Malta" class="mp-hero-photo" width="480" height="500" loading="eager" fetchpriority="high">
+        ${portraitPictureHtml({ alt: 'Rizal Rahman, freelance digital marketer and graphic designer serving Malta' })}
         <div class="mp-hero-caption">
           <span>Mon–Fri · Malta Hours</span>
           <span>Meta · Google · TikTok · Design</span>
@@ -797,7 +807,7 @@ function buildAboutPage() {
       </div>
       <div class="mp-hero-card">
         <div class="washi-tape tape-tl tape-pink"></div>
-        <img src="${esc(SITE.portrait)}" alt="Portrait of Rizal Rahman" class="mp-hero-photo" width="440" height="460" loading="eager">
+        ${portraitPictureHtml({ alt: 'Portrait of Rizal Rahman' })}
         <div class="mp-hero-caption">
           <span>Kerala, India → Malta Remote</span>
           <span>Monochrome FX</span>
@@ -872,6 +882,7 @@ ${ctaBandHtml(
       body,
       crumbs: [['Home', '/'], ['About', '/about/']],
       ogType: 'profile',
+      extraHead: `<link rel="preload" as="image" type="image/webp" href="${esc(SITE.portrait.replace(/\.(png|jpe?g)$/i, '.webp'))}">`,
       graph: [
         { '@type': 'ProfilePage', '@id': abs('/about/#profilepage'), url: abs('/about/'), name: ABOUT.title, mainEntity: { '@id': personId } },
         personLd(),
@@ -987,7 +998,7 @@ function buildServiceDetailPages() {
     const toolsHtml = `<div class="tools-chip-row">
       ${s.tools
         .map(
-          (t) => `<span class="tool-chip"><img src="${esc(t.icon)}" alt="" width="22" height="22"><span>${esc(t.label)}</span></span>`
+          (t) => `<span class="tool-chip"><img src="${esc(t.icon)}" alt="" width="22" height="22" loading="lazy" decoding="async"><span>${esc(t.label)}</span></span>`
         )
         .join('')}
     </div>`;
@@ -1324,7 +1335,7 @@ async function buildBlogPages(posts) {
     <p style="font-family:var(--font-mono);font-size:0.82rem;color:var(--ink-secondary);">
       By <a href="/about/" rel="author" style="color:var(--ink-primary);font-weight:700;">${esc(row.author || SITE.name)}</a> · <time datetime="${published}">${dateLabel}</time> · ${Math.max(1, Math.round(words / 220))} min read
     </p>
-    ${cover ? `<img class="cover" src="${esc(cover)}" alt="${esc(row.title)}" width="1200" height="630" fetchpriority="high">` : ''}
+    ${cover ? `<img class="cover" src="${esc(cover)}" alt="${esc(row.title)}" width="1200" height="630" fetchpriority="high" decoding="async">` : ''}
     <div class="prose">${row.content || ''}</div>
     ${tags.length ? `<div class="chips-row" style="margin-top:1.5rem;">${tags.map((t) => `<span class="chip-tag">#${esc(t)}</span>`).join('')}</div>` : ''}
     <div class="paper-card" style="margin-top:2rem;">
@@ -1411,7 +1422,7 @@ ${ctaBandHtml('Want help growing your business?', 'Let’s review your ads, crea
         ? `<div class="mp-grid-3" id="blog-grid">${cards
             .map(
               (c) => `<a href="/blog/${c.slug}/" class="paper-card" data-cat="${esc(c.category)}" data-search="${esc((c.title + ' ' + c.description + ' ' + c.category + ' ' + c.tags.join(' ')).toLowerCase())}">
-            ${c.cover ? `<img src="${esc(c.cover)}" alt="" class="project-thumb" width="600" height="315" loading="lazy">` : ''}
+            ${c.cover ? `<img src="${esc(c.cover)}" alt="" class="project-thumb" width="600" height="315" loading="lazy" decoding="async">` : ''}
             <span class="eyebrow-pill">${esc(c.category)}</span>
             <h3>${esc(c.title)}</h3>
             <p>${esc(c.description)}</p>
@@ -1727,7 +1738,7 @@ function buildKeywordPages() {
     const toolsHtml = `<div class="tools-chip-row">
       ${kp.tools
         .map(
-          (t) => `<span class="tool-chip"><img src="${esc(t.icon)}" alt="" width="22" height="22"><span>${esc(t.label)}</span></span>`
+          (t) => `<span class="tool-chip"><img src="${esc(t.icon)}" alt="" width="22" height="22" loading="lazy" decoding="async"><span>${esc(t.label)}</span></span>`
         )
         .join('')}
     </div>`;
@@ -1916,7 +1927,7 @@ function buildArabicHomePage() {
       </div>
       <div class="mp-hero-card">
         <div class="washi-tape tape-tl tape-yellow"></div>
-        <img src="${esc(SITE.portrait)}" alt="ريزال رحمن — تسويق رقمي وتصميم جرافيك" class="mp-hero-photo" width="480" height="500" loading="eager" fetchpriority="high">
+        ${portraitPictureHtml({ alt: 'ريزال رحمن — تسويق رقمي وتصميم جرافيك' })}
         <div class="mp-hero-caption">
           <span>مالطا والسعودية والخليج</span>
           <span>Meta · Google · TikTok · Snap</span>
@@ -2019,7 +2030,7 @@ ${filmProductionSectionHtml({
       dir: 'rtl',
       ogLocale: 'ar_AR',
       alternateLinks: hreflangs,
-      extraHead: `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap">\n<style>[dir="rtl"] body, [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 { font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; }</style>`,
+      extraHead: `<link rel="preload" as="image" type="image/webp" href="${esc(SITE.portrait.replace(/\.(png|jpe?g)$/i, '.webp'))}">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap">\n<style>[dir="rtl"] body, [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 { font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; }</style>`,
     })
   );
 }

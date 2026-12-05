@@ -950,6 +950,10 @@
   overflow: hidden;
 }
 
+.seo-page .project-thumb--logo picture {
+  display: contents;
+}
+
 .seo-page .project-logo-img {
   width: 100%;
   height: 100%;

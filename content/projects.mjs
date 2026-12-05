@@ -9,8 +9,8 @@ export const PROJECTS = [
     image: '/assets/images/project-saudi-rpm.png',
     imageAlt: 'Saudi RPM logo',
     isLogo: true,
-    logoWidth: 800,
-    logoHeight: 138,
+    logoWidth: 560,
+    logoHeight: 97,
     tags: ['Meta Ads', 'Lead Generation', 'SEO', 'Healthcare'],
     serviceSlugs: ['meta-ads', 'lead-generation', 'seo'],
     summary:
@@ -27,8 +27,8 @@ export const PROJECTS = [
     image: '/assets/images/project-prometheus-medical-international.png',
     imageAlt: 'Prometheus Training Center KSA logo',
     isLogo: true,
-    logoWidth: 800,
-    logoHeight: 241,
+    logoWidth: 560,
+    logoHeight: 169,
     logoBg: '#ffffff',
     tags: ['Meta Ads', 'CPR & Medical Training'],
     serviceSlugs: ['meta-ads', 'lead-generation'],
@@ -46,8 +46,8 @@ export const PROJECTS = [
     image: '/assets/images/project-al-kharj-furniture.png',
     imageAlt: 'Al Kharj Furniture logo',
     isLogo: true,
-    logoWidth: 693,
-    logoHeight: 800,
+    logoWidth: 243,
+    logoHeight: 280,
     tags: ['TikTok Ads', 'Snapchat Lead Ads', 'Furniture'],
     serviceSlugs: ['tiktok-snapchat-ads'],
     summary:
@@ -64,8 +64,8 @@ export const PROJECTS = [
     image: '/assets/images/project-zviz.png',
     imageAlt: 'Zviz logo',
     isLogo: true,
-    logoWidth: 800,
-    logoHeight: 575,
+    logoWidth: 390,
+    logoHeight: 280,
     logoBg: '#87c47f',
     tags: ['Coconut Water Powder', 'TODO: add services'],
     serviceSlugs: [],
@@ -118,8 +118,8 @@ export const FILM_PRODUCTION = [
     imageBase: '/assets/images/vanitha-mess',
     imageAlt: 'Vanitha Mess movie poster',
     imagePosition: 'top',
-    width: 900,
-    height: 1600,
+    width: 640,
+    height: 1138,
     link: '', // TODO: add trailer/video link
   },
   {
@@ -133,8 +133,8 @@ export const FILM_PRODUCTION = [
     imageBase: '/assets/images/sarkeet',
     imageAlt: 'Sarkeet Malayalam feature film poster',
     imagePosition: 'top',
-    width: 1280,
-    height: 1600,
+    width: 640,
+    height: 800,
     link: '', // TODO: add trailer/video link
   },
   {
@@ -178,8 +178,8 @@ export const FILM_PRODUCTION = [
     imageBase: '/assets/images/rpm-aster-hajj-ad',
     imageAlt: 'Saudi RPM x Aster Hajj healthcare ad film still',
     imagePosition: 'center',
-    width: 1179,
-    height: 583,
+    width: 720,
+    height: 356,
     link: '', // TODO: add trailer/video link
   },
 ];
@@ -197,8 +197,8 @@ export const FILM_PRODUCTION_AR = [
     imageBase: '/assets/images/vanitha-mess',
     imageAlt: 'ملصق فيلم Vanitha Mess',
     imagePosition: 'top',
-    width: 900,
-    height: 1600,
+    width: 640,
+    height: 1138,
     link: '', // TODO: add trailer/video link
   },
   {
@@ -212,8 +212,8 @@ export const FILM_PRODUCTION_AR = [
     imageBase: '/assets/images/sarkeet',
     imageAlt: 'ملصق فيلم Sarkeet السينمائي',
     imagePosition: 'top',
-    width: 1280,
-    height: 1600,
+    width: 640,
+    height: 800,
     link: '', // TODO: add trailer/video link
   },
   {
@@ -257,8 +257,8 @@ export const FILM_PRODUCTION_AR = [
     imageBase: '/assets/images/rpm-aster-hajj-ad',
     imageAlt: 'لقطة من الفيلم الإعلاني لموسم الحج Saudi RPM x Aster',
     imagePosition: 'center',
-    width: 1179,
-    height: 583,
+    width: 720,
+    height: 356,
     link: '', // TODO: add trailer/video link
   },
 ];
