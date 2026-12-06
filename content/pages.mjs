@@ -225,24 +225,27 @@ export const CONTACT_FAQS = [
 ];
 
 export const ABOUT = {
-  title: 'About Rizal Rahman | Manager, Monochrome FX & Digital Marketer',
+  title: 'About Rizal Rahman | Digital Marketer & Designer',
   description:
-    'About Rizal Rahman — Manager at Monochrome FX and digital marketer: paid social ads, social media management and creative production.',
-  h1: 'Hi, I’m Rizal Rahman — Manager, Monochrome FX',
+    'Meet Rizal Rahman, digital marketer and graphic designer helping businesses in Malta, Saudi Arabia and India turn paid ads into steady enquiries.',
+  ogDescription:
+    'Background, skills and CDA Academy training of Rizal Rahman — hands-on paid ads, SEO, social media and graphic design from strategy to delivery.',
+  h1: "Hi, I'm Rizal Rahman",
   lead:
-    'Manager at Monochrome FX in Kerala, India — pairing 4+ years in creative production and client management with paid social ads and social media management.',
+    'Digital marketer and graphic designer based in Kerala, India, supporting Malta and international businesses with paid ads and creative production.',
   paragraphs: [
-    'I\'m Rizal Rahman, Manager at Monochrome FX, a creative production studio in Kerala, India. For over 4 years I\'ve run the studio\'s work end to end: handling clients, leading projects from brief to delivery, and managing our VFX, motion design and graphic design teams on films, ad campaigns and brand work.',
-    'For the past year I\'ve also been running paid ads on Meta, TikTok and Snapchat and managing social media for clients in Saudi Arabia and India, including healthcare, training, furniture and FMCG brands. Running a studio means I understand both sides: the business and strategy behind a campaign, and what it takes to produce the creative that runs in it.',
-    'Today I help businesses with paid social ads, social media management and creative production, from planning and design to launch and reporting.',
+    'Day to day, I work as Manager at Monochrome FX, a creative production studio in Kerala. My role covers the operational backbone of every project: scoping briefs with clients, organising schedules, and coordinating our VFX, motion, and graphic design artists so every deliverable leaves on time and on brand.',
+    'For roughly the past year, I have also managed paid advertising and social media channels directly for international clients across Saudi Arabia and India. That work spans healthcare lead campaigns, medical training courses, furniture showrooms, and consumer packaging—giving me practical insight into both campaign numbers and visual production.',
+    'I recently completed a professional digital marketing course at [CDA Academy](https://cda.academy), training on live agency-style projects covering paid acquisition, local SEO, social planning, and GA4 analytics.',
+    'Today I collaborate remotely with businesses across Malta, Gozo, Saudi Arabia, and India. Clients deal directly with one specialist from ad setup to visual design, receiving clear reports focused on enquiries and cost per lead during weekday Malta working hours.',
   ],
   skills: [
     { group: 'Paid Acquisition & Growth', items: ['Meta Ads (FB & IG)', 'Google Search & PMax', 'TikTok Ads', 'Snapchat Lead Ads', 'Lead Generation Funnels', 'Technical & Local SEO'] },
     { group: 'Design & Creative Tools', items: ['Ad Creative Systems', 'Social Media Feeds', 'Brand Identity', 'Packaging & Dielines', 'Adobe Photoshop & Illustrator', 'Figma, After Effects & Blender'] },
   ],
   timeline: [
-    ['4+ Years', 'Manager, Monochrome FX (Kerala, India) — Studio Operations, Creative Production & Client Management'],
-    ['1+ Year', 'Paid Social Ads (Meta, TikTok, Snapchat) & Social Media Management — Saudi Arabia & India'],
+    ['2023 — Present', 'Manager, Monochrome FX (Kerala, India) — Studio Operations, Project Delivery & Creative Team Management'],
+    ['2026', 'Professional Digital Marketing Course — [CDA Academy](https://cda.academy)'],
     ['2021 — 2022', 'Video Editor — Optic Forex'],
   ],
 };

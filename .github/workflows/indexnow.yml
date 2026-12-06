@@ -1,0 +1,38 @@
+name: Ping IndexNow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Submission mode (changed or all)
+        required: false
+        default: changed
+        type: choice
+        options:
+          - changed
+          - all
+
+jobs:
+  indexnow:
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment_status.environment == 'Production')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Submit sitemap URLs to IndexNow
+        run: |
+          if [ "${{ github.event.inputs.mode }}" = "all" ]; then
+            node scripts/indexnow.mjs --all
+          else
+            node scripts/indexnow.mjs --changed
+          fi

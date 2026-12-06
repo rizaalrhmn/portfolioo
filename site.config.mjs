@@ -47,6 +47,9 @@ export const SITE = {
   bingVerification: '',   // Bing Webmaster Tools → meta tag method
   gtmId: 'GTM-PRQG6RKG',  // Google Tag Manager container ID
 
+  // Web3Forms public access key (set WEB3FORMS_ACCESS_KEY in Vercel or replace placeholder)
+  web3formsAccessKey: process.env.WEB3FORMS_ACCESS_KEY || '<WEB3FORMS_ACCESS_KEY>',
+
   // IndexNow key (Bing, Yandex, Seznam…). The build writes /<key>.txt automatically.
   indexNowKey: '6450663701d9cf6dc2c8d9734b4e4e6c',
 
@@ -57,7 +60,5 @@ export const SITE = {
     table: 'blog_posts',
   },
 
-  // Same Google Fonts URL as index.html so new pages use your exact theme fonts.
-  fontsHref:
-    'https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Kalam:wght@400;700&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Silkscreen&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap',
+  // Self-hosted WOFF2 fonts live in /fonts/ (loaded via css/style.css and preloaded in <head>).
 };

@@ -6,6 +6,12 @@
     "fra1"
   ],
   "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.rizalrhmn.com" }],
+      "destination": "https://rizalrhmn.com/:path*",
+      "statusCode": 301
+    },
     { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/blog.html", "destination": "/blog/", "permanent": true },
     { "source": "/insights", "destination": "/blog/", "permanent": true },
@@ -53,8 +59,6 @@
     { "source": "/lead-generation-healthcare/", "destination": "/services/lead-generation/", "statusCode": 301 },
     { "source": "/graphic-design-malta", "destination": "/services/ad-creatives/", "statusCode": 301 },
     { "source": "/graphic-design-malta/", "destination": "/services/ad-creatives/", "statusCode": 301 },
-    { "source": "/thank-you", "destination": "/contact/", "statusCode": 301 },
-    { "source": "/thank-you/", "destination": "/contact/", "statusCode": 301 },
     { "source": "/services/social-media-design", "destination": "/services/ad-creatives/", "statusCode": 301 },
     { "source": "/services/social-media-design/", "destination": "/services/ad-creatives/", "statusCode": 301 }
   ],
@@ -77,6 +81,10 @@
         {
           "key": "X-Frame-Options",
           "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://api.web3forms.com https://hfymxwfozvxpxjnprzvz.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'self' https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com"
         }
       ]
     },
@@ -91,6 +99,15 @@
     },
     {
       "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

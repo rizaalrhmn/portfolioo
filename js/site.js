@@ -6,6 +6,26 @@
   function getContactEmail() {
     return document.body.getAttribute('data-email') || 'rizalrahman8055@gmail.com';
   }
+  function trackAnalyticsEvent(eventName, params) {
+    try {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({ event: eventName }, params || {}));
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, params || {});
+      }
+    } catch {}
+  }
+
+  document.addEventListener('click', function (e) {
+    var link = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"]') : null;
+    if (!link) return;
+    if (link.id === 'share-wa-link' || link.getAttribute('data-wa-source') === 'contact-form-fallback' || link.getAttribute('data-wa-source') === 'thank-you') return;
+    trackAnalyticsEvent('whatsapp_click', {
+      link_url: link.getAttribute('href') || '',
+      link_text: (link.textContent || '').trim().slice(0, 80),
+      page_path: window.location.pathname,
+    });
+  });
 
   // ── 1. Sticky Navbar scroll state ──────────────────────────
   const navbar = document.getElementById('navbar');
@@ -206,8 +226,13 @@
       });
     });
 
-    contactForm.addEventListener('submit', function (e) {
+    contactForm.addEventListener('submit', async function (e) {
       e.preventDefault();
+
+      const botEl = contactForm.querySelector('input[name="botcheck"]');
+      if (botEl && botEl.value.trim() !== '') {
+        return;
+      }
 
       const name = (nameEl && nameEl.value || '').trim();
       const email = (emailEl && emailEl.value || '').trim();
@@ -260,41 +285,134 @@
         errEl.hidden = true;
         errEl.textContent = '';
       }
+      const statusEl = document.getElementById('contact-form-status');
+      if (statusEl) {
+        statusEl.hidden = true;
+        statusEl.textContent = '';
+      }
+
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+      }
+
       const selectedServices = Array.from(contactForm.querySelectorAll('input[name="services"]:checked'))
         .map(function (cb) {
           return cb.parentElement ? cb.parentElement.textContent.trim() : cb.value;
         });
+      const services = selectedServices.join(', ');
+      const page = window.location.pathname || '/contact/';
+      const submitted_at = new Date().toISOString();
+      const accessKey = document.body.getAttribute('data-web3forms-key') || '<WEB3FORMS_ACCESS_KEY>';
+      const leadPayload = { name: name, email: email, services: services, message: message, page: page, submitted_at: submitted_at };
 
-      const lines = [
-        'Hi Rizal, I sent a quick note via rizalrhmn.com:',
+      async function sendWeb3Forms() {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: accessKey,
+            subject: 'New website lead – ' + name,
+            from_name: 'rizalrhmn.com',
+            replyto: email,
+            name: name,
+            email: email,
+            services: services,
+            message: message,
+            page: page,
+          }),
+        });
+        if (!res.ok) throw new Error('Web3Forms HTTP ' + res.status);
+        const data = await res.json();
+        if (!data || data.success !== true) throw new Error('Web3Forms failed');
+        return data;
+      }
+
+      async function sendApiLead() {
+        const res = await fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(leadPayload),
+        });
+        if (!res.ok) throw new Error('API Lead HTTP ' + res.status);
+        const data = await res.json();
+        if (!data || data.ok !== true) throw new Error('API Lead failed');
+        return data;
+      }
+
+      const results = await Promise.allSettled([sendWeb3Forms(), sendApiLead()]);
+      const anySucceeded = results.some(function (r) { return r.status === 'fulfilled'; });
+
+      if (anySucceeded) {
+        try {
+          sessionStorage.setItem('lead', JSON.stringify({ name: name, services: services, message: message }));
+        } catch {}
+        trackAnalyticsEvent('generate_lead', { form_location: page });
+        window.location.href = '/thank-you/';
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+      }
+
+      const waLines = [
+        'Hi Rizal, I tried sending the form on rizalrhmn.com:',
         'Name: ' + name,
         'Email: ' + email,
-        selectedServices.length ? 'Services: ' + selectedServices.join(', ') : '',
+        services ? 'Services: ' + services : '',
         'Message: ' + message,
       ].filter(Boolean);
+      const waUrl = 'https://wa.me/' + getWaNumber() + '?text=' + encodeURIComponent(waLines.join('\n')).replace(/'/g, '%27');
 
-      const waUrl = 'https://wa.me/' + getWaNumber() + '?text=' + encodeURIComponent(lines.join('\n')).replace(/'/g, '%27');
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-
-      const statusEl = document.getElementById('contact-form-status');
-      if (statusEl) {
-        statusEl.innerHTML = '';
-        const msgText = document.createTextNode(
-          'Thanks' + (name ? ', ' + name : '') + '! Your message is ready to send on WhatsApp — '
-        );
-        const waAnchor = document.createElement('a');
-        waAnchor.href = waUrl;
-        waAnchor.target = '_blank';
-        waAnchor.rel = 'noopener noreferrer';
-        waAnchor.textContent = 'open WhatsApp chat';
-        waAnchor.style.textDecoration = 'underline';
-        waAnchor.style.color = 'inherit';
-        statusEl.appendChild(msgText);
-        statusEl.appendChild(waAnchor);
-        statusEl.appendChild(document.createTextNode('.'));
-        statusEl.hidden = false;
+      if (errEl) {
+        errEl.innerHTML = '';
+        errEl.appendChild(document.createTextNode('Sorry, something went wrong. Please message me on WhatsApp instead. '));
+        const wrap = document.createElement('div');
+        wrap.style.marginTop = '0.65rem';
+        const waBtn = document.createElement('a');
+        waBtn.href = waUrl;
+        waBtn.target = '_blank';
+        waBtn.rel = 'noopener noreferrer';
+        waBtn.className = 'btn-scrapbook-primary';
+        waBtn.setAttribute('data-wa-source', 'contact-form-fallback');
+        waBtn.textContent = 'Message me on WhatsApp';
+        wrap.appendChild(waBtn);
+        errEl.appendChild(wrap);
+        errEl.hidden = false;
       }
-      contactForm.reset();
+    });
+  }
+
+  // ── 7b. Thank-You Page (/thank-you/) Pre-fill, Focus & Tracking ──
+  const thankYouHeading = document.getElementById('thank-you-heading');
+  const thankYouWaBtn = document.getElementById('thank-you-wa-btn');
+  if (thankYouHeading) {
+    try {
+      thankYouHeading.focus({ preventScroll: true });
+    } catch {}
+  }
+  if (thankYouWaBtn) {
+    let waMessage = 'Hi Rizal, I just contacted you through rizalrhmn.com.';
+    try {
+      const rawLead = sessionStorage.getItem('lead');
+      if (rawLead) {
+        const parsed = JSON.parse(rawLead);
+        if (parsed && typeof parsed === 'object' && (parsed.name || parsed.services || parsed.message)) {
+          const parts = ['Hi Rizal, I just sent the form on rizalrhmn.com.'];
+          if (parsed.name) parts.push('Name: ' + String(parsed.name));
+          if (parsed.services) parts.push('Services: ' + String(parsed.services));
+          if (parsed.message) parts.push('Message: ' + String(parsed.message));
+          waMessage = parts.join(' ');
+        }
+      }
+    } catch {}
+    thankYouWaBtn.href = 'https://wa.me/' + getWaNumber() + '?text=' + encodeURIComponent(waMessage).replace(/'/g, '%27');
+    thankYouWaBtn.addEventListener('click', function () {
+      trackAnalyticsEvent('whatsapp_click', { link_location: 'thank_you' });
     });
   }
 

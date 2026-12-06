@@ -14,6 +14,7 @@
 //   - /404.html        (noindex, follow)
 //   - robots.txt, sitemap.xml, IndexNow key file
 // ─────────────────────────────────────────────────────────────
+import fsSync from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,6 +35,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
 const EXCLUDE = new Set([
   'dist',
+  'api',
   'node_modules',
   '.git',
   '.vercel',
@@ -57,6 +59,17 @@ const warnings = [];
 const today = new Date().toISOString().slice(0, 10);
 const ASSET_V = Date.now().toString(36);
 
+function fileLastmod(...relPaths) {
+  let maxMs = 0;
+  for (const rel of relPaths) {
+    try {
+      const ms = fsSync.statSync(path.join(ROOT, rel)).mtimeMs;
+      if (ms > maxMs) maxMs = ms;
+    } catch {}
+  }
+  return maxMs ? new Date(maxMs).toISOString().slice(0, 10) : today;
+}
+
 // ── Helpers ──────────────────────────────────────────────────
 const esc = (s = '') =>
   String(s)
@@ -68,10 +81,107 @@ const esc = (s = '') =>
 const stripRichLinks = (s = '') => String(s).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 
 const renderRichText = (s = '') =>
-  esc(s).replace(
-    /\[([^\]]+)\]\((\/[^)\s]+)\)/g,
-    '<a href="$2" style="color:var(--ink-primary);text-decoration:underline;font-weight:600;">$1</a>'
-  );
+  esc(s)
+    .replace(
+      /\[([^\]]+)\]\((\/[^)\s]+)\)/g,
+      '<a href="$2" style="color:var(--ink-primary);text-decoration:underline;font-weight:600;">$1</a>'
+    )
+    .replace(
+      /\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,
+      '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:var(--ink-primary);text-decoration:underline;font-weight:600;">$1</a>'
+    );
+
+const stripSection = (src, startTok, endTok) => {
+  const si = src.indexOf(startTok);
+  const ei = src.indexOf(endTok, si);
+  if (si === -1 || ei === -1 || ei <= si) throw new Error(`CSS section not found: ${startTok} .. ${endTok}`);
+  const s = src.lastIndexOf('/*', si);
+  const e = src.lastIndexOf('/*', ei);
+  if (s === -1 || e === -1 || e <= s) throw new Error(`CSS comment boundary not found: ${startTok} .. ${endTok}`);
+  return src.slice(0, s) + src.slice(e);
+};
+
+function minifyCss(css) {
+  const strings = [];
+  let out = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  out = out.replace(/(['"])(?:\\[\s\S]|(?!\1)[^\\\r\n])*\1/g, (m) => {
+    const idx = strings.length;
+    strings.push(m);
+    return `__CSS_STR_${idx}__`;
+  });
+  out = out
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{};,])\s*/g, '$1')
+    .replace(/:\s+/g, ':')
+    .replace(/;}/g, '}')
+    .replace(/\s*>\s*/g, '>')
+    .replace(/\s*~\s*/g, '~')
+    .replace(/and\(/g, 'and (')
+    .trim();
+  return out.replace(/__CSS_STR_(\d+)__/g, (_, i) => strings[Number(i)]);
+}
+
+let criticalHomeMin = '';
+let criticalInnerMin = '';
+
+async function buildCssBundles() {
+  const readCss = async (name) => (await fs.readFile(path.join(ROOT, 'css', name), 'utf8')).replace(/\r\n/g, '\n');
+
+  const styleCss = await readCss('style.css');
+  const blogCss = await readCss('blog.css');
+  const animCss = await readCss('animations.css');
+  const lenisCss = await readCss('lenis.css');
+  const seoCss = await readCss('seo-pages.css');
+  const aiPetCss = await readCss('ai-pet.css');
+
+  criticalHomeMin = minifyCss(await readCss('critical-home.css'));
+  criticalInnerMin = minifyCss(await readCss('critical-inner.css'));
+
+  if (Buffer.byteLength(criticalHomeMin, 'utf8') >= 14336) {
+    throw new Error(`critical-home.css too large: ${Buffer.byteLength(criticalHomeMin, 'utf8')} B`);
+  }
+  if (Buffer.byteLength(criticalInnerMin, 'utf8') >= 14336) {
+    throw new Error(`critical-inner.css too large: ${Buffer.byteLength(criticalInnerMin, 'utf8')} B`);
+  }
+
+  // Homepage bundle: drop unused Section 9 testimonials & blog hero/admin styles; keep only AI launcher styles
+  const homeStylePruned = stripSection(styleCss, '9. CLIENT TESTIMONIALS / STICKY NOTES', '10. CONTACT ME & RETRO TELEPHONE');
+  let homeBlogPruned = stripSection(blogCss, '1. BLOG HERO & FILTER BAR', '2. BLOG CARDS GRID');
+  homeBlogPruned = stripSection(homeBlogPruned, '4. ADMIN PORTAL SPECIFIC STYLES', '/* Dark Mode for Blog & Admin Surfaces */');
+
+  const aiPanelMarker = 'CHATGPT / GEMINI / SIRI CONVERSATION PANEL';
+  const aiTokIdx = aiPetCss.indexOf(aiPanelMarker);
+  const aiIdx = aiTokIdx !== -1 ? aiPetCss.lastIndexOf('/*', aiTokIdx) : -1;
+  const aiLauncherCss = (aiIdx > 0 ? aiPetCss.slice(0, aiIdx) : '') + '\n.ai-pet-panel{display:none}\n';
+
+  const homeBundleMin = minifyCss([homeStylePruned, homeBlogPruned, animCss, lenisCss, aiLauncherCss].join('\n'));
+  await fs.writeFile(path.join(DIST, 'css', 'home.bundle.min.css'), homeBundleMin);
+
+  // Inner-page bundle: prune homepage-only Hero, Resume/Snake, Creative Artboard, Homepage Gallery, Testimonials & Modals
+  let innerStylePruned = styleCss;
+  innerStylePruned = stripSection(innerStylePruned, '4. HERO SECTION', '5. ABOUT ME & RESUME SECTION');
+  innerStylePruned = stripSection(innerStylePruned, '6. RESUME 2-COLUMN SECTION', '7. PROJECTS INDEX & SPECIALTIES');
+  innerStylePruned = stripSection(innerStylePruned, 'CREATIVE STUDIO ARTBOARD (INTERACTIVE LAB', '8. SELECTED PROJECTS GALLERY');
+  innerStylePruned = stripSection(innerStylePruned, '8. SELECTED PROJECTS GALLERY', '9. CLIENT TESTIMONIALS / STICKY NOTES');
+  innerStylePruned = stripSection(innerStylePruned, '9. CLIENT TESTIMONIALS / STICKY NOTES', '10. CONTACT ME & RETRO TELEPHONE');
+  innerStylePruned = stripSection(innerStylePruned, '12. PROJECT DETAIL & INTRO VIDEO MODALS', '13. KEYFRAME ANIMATIONS');
+
+  const innerBundleMin = minifyCss([innerStylePruned, seoCss, lenisCss].join('\n'));
+  await fs.writeFile(path.join(DIST, 'css', 'inner.bundle.min.css'), innerBundleMin);
+
+  // Lazy-loaded full AI assistant stylesheet
+  await fs.writeFile(path.join(DIST, 'css', 'ai-pet.min.css'), minifyCss(aiPetCss));
+
+  // Minify remaining copied CSS files (e.g. for admin.html) and remove source critical CSS copies from dist/css
+  for (const tempCrit of ['critical-home.css', 'critical-inner.css']) {
+    await fs.rm(path.join(DIST, 'css', tempCrit), { force: true });
+  }
+  for (const name of await fs.readdir(path.join(DIST, 'css'))) {
+    if (!name.endsWith('.css') || name.endsWith('.min.css')) continue;
+    const p = path.join(DIST, 'css', name);
+    await fs.writeFile(p, minifyCss(await fs.readFile(p, 'utf8')));
+  }
+}
 
 const abs = (p) => SITE.url + p;
 
@@ -193,10 +303,10 @@ const personLd = () => ({
   ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
 });
 
-const professionalServiceLd = () => ({
+const professionalServiceLd = (nameOverride = null) => ({
   '@type': 'ProfessionalService',
   '@id': serviceId,
-  name: SITE.brand,
+  name: nameOverride || SITE.brand,
   url: abs('/'),
   image: abs(SITE.portrait),
   email: SITE.email,
@@ -401,10 +511,13 @@ function layout({
   activeServiceSlug = '',
   title,
   description,
+  ogDescription = null,
+  ogSiteName = null,
   body,
   graph = [],
   crumbs = null,
   ogImage = null,
+  ogImageAlt = null,
   ogType = 'website',
   ogLocale = 'en_GB',
   htmlLang = 'en',
@@ -412,11 +525,12 @@ function layout({
   alternateLinks = [],
   noindex = false,
   robots = null,
+  lastmod = null,
   extraHead = '',
   extraScripts = '',
 }) {
   if (!noindex && pathName !== '/404') {
-    sitemap.push({ loc: abs(pathName), lastmod: today });
+    sitemap.push({ loc: abs(pathName), lastmod: lastmod || today });
   }
   if (title.length > 60) title = title.replace(/ \| Rizal Rahman$/, '');
   if (title.length > 60) title = title.slice(0, 57).trimEnd() + '...';
@@ -439,6 +553,9 @@ function layout({
   if (crumbs) graph = [...graph, breadcrumbLd(crumbs)];
 
   const img = ogImage || abs(SITE.ogImage || SITE.portrait);
+  const imgAlt = ogImageAlt || `${title} — ${SITE.name}`;
+  const ogDesc = (ogDescription || description).slice(0, 199);
+  const siteName = ogSiteName || SITE.brand;
   const gtmHead = SITE.gtmId
     ? `<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${esc(SITE.gtmId)}');</script>\n<!-- End Google Tag Manager -->\n`
     : '';
@@ -455,18 +572,18 @@ ${gtmHead}<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 ${pathName !== '/404' ? `<link rel="canonical" href="${canonical}">\n` : ''}${hreflangTags ? hreflangTags + '\n' : ''}<meta name="robots" content="${robotsValue}">
 <meta property="og:type" content="${ogType}">
-<meta property="og:site_name" content="${esc(SITE.brand)}">
+<meta property="og:site_name" content="${esc(siteName)}">
 <meta property="og:locale" content="${esc(ogLocale)}">
 <meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(description)}">
+<meta property="og:description" content="${esc(ogDesc)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${img}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Rizal Rahman, freelance digital marketer and graphic designer serving Malta">
+<meta property="og:image:alt" content="${esc(imgAlt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
-<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:description" content="${esc(ogDesc)}">
 <meta name="twitter:image" content="${img}">
 ${SITE.googleVerification ? `<meta name="google-site-verification" content="${esc(SITE.googleVerification)}">` : ''}
 ${SITE.bingVerification ? `<meta name="msvalidate.01" content="${esc(SITE.bingVerification)}">` : ''}
@@ -474,17 +591,17 @@ ${SITE.bingVerification ? `<meta name="msvalidate.01" content="${esc(SITE.bingVe
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="${SITE.fontsHref}">
-<link rel="stylesheet" href="/css/style.css?v=${ASSET_V}">
-<link rel="stylesheet" href="/css/seo-pages.css?v=${ASSET_V}">
-<link rel="stylesheet" href="/css/lenis.css?v=${ASSET_V}">
+${dir === 'rtl'
+  ? `<link rel="preload" as="font" type="font/woff2" href="/fonts/cairo-arabic.woff2" crossorigin>`
+  : `<link rel="preload" as="font" type="font/woff2" href="/fonts/fredoka-latin.woff2" crossorigin>\n<link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin.woff2" crossorigin>`}
+<style id="critical-css">${criticalInnerMin}</style>
+<link rel="stylesheet" href="/css/inner.bundle.min.css?v=${ASSET_V}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/css/inner.bundle.min.css?v=${ASSET_V}"></noscript>
 <script src="/js/theme.js?v=${ASSET_V}"></script>
 ${extraHead}
 ${graph.length ? ldScript(graph) : ''}
 </head>
-<body class="seo-page" data-wa="${esc(WA_NUMBER)}" data-email="${esc(SITE.email)}">
+<body class="seo-page" data-wa="${esc(WA_NUMBER)}" data-email="${esc(SITE.email)}" data-web3forms-key="${esc(SITE.web3formsAccessKey)}">
 ${gtmBody}<a class="skip" href="#main">Skip to content</a>
 ${headerHtml(activeNav, activeServiceSlug, dir === 'rtl')}
 <main id="main">
@@ -592,7 +709,7 @@ function buildAboutPage() {
         <h1>${esc(ABOUT.h1)}</h1>
         <p class="lead">${esc(ABOUT.lead)}</p>
         <div style="margin-top:1.2rem;display:grid;gap:0.9rem;color:var(--ink-secondary);line-height:1.7;">
-          ${ABOUT.paragraphs.map((p) => `<p style="margin:0;">${esc(p)}</p>`).join('')}
+          ${ABOUT.paragraphs.map((p) => `<p style="margin:0;">${renderRichText(p)}</p>`).join('')}
         </div>
         <div class="cta-row">
           <a href="/services/" class="btn-scrapbook-primary">Explore My Services →</a>
@@ -601,7 +718,7 @@ function buildAboutPage() {
       </div>
       <div class="mp-hero-card">
         <div class="washi-tape tape-tl tape-pink"></div>
-        ${portraitPictureHtml({ alt: 'Rizal Rahman, freelance digital marketer for Malta businesses' })}
+        ${portraitPictureHtml({ alt: 'Rizal Rahman – Digital Marketer & Graphic Designer' })}
         <div class="mp-hero-caption">
           <span>Kerala, India → Malta Remote</span>
           <span>Monochrome FX</span>
@@ -652,7 +769,7 @@ function buildAboutPage() {
         .map(
           ([yr, role]) => `<div class="paper-card">
         <span class="eyebrow-pill">${esc(yr)}</span>
-        <p style="margin-top:0.5rem;color:var(--ink-primary);font-weight:700;">${esc(role)}</p>
+        <p style="margin-top:0.5rem;color:var(--ink-primary);font-weight:700;">${renderRichText(role)}</p>
       </div>`
         )
         .join('')}
@@ -673,9 +790,13 @@ ${ctaBandHtml(
       activeNav: '/about/',
       title: ABOUT.title,
       description: ABOUT.description,
+      ogDescription: ABOUT.ogDescription,
+      ogImage: abs('/images/og/about.jpg'),
+      ogImageAlt: 'About Rizal Rahman — Digital Marketer & Graphic Designer',
       body,
       crumbs: [['Home', '/'], ['About', '/about/']],
       ogType: 'profile',
+      lastmod: fileLastmod('content/pages.mjs'),
       extraHead: `<link rel="preload" as="image" type="image/webp" href="${esc(SITE.portrait)}" imagesrcset="${esc(SITE.portrait.replace(/\.webp$/i, '-480w.webp'))} 480w, ${esc(SITE.portrait)} 800w" imagesizes="(max-width: 860px) 92vw, 440px" fetchpriority="high">`,
       graph: [
         { '@type': 'ProfilePage', '@id': abs('/about/#profilepage'), url: abs('/about/'), name: ABOUT.title, mainEntity: { '@id': personId } },
@@ -712,7 +833,7 @@ function buildServicesOverviewPage() {
     <div id="services-doodle-stage" class="services-doodle-layer is-active" aria-hidden="true"></div>
     <div class="section-head-center" style="position:relative;z-index:2;">
       <span class="eyebrow-pill pink">${SERVICES.length} Dedicated Services · Malta &amp; Beyond</span>
-      <h1>Services</h1>
+      <h1>Digital Marketing &amp; Design Services for Malta Businesses</h1>
       <p class="lead">Choose a focus area to switch categories, or open any service card for deliverables, workflow, and FAQs.</p>
     </div>
 
@@ -749,8 +870,13 @@ ${ctaBandHtml(
       title: 'Services: Ads, SEO & Design | Rizal Rahman',
       description:
         'Explore nine specialist services: Meta, Google, TikTok & Snapchat ads, SEO, social management, lead systems, ad creatives, branding and packaging.',
+      ogDescription:
+        'Compare all nine freelance marketing and design services from Rizal Rahman — paid social, Google Search, SEO, lead funnels, creatives and print.',
+      ogImage: abs('/images/og/services.jpg'),
+      ogImageAlt: 'Services: Ads, SEO & Design — Rizal Rahman',
       body,
       crumbs: [['Home', '/'], ['Services', '/services/']],
+      lastmod: fileLastmod('content/services.mjs'),
       graph: [personLd(), professionalServiceLd()],
       extraScripts: `<script src="/js/service-doodles.js?v=${ASSET_V}" defer></script>`,
     })
@@ -816,10 +942,10 @@ function buildServiceDetailPages() {
               .map(
                 (pr) => `<article class="paper-card">
               ${projectThumbHtml(pr)}
-              <span class="eyebrow-pill">${esc(pr.country)}</span>
+              <span class="eyebrow-pill${pr.isConcept ? ' purple' : ''}">${esc(pr.isConcept ? (pr.conceptLabel || 'Concept · Own Project') : pr.country)}</span>
               <h3>${esc(pr.client)}</h3>
               ${isRealValue(pr.title) ? `<p>${esc(pr.title)}</p>` : ''}
-              ${isRealValue(pr.result) ? `<div class="project-result-pill">Result: ${esc(pr.result)}</div>` : ''}
+              ${isRealValue(pr.result) ? `<div class="project-result-pill">Outcome: ${esc(pr.result)}</div>` : ''}
             </article>`
               )
               .join('')}
@@ -971,8 +1097,12 @@ ${ctaBandHtml(
         activeServiceSlug: s.slug,
         title: s.title,
         description: s.metaDescription,
+        ogDescription: s.ogDescription,
+        ogImage: abs(`/images/og/${s.slug}.jpg`),
+        ogImageAlt: `${s.h1 || `${s.name} in Malta`} — Rizal Rahman`,
         body,
         crumbs: [['Home', '/'], ['Services', '/services/'], [s.name, p]],
+        lastmod: fileLastmod('content/services.mjs', 'content/projects.mjs'),
         graph,
       })
     );
@@ -1018,7 +1148,7 @@ function filmProductionSectionHtml({
       <h2>${esc(heading)}</h2>
       <p class="lead">${esc(subheading)}</p>
     </div>
-    <div class="mp-grid-3"><h2 class="sr-only">Client Portfolio Projects</h2>${cards}</div>
+    <div class="mp-grid-3">${cards}</div>
   </div>
 </section>`;
 }
@@ -1033,19 +1163,20 @@ function buildProjectsPage() {
   ];
 
   const cards = PROJECTS.map(
-    (pr) => `<article class="paper-card" data-project-category="${esc(pr.category)}">
+    (pr) => `<article id="${esc(pr.id)}" class="paper-card" data-project-category="${esc(pr.category)}">
       <div class="washi-tape tape-tr tape-yellow"></div>
       ${projectThumbHtml(pr)}
       <div class="card-top-row">
-        <span class="eyebrow-pill">${esc(pr.country)}</span>
+        <span class="eyebrow-pill${pr.isConcept ? ' purple' : ''}">${esc(pr.isConcept ? (pr.conceptLabel || 'Concept · Own Project') : pr.country)}</span>
         <span class="chip-tag">${esc(pr.categoryLabel)}</span>
       </div>
       <h3>${esc(pr.client)}</h3>
-      ${isRealValue(pr.summary) ? `<p>${esc(pr.summary)}</p>` : ''}
+      ${isRealValue(pr.challenge) ? `<p><strong>Challenge:</strong> ${esc(pr.challenge)}</p>` : ''}
+      ${isRealValue(pr.whatIDid) ? `<p><strong>What I did:</strong> ${esc(pr.whatIDid)}</p>` : ''}
+      ${isRealValue(pr.result) ? `<div class="project-result-pill">Outcome: ${esc(pr.result)}</div>` : ''}
       <div class="chips-row">
         ${pr.tags.map((t) => `<span class="chip-tag">${esc(t)}</span>`).join('')}
       </div>
-      ${isRealValue(pr.result) ? `<div class="project-result-pill">Result: ${esc(pr.result)}</div>` : ''}
       <div style="margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.65rem;">
         ${pr.serviceSlugs
           .map((slug) => {
@@ -1075,7 +1206,8 @@ function buildProjectsPage() {
         .join('')}
     </div>
 
-    <div class="mp-grid-3"><h2 class="sr-only">Client Portfolio Projects</h2>${cards}</div>
+    <h2 class="sr-only">Digital Marketing &amp; Design Projects</h2>
+    <div class="mp-grid-3">${cards}</div>
   </div>
 </section>
 
@@ -1092,12 +1224,17 @@ ${ctaBandHtml(
     layout({
       pathName: '/projects/',
       activeNav: '/projects/',
-      title: 'Projects & Portfolio | Rizal Rahman',
+      title: 'Projects & Case Studies | Rizal Rahman',
       description:
-        'Selected Meta Ads, TikTok Ads, Snapchat lead campaigns, packaging design, brand identity, and Malta SEO projects by Rizal Rahman.',
+        'Browse real client work by Rizal Rahman across healthcare Meta ads, TikTok and Snapchat furniture campaigns, product packaging and brand design.',
+      ogDescription:
+        'Real paid social campaigns, packaging artwork, brand systems and film VFX credits delivered by Rizal Rahman across Saudi Arabia, India and Malta.',
+      ogImage: abs('/images/og/projects.jpg'),
+      ogImageAlt: 'Projects & Case Studies — Rizal Rahman',
       body,
       crumbs: [['Home', '/'], ['Projects', '/projects/']],
-      graph: [{ '@type': 'CollectionPage', url: abs('/projects/'), name: 'Projects & Portfolio — Rizal Rahman', author: { '@id': personId } }, personLd()],
+      lastmod: fileLastmod('content/projects.mjs'),
+      graph: [{ '@type': 'CollectionPage', url: abs('/projects/'), name: 'Projects & Case Studies — Rizal Rahman', author: { '@id': personId } }, personLd()],
     })
   );
 }
@@ -1129,8 +1266,11 @@ async function saveCover(slug, cover) {
 }
 
 async function buildBlogPages(posts) {
+  const publishedPosts = (posts || []).filter(
+    (r) => String(r?.status || '').toLowerCase() === 'published' && !r?.deleted_at
+  );
   const cards = [];
-  for (const row of posts) {
+  for (const row of publishedPosts) {
     const slug = slugify(row.slug || row.title);
     const p = `/blog/${slug}/`;
     const cover = await saveCover(slug, row.cover_image);
@@ -1184,6 +1324,10 @@ ${ctaBandHtml('Want help growing your business?', 'Let’s review your ads, crea
       personLd(),
     ];
 
+    const ogFileRel = fsSync.existsSync(path.join(ROOT, 'images/og', `${slug}.jpg`))
+      ? `/images/og/${slug}.jpg`
+      : null;
+
     write(
       `blog/${slug}/index.html`,
       layout({
@@ -1191,9 +1335,11 @@ ${ctaBandHtml('Want help growing your business?', 'Let’s review your ads, crea
         activeNav: '/blog/',
         title: `${row.title} | Rizal Rahman`,
         description,
+        ogDescription: `Read "${row.title}" by Rizal Rahman — practical digital marketing and design insights for Malta businesses.`.slice(0, 195),
         body,
         graph,
-        ogImage: coverAbs,
+        ogImage: ogFileRel ? abs(ogFileRel) : coverAbs,
+        ogImageAlt: `${row.title} — Rizal Rahman`,
         ogType: 'article',
         crumbs: [['Home', '/'], ['Blog', '/blog/'], [row.title, p]],
         extraHead: `<meta property="article:published_time" content="${published}"><meta property="article:modified_time" content="${modified}">`,
@@ -1207,6 +1353,7 @@ ${ctaBandHtml('Want help growing your business?', 'Let’s review your ads, crea
       cover,
       dateLabel,
       published,
+      modified,
       category: row.category || 'Digital Marketing',
       tags,
     });
@@ -1260,9 +1407,13 @@ ${ctaBandHtml()}${filterScript}`;
       pathName: '/blog/',
       activeNav: '/blog/',
       title: 'Blog | Digital Marketing & Design Guides | Rizal Rahman',
-      description: 'Practical guides on Meta Ads, Google Ads, TikTok, SEO, and graphic design for businesses in Malta and beyond.',
+      description: 'Practical, plain-English guides on Meta ads, Google Ads, TikTok, SEO and design for small businesses in Malta – written from real campaign work.',
+      ogDescription: 'Read hands-on marketing, lead follow-up, SEO and creative tips tailored for Malta small business owners looking to turn ad clicks into customers.',
+      ogImage: abs('/images/og/blog.jpg'),
+      ogImageAlt: 'Digital Marketing Blog — Rizal Rahman',
       body: listBody,
       crumbs: [['Home', '/'], ['Blog', '/blog/']],
+      lastmod: cards.length ? String(cards[0].modified || today).slice(0, 10) : fileLastmod('scripts/build-seo.mjs'),
       graph: [{ '@type': 'Blog', name: 'Rizal Rahman Blog', url: abs('/blog/'), author: { '@id': personId } }, personLd()],
     })
   );
@@ -1346,6 +1497,11 @@ function buildContactPage() {
           <h2 class="notepad-form-title">Send a Quick Note ✎</h2>
 
           <form class="scrapbook-form" id="contact-form" novalidate>
+            <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+              <label for="contact-botcheck">Leave this field empty</label>
+              <input type="text" id="contact-botcheck" name="botcheck" tabindex="-1" autocomplete="off" value="">
+            </div>
+
             <div class="form-group">
               <label for="contact-name" class="form-label">Your Name</label>
               <input type="text" id="contact-name" class="form-input" placeholder="e.g. Maya Lin" required>
@@ -1425,11 +1581,17 @@ function buildContactPage() {
       activeNav: '/contact/',
       title: 'Contact Rizal Rahman | Digital Marketing & Design Malta',
       description:
-        'Send a quick note or message Rizal Rahman on WhatsApp for Meta Ads, Google Ads, TikTok, SEO, or graphic design for your Malta business.',
+        'Send a quick project note or message Rizal Rahman on WhatsApp for Meta ads, Google Ads, TikTok, SEO or graphic design across Malta and Gozo.',
+      ogDescription:
+        'Reach Rizal Rahman directly on WhatsApp or via the quick note form. Mon–Fri Malta working-hour replies within one business day.',
+      ogImage: abs('/images/og/contact.jpg'),
+      ogImageAlt: 'Contact Rizal Rahman — Digital Marketing & Design Malta',
       body,
       crumbs: [['Home', '/'], ['Contact', '/contact/']],
+      lastmod: fileLastmod('content/pages.mjs', 'scripts/build-seo.mjs'),
       graph: [
         { '@type': 'ContactPage', url: abs('/contact/'), name: 'Contact Rizal Rahman', about: { '@id': serviceId } },
+        personLd(),
         professionalServiceLd(),
         faqLd('/contact/#faq', CONTACT_FAQS),
       ],
@@ -1437,7 +1599,43 @@ function buildContactPage() {
   );
 }
 
-// ── 8. 404 Page (/404.html) ───────────────────────────────────
+// ── 8. Thank You Page (/thank-you/) ─────────────────────────
+function buildThankYouPage() {
+  const fallbackWa = waLink('Hi Rizal, I just contacted you through rizalrhmn.com.');
+  const body = `<section class="page-section">
+  <div class="wrap" style="max-width:740px;">
+    <div class="paper-card" style="text-align:center;padding:2.75rem 2rem;">
+      <div class="washi-tape tape-tl tape-yellow"></div>
+      <div class="washi-tape tape-tr tape-pink"></div>
+      <span class="eyebrow-pill blue">Enquiry Sent</span>
+      <h1 id="thank-you-heading" tabindex="-1">Thank you – your message is on its way!</h1>
+      <p class="lead" style="max-width:600px;margin:0.75rem auto 1.75rem;">I've received your details and will reply within one business day (Mon–Fri, 09:00–17:00 Malta time). Want a faster answer? Send me the same message on WhatsApp.</p>
+      <div class="cta-row" style="justify-content:center;margin-bottom:1.5rem;">
+        <a id="thank-you-wa-btn" href="${fallbackWa}" target="_blank" rel="noopener noreferrer" class="btn-scrapbook-primary" data-wa-source="thank-you" aria-label="Message me on WhatsApp">Message me on WhatsApp</a>
+      </div>
+      <div class="cta-row" style="justify-content:center;">
+        <a href="/" class="btn-scrapbook-secondary">Back to home</a>
+        <a href="/projects/" class="btn-scrapbook-secondary">See my projects</a>
+        <a href="/blog/" class="btn-scrapbook-secondary">Read the blog</a>
+      </div>
+    </div>
+  </div>
+</section>`;
+
+  return write(
+    'thank-you/index.html',
+    layout({
+      pathName: '/thank-you/',
+      activeNav: '/contact/',
+      title: 'Thank You | Rizal Rahman',
+      description: 'Thank you for contacting Rizal Rahman. Your message is on its way.',
+      body,
+      noindex: true,
+    })
+  );
+}
+
+// ── 9. 404 Page (/404.html) ───────────────────────────────────
 function buildNotFoundPage() {
   const body = `<section class="page-section">
   <div class="wrap" style="max-width:680px;">
@@ -1594,9 +1792,9 @@ ${filmProductionSectionHtml({
 </section>`;
 
   const graph = [
-    { '@type': 'WebSite', '@id': websiteId + '-ar', url: abs('/ar/'), name: ar.title, inLanguage: 'ar', publisher: { '@id': personId } },
+    { '@type': 'WebSite', '@id': websiteId + '-ar', url: abs('/ar/'), name: 'ريزال رحمن — Rizal Rahman', inLanguage: 'ar', publisher: { '@id': personId } },
     personLd(),
-    professionalServiceLd(),
+    professionalServiceLd('Rizal Rahman'),
     faqLd('/ar/#faq', ar.faqs),
   ];
 
@@ -1607,13 +1805,18 @@ ${filmProductionSectionHtml({
       activeNav: '/',
       title: ar.title,
       description: ar.metaDescription,
+      ogDescription: ar.ogDescription,
+      ogSiteName: 'Rizal Rahman',
+      ogImage: abs('/images/og/ar.jpg'),
+      ogImageAlt: 'ريزال رحمن — تسويق رقمي وتصميم جرافيك',
       body,
       graph,
       htmlLang: 'ar',
       dir: 'rtl',
-      ogLocale: 'ar_AR',
+      ogLocale: 'ar_SA',
+      lastmod: fileLastmod('content/keyword-pages.mjs', 'content/projects.mjs'),
       alternateLinks: hreflangs,
-      extraHead: `<link rel="preload" as="image" type="image/webp" href="${esc(SITE.portrait)}" imagesrcset="${esc(SITE.portrait.replace(/\.webp$/i, '-480w.webp'))} 480w, ${esc(SITE.portrait)} 800w" imagesizes="(max-width: 860px) 92vw, 440px" fetchpriority="high">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap">\n<style>[dir="rtl"] body, [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 { font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; }</style>`,
+      extraHead: `<link rel="preload" as="image" type="image/webp" href="${esc(SITE.portrait)}" imagesrcset="${esc(SITE.portrait.replace(/\.webp$/i, '-480w.webp'))} 480w, ${esc(SITE.portrait)} 800w" imagesizes="(max-width: 860px) 92vw, 440px" fetchpriority="high">\n<style>@font-face{font-family:'Cairo';font-style:normal;font-weight:500 800;font-display:swap;src:url('/fonts/cairo-arabic.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}@font-face{font-family:'Cairo';font-style:normal;font-weight:500 800;font-display:swap;src:url('/fonts/cairo-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Cairo Fallback';src:local('Arial'),local('Tahoma');size-adjust:90.91%;ascent-override:143%;descent-override:62.7%;line-gap-override:0%}[dir="rtl"] body, [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 { font-family: 'Cairo', 'Cairo Fallback', 'Plus Jakarta Sans', sans-serif; }</style>`,
     })
   );
 }
@@ -1624,8 +1827,14 @@ async function patchHomeHtml(cards) {
   if (SITE.url !== SITE.legacyHost) s = s.split(SITE.legacyHost).join(SITE.url);
   s = s.split('rizalrahman8055@gmail.com').join(SITE.email);
   if (!/data-wa="/.test(s)) {
-    s = s.replace('<body', `<body data-wa="${esc(WA_NUMBER)}" data-email="${esc(SITE.email)}"`);
+    s = s.replace('<body', `<body data-wa="${esc(WA_NUMBER)}" data-email="${esc(SITE.email)}" data-web3forms-key="${esc(SITE.web3formsAccessKey)}"`);
+  } else if (!/data-web3forms-key="/.test(s)) {
+    s = s.replace('<body', `<body data-web3forms-key="${esc(SITE.web3formsAccessKey)}"`);
   }
+  s = s.replace(
+    /<!--\s*Main Stylesheets[\s\S]*?<link rel="stylesheet" href="\/css\/lenis\.css(?:\?v=[^"]+)?">/,
+    `<style id="critical-css">${criticalHomeMin}</style>\n  <link rel="stylesheet" href="/css/home.bundle.min.css?v=${ASSET_V}" media="print" onload="this.media='all'">\n  <noscript><link rel="stylesheet" href="/css/home.bundle.min.css?v=${ASSET_V}"></noscript>`
+  );
   s = s.replace(/(href|src)="(\/(?:css|js)\/[^"?]+)"/g, `$1="$2?v=${ASSET_V}"`);
   const hreflangHead = [
     `<link rel="alternate" hreflang="en" href="${abs('/')}">`,
@@ -1658,7 +1867,7 @@ async function patchHomeHtml(cards) {
     s = s.replace('</head>', `<meta name="msvalidate.01" content="${esc(SITE.bingVerification)}">\n</head>`);
   }
   await fs.writeFile(homePath, s);
-  sitemap.unshift({ loc: abs('/'), lastmod: today });
+  sitemap.unshift({ loc: abs('/'), lastmod: fileLastmod('index.html', 'content/pages.mjs') });
 }
 
 async function patchCopiedAssets() {
@@ -1697,6 +1906,7 @@ async function seoFiles() {
 // ── Execute Build ────────────────────────────────────────────
 await fs.rm(DIST, { recursive: true, force: true });
 await copyDir(ROOT, DIST);
+await buildCssBundles();
 
 const posts = await fetchPosts();
 const blogCards = await buildBlogPages(posts);
@@ -1706,6 +1916,7 @@ buildServiceDetailPages();
 await buildArabicHomePage();
 await buildProjectsPage();
 await buildContactPage();
+await buildThankYouPage();
 await buildNotFoundPage();
 
 await Promise.all(pending);

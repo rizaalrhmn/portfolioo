@@ -206,9 +206,29 @@
       eyesGroup.style.transform = `translate(${moveX.toFixed(2)}px, ${moveY.toFixed(2)}px)`;
     }, { passive: true });
 
-    // 3. Open / Close Panel
-    const togglePanel = (forceState) => {
+    let aiCssPromise = null;
+    const ensureAiPetCss = () => {
+      if (document.getElementById('ai-pet-css-link')) {
+        return aiCssPromise || Promise.resolve();
+      }
+      aiCssPromise = new Promise((resolve) => {
+        const link = document.createElement('link');
+        link.id = 'ai-pet-css-link';
+        link.rel = 'stylesheet';
+        link.href = '/css/ai-pet.min.css';
+        link.onload = () => resolve();
+        link.onerror = () => resolve();
+        document.head.appendChild(link);
+      });
+      return aiCssPromise;
+    };
+
+    // 3. Open / Close Panel (lazy-load full panel stylesheet on first open)
+    const togglePanel = async (forceState) => {
       const willOpen = typeof forceState === 'boolean' ? forceState : !widget.classList.contains('is-open');
+      if (willOpen) {
+        await ensureAiPetCss();
+      }
       widget.classList.toggle('is-open', willOpen);
       panel.setAttribute('aria-hidden', willOpen ? 'false' : 'true');
       launcher.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
@@ -536,7 +556,7 @@
                 } else if (typeof window.openArticle === 'function') {
                   window.openArticle('post-digital-marketing-guide');
                 } else {
-                  window.location.href = '/insights/';
+                  window.location.href = '/blog/';
                 }
               }
             }
@@ -547,7 +567,7 @@
         // Who is Rizal / About
         if (q.includes('who is') || q.includes('about') || q.includes('rizal') || q.includes('experience') || q.includes('monochrome')) {
           appendBotMessage(
-            `**Rizal Rahman** is **Manager at Monochrome FX**, a creative production studio in Kerala, India.\n\nHe has **4+ years of experience** managing creative production and client projects (VFX, motion design, and graphic design), plus **1+ year running paid social ads** on **Meta, TikTok, and Snapchat** and social media management for clients in Saudi Arabia and India.`,
+            `**Rizal Rahman** is **Manager at Monochrome FX**, a creative production studio in Kerala, India.\n\nHe manages studio operations, client projects, and VFX, motion design and graphic design delivery, and has **about 1 year** running paid social ads on **Meta, TikTok and Snapchat** plus social media management for clients in Saudi Arabia and India.`,
             true,
             {
               label: '✦ View About & Resume ↓',
@@ -573,11 +593,11 @@
         // Projects / Case Studies / Portfolio
         if (q.includes('project') || q.includes('work') || q.includes('case stud') || q.includes('portfolio') || q.includes('mihdab') || q.includes('rpm') || q.includes('zviz')) {
           appendBotMessage(
-            `Here are Rizal's **6 signature case studies**:\n\n1. **RPM Healthcare Rescue** (+240% Growth)\n2. **MIHDAB Luxury Perfume** (Arabic Calligraphy & 3D Packaging)\n3. **ZVIZ Kinetic Nutrition** (120K+ Pouches Sold)\n4. **AURA Synthetic Intelligence** (Higgsfield AI Visuals)\n5. **KINETIX Dynamic Broadcast** (60fps Motion)\n6. **Monochrome FX Showreel**`,
+            `Here is Rizal's **selected work**:\n\n1. **Response Plus Medical (Saudi RPM)** — Meta lead-generation ads & SEO (Saudi Arabia)\n2. **Prometheus Training Center KSA** — CPR & medical training Meta ads\n3. **Al Kharj Furniture** — TikTok & Snapchat lead ads (Saudi Arabia)\n4. **Zviz** — Coconut water powder packaging and brand visuals (India)\n5. **Liyan Studio** — Brand identity & social visuals (Saudi Arabia)\n6. **Aura & Kinetix** — Concept projects (generative visuals & motion)`,
             true,
             {
-              label: '🚀 Explore Selected Projects ↓',
-              onClick: () => scrollToSection('projects')
+              label: '🚀 Open Projects Page ↗',
+              onClick: () => { window.location.href = '/projects/'; }
             }
           );
           return;

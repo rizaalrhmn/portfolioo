@@ -15,6 +15,10 @@ export const PROJECTS = [
     serviceSlugs: ['meta-ads', 'lead-generation', 'seo'],
     summary:
       'Lead-generation ads on Meta (Facebook and Instagram) and other platforms, plus SEO for saudirpm.com.',
+    challenge:
+      'Needed steady patient and corporate medical enquiries across Saudi Arabia through paid social and organic search.',
+    whatIDid:
+      'Built and managed Meta lead-generation campaigns alongside on-page and technical SEO updates for saudirpm.com.',
     result: '', // TODO: add verified client metric if available
   },
   {
@@ -34,6 +38,10 @@ export const PROJECTS = [
     serviceSlugs: ['meta-ads', 'lead-generation'],
     summary:
       'Meta Ads campaigns for CPR and medical training programs across Saudi Arabia.',
+    challenge:
+      'Needed more course enquiries for CPR and clinical training programmes across Saudi Arabia.',
+    whatIDid:
+      'Set up targeted Meta ad campaigns with course-focused ad creatives and lead forms for prospective trainees.',
     result: '', // TODO: add verified client metric if available
   },
   {
@@ -52,6 +60,10 @@ export const PROJECTS = [
     serviceSlugs: ['tiktok-snapchat-ads'],
     summary:
       'TikTok ads and Snapchat lead ads for a sofa and furniture store in Al Kharj, Saudi Arabia.',
+    challenge:
+      'Wanted local shoppers in Al Kharj to enquire about sofas and furniture directly from short-form social feeds.',
+    whatIDid:
+      'Launched TikTok ads and Snapchat lead forms paired with product visuals built for showroom enquiries.',
     result: '', // TODO: add verified client metric if available
   },
   {
@@ -69,7 +81,11 @@ export const PROJECTS = [
     logoBg: '#87c47f',
     tags: ['Packaging Design', 'FMCG', 'Coconut Water Powder'],
     serviceSlugs: ['packaging-design'],
-    summary: 'Packaging design and brand visuals for Zviz coconut water powder in India.',
+    summary: 'Coconut water powder packaging and brand visuals for Zviz in India.',
+    challenge:
+      'Needed retail-ready coconut water powder packaging and brand visuals that read clearly on shelves and product pages.',
+    whatIDid:
+      'Designed print-ready pouch packaging artwork, label hierarchy, and supporting brand visuals for launch.',
     result: '', // TODO: add verified client metric if available
   },
   {
@@ -84,21 +100,31 @@ export const PROJECTS = [
     tags: ['Brand Identity', 'Social Media Design'],
     serviceSlugs: ['brand-identity', 'ad-creatives'],
     summary: 'Brand identity and social media design visuals for Liyan Studio in Saudi Arabia.',
+    challenge:
+      'Needed a unified visual identity and consistent social media graphics to present its studio work online.',
+    whatIDid:
+      'Created core brand identity elements and matching social media visual templates for ongoing posts.',
     result: '', // TODO: add verified client metric if available
   },
   {
     id: 'malta-seo-architecture',
     title: 'Multi-Page SEO & Local Search System',
-    client: 'Malta Service & Digital Funnel Architecture',
-    country: 'Malta 🇲🇹',
+    client: 'Malta Service & Digital Funnel Architecture (Own Project)',
+    country: 'Concept · Own Project',
+    isConcept: true,
+    conceptLabel: 'Concept · Own Project',
     category: 'seo',
     categoryLabel: 'SEO',
     image: '/assets/images/seo-freelancer-malta-local-seo.webp',
     imageAlt: 'Dark geometric graphic for Malta local SEO architecture system',
-    tags: ['SEO', 'Schema Markup', 'Core Web Vitals'],
+    tags: ['Concept Project', 'SEO', 'Schema Markup', 'Core Web Vitals'],
     serviceSlugs: ['seo', 'google-ads'],
     summary:
-      'Clean service-by-service URL taxonomy, self-referencing canonicals, JSON-LD structured data, and search-intent landing templates for local visibility.',
+      'Own concept project mapping clean service URLs, self-referencing canonicals, JSON-LD schema, and search-intent landing pages.',
+    challenge:
+      'Built as an own concept project to test a clean multi-page SEO architecture for Malta local search.',
+    whatIDid:
+      'Structured individual service URLs, canonicals, JSON-LD structured data, and fast static landing templates.',
     result: '', // TODO: add verified client metric if available
   },
 ];

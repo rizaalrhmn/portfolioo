@@ -8,7 +8,6 @@
   'use strict';
 
   document.addEventListener('DOMContentLoaded', () => {
-    initPageEntrance();
     initScrollProgressBar();
     initScrollRevealEngine();
     initMetricCounters();
@@ -17,17 +16,6 @@
     initCircularBackToTop();
     initCustomSmoothScroll();
   });
-
-  /* ==========================================================================
-     1. PAGE ENTRANCE ORCHESTRATION
-     ========================================================================== */
-  function initPageEntrance() {
-    requestAnimationFrame(() => {
-      setTimeout(() => {
-        document.body.classList.add('page-ready');
-      }, 60);
-    });
-  }
 
   /* ==========================================================================
      2. UNIQUE SCRAPBOOK SCROLL PROGRESS BAR

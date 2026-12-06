@@ -29,6 +29,8 @@ export const SERVICES = [
     title: 'Meta Ads Specialist in Malta | Rizal Rahman',
     metaDescription:
       'Work with a Meta ads specialist in Malta for Facebook and Instagram campaigns. Pixel & CAPI tracking, custom ad visuals and weekly optimisation.',
+    ogDescription:
+      'Facebook and Instagram lead campaigns built for Malta and Gozo audiences, combining strategy, Pixel plus CAPI tracking and fresh weekly creatives.',
     eyebrow: 'Digital Marketing',
     cardHeading: 'Meta Ads Campaign Control',
     cardBlurb: 'Facebook and Instagram ads',
@@ -116,13 +118,16 @@ export const SERVICES = [
     group: 'digital-marketing',
     name: 'Google Ads',
     shortName: 'Google Ads',
+    h1: 'Google Ads Freelancer in Malta',
     featuredOnHome: true,
     accent: 'blue',
     tapeClass: 'tape-blue',
     doodle: 'target',
-    title: 'Google Ads Management in Malta | Rizal Rahman',
+    title: 'Google Ads Freelancer in Malta | Rizal Rahman',
     metaDescription:
-      'Google Ads search and Performance Max management in Malta. Keyword research, ad copy, conversion tracking, and bid control to capture high-intent leads.',
+      'Work with a Google Ads freelancer in Malta for high-intent Search campaigns. Tight negative keywords, GA4 conversion tracking and bid control.',
+    ogDescription:
+      'Capture buyers actively searching Google in Malta and Gozo with tightly grouped Search ads, weekly query pruning and clean Tag Manager tracking.',
     eyebrow: 'Digital Marketing',
     cardHeading: 'High-Intent Search Capture',
     cardBlurb: 'Google Search & PPC',
@@ -216,6 +221,8 @@ export const SERVICES = [
     title: 'TikTok & Snapchat Ads in Malta | Rizal Rahman',
     metaDescription:
       'TikTok and Snapchat Ads in Malta. Short-form vertical creatives, pixel setup, audience testing, and lead forms tailored for mobile-first consumers.',
+    ogDescription:
+      'Vertical 9:16 video hooks, kinetic callouts and native instant lead forms on TikTok and Snapchat to reach mobile-first shoppers quickly.',
     eyebrow: 'Digital Marketing',
     cardHeading: '9:16 Mobile Ad Creative',
     cardBlurb: 'TikTok & Snapchat ads',
@@ -307,6 +314,8 @@ export const SERVICES = [
     title: 'Social Media Management in Malta | Rizal Rahman',
     metaDescription:
       'Organic social media management in Malta: monthly content calendars, consistent posting, community replies and clear reports for local businesses.',
+    ogDescription:
+      'Keep your Instagram, Facebook and LinkedIn pages active with planned calendars, steady publishing, polite community replies and simple reports.',
     eyebrow: 'Digital Marketing',
     cardHeading: 'Consistent Organic Presence',
     cardBlurb: 'Organic calendars & posting',
@@ -399,7 +408,9 @@ export const SERVICES = [
     doodle: 'search',
     title: 'SEO & Local Search in Malta | Rizal Rahman',
     metaDescription:
-      'Technical, on-page, and local SEO for businesses in Malta. Clean site structure, Google Business Profile optimization, and content that earns organic traffic.',
+      'Technical, on-page and local SEO for Malta businesses. Clean site structure, Google Business Profile fixes and content built for organic leads.',
+    ogDescription:
+      'Improve Google Search and Map Pack visibility across Malta and Gozo with technical cleanups, valid JSON-LD schema and local search foundations.',
     eyebrow: 'Digital Marketing',
     cardHeading: 'Technical & Local Visibility',
     cardBlurb: 'Technical & local SEO',
@@ -490,6 +501,8 @@ export const SERVICES = [
     title: 'Lead Generation Systems in Malta | Rizal Rahman',
     metaDescription:
       'Full lead generation systems in Malta: qualifying forms, landing pages, WhatsApp lead follow-up, tracking and CRM setup for clinics and local firms.',
+    ogDescription:
+      'Stop ad leads going cold: build qualifying forms, fast landing pages, instant WhatsApp follow-ups and clear CRM tracking for Malta businesses.',
     eyebrow: 'Digital Marketing',
     cardHeading: 'End-to-End Lead Architecture',
     cardBlurb: 'Forms, WhatsApp & CRM',
@@ -595,6 +608,8 @@ export const SERVICES = [
     title: 'Ad Creatives & Social Design in Malta | Rizal Rahman',
     metaDescription:
       'Hire a graphic designer in Malta for scroll-stopping ad creatives, Instagram posts, carousels, stories and editable social templates. Fast turnaround.',
+    ogDescription:
+      'One designer for paid social ad packs, Instagram carousels, story graphics and reusable Figma or Photoshop templates tailored for phone screens.',
     eyebrow: 'Graphic Design',
     cardHeading: 'Ads + Social Feed Visuals',
     cardBlurb: 'Ad creatives & social visuals',
@@ -693,6 +708,7 @@ export const SERVICES = [
     group: 'graphic-design',
     name: 'Brand Identity',
     shortName: 'Brand Identity',
+    h1: 'Brand Identity Design in Malta',
     featuredOnHome: true,
     accent: 'yellow',
     tapeClass: 'tape-yellow',
@@ -700,6 +716,8 @@ export const SERVICES = [
     title: 'Brand Identity Design in Malta | Rizal Rahman',
     metaDescription:
       'Brand identity design in Malta. Logo systems, colour palettes, typography, packaging accents, and practical brand guidelines built for digital and print.',
+    ogDescription:
+      'Build a recognisable visual identity in Malta with crisp vector logos, balanced colour systems, clean typography and practical brand guidelines.',
     eyebrow: 'Graphic Design',
     cardHeading: 'Complete Brand Systems',
     cardBlurb: 'Logos & brand guides',
@@ -762,6 +780,8 @@ export const SERVICES = [
     title: 'Packaging Design in Malta | Rizal Rahman',
     metaDescription:
       'Print-ready packaging design in Malta. Dielines, label layouts, hierarchy, shelf impact, and clean production files ready for manufacturers.',
+    ogDescription:
+      'Shelf-ready box, pouch and label layouts designed directly on manufacturer dielines with realistic Blender 3D mockups before printing.',
     eyebrow: 'Graphic Design',
     cardHeading: 'Print-Ready Product Packaging',
     cardBlurb: 'Boxes, pouches & labels',

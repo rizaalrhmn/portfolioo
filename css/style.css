@@ -4,6 +4,108 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
+   00. SELF-HOSTED LATIN WEBFONTS & CLS-ZERO FALLBACK METRICS
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('/fonts/fredoka-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Patrick Hand';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/patrick-hand-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/space-mono-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/space-mono-700-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Silkscreen';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/silkscreen-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Fredoka Fallback';
+  src: local('Arial'), local('Roboto'), local('Helvetica Neue');
+  size-adjust: 94.55%;
+  ascent-override: 102.59%;
+  descent-override: 25.38%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  src: local('Arial'), local('Roboto'), local('Helvetica Neue');
+  size-adjust: 104.53%;
+  ascent-override: 99.49%;
+  descent-override: 21.05%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Patrick Hand Fallback';
+  src: local('Arial'), local('Roboto'), local('Helvetica Neue');
+  size-adjust: 78.07%;
+  ascent-override: 133.21%;
+  descent-override: 39.71%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Space Mono Fallback';
+  src: local('Courier New'), local('Liberation Mono'), local('DejaVu Sans Mono');
+  size-adjust: 101.98%;
+  ascent-override: 109.83%;
+  descent-override: 35.3%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Silkscreen Fallback';
+  src: local('Courier New'), local('Liberation Mono'), local('DejaVu Sans Mono');
+  size-adjust: 115.42%;
+  ascent-override: 89.24%;
+  descent-override: 21.66%;
+  line-gap-override: 0%;
+}
+
+/* --------------------------------------------------------------------------
    0. DESIGN TOKENS & VARIABLES
    -------------------------------------------------------------------------- */
 :root {
@@ -46,12 +148,11 @@
   --washi-blue: rgba(191, 219, 254, 0.78);
   
   /* Typography Families */
-  --font-cutout: 'Fredoka', 'Titan One', cursive, sans-serif;
-  --font-handwriting: 'Patrick Hand', 'Kalam', 'Caveat', cursive;
-  --font-script: 'Caveat', cursive;
-  --font-mono: 'Space Mono', monospace;
-  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-pixel: 'Silkscreen', monospace;
+  --font-cutout: 'Fredoka', 'Fredoka Fallback', sans-serif;
+  --font-handwriting: 'Patrick Hand', 'Patrick Hand Fallback', cursive;
+  --font-mono: 'Space Mono', 'Space Mono Fallback', monospace;
+  --font-body: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-pixel: 'Silkscreen', 'Silkscreen Fallback', monospace;
   
   /* Realistic Paper Dropshadows */
   --shadow-paper: 0 4px 16px rgba(40, 30, 20, 0.06), 0 1px 3px rgba(40, 30, 20, 0.04);
@@ -907,7 +1008,7 @@ button {
 }
 
 [dir="rtl"] .about-notepad-body {
-  font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Cairo', 'Cairo Fallback', 'Plus Jakarta Sans', sans-serif;
 }
 
 .about-notepad-body p {
@@ -3773,7 +3874,7 @@ textarea:focus-visible,
 /* ==========================================================================
    SERVICES SECTION — TAB-SWITCHED DOODLE LAYER & BOTTOM CONSULTATION CTA
    ========================================================================== */
-#services.services-scrapbook-section {
+.services-scrapbook-section {
   overflow: hidden;
   overflow: clip;
 }

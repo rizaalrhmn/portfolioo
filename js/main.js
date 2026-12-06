@@ -370,7 +370,7 @@ function renderDynamicHomeBlogs() {
 
   window.openHomeBlogArticle = (postId) => {
     const post = typeof getBlogPost === 'function' ? getBlogPost(postId) : allPosts.find(p => p.id === postId);
-    if (!post || !modal) return;
+    if (!post || post.status !== 'published' || post.deletedAt || !modal) return;
     lastArticleFocus = document.activeElement;
     window._activeHomeArticleId = postId;
     if (typeof incrementPostView === 'function') incrementPostView(postId);
@@ -637,7 +637,7 @@ function bindModalTriggers() {
     if (clientEl) clientEl.textContent = data.client || 'Client Partnership';
     if (roleEl) roleEl.textContent = data.role || 'Design & Strategy Lead';
     if (toolsEl) toolsEl.textContent = data.tools || 'Creative Suite';
-    if (impactEl) impactEl.textContent = data.impact || 'Verified Results';
+    if (impactEl) impactEl.textContent = data.impact || 'Project Overview';
 
     lastCaseStudyFocus = document.activeElement;
     modal.classList.add('open');
@@ -710,8 +710,29 @@ function initLiveIndiaClock() {
 }
 
 /* ==========================================================================
-   7. CONTACT INQUIRY FORM
+   7. CONTACT INQUIRY FORM & GA4 / GTM SEPARATE EVENT TRACKING
    ========================================================================== */
+function trackAnalyticsEvent(eventName, params = {}) {
+  try {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: eventName, ...params });
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, params);
+    }
+  } catch {}
+}
+
+document.addEventListener('click', (e) => {
+  const link = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"]') : null;
+  if (!link) return;
+  if (link.id === 'share-wa-link' || link.getAttribute('data-wa-source') === 'contact-form-fallback') return;
+  trackAnalyticsEvent('whatsapp_click', {
+    link_url: link.getAttribute('href') || '',
+    link_text: (link.textContent || '').trim().slice(0, 80),
+    page_path: window.location.pathname,
+  });
+});
+
 function initContactForm() {
   const form = document.getElementById('contact-form');
   if (!form) return;
@@ -733,8 +754,13 @@ function initContactForm() {
     });
   });
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
+
+    const botEl = form.querySelector('input[name="botcheck"]');
+    if (botEl && botEl.value.trim() !== '') {
+      return;
+    }
 
     const name = (nameInput?.value || '').trim();
     const email = (emailInput?.value || '').trim();
@@ -787,40 +813,104 @@ function initContactForm() {
       errEl.hidden = true;
       errEl.textContent = '';
     }
-    const selectedServices = Array.from(form.querySelectorAll('input[name="services"]:checked'))
-      .map((cb) => cb.parentElement ? cb.parentElement.textContent.trim() : cb.value);
-
-    const waNum = document.body.getAttribute('data-wa') || '919633710746';
-    const lines = [
-      'Hi Rizal, I sent a quick note via rizalrhmn.com:',
-      'Name: ' + name,
-      'Email: ' + email,
-      selectedServices.length ? 'Services: ' + selectedServices.join(', ') : '',
-      'Message: ' + message,
-    ].filter(Boolean);
-
-    const waUrl = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(lines.join('\n')).replace(/'/g, '%27');
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
-
     const statusEl = document.getElementById('contact-form-status');
     if (statusEl) {
-      statusEl.innerHTML = '';
-      const msgText = document.createTextNode(
-        `Thanks${name ? ', ' + name : ''}! Your message is ready to send on WhatsApp — `
-      );
-      const waAnchor = document.createElement('a');
-      waAnchor.href = waUrl;
-      waAnchor.target = '_blank';
-      waAnchor.rel = 'noopener noreferrer';
-      waAnchor.textContent = 'open WhatsApp chat';
-      waAnchor.style.textDecoration = 'underline';
-      waAnchor.style.color = 'inherit';
-      statusEl.appendChild(msgText);
-      statusEl.appendChild(waAnchor);
-      statusEl.appendChild(document.createTextNode('.'));
-      statusEl.hidden = false;
+      statusEl.hidden = true;
+      statusEl.textContent = '';
     }
-    form.reset();
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+    }
+
+    const selectedServices = Array.from(form.querySelectorAll('input[name="services"]:checked'))
+      .map((cb) => cb.parentElement ? cb.parentElement.textContent.trim() : cb.value);
+    const services = selectedServices.join(', ');
+    const page = window.location.pathname || '/';
+    const submitted_at = new Date().toISOString();
+    const accessKey = document.body.getAttribute('data-web3forms-key') || '<WEB3FORMS_ACCESS_KEY>';
+    const leadPayload = { name, email, services, message, page, submitted_at };
+
+    const sendWeb3Forms = async () => {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: 'New website lead – ' + name,
+          from_name: 'rizalrhmn.com',
+          replyto: email,
+          name,
+          email,
+          services,
+          message,
+          page,
+        }),
+      });
+      if (!res.ok) throw new Error('Web3Forms HTTP ' + res.status);
+      const data = await res.json();
+      if (!data || data.success !== true) throw new Error('Web3Forms failed');
+      return data;
+    };
+
+    const sendApiLead = async () => {
+      const res = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(leadPayload),
+      });
+      if (!res.ok) throw new Error('API Lead HTTP ' + res.status);
+      const data = await res.json();
+      if (!data || data.ok !== true) throw new Error('API Lead failed');
+      return data;
+    };
+
+    const results = await Promise.allSettled([sendWeb3Forms(), sendApiLead()]);
+    const anySucceeded = results.some((r) => r.status === 'fulfilled');
+
+    if (anySucceeded) {
+      try {
+        sessionStorage.setItem('lead', JSON.stringify({ name, services, message }));
+      } catch {}
+      trackAnalyticsEvent('generate_lead', { form_location: page });
+      window.location.href = '/thank-you/';
+      return;
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalBtnHtml;
+    }
+
+    const waNum = document.body.getAttribute('data-wa') || '919633710746';
+    const waLines = [
+      'Hi Rizal, I tried sending the form on rizalrhmn.com:',
+      'Name: ' + name,
+      'Email: ' + email,
+      services ? 'Services: ' + services : '',
+      'Message: ' + message,
+    ].filter(Boolean);
+    const waUrl = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(waLines.join('\n')).replace(/'/g, '%27');
+
+    if (errEl) {
+      errEl.innerHTML = '';
+      errEl.appendChild(document.createTextNode('Sorry, something went wrong. Please message me on WhatsApp instead. '));
+      const wrap = document.createElement('div');
+      wrap.style.marginTop = '0.65rem';
+      const waBtn = document.createElement('a');
+      waBtn.href = waUrl;
+      waBtn.target = '_blank';
+      waBtn.rel = 'noopener noreferrer';
+      waBtn.className = 'btn-scrapbook-primary';
+      waBtn.setAttribute('data-wa-source', 'contact-form-fallback');
+      waBtn.textContent = 'Message me on WhatsApp';
+      wrap.appendChild(waBtn);
+      errEl.appendChild(wrap);
+      errEl.hidden = false;
+    }
   });
 }
 
