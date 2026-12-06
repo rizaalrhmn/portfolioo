@@ -434,14 +434,22 @@
 
   const maltaClockEl = document.getElementById('malta-clock');
   if (maltaClockEl) {
-    const tickClock = function () {
-      maltaClockEl.textContent = new Intl.DateTimeFormat('en-GB', {
+    const startMaltaClock = function () {
+      const maltaFmt = new Intl.DateTimeFormat('en-GB', {
         timeZone: 'Europe/Malta',
         hour: '2-digit',
         minute: '2-digit',
-      }).format(new Date());
+      });
+      const tickClock = function () {
+        maltaClockEl.textContent = maltaFmt.format(new Date());
+      };
+      tickClock();
+      window.setInterval(tickClock, 30000);
     };
-    tickClock();
-    window.setInterval(tickClock, 30000);
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(startMaltaClock, { timeout: 2500 });
+    } else {
+      window.setTimeout(startMaltaClock, 250);
+    }
   }
 })();

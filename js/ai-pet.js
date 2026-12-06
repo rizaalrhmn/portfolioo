@@ -7,25 +7,25 @@
  *  - Full knowledge of Rizal Rahman's portfolio, blogs, software stack, projects & digital marketing
  */
 
-(function () {
-  'use strict';
+// Loaded on-demand via dynamic import('/js/ai-pet.js') when the robot launcher is clicked.
+let aiPetInitialized = false;
+let openAiPetFn = null;
 
-  document.addEventListener('DOMContentLoaded', () => {
-    const start = () => initRizzyAIPet();
-    if ('requestIdleCallback' in window) {
-      requestIdleCallback(start, { timeout: 2500 });
-    } else {
-      setTimeout(start, 1);
-    }
-  });
+export async function mountAndOpenRizzAI() {
+  if (!aiPetInitialized) {
+    initRizzyAIPet();
+    aiPetInitialized = true;
+  }
+  if (typeof openAiPetFn === 'function') {
+    await openAiPetFn(true);
+  }
+}
 
-  function initRizzyAIPet() {
-    if (document.getElementById('rizzy-ai-widget')) return;
+function initRizzyAIPet() {
+    let widget = document.getElementById('rizzy-ai-widget');
+    if (document.getElementById('ai-pet-panel')) return;
 
-    const widget = document.createElement('div');
-    widget.id = 'rizzy-ai-widget';
-    widget.className = 'ai-pet-widget';
-    widget.innerHTML = `
+    const panelHtml = `
       <!-- ChatGPT / Gemini / Siri Conversation Window -->
       <div class="ai-pet-panel" id="ai-pet-panel" role="dialog" aria-modal="false" aria-hidden="true" inert aria-label="Rizz AI Assistant">
         <div class="ai-panel-header">
@@ -73,6 +73,15 @@
           <button type="submit" class="ai-send-btn" aria-label="Send message">➤</button>
         </form>
       </div>
+    `;
+
+    if (widget) {
+      widget.insertAdjacentHTML('afterbegin', panelHtml);
+    } else {
+      widget = document.createElement('div');
+      widget.id = 'rizzy-ai-widget';
+      widget.className = 'ai-pet-widget';
+      widget.innerHTML = panelHtml + `
 
       <!-- Small Moving Full-Body Robot Pet (Rizz AI) -->
       <button type="button" class="ai-pet-Launcher" id="ai-pet-launcher" aria-label="Open Rizz AI Robot Assistant" aria-expanded="false" aria-controls="ai-pet-panel">
@@ -161,7 +170,8 @@
       </button>
     `;
 
-    document.body.appendChild(widget);
+      document.body.appendChild(widget);
+    }
 
     const launcher = document.getElementById('ai-pet-launcher');
     const panel = document.getElementById('ai-pet-panel');
@@ -239,6 +249,7 @@
         panel.setAttribute('inert', '');
       }
     };
+    openAiPetFn = togglePanel;
 
     launcher.addEventListener('click', () => togglePanel());
     closeBtn.addEventListener('click', () => {
@@ -657,5 +668,4 @@
         .replace(/\n/g, '<br>');
     }
   }
-})();
 

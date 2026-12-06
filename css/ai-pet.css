@@ -63,8 +63,8 @@
 }
 
 @keyframes aiBubbleFloat {
-  0%, 100% { margin-bottom: 0px; }
-  50% { margin-bottom: 5px; }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
 }
 
 /* Moving Small Robot Trigger (Calm corner motion so it never disturbs reading) */
@@ -390,9 +390,11 @@
 .siri-wave-bars span {
   display: inline-block;
   width: 3.5px;
-  height: 6px;
+  height: 20px;
   border-radius: 4px;
   background: #2563EB;
+  transform-origin: bottom;
+  will-change: transform, opacity;
   animation: siriWavePulse 0.6s ease-in-out infinite alternate;
 }
 
@@ -402,8 +404,8 @@
 .siri-wave-bars span:nth-child(5) { animation-delay: 0.48s; background: #8B5CF6; }
 
 @keyframes siriWavePulse {
-  0% { height: 5px; opacity: 0.6; }
-  100% { height: 20px; opacity: 1; }
+  0% { transform: scaleY(0.25); opacity: 0.6; }
+  100% { transform: scaleY(1); opacity: 1; }
 }
 
 .siri-orb-status-text {
@@ -598,12 +600,14 @@
   background: #EF4444;
   color: #FFFFFF;
   border-color: #EF4444;
-  animation: micPulseRing 1.2s infinite;
+  box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.3);
+  will-change: transform, opacity;
+  animation: micPulseRing 1.2s ease-in-out infinite;
 }
 
 @keyframes micPulseRing {
-  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
-  100% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.12); opacity: 1; }
 }
 
 .ai-send-btn {

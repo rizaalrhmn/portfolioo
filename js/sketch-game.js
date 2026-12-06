@@ -3,19 +3,21 @@
  * Controls: Spacebar / Up Arrow / Click / Tap to Jump (Double Jump supported!)
  */
 
-(function () {
-  'use strict';
+// Loaded on-demand via dynamic import('/js/sketch-game.js') when the arcade icon is clicked.
+let sketchGameInitialized = false;
+let openGameModalFn = null;
 
-  document.addEventListener('DOMContentLoaded', () => {
-    const start = () => initSketchbookGame();
-    if ('requestIdleCallback' in window) {
-      requestIdleCallback(start, { timeout: 2500 });
-    } else {
-      setTimeout(start, 1);
-    }
-  });
+export function openSketchbookArcade() {
+  if (!sketchGameInitialized) {
+    initSketchbookGame();
+    sketchGameInitialized = true;
+  }
+  if (typeof openGameModalFn === 'function') {
+    openGameModalFn();
+  }
+}
 
-  function initSketchbookGame() {
+function initSketchbookGame() {
     const canvas = document.getElementById('sketch-game-canvas');
     if (!canvas) return;
 
@@ -168,6 +170,7 @@
     };
 
     if (triggerIcon) triggerIcon.addEventListener('click', openGameModal);
+    openGameModalFn = openGameModal;
     if (modalClose) modalClose.addEventListener('click', closeGameModal);
     if (modal) {
       modal.addEventListener('click', (e) => {
@@ -1044,4 +1047,3 @@
       }
     }
   }
-})();

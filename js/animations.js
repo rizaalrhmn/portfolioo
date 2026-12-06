@@ -7,15 +7,42 @@
 (function () {
   'use strict';
 
-  document.addEventListener('DOMContentLoaded', () => {
-    initScrollProgressBar();
-    initScrollRevealEngine();
-    initMetricCounters();
-    init3DCardTiltPhysics();
-    initParallaxElements();
-    initCircularBackToTop();
-    initCustomSmoothScroll();
-  });
+  const scheduleChunk = (fn) => {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(fn, { timeout: 1200 });
+    } else {
+      window.setTimeout(fn, 0);
+    }
+  };
+
+  const runChunkedTasks = (tasks) => {
+    let idx = 0;
+    const next = () => {
+      if (idx >= tasks.length) return;
+      const task = tasks[idx++];
+      try { task(); } catch (_) {}
+      if (idx < tasks.length) scheduleChunk(next);
+    };
+    scheduleChunk(next);
+  };
+
+  const bootAnimations = () => {
+    runChunkedTasks([
+      initScrollRevealEngine,
+      initScrollProgressBar,
+      initMetricCounters,
+      init3DCardTiltPhysics,
+      initParallaxElements,
+      initCircularBackToTop,
+      initCustomSmoothScroll
+    ]);
+  };
+
+  if (document.readyState === 'complete') {
+    bootAnimations();
+  } else {
+    window.addEventListener('load', bootAnimations, { once: true });
+  }
 
   /* ==========================================================================
      2. UNIQUE SCRAPBOOK SCROLL PROGRESS BAR

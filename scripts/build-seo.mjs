@@ -123,6 +123,163 @@ function minifyCss(css) {
 
 let criticalHomeMin = '';
 let criticalInnerMin = '';
+let themeInlineJs = '';
+
+// Safe lexer-based JS minifier: strips comments & redundant whitespace while preserving strings, template literals & regexes
+function minifyJs(code) {
+  let out = '';
+  let i = 0;
+  const n = code.length;
+  let lastSig = '';
+  const regexPrevTokens = new Set(['', '(', ',', '=', ':', '[', '!', '&', '|', '?', '{', '}', ';', '\n']);
+
+  const readIdentBefore = () => {
+    let j = out.length - 1;
+    while (j >= 0 && /[a-zA-Z0-9_$]/.test(out[j])) j--;
+    return out.slice(j + 1);
+  };
+
+  while (i < n) {
+    const ch = code[i];
+    const next = code[i + 1];
+
+    // Single-line comment
+    if (ch === '/' && next === '/') {
+      while (i < n && code[i] !== '\n') i++;
+      continue;
+    }
+    // Block comment
+    if (ch === '/' && next === '*') {
+      i += 2;
+      while (i < n && !(code[i] === '*' && code[i + 1] === '/')) i++;
+      i += 2;
+      continue;
+    }
+    // String or template literal (simple balanced preservation including template expressions)
+    if (ch === '\'' || ch === '"' || ch === '`') {
+      const quote = ch;
+      out += ch;
+      i++;
+      while (i < n) {
+        const c = code[i];
+        out += c;
+        if (c === '\\' && i + 1 < n) {
+          out += code[i + 1];
+          i += 2;
+          continue;
+        }
+        if (quote === '`' && c === '$' && code[i + 1] === '{') {
+          out += '{';
+          i += 2;
+          let depth = 1;
+          while (i < n && depth > 0) {
+            const tc = code[i];
+            if (tc === '\'' || tc === '"' || tc === '`') {
+              const q2 = tc;
+              out += q2;
+              i++;
+              while (i < n) {
+                const c2 = code[i];
+                out += c2;
+                if (c2 === '\\' && i + 1 < n) { out += code[i + 1]; i += 2; continue; }
+                if (c2 === q2) { i++; break; }
+                i++;
+              }
+              continue;
+            }
+            if (tc === '{') depth++;
+            else if (tc === '}') depth--;
+            out += tc;
+            i++;
+          }
+          continue;
+        }
+        if (c === quote) {
+          i++;
+          break;
+        }
+        i++;
+      }
+      lastSig = quote;
+      continue;
+    }
+    // Regex literal check
+    if (ch === '/' && (regexPrevTokens.has(lastSig) || ['return', 'case', 'typeof', 'void', 'delete', 'throw', 'await', 'in', 'of'].includes(readIdentBefore()))) {
+      out += ch;
+      i++;
+      let inClass = false;
+      while (i < n) {
+        const c = code[i];
+        out += c;
+        if (c === '\\' && i + 1 < n) {
+          out += code[i + 1];
+          i += 2;
+          continue;
+        }
+        if (c === '[') inClass = true;
+        else if (c === ']') inClass = false;
+        else if (c === '/' && !inClass) { i++; break; }
+        i++;
+      }
+      while (i < n && /[gimsuvy]/.test(code[i])) { out += code[i++]; }
+      lastSig = '/';
+      continue;
+    }
+    // Newlines: preserve single newline for ASI safety, skip empty lines
+    if (ch === '\r' || ch === '\n') {
+      while (i < n && (code[i] === '\r' || code[i] === '\n' || code[i] === ' ' || code[i] === '\t')) i++;
+      if (out.length && out[out.length - 1] !== '\n' && out[out.length - 1] !== ';' && out[out.length - 1] !== '{') {
+        out += '\n';
+        lastSig = '\n';
+      }
+      continue;
+    }
+    // Horizontal whitespace: collapse runs to single space (or omit around safe punctuation)
+    if (ch === ' ' || ch === '\t') {
+      while (i < n && (code[i] === ' ' || code[i] === '\t')) i++;
+      const prevCh = out.length ? out[out.length - 1] : '';
+      const nextCh = i < n ? code[i] : '';
+      if (
+        prevCh &&
+        nextCh &&
+        prevCh !== '\n' &&
+        nextCh !== '\r' &&
+        nextCh !== '\n' &&
+        /[a-zA-Z0-9_$"'`)\]]/.test(prevCh) &&
+        /[a-zA-Z0-9_$"'`(/\[]/.test(nextCh) ||
+        (['+', '-'].includes(prevCh) && prevCh === nextCh)
+      ) {
+        out += ' ';
+      } else if (prevCh && nextCh && ((prevCh === ']' || prevCh === ')' || /[a-zA-Z0-9_$]/.test(prevCh)) && nextCh === '{')) {
+        out += ' ';
+      } else if (prevCh === ':' && nextCh === ' ') {
+        // skip
+      }
+      continue;
+    }
+    out += ch;
+    lastSig = ch;
+    i++;
+  }
+  return out.trim();
+}
+
+async function buildJsBundles() {
+  themeInlineJs = minifyJs((await fs.readFile(path.join(ROOT, 'js', 'theme.js'), 'utf8')).replace(/\r\n/g, '\n'));
+  const jsDir = path.join(DIST, 'js');
+  for (const name of await fs.readdir(jsDir)) {
+    if (!name.endsWith('.js') || name.endsWith('.min.js')) continue;
+    const filePath = path.join(jsDir, name);
+    let src = (await fs.readFile(filePath, 'utf8')).replace(/\r\n/g, '\n');
+    // Append cache-busting query string on dynamic imports & lazy CSS/scripts inside built JS
+    src = src
+      .replace(/import\('\/js\/ai-pet\.js'\)/g, `import('/js/ai-pet.js?v=${ASSET_V}')`)
+      .replace(/import\('\/js\/sketch-game\.js'\)/g, `import('/js/sketch-game.js?v=${ASSET_V}')`)
+      .replace(/'\/css\/ai-pet\.min\.css'/g, `'/css/ai-pet.min.css?v=${ASSET_V}'`)
+      .replace(/'\/js\/lenis\.min\.js'/g, `'/js/lenis.min.js?v=${ASSET_V}'`);
+    await fs.writeFile(filePath, minifyJs(src));
+  }
+}
 
 async function buildCssBundles() {
   const readCss = async (name) => (await fs.readFile(path.join(ROOT, 'css', name), 'utf8')).replace(/\r\n/g, '\n');
@@ -557,7 +714,7 @@ function layout({
   const ogDesc = (ogDescription || description).slice(0, 199);
   const siteName = ogSiteName || SITE.brand;
   const gtmHead = SITE.gtmId
-    ? `<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${esc(SITE.gtmId)}');</script>\n<!-- End Google Tag Manager -->\n`
+    ? `<!-- Google Tag Manager (delayed until interaction, idle, or 3s fallback) -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];var loaded=false;function load(){if(loaded)return;loaded=true;w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}['pointerdown','keydown','scroll','touchstart'].forEach(function(ev){w.addEventListener(ev,load,{once:true,passive:true});});if(d.readyState==='complete'){setTimeout(load,1800);}else{w.addEventListener('load',function(){setTimeout(load,1800);},{once:true});}setTimeout(load,3000);})(window,document,'script','dataLayer','${esc(SITE.gtmId)}');</script>\n<!-- End Google Tag Manager -->\n`
     : '';
   const gtmBody = SITE.gtmId
     ? `<!-- Google Tag Manager (noscript) -->\n<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${esc(SITE.gtmId)}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n<!-- End Google Tag Manager (noscript) -->\n`
@@ -597,7 +754,7 @@ ${dir === 'rtl'
 <style id="critical-css">${criticalInnerMin}</style>
 <link rel="stylesheet" href="/css/inner.bundle.min.css?v=${ASSET_V}" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="/css/inner.bundle.min.css?v=${ASSET_V}"></noscript>
-<script src="/js/theme.js?v=${ASSET_V}"></script>
+<script>${themeInlineJs}</script>
 ${extraHead}
 ${graph.length ? ldScript(graph) : ''}
 </head>
@@ -610,7 +767,6 @@ ${body}
 </main>
 ${footerHtml(dir === 'rtl')}
 ${extraScripts}
-<script src="/js/lenis.min.js?v=${ASSET_V}" defer></script>
 <script src="/js/lenis-init.js?v=${ASSET_V}" defer></script>
 <script src="/js/site.js?v=${ASSET_V}" defer></script>
 </body>
@@ -1293,7 +1449,7 @@ async function buildBlogPages(posts) {
     <p style="font-family:var(--font-mono);font-size:0.82rem;color:var(--ink-secondary);">
       By <a href="/about/" rel="author" style="color:var(--ink-primary);font-weight:700;">${esc(row.author || SITE.name)}</a> · <time datetime="${published}">${dateLabel}</time> · ${Math.max(1, Math.round(words / 220))} min read
     </p>
-    ${cover ? `<img class="cover" src="${esc(cover)}" alt="${esc(row.title)}" width="1200" height="630" fetchpriority="high" decoding="async">` : ''}
+    ${cover ? `<img class="cover" src="${esc(cover)}" alt="${esc(row.title)}" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async">` : ''}
     <div class="prose">${row.content || ''}</div>
     ${tags.length ? `<div class="chips-row" style="margin-top:1.5rem;">${tags.map((t) => `<span class="chip-tag">#${esc(t)}</span>`).join('')}</div>` : ''}
     <div class="paper-card" style="margin-top:2rem;">
@@ -1347,11 +1503,14 @@ ${ctaBandHtml('Want help growing your business?', 'Let’s review your ads, crea
     );
     sitemap[sitemap.length - 1].lastmod = modified.slice(0, 10);
     cards.push({
+      id: row.id || slug,
       slug,
       title: row.title,
       description,
       cover,
       dateLabel,
+      readTime: row.read_time || '5 min read',
+      views: row.views || 0,
       published,
       modified,
       category: row.category || 'Digital Marketing',
@@ -1835,6 +1994,10 @@ async function patchHomeHtml(cards) {
     /<!--\s*Main Stylesheets[\s\S]*?<link rel="stylesheet" href="\/css\/lenis\.css(?:\?v=[^"]+)?">/,
     `<style id="critical-css">${criticalHomeMin}</style>\n  <link rel="stylesheet" href="/css/home.bundle.min.css?v=${ASSET_V}" media="print" onload="this.media='all'">\n  <noscript><link rel="stylesheet" href="/css/home.bundle.min.css?v=${ASSET_V}"></noscript>`
   );
+  s = s.replace(
+    /<script src="\/js\/theme\.js(?:\?v=[^"]+)?"><\/script>/i,
+    `<script>${themeInlineJs}</script>`
+  );
   s = s.replace(/(href|src)="(\/(?:css|js)\/[^"?]+)"/g, `$1="$2?v=${ASSET_V}"`);
   const hreflangHead = [
     `<link rel="alternate" hreflang="en" href="${abs('/')}">`,
@@ -1855,8 +2018,48 @@ async function patchHomeHtml(cards) {
   s = /<script type="application\/ld\+json">[\s\S]*?<\/script>/i.test(s)
     ? s.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, ld)
     : s.replace('</head>', `${ld}\n</head>`);
-  const list = `<ul class="seo-latest" style="list-style:none;padding:0;margin:1.75rem auto 0;max-width:780px;display:flex;flex-wrap:wrap;justify-content:center;gap:0.65rem 1.25rem;font-size:0.95rem;">${cards
-    .slice(0, 3)
+  const latest3 = cards.slice(0, 3);
+  const tapeColors = ['tape-yellow', 'tape-pink', 'tape-blue'];
+  const staticCardsHtml = latest3.length
+    ? latest3
+        .map((c, idx) => {
+          const tapeClass = tapeColors[idx % tapeColors.length];
+          const articleUrl = `/blog/${encodeURIComponent(c.slug)}/`;
+          const coverImg = c.cover || '/assets/images/mihdab-perfume-brand-identity-design.webp';
+          return `<article class="blog-card" data-post-slug="${esc(c.slug)}">
+        <div class="blog-card-media">
+          <span class="blog-badge-category">${esc(c.category)}</span>
+          <div class="washi-tape tape-tr ${tapeClass}"></div>
+          <img src="${esc(coverImg)}" alt="${esc(c.title)}" width="640" height="360" loading="lazy" decoding="async">
+        </div>
+        <div class="blog-card-content">
+          <div class="blog-meta-row">
+            <span>${esc(c.dateLabel)}</span>
+            <span class="blog-meta-dot">✦</span>
+            <span>${esc(c.readTime || '5 min read')}</span>
+          </div>
+          <h3 class="blog-card-title"><a href="${articleUrl}">${esc(c.title)}</a></h3>
+          <p class="blog-card-excerpt">${esc(c.description)}</p>
+          <div class="blog-card-footer">
+            <a class="btn-read-entry" href="${articleUrl}">Read Entry <span>↗</span></a>
+            <span class="blog-views-count">👁 ${c.views || 0}</span>
+          </div>
+        </div>
+      </article>`;
+        })
+        .join('')
+    : `<div style="grid-column: 1 / -1; text-align: center; padding: 3rem 1.25rem; border-radius: 16px; border: 2px dashed rgba(148, 163, 184, 0.45); background: var(--bg-paper);">
+        <div style="font-size: 2.2rem; margin-bottom: 0.4rem;">📓</div>
+        <h3 style="font-family: var(--font-cutout); font-size: 1.5rem; color: var(--ink-primary);">New articles coming soon.</h3>
+        <p style="color: var(--ink-muted); margin-top: 0.35rem;">Fresh notes on digital marketing, design, and creative strategy will appear here once published.</p>
+      </div>`;
+
+  s = s.replace(
+    /<div class="blog-grid reveal-stagger" id="home-blog-grid">[\s\S]*?<\/div>\s*<!-- SEO:LATEST_POSTS -->/,
+    `<div class="blog-grid reveal-stagger" id="home-blog-grid" data-rendered-slugs="${esc(latest3.map((c) => c.slug).join(','))}">${staticCardsHtml}</div>\n        <!-- SEO:LATEST_POSTS -->`
+  );
+
+  const list = `<ul class="seo-latest" style="list-style:none;padding:0;margin:1.75rem auto 0;max-width:780px;display:flex;flex-wrap:wrap;justify-content:center;gap:0.65rem 1.25rem;font-size:0.95rem;">${latest3
     .map((c) => `<li><a href="/blog/${c.slug}/" style="color:var(--ink-primary);text-decoration:underline;font-weight:600;">${esc(c.title)}</a></li>`)
     .join('')}<li><a href="/blog/" style="color:var(--color-pink);text-decoration:underline;font-weight:700;">All digital marketing blog posts →</a></li></ul>`;
   s = s.replace('<!-- SEO:LATEST_POSTS -->', list);
@@ -1907,6 +2110,7 @@ async function seoFiles() {
 await fs.rm(DIST, { recursive: true, force: true });
 await copyDir(ROOT, DIST);
 await buildCssBundles();
+await buildJsBundles();
 
 const posts = await fetchPosts();
 const blogCards = await buildBlogPages(posts);

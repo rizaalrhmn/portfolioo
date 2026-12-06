@@ -920,11 +920,20 @@ window.shareBlogArticle = function (postId) {
   if (shareCloseBtn) setTimeout(() => shareCloseBtn.focus(), 60);
 };
 
-// Automatically sync published blog posts from Vercel API on HTTP/HTTPS load
+// Automatically sync published blog posts on idle after load (static HTML already pre-rendered at build time)
 if (typeof window !== 'undefined' && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
-  document.addEventListener('DOMContentLoaded', () => {
-    if (!window.location.pathname.endsWith('admin.html')) {
-      window.syncBlogPostsFromServer(false);
+  const scheduleBlogSync = () => {
+    if (window.location.pathname.endsWith('admin.html')) return;
+    const run = () => window.syncBlogPostsFromServer(false);
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(run, { timeout: 2500 });
+    } else {
+      window.setTimeout(run, 1500);
     }
-  });
+  };
+  if (document.readyState === 'complete') {
+    scheduleBlogSync();
+  } else {
+    window.addEventListener('load', scheduleBlogSync, { once: true });
+  }
 }

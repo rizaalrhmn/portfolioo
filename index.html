@@ -4,15 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Google Tag Manager -->
-  <script>(function (w, d, s, l, i) {
-      w[l] = w[l] || []; w[l].push({
-        'gtm.start':
-          new Date().getTime(), event: 'gtm.js'
-      }); var f = d.getElementsByTagName(s)[0],
-        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
-          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
-    })(window, document, 'script', 'dataLayer', 'GTM-PRQG6RKG');</script>
+  <!-- Google Tag Manager (delayed until interaction, idle, or 3s fallback) -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];var loaded=false;function load(){if(loaded)return;loaded=true;w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}['pointerdown','keydown','scroll','touchstart'].forEach(function(ev){w.addEventListener(ev,load,{once:true,passive:true});});if(d.readyState==='complete'){setTimeout(load,1800);}else{w.addEventListener('load',function(){setTimeout(load,1800);},{once:true});}setTimeout(load,3000);})(window,document,'script','dataLayer','GTM-PRQG6RKG');</script>
   <!-- End Google Tag Manager -->
   <title>Freelance Digital Marketing in Malta | Rizal Rahman</title>
   <meta name="description"
@@ -284,7 +277,7 @@
                 sizes="(max-width: 768px) 290px, 360px"
                 alt="Rizal Rahman, freelance digital marketer for Malta businesses"
                 title="Rizal Rahman, freelance digital marketer for Malta businesses" width="800" height="1067"
-                fetchpriority="high" decoding="async" class="portrait-img">
+                loading="eager" fetchpriority="high" decoding="async" class="portrait-img">
             </div>
 
             <!-- Handdrawn black spiral squiggle under portrait (Slide 2) -->
@@ -2018,7 +2011,7 @@
       <div class="modal-lead" id="modal-project-subtitle"></div>
 
       <div class="modal-hero-img-wrap">
-        <img id="modal-project-image" src="" alt="">
+        <img id="modal-project-image" src="" alt="" width="800" height="460" loading="lazy" decoding="async">
       </div>
 
       <div class="modal-grid-details">
@@ -2073,7 +2066,7 @@
         </div>
       </header>
 
-      <img id="modal-article-image" class="article-featured-image" src="" alt="">
+      <img id="modal-article-image" class="article-featured-image" src="" alt="" width="800" height="420" loading="lazy" decoding="async">
 
       <div class="article-body-text" id="modal-article-content"></div>
 
@@ -2118,23 +2111,55 @@
     <span class="back-to-top-icon">🚀</span>
   </button>
 
-  <!-- JavaScript -->
-  <script src="/js/lenis.min.js" defer></script>
+  <!-- Lightweight Rizz AI Robot Launcher (full panel & /js/ai-pet.js load dynamically on click) -->
+  <div id="rizzy-ai-widget" class="ai-pet-widget">
+    <button type="button" class="ai-pet-Launcher" id="ai-pet-launcher" aria-label="Open Rizz AI Robot Assistant" aria-expanded="false" aria-controls="ai-pet-panel">
+      <div class="ai-pet-aura-ring"></div>
+      <span class="ai-pet-status-dot"></span>
+      <svg class="ai-pet-svg" viewBox="0 0 100 108" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="petBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#E0F2FE"/></linearGradient>
+          <linearGradient id="petVisorGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0F172A"/><stop offset="100%" stop-color="#1E1B4B"/></linearGradient>
+          <linearGradient id="petEarGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3B82F6"/><stop offset="50%" stop-color="#8B5CF6"/><stop offset="100%" stop-color="#EC4899"/></linearGradient>
+        </defs>
+        <g class="rizz-robot-body-bob">
+          <g class="rizz-leg-left"><rect x="36" y="76" width="9" height="18" rx="4.5" fill="#94A3B8" stroke="#18181B" stroke-width="2.5"/><rect x="33" y="90" width="15" height="8" rx="4" fill="#3B82F6" stroke="#18181B" stroke-width="2.4"/></g>
+          <g class="rizz-leg-right"><rect x="55" y="76" width="9" height="18" rx="4.5" fill="#94A3B8" stroke="#18181B" stroke-width="2.5"/><rect x="52" y="90" width="15" height="8" rx="4" fill="#3B82F6" stroke="#18181B" stroke-width="2.4"/></g>
+          <g class="rizz-arm-left"><rect x="17" y="54" width="10" height="20" rx="5" fill="#CBD5E1" stroke="#18181B" stroke-width="2.4"/><circle cx="22" cy="75" r="4.5" fill="#FBBF24" stroke="#18181B" stroke-width="2.2"/></g>
+          <g class="rizz-arm-right"><rect x="73" y="54" width="10" height="20" rx="5" fill="#CBD5E1" stroke="#18181B" stroke-width="2.4"/><circle cx="78" cy="75" r="4.5" fill="#FBBF24" stroke="#18181B" stroke-width="2.2"/></g>
+          <rect x="29" y="52" width="42" height="28" rx="10" fill="url(#petBodyGrad)" stroke="#18181B" stroke-width="2.8"/>
+          <circle cx="50" cy="66" r="6" fill="url(#petEarGrad)" stroke="#18181B" stroke-width="1.8"/><circle cx="50" cy="66" r="2.2" fill="#FFFFFF"/>
+          <line x1="50" y1="18" x2="50" y2="10" stroke="#18181B" stroke-width="3" stroke-linecap="round"/>
+          <g class="ai-pet-antenna-star"><path d="M50 0 L52.5 5.5 L58 7.5 L52.5 9.5 L50 15 L47.5 9.5 L42 7.5 L47.5 5.5 Z" fill="#F59E0B" stroke="#18181B" stroke-width="1.4"/></g>
+          <rect x="16" y="27" width="8" height="16" rx="4" fill="url(#petEarGrad)" stroke="#18181B" stroke-width="2.4"/><rect x="76" y="27" width="8" height="16" rx="4" fill="url(#petEarGrad)" stroke="#18181B" stroke-width="2.4"/>
+          <rect x="23" y="17" width="54" height="36" rx="16" fill="url(#petBodyGrad)" stroke="#18181B" stroke-width="2.8"/>
+          <rect x="29" y="23" width="42" height="24" rx="11" fill="url(#petVisorGrad)" stroke="#18181B" stroke-width="2"/>
+          <g class="ai-pet-eye-pupil" id="ai-pet-eyes"><circle cx="40" cy="33" r="4.2" fill="#38BDF8"/><circle cx="41.4" cy="31.6" r="1.5" fill="#FFFFFF"/><circle cx="60" cy="33" r="4.2" fill="#38BDF8"/><circle cx="61.4" cy="31.6" r="1.5" fill="#FFFFFF"/></g>
+          <g class="ai-pet-eyelids"><rect x="34" y="27" width="12" height="11" rx="3" fill="#0F172A"/><rect x="54" y="27" width="12" height="11" rx="3" fill="#0F172A"/></g>
+          <ellipse cx="34" cy="40" rx="2.8" ry="1.5" fill="#F43F5E" opacity="0.75"/><ellipse cx="66" cy="40" rx="2.8" ry="1.5" fill="#F43F5E" opacity="0.75"/>
+          <path class="ai-pet-mouth" d="M 45 41 Q 50 45 55 41" stroke="#34D399" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        </g>
+      </svg>
+    </button>
+  </div>
+
+  <!-- JavaScript (theme inlined in head; ai-pet & sketch-game dynamically imported on click) -->
   <script src="/js/lenis-init.js" defer></script>
   <script src="/js/content-store.js" defer></script>
   <script src="/js/animations.js" defer></script>
   <script src="/js/main.js" defer></script>
-  <script src="/js/ai-pet.js" defer></script>
-  <script src="/js/sketch-game.js" defer></script>
   <script>
     (function () {
       var el = document.getElementById('malta-clock');
       if (!el) return;
-      function tick() {
-        el.textContent = 'Malta time now: ' + new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Malta', hour: '2-digit', minute: '2-digit' }).format(new Date());
-      }
-      tick();
-      setInterval(tick, 30000);
+      var run = function () {
+        var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Malta', hour: '2-digit', minute: '2-digit' });
+        function tick() { el.textContent = 'Malta time now: ' + fmt.format(new Date()); }
+        tick();
+        setInterval(tick, 30000);
+      };
+      if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 2500 });
+      else setTimeout(run, 250);
     })();
   </script>
 </body>

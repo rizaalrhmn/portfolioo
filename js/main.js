@@ -4,19 +4,69 @@
  * live IST clock, email copy toast, and dynamic synchronization with Content Store.
  */
 
+function scheduleMainTask(fn, timeout = 1500) {
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(fn, { timeout });
+  } else {
+    window.setTimeout(fn, 16);
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initStickyHeader();
-  initNavigationScrollSpy();
   initMobileMenu();
-  initDynamicContent();
-  initCaseStudyModal();
-  initProjectsSectionVisibility();
-  initCreativeStudioInteractivity();
-  initSoftwareSnakeTrack();
-  initEmailCopy();
-  initLiveIndiaClock();
   initContactForm();
+  initLazyFeatureTriggers();
+
+  const deferredTasks = [
+    initNavigationScrollSpy,
+    initDynamicContent,
+    initCaseStudyModal,
+    initProjectsSectionVisibility,
+    initCreativeStudioInteractivity,
+    initSoftwareSnakeTrack,
+    initEmailCopy,
+    initLiveIndiaClock,
+  ];
+  let taskIdx = 0;
+  const runNextDeferred = () => {
+    if (taskIdx >= deferredTasks.length) return;
+    const fn = deferredTasks[taskIdx++];
+    try { fn(); } catch (_) {}
+    if (taskIdx < deferredTasks.length) scheduleMainTask(runNextDeferred, 1200);
+  };
+  if (document.readyState === 'complete') {
+    scheduleMainTask(runNextDeferred, 1200);
+  } else {
+    window.addEventListener('load', () => scheduleMainTask(runNextDeferred, 1200), { once: true });
+  }
 });
+
+function initLazyFeatureTriggers() {
+  const aiLauncher = document.getElementById('ai-pet-launcher');
+  if (aiLauncher) {
+    aiLauncher.addEventListener('click', async () => {
+      try {
+        const mod = await import('/js/ai-pet.js');
+        if (mod && typeof mod.mountAndOpenRizzAI === 'function') {
+          await mod.mountAndOpenRizzAI();
+        }
+      } catch (_) {}
+    }, { once: true });
+  }
+
+  const gameTrigger = document.getElementById('secret-walker-trigger');
+  if (gameTrigger) {
+    gameTrigger.addEventListener('click', async () => {
+      try {
+        const mod = await import('/js/sketch-game.js');
+        if (mod && typeof mod.openSketchbookArcade === 'function') {
+          mod.openSketchbookArcade();
+        }
+      } catch (_) {}
+    }, { once: true });
+  }
+}
 
 /* ==========================================================================
    1. STICKY HEADER & SCROLLSPY
@@ -24,17 +74,26 @@ document.addEventListener('DOMContentLoaded', () => {
 function initStickyHeader() {
   const header = document.getElementById('site-header');
   const backToTopBtn = document.getElementById('back-to-top-btn');
+  if (!header) return;
 
-  const onScroll = () => {
-    if (window.scrollY > 40) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
+  let ticking = false;
+  let lastScrolled = false;
+  const syncHeader = () => {
+    ticking = false;
+    const nextScrolled = window.scrollY > 40;
+    if (nextScrolled !== lastScrolled) {
+      lastScrolled = nextScrolled;
+      header.classList.toggle('scrolled', nextScrolled);
     }
   };
 
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(syncHeader);
+    }
+  }, { passive: true });
+  if (window.scrollY > 40) requestAnimationFrame(syncHeader);
 
   if (backToTopBtn) {
     backToTopBtn.addEventListener('click', () => {
@@ -298,6 +357,7 @@ function renderDynamicHomeBlogs() {
   const allPosts = getBlogPosts().filter(p => p.status === 'published');
   const latestPosts = allPosts.slice(0, 3);
   if (latestPosts.length === 0) {
+    if (grid.children.length > 0) return;
     grid.innerHTML = `
       <div style="grid-column: 1 / -1; text-align: center; padding: 3rem 1.25rem; border-radius: 16px; border: 2px dashed rgba(148, 163, 184, 0.45); background: var(--bg-paper);">
         <div style="font-size: 2.2rem; margin-bottom: 0.4rem;">📓</div>
@@ -307,6 +367,20 @@ function renderDynamicHomeBlogs() {
     `;
     return;
   }
+
+  const nextSlugs = latestPosts
+    .map(p => p.slug || (typeof window.slugifyBlogTitle === 'function' ? window.slugifyBlogTitle(p.title) : p.id))
+    .join(',');
+  if (grid.getAttribute('data-rendered-slugs') === nextSlugs && grid.querySelector('.blog-card')) {
+    latestPosts.forEach((post) => {
+      const slug = post.slug || (typeof window.slugifyBlogTitle === 'function' ? window.slugifyBlogTitle(post.title) : post.id);
+      const card = grid.querySelector(`.blog-card[data-post-slug="${slug}"]`);
+      const vc = card ? card.querySelector('.blog-views-count') : null;
+      if (vc) vc.textContent = `👁 ${post.views || 0}`;
+    });
+    return;
+  }
+  grid.setAttribute('data-rendered-slugs', nextSlugs);
   const tapeColors = ['tape-yellow', 'tape-pink', 'tape-blue', 'tape-cream'];
   const fillerHtml = typeof getScrapbookFillerDoodles === 'function' ? getScrapbookFillerDoodles(latestPosts.length, 3) : '';
 
@@ -319,7 +393,7 @@ function renderDynamicHomeBlogs() {
         <div class="blog-card-media">
           <span class="blog-badge-category">${post.category}</span>
           <div class="washi-tape tape-tr ${tapeClass}"></div>
-          <img src="${post.coverImage || '/assets/images/mihdab-perfume-brand-identity-design.webp'}" alt="${post.title}" loading="lazy" decoding="async">
+          <img src="${post.coverImage || '/assets/images/mihdab-perfume-brand-identity-design.webp'}" alt="${post.title}" width="640" height="360" loading="lazy" decoding="async">
         </div>
         <div class="blog-card-content">
           <div class="blog-meta-row">
@@ -460,7 +534,7 @@ function renderDynamicProjects() {
           <div class="washi-tape ${tape}"></div>
           
           <div class="card-mockup-frame">
-            <img src="${p.image || 'assets/images/mihdab-perfume-brand-identity-design.webp'}" alt="${p.title}" class="card-mockup-img" loading="lazy">
+            <img src="${p.image || 'assets/images/mihdab-perfume-brand-identity-design.webp'}" alt="${p.title}" class="card-mockup-img" width="400" height="500" loading="lazy" decoding="async">
           </div>
         </div>
 
@@ -692,17 +766,16 @@ function initLiveIndiaClock() {
   const clockEl = document.getElementById('live-ist-clock');
   if (!clockEl) return;
 
+  const formatter = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kolkata',
+    hour12: false,
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit'
+  });
+
   const updateClock = () => {
-    const options = {
-      timeZone: 'Asia/Kolkata',
-      hour12: false,
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit'
-    };
-    const now = new Date();
-    const timeString = new Intl.DateTimeFormat('en-GB', options).format(now);
-    clockEl.textContent = `${timeString} IST`;
+    clockEl.textContent = `${formatter.format(new Date())} IST`;
   };
 
   updateClock();

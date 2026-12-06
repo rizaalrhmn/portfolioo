@@ -62,7 +62,6 @@
   opacity: 0;
   transform: translateY(32px);
   transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
 }
 
 .reveal-on-scroll.is-revealed {
@@ -75,7 +74,6 @@
   opacity: 0;
   transform: scale(1.12) rotate(calc(var(--rot, 0deg) - 4deg));
   transition: opacity 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-  will-change: opacity, transform;
 }
 
 .reveal-stamp.is-revealed {
@@ -88,7 +86,6 @@
   opacity: 0;
   transform: translateX(-45px);
   transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
 }
 
 .reveal-from-left.is-revealed {
@@ -101,7 +98,6 @@
   opacity: 0;
   transform: translateX(45px);
   transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
 }
 
 .reveal-from-right.is-revealed {
@@ -114,7 +110,6 @@
   opacity: 0;
   transform: scale(0.85);
   transition: opacity 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
-  will-change: opacity, transform;
 }
 
 .reveal-pop.is-revealed {
@@ -127,7 +122,6 @@
   opacity: 0;
   transform: translateY(28px);
   transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
 }
 
 .reveal-stagger.is-revealed > * {
@@ -149,13 +143,13 @@
    -------------------------------------------------------------------------- */
 .tilt-card-active {
   transform-style: preserve-3d;
-  will-change: transform;
   position: relative;
   transition: transform 0.15s ease-out, box-shadow 0.25s ease;
 }
 
 .tilt-card-active:hover {
   z-index: 12;
+  will-change: transform;
 }
 
 /* Gloss reflection beam that sweeps across the card */
@@ -257,13 +251,14 @@
 }
 
 .counter-animated {
+  will-change: transform, opacity;
   animation: counterPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
 @keyframes counterPop {
-  0%   { transform: scale(0.85); color: var(--color-pink); }
-  50%  { transform: scale(1.15); color: var(--color-blue); }
-  100% { transform: scale(1); }
+  0%   { transform: scale(0.85); opacity: 0.75; }
+  50%  { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
 }
 
 /* Metric chip container styling */
@@ -408,11 +403,11 @@
   content: '';
   position: absolute;
   top: 0;
-  left: -100%;
+  left: 0;
   width: 50%;
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
-  transform: skewX(-25deg);
+  transform: translateX(-150%) skewX(-25deg);
   transition: none;
 }
 
@@ -420,12 +415,13 @@ article:hover .washi-tape::after,
 .ruled-paper:hover .washi-tape::after,
 .sticky-note-card:hover .washi-tape::after,
 .blog-hero-sheet:hover .washi-tape::after {
+  will-change: transform;
   animation: washiSheenSweep 0.8s ease forwards;
 }
 
 @keyframes washiSheenSweep {
-  0% { left: -100%; }
-  100% { left: 200%; }
+  0% { transform: translateX(-150%) skewX(-25deg); }
+  100% { transform: translateX(300%) skewX(-25deg); }
 }
 
 /* Pill & Button Tactile Spring Press */
@@ -509,7 +505,6 @@ article:hover .washi-tape::after,
    9. PARALLAX FLOATING SCRAPBOOK STICKERS & STARS
    -------------------------------------------------------------------------- */
 [data-parallax] {
-  will-change: transform;
   transition: transform 0.1s linear;
 }
 
