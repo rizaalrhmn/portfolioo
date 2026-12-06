@@ -87,11 +87,30 @@ function initMobileMenu() {
 
   if (!toggleBtn || !navMenu) return;
 
+  const mqMobile = window.matchMedia('(max-width: 768px)');
+  const syncMobileInert = () => {
+    const isOpen = navMenu.classList.contains('open');
+    if (mqMobile.matches && !isOpen) {
+      navMenu.setAttribute('inert', '');
+      navMenu.setAttribute('aria-hidden', 'true');
+    } else {
+      navMenu.removeAttribute('inert');
+      navMenu.removeAttribute('aria-hidden');
+    }
+  };
+  syncMobileInert();
+  if (typeof mqMobile.addEventListener === 'function') {
+    mqMobile.addEventListener('change', syncMobileInert);
+  } else {
+    window.addEventListener('resize', syncMobileInert);
+  }
+
   const closeMenu = () => {
     navMenu.classList.remove('open');
     toggleBtn.classList.remove('active');
     toggleBtn.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
+    syncMobileInert();
   };
 
   const toggle = () => {
@@ -99,8 +118,9 @@ function initMobileMenu() {
     toggleBtn.classList.toggle('active', isOpen);
     toggleBtn.setAttribute('aria-expanded', String(isOpen));
     document.body.style.overflow = isOpen ? 'hidden' : '';
+    syncMobileInert();
     if (isOpen && navMenu.querySelector('.nav-link')) {
-      navMenu.querySelector('.nav-link').focus();
+      setTimeout(() => navMenu.querySelector('.nav-link').focus(), 20);
     }
   };
 
@@ -276,7 +296,8 @@ function renderDynamicHomeBlogs() {
   if (!grid || typeof getBlogPosts !== 'function') return;
 
   const allPosts = getBlogPosts().filter(p => p.status === 'published');
-  if (allPosts.length === 0) {
+  const latestPosts = allPosts.slice(0, 3);
+  if (latestPosts.length === 0) {
     grid.innerHTML = `
       <div style="grid-column: 1 / -1; text-align: center; padding: 3rem 1.25rem; border-radius: 16px; border: 2px dashed rgba(148, 163, 184, 0.45); background: var(--bg-paper);">
         <div style="font-size: 2.2rem; margin-bottom: 0.4rem;">📓</div>
@@ -287,9 +308,9 @@ function renderDynamicHomeBlogs() {
     return;
   }
   const tapeColors = ['tape-yellow', 'tape-pink', 'tape-blue', 'tape-cream'];
-  const fillerHtml = typeof getScrapbookFillerDoodles === 'function' ? getScrapbookFillerDoodles(allPosts.length, 3) : '';
+  const fillerHtml = typeof getScrapbookFillerDoodles === 'function' ? getScrapbookFillerDoodles(latestPosts.length, 3) : '';
 
-  grid.innerHTML = allPosts.map((post, idx) => {
+  grid.innerHTML = latestPosts.map((post, idx) => {
     const tapeClass = tapeColors[idx % tapeColors.length];
     const slug = post.slug || (typeof window.slugifyBlogTitle === 'function' ? window.slugifyBlogTitle(post.title) : post.id);
     const articleUrl = `/blog/${encodeURIComponent(slug)}/`;
@@ -321,8 +342,6 @@ function renderDynamicHomeBlogs() {
   }).join('') + fillerHtml;
 
   const modal = document.getElementById('article-modal');
-  const closeBtn = document.getElementById('article-modal-close');
-  const doneBtn = document.getElementById('article-modal-done-btn');
 
   let lastArticleFocus = null;
   const closeArticleModal = () => {
@@ -330,6 +349,7 @@ function renderDynamicHomeBlogs() {
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
     modal.setAttribute('inert', '');
+    modal.innerHTML = '';
     document.body.style.overflow = '';
     if (lastArticleFocus && typeof lastArticleFocus.focus === 'function') {
       lastArticleFocus.focus();
@@ -337,8 +357,6 @@ function renderDynamicHomeBlogs() {
     }
   };
 
-  if (closeBtn) closeBtn.onclick = closeArticleModal;
-  if (doneBtn) doneBtn.onclick = closeArticleModal;
   if (modal) {
     modal.addEventListener('click', (e) => {
       if (e.target === modal) closeArticleModal();
@@ -356,6 +374,15 @@ function renderDynamicHomeBlogs() {
     lastArticleFocus = document.activeElement;
     window._activeHomeArticleId = postId;
     if (typeof incrementPostView === 'function') incrementPostView(postId);
+
+    const tpl = document.getElementById('article-modal-tpl');
+    if (tpl && !modal.querySelector('.article-modal-window')) {
+      modal.appendChild(tpl.content.cloneNode(true));
+    }
+    const closeBtn = document.getElementById('article-modal-close');
+    const doneBtn = document.getElementById('article-modal-done-btn');
+    if (closeBtn) closeBtn.onclick = closeArticleModal;
+    if (doneBtn) doneBtn.onclick = closeArticleModal;
 
     const catEl = document.getElementById('modal-article-category');
     const titleEl = document.getElementById('modal-article-title');
@@ -412,7 +439,7 @@ function renderDynamicHomeBlogs() {
 }
 
 function renderDynamicProjects() {
-  const container = document.querySelector('.projects-showcase-grid');
+  const container = document.querySelector('#projects .projects-showcase-grid');
   if (!container) return;
 
   const projects = getProjects() || [];
@@ -532,10 +559,7 @@ function renderDynamicProfile() {
    ========================================================================== */
 function initCaseStudyModal() {
   const modal = document.getElementById('case-study-modal');
-  const closeBtn = document.getElementById('modal-close-btn');
-  if (!modal || !closeBtn) return;
-
-  closeBtn.addEventListener('click', closeModal);
+  if (!modal) return;
 
   modal.addEventListener('click', (e) => {
     if (e.target === modal) {
@@ -559,6 +583,7 @@ function closeModal() {
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
     modal.setAttribute('inert', '');
+    modal.innerHTML = '';
     document.body.style.overflow = '';
     if (lastCaseStudyFocus && typeof lastCaseStudyFocus.focus === 'function') {
       lastCaseStudyFocus.focus();
@@ -569,19 +594,8 @@ function closeModal() {
 
 function bindModalTriggers() {
   const modal = document.getElementById('case-study-modal');
-  const projectCards = document.querySelectorAll('.scrapbook-project-card');
+  const projectCards = document.querySelectorAll('#projects .scrapbook-project-card[data-project-id]');
   if (!modal) return;
-
-  const titleEl = document.getElementById('modal-project-title');
-  const subtitleEl = document.getElementById('modal-project-subtitle');
-  const categoryEl = document.getElementById('modal-project-category');
-  const imageEl = document.getElementById('modal-project-image');
-  const challengeEl = document.getElementById('modal-project-challenge');
-  const solutionEl = document.getElementById('modal-project-solution');
-  const clientEl = document.getElementById('modal-project-client');
-  const roleEl = document.getElementById('modal-project-role');
-  const toolsEl = document.getElementById('modal-project-tools');
-  const impactEl = document.getElementById('modal-project-impact');
 
   const openModal = (projectId) => {
     let data = null;
@@ -591,6 +605,25 @@ function bindModalTriggers() {
     }
 
     if (!data) return;
+
+    const tpl = document.getElementById('case-study-modal-tpl');
+    if (tpl && !modal.querySelector('.modal-paper-window')) {
+      modal.appendChild(tpl.content.cloneNode(true));
+    }
+
+    const closeBtnEl = document.getElementById('modal-close-btn');
+    if (closeBtnEl) closeBtnEl.onclick = closeModal;
+
+    const titleEl = document.getElementById('modal-project-title');
+    const subtitleEl = document.getElementById('modal-project-subtitle');
+    const categoryEl = document.getElementById('modal-project-category');
+    const imageEl = document.getElementById('modal-project-image');
+    const challengeEl = document.getElementById('modal-project-challenge');
+    const solutionEl = document.getElementById('modal-project-solution');
+    const clientEl = document.getElementById('modal-project-client');
+    const roleEl = document.getElementById('modal-project-role');
+    const toolsEl = document.getElementById('modal-project-tools');
+    const impactEl = document.getElementById('modal-project-impact');
 
     if (titleEl) titleEl.textContent = data.title;
     if (subtitleEl) subtitleEl.textContent = data.subtitle || '';
@@ -611,7 +644,6 @@ function bindModalTriggers() {
     modal.setAttribute('aria-hidden', 'false');
     modal.removeAttribute('inert');
     document.body.style.overflow = 'hidden';
-    const closeBtnEl = document.getElementById('modal-close-btn');
     if (closeBtnEl) setTimeout(() => closeBtnEl.focus(), 60);
   };
 

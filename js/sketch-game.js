@@ -145,6 +145,7 @@
       modal.classList.add('open');
       modal.setAttribute('aria-hidden', 'false');
       modal.removeAttribute('inert');
+      if (triggerIcon) triggerIcon.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden';
       drawNotebookBackground();
       drawPlayer();
@@ -158,6 +159,7 @@
       modal.classList.remove('open');
       modal.setAttribute('aria-hidden', 'true');
       modal.setAttribute('inert', '');
+      if (triggerIcon) triggerIcon.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
       if (lastGameFocus && typeof lastGameFocus.focus === 'function') {
         lastGameFocus.focus();
@@ -571,8 +573,12 @@
       btn.addEventListener('click', () => {
         const target = btn.getAttribute('data-game-tab');
         activePane = target;
-        tabBtns.forEach(b => b.classList.remove('active'));
+        tabBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
         btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
         panes.forEach(p => {
           p.style.display = p.id === target ? 'block' : 'none';
         });

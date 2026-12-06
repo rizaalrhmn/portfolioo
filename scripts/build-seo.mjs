@@ -167,11 +167,17 @@ const personLd = () => ({
   '@type': 'Person',
   '@id': personId,
   name: SITE.name,
-  jobTitle: SITE.jobTitle,
+  jobTitle: 'Digital Marketer & Graphic Designer',
   url: abs('/'),
   image: abs(SITE.portrait),
   email: `mailto:${SITE.email}`,
+  ...(SITE.whatsapp ? { telephone: '+' + SITE.whatsapp } : {}),
   worksFor: { '@type': 'Organization', name: 'Monochrome FX' },
+  alumniOf: {
+    '@type': 'EducationalOrganization',
+    name: 'CDA Academy',
+    url: 'https://cda.academy',
+  },
   knowsAbout: [
     'Meta Advertising',
     'Google Ads',
@@ -1630,7 +1636,7 @@ async function patchHomeHtml(cards) {
     s = s.replace(/<link\s+rel="canonical"\s+href="https:\/\/rizalrhmn\.com\/"\s*>/i, `<link rel="canonical" href="https://rizalrhmn.com/">\n  ${hreflangHead}`);
   }
   const graph = [
-    { '@type': 'WebSite', '@id': websiteId, url: abs('/'), name: SITE.brand, inLanguage: 'en', publisher: { '@id': personId } },
+    { '@type': 'WebSite', '@id': websiteId, url: abs('/'), name: SITE.brand, inLanguage: ['en', 'ar'], publisher: { '@id': personId } },
     { '@type': 'ProfilePage', '@id': abs('/#profilepage'), url: abs('/'), name: 'Freelance Digital Marketing in Malta | Rizal Rahman', isPartOf: { '@id': websiteId }, mainEntity: { '@id': personId } },
     personLd(),
     professionalServiceLd(),
@@ -1641,7 +1647,7 @@ async function patchHomeHtml(cards) {
     ? s.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, ld)
     : s.replace('</head>', `${ld}\n</head>`);
   const list = `<ul class="seo-latest" style="list-style:none;padding:0;margin:1.75rem auto 0;max-width:780px;display:flex;flex-wrap:wrap;justify-content:center;gap:0.65rem 1.25rem;font-size:0.95rem;">${cards
-    .slice(0, 6)
+    .slice(0, 3)
     .map((c) => `<li><a href="/blog/${c.slug}/" style="color:var(--ink-primary);text-decoration:underline;font-weight:600;">${esc(c.title)}</a></li>`)
     .join('')}<li><a href="/blog/" style="color:var(--color-pink);text-decoration:underline;font-weight:700;">All digital marketing blog posts →</a></li></ul>`;
   s = s.replace('<!-- SEO:LATEST_POSTS -->', list);
