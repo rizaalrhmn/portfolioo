@@ -138,13 +138,17 @@
       }
     }
 
+    let lastGameFocus = null;
     const openGameModal = () => {
       if (!modal) return;
+      lastGameFocus = document.activeElement;
       modal.classList.add('open');
       modal.setAttribute('aria-hidden', 'false');
+      modal.removeAttribute('inert');
       document.body.style.overflow = 'hidden';
       drawNotebookBackground();
       drawPlayer();
+      if (modalClose) setTimeout(() => modalClose.focus(), 60);
     };
 
     const closeGameModal = () => {
@@ -153,7 +157,12 @@
       if (animId) cancelAnimationFrame(animId);
       modal.classList.remove('open');
       modal.setAttribute('aria-hidden', 'true');
+      modal.setAttribute('inert', '');
       document.body.style.overflow = '';
+      if (lastGameFocus && typeof lastGameFocus.focus === 'function') {
+        lastGameFocus.focus();
+        lastGameFocus = null;
+      }
     };
 
     if (triggerIcon) triggerIcon.addEventListener('click', openGameModal);

@@ -87,11 +87,21 @@ function initMobileMenu() {
 
   if (!toggleBtn || !navMenu) return;
 
+  const closeMenu = () => {
+    navMenu.classList.remove('open');
+    toggleBtn.classList.remove('active');
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  };
+
   const toggle = () => {
     const isOpen = navMenu.classList.toggle('open');
     toggleBtn.classList.toggle('active', isOpen);
-    toggleBtn.setAttribute('aria-expanded', isOpen);
+    toggleBtn.setAttribute('aria-expanded', String(isOpen));
     document.body.style.overflow = isOpen ? 'hidden' : '';
+    if (isOpen && navMenu.querySelector('.nav-link')) {
+      navMenu.querySelector('.nav-link').focus();
+    }
   };
 
   toggleBtn.addEventListener('click', toggle);
@@ -99,9 +109,16 @@ function initMobileMenu() {
   navLinks.forEach((link) => {
     link.addEventListener('click', () => {
       if (navMenu.classList.contains('open')) {
-        toggle();
+        closeMenu();
       }
     });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navMenu.classList.contains('open')) {
+      closeMenu();
+      toggleBtn.focus();
+    }
   });
 }
 
@@ -307,10 +324,17 @@ function renderDynamicHomeBlogs() {
   const closeBtn = document.getElementById('article-modal-close');
   const doneBtn = document.getElementById('article-modal-done-btn');
 
+  let lastArticleFocus = null;
   const closeArticleModal = () => {
     if (!modal) return;
     modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    modal.setAttribute('inert', '');
     document.body.style.overflow = '';
+    if (lastArticleFocus && typeof lastArticleFocus.focus === 'function') {
+      lastArticleFocus.focus();
+      lastArticleFocus = null;
+    }
   };
 
   if (closeBtn) closeBtn.onclick = closeArticleModal;
@@ -320,10 +344,16 @@ function renderDynamicHomeBlogs() {
       if (e.target === modal) closeArticleModal();
     });
   }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
+      closeArticleModal();
+    }
+  });
 
   window.openHomeBlogArticle = (postId) => {
     const post = typeof getBlogPost === 'function' ? getBlogPost(postId) : allPosts.find(p => p.id === postId);
     if (!post || !modal) return;
+    lastArticleFocus = document.activeElement;
     window._activeHomeArticleId = postId;
     if (typeof incrementPostView === 'function') incrementPostView(postId);
 
@@ -363,7 +393,10 @@ function renderDynamicHomeBlogs() {
     }
 
     modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    modal.removeAttribute('inert');
     document.body.style.overflow = 'hidden';
+    if (closeBtn) setTimeout(() => closeBtn.focus(), 60);
   };
 
   // Auto-open shared article URL (?article=...)
@@ -519,12 +552,18 @@ function initCaseStudyModal() {
   bindModalTriggers();
 }
 
+let lastCaseStudyFocus = null;
 function closeModal() {
   const modal = document.getElementById('case-study-modal');
   if (modal) {
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
+    modal.setAttribute('inert', '');
     document.body.style.overflow = '';
+    if (lastCaseStudyFocus && typeof lastCaseStudyFocus.focus === 'function') {
+      lastCaseStudyFocus.focus();
+      lastCaseStudyFocus = null;
+    }
   }
 }
 
@@ -567,9 +606,13 @@ function bindModalTriggers() {
     if (toolsEl) toolsEl.textContent = data.tools || 'Creative Suite';
     if (impactEl) impactEl.textContent = data.impact || 'Verified Results';
 
+    lastCaseStudyFocus = document.activeElement;
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
+    modal.removeAttribute('inert');
     document.body.style.overflow = 'hidden';
+    const closeBtnEl = document.getElementById('modal-close-btn');
+    if (closeBtnEl) setTimeout(() => closeBtnEl.focus(), 60);
   };
 
   projectCards.forEach((card) => {
@@ -641,13 +684,77 @@ function initContactForm() {
   const form = document.getElementById('contact-form');
   if (!form) return;
 
+  const nameInput = document.getElementById('contact-name');
+  const emailInput = document.getElementById('contact-email');
+  const msgInput = document.getElementById('contact-message');
+  const errEl = document.getElementById('contact-form-error');
+
+  [nameInput, emailInput, msgInput].forEach((el) => {
+    if (!el) return;
+    el.addEventListener('input', () => {
+      el.removeAttribute('aria-invalid');
+      el.removeAttribute('aria-describedby');
+      if (errEl && !errEl.hidden) {
+        errEl.hidden = true;
+        errEl.textContent = '';
+      }
+    });
+  });
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (!form.reportValidity()) return;
 
-    const name = (document.getElementById('contact-name')?.value || '').trim();
-    const email = (document.getElementById('contact-email')?.value || '').trim();
-    const message = (document.getElementById('contact-message')?.value || '').trim();
+    const name = (nameInput?.value || '').trim();
+    const email = (emailInput?.value || '').trim();
+    const message = (msgInput?.value || '').trim();
+    const errors = [];
+    let firstInvalid = null;
+
+    [nameInput, emailInput, msgInput].forEach((el) => {
+      if (el) {
+        el.removeAttribute('aria-invalid');
+        el.removeAttribute('aria-describedby');
+      }
+    });
+
+    if (!name) {
+      errors.push('please enter your name');
+      if (nameInput) {
+        nameInput.setAttribute('aria-invalid', 'true');
+        nameInput.setAttribute('aria-describedby', 'contact-form-error');
+        if (!firstInvalid) firstInvalid = nameInput;
+      }
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errors.push('please enter a valid email address');
+      if (emailInput) {
+        emailInput.setAttribute('aria-invalid', 'true');
+        emailInput.setAttribute('aria-describedby', 'contact-form-error');
+        if (!firstInvalid) firstInvalid = emailInput;
+      }
+    }
+    if (!message) {
+      errors.push('please describe your project');
+      if (msgInput) {
+        msgInput.setAttribute('aria-invalid', 'true');
+        msgInput.setAttribute('aria-describedby', 'contact-form-error');
+        if (!firstInvalid) firstInvalid = msgInput;
+      }
+    }
+
+    if (errors.length) {
+      if (errEl) {
+        errEl.textContent = 'Please fix the following: ' + errors.join('; ') + '.';
+        errEl.hidden = false;
+      }
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    if (errEl) {
+      errEl.hidden = true;
+      errEl.textContent = '';
+    }
     const selectedServices = Array.from(form.querySelectorAll('input[name="services"]:checked'))
       .map((cb) => cb.parentElement ? cb.parentElement.textContent.trim() : cb.value);
 
@@ -896,10 +1003,10 @@ function initSoftwareSnakeTrack() {
     snakeNodes.forEach((node, nIdx) => {
       if (nIdx === correspondingNodeIdx) {
         node.classList.add('is-active');
-        node.setAttribute('aria-selected', 'true');
+        node.setAttribute('aria-pressed', 'true');
       } else {
         node.classList.remove('is-active');
-        node.setAttribute('aria-selected', 'false');
+        node.setAttribute('aria-pressed', 'false');
       }
     });
 
@@ -907,10 +1014,10 @@ function initSoftwareSnakeTrack() {
     softwareRows.forEach((row, sIdx) => {
       if (sIdx === softIdx) {
         row.classList.add('is-active');
-        row.setAttribute('aria-selected', 'true');
+        row.setAttribute('aria-pressed', 'true');
       } else {
         row.classList.remove('is-active');
-        row.setAttribute('aria-selected', 'false');
+        row.setAttribute('aria-pressed', 'false');
       }
     });
 

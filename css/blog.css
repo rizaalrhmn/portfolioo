@@ -81,6 +81,14 @@
   box-shadow: 0 0 0 4px rgba(239, 68, 102, 0.15);
 }
 
+.blog-search-input:focus-visible,
+.admin-input:focus-visible,
+.admin-select:focus-visible,
+.admin-textarea:focus-visible {
+  outline: 3px solid var(--color-pink);
+  outline-offset: 2px;
+}
+
 .blog-search-icon {
   position: absolute;
   left: 1.1rem;
@@ -736,4 +744,13 @@
 [data-theme="dark"] .share-platform-btn:hover {
   border-color: var(--color-pink);
   box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-card,
+  .share-platform-btn,
+  .blog-search-input {
+    transition: none !important;
+    animation: none !important;
+  }
 }

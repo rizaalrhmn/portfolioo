@@ -11,7 +11,7 @@ export const SERVICE_GROUPS = [
     label: 'Graphic Design',
     shortLabel: 'Graphic Design',
     accent: 'blue',
-    tagline: 'Scroll-stopping ad creatives, cohesive social feeds, brand systems, and packaging.',
+    tagline: 'Scroll-stopping ad visuals, cohesive social grids, brand systems, and packaging.',
   },
 ];
 
@@ -21,18 +21,24 @@ export const SERVICES = [
     group: 'digital-marketing',
     name: 'Meta Ads',
     shortName: 'Meta Ads',
+    h1: 'Meta Ads Specialist in Malta',
     featuredOnHome: true,
     accent: 'pink',
     tapeClass: 'tape-pink',
     doodle: 'megaphone',
-    title: 'Meta Ads Management in Malta | Rizal Rahman',
+    title: 'Meta Ads Specialist in Malta | Rizal Rahman',
     metaDescription:
-      'Meta Ads management for Malta businesses. Audience testing, scroll-stopping ad creatives, pixel tracking, and lead campaigns built for measurable enquiries.',
+      'Work with a Meta ads specialist in Malta for Facebook and Instagram campaigns. Pixel & CAPI tracking, custom ad visuals and weekly optimisation.',
     eyebrow: 'Digital Marketing',
+    cardHeading: 'Meta Ads Campaign Control',
+    cardBlurb: 'Facebook and Instagram ads',
+    cardFootnote: 'Full account ownership · Malta working hours',
+    hubSummary:
+      'Structured Facebook and Instagram campaigns tuned for compact Malta audiences, reliable CAPI tracking, and fresh weekly creatives.',
     summary:
       'Facebook & Instagram lead generation, retargeting, and creative testing built to turn local attention into qualified enquiries.',
     promise:
-      'Full-funnel Facebook & Instagram campaigns that pair crisp visual creatives with disciplined audience testing and clean tracking.',
+      'Work directly with a Meta ads specialist in Malta who plans your Facebook and Instagram campaigns, builds the visuals, and verifies Pixel tracking.',
     whatsappText: "Hi Rizal, I'm interested in Meta Ads management for my business.",
     included: [
       'Meta Business Manager, Pixel & Conversions API audit or setup',
@@ -64,7 +70,7 @@ export const SERVICES = [
         heading: 'Why Paid Social in Malta Needs Strategy & Creative Together',
         paragraphs: [
           'Running Facebook ads in Malta or Instagram ads in Malta presents a unique island-market dynamic. Compared to large countries, audience pools across Valletta, Sliema, St. Julian’s, Birkirkara, Mosta, and Gozo are compact. When an ad shows the same visual week after week, frequency climbs fast, cost per lead rises, and engagement stalls. Treating media buying and graphic design as two separate jobs usually slows campaigns down right when creative rotation matters most.',
-          'As a freelance Meta ads specialist serving Malta remotely from India with Monday to Friday business-hour overlap (09:00–17:00 CET/CEST), I plan your campaign structure, set up Meta Pixel and Conversions API tracking, write direct-response copy, and design the static, carousel, and vertical creatives myself. Everything inside Ads Manager stays under your own Business Manager account so you maintain complete control of audience history and data.',
+          'As a freelance Meta ads specialist serving Malta remotely from India with Monday to Friday business-hour overlap (09:00–17:00 CET/CEST), I plan your campaign structure, set up Meta Pixel and Conversions API tracking, write direct-response copy, and design [static, carousel, and vertical ad creatives](/services/ad-creatives/) myself. Everything inside Ads Manager stays under your own Business Manager account so you maintain complete control of audience history and data.',
         ],
       },
       {
@@ -77,15 +83,15 @@ export const SERVICES = [
       {
         heading: 'Creative Testing, Pixel & Conversions API Accuracy',
         paragraphs: [
-          'Modern browser privacy rules mean pixel-only tracking misses a significant share of mobile conversions. Before scaling budget, I audit your Meta Business Manager domain verification, event deduplication, and Conversions API (CAPI) signals alongside UTM parameters feeding into Google Analytics 4. When lead quality matters more than raw form volume, we build smart friction directly into lead forms—using tailored qualifying questions so tyre-kickers filter themselves out before reaching your inbox or WhatsApp.',
-          'Experience across competitive healthcare, medical training, and consumer campaigns in Saudi Arabia and India heavily informs how I manage Maltese ad accounts today: rapid angle testing in the first two weeks, weekly search-free budget reallocation, fresh design variations before ad fatigue sets in, and straightforward reporting focused on leads, cost per result, and downstream sales feedback.',
+          'Modern browser privacy rules mean pixel-only tracking misses a significant share of mobile conversions. Before scaling budget, I audit your Meta Business Manager domain verification, event deduplication, and Conversions API (CAPI) signals alongside UTM parameters feeding into Google Analytics 4. When lead quality matters more than raw form volume, we build smart friction directly into [lead generation forms and WhatsApp follow-up systems](/services/lead-generation/) so tyre-kickers filter themselves out before reaching your inbox.',
+          'Experience across competitive healthcare, medical training, and consumer campaigns in Saudi Arabia and India heavily informs how I manage Maltese ad accounts today: rapid angle testing in the first two weeks, weekly budget reallocation, fresh design variations before ad fatigue sets in, and straightforward reporting focused on leads, cost per result, and downstream sales feedback. Instead of chasing vague impressions, every monthly review breaks down which visual hook and audience group produced real enquiries, calls, or bookings so your budget moves decisively toward profitable campaigns without guesswork across Malta and Gozo.',
         ],
       },
     ],
     faqs: [
       {
         q: 'Do you handle both the ad strategy and the ad graphics?',
-        a: 'Yes. Because I do both paid media and graphic design, your campaign strategy and ad creatives are built together instead of handed off between two people.',
+        a: 'Yes. Because I do both paid media and graphic design, your campaign strategy and ad creatives are built together instead of handed off between two people. When your campaigns need broader organic feed assets too, we can add [ad creatives and social design](/services/ad-creatives/) alongside paid media.',
       },
       {
         q: 'How do you handle small audience sizes across Malta and Gozo?',
@@ -118,6 +124,11 @@ export const SERVICES = [
     metaDescription:
       'Google Ads search and Performance Max management in Malta. Keyword research, ad copy, conversion tracking, and bid control to capture high-intent leads.',
     eyebrow: 'Digital Marketing',
+    cardHeading: 'High-Intent Search Capture',
+    cardBlurb: 'Google Search & PPC',
+    cardFootnote: 'Verified GA4 tracking · Owned ad account',
+    hubSummary:
+      'Tight keyword groups, negative keyword exclusions, and clean Tag Manager tracking that catch people ready to buy.',
     summary:
       'High-intent Search and Performance Max campaigns capturing people actively searching for what you offer in Malta.',
     promise:
@@ -206,6 +217,11 @@ export const SERVICES = [
     metaDescription:
       'TikTok and Snapchat Ads in Malta. Short-form vertical creatives, pixel setup, audience testing, and lead forms tailored for mobile-first consumers.',
     eyebrow: 'Digital Marketing',
+    cardHeading: '9:16 Mobile Ad Creative',
+    cardBlurb: 'TikTok & Snapchat ads',
+    cardFootnote: 'GCC-tested vertical hooks · Native lead forms',
+    hubSummary:
+      'Vertical short-form video hooks, motion callouts, and native instant lead forms tailored to fast mobile scrolling.',
     summary:
       'Full-funnel TikTok and Snapchat paid campaigns, creative direction, and native lead forms built for fast mobile discovery.',
     promise:
@@ -283,56 +299,92 @@ export const SERVICES = [
     group: 'digital-marketing',
     name: 'Social Media Management',
     shortName: 'Social Media',
+    h1: 'Social Media Management in Malta',
     featuredOnHome: false,
     accent: 'mint',
     tapeClass: 'tape-yellow',
     doodle: 'sparkle',
     title: 'Social Media Management in Malta | Rizal Rahman',
     metaDescription:
-      'Monthly social media management in Malta. Content calendars, custom visuals, reels concepts, captions, and consistent posting that builds brand trust.',
+      'Organic social media management in Malta: monthly content calendars, consistent posting, community replies and clear reports for local businesses.',
     eyebrow: 'Digital Marketing',
+    cardHeading: 'Consistent Organic Presence',
+    cardBlurb: 'Organic calendars & posting',
+    cardFootnote: 'Organic channels only · Full post approval',
+    hubSummary:
+      'Monthly content calendars, caption writing, scheduled publishing, community replies, and plain-English organic reporting.',
     summary:
-      'Consistent monthly content calendars, branded visuals, captions, and channel hygiene so your brand looks active and credible.',
+      'Steady organic publishing for Instagram, Facebook, and LinkedIn so prospective buyers see an active, trustworthy local business.',
     promise:
-      'A reliable monthly publishing engine that keeps your Instagram, Facebook, and LinkedIn sharp, cohesive, and aligned with active promotions.',
+      'Reliable social media management Malta businesses can hand over with confidence—covering monthly content calendars, scheduling, community management, and clear organic reports.',
     whatsappText: "Hi Rizal, I'm interested in Social Media Management.",
     included: [
-      'Monthly content pillars mapped to your offers, seasons, and FAQs',
-      'Custom static posts, educational carousels, and story frames',
-      'Short-form reel concepts and cover design aligned with your grid',
-      'Conversion-aware captions with clean local and niche hashtag sets',
-      'Scheduled publishing calendar with straightforward approval before posts go live',
-      'Monthly reach, engagement, and profile action recap',
+      'Monthly content calendar planned around your services, seasonal offers, and buyer questions',
+      'Copywriting for captions in plain, natural English with researched local hashtags',
+      'Consistent scheduling and publishing across Instagram, Facebook, and LinkedIn',
+      'Day-to-day community management guidance: comment replies, inbox triage, and FAQ prompts',
+      'Profile bio, highlight covers, and contact-button hygiene so visitors message you easily',
+      'Monthly organic report tracking reach, saves, profile visits, and website or WhatsApp taps',
     ],
     whoFor: [
-      'Growing local businesses in Malta whose pages have gone quiet for months',
-      'Founders who want cohesive visuals without hiring a full in-house team',
-      'Brands running paid ads whose visitors check their Instagram grid before enquiring',
+      'Maltese businesses in Sliema, Valletta, or Birkirkara whose pages sit untouched for weeks',
+      'Founders who want steady organic visibility while keeping paid ad work separate',
+      'Service providers whose ad clicks inspect their Instagram feed before messaging on WhatsApp',
     ],
     process: [
-      { title: 'Brand & Voice Audit', detail: 'Align tone, colours, and core topics buyers actually care about.' },
-      { title: 'Content Calendar', detail: 'Plan the month ahead with clear themes, promotions, and dates.' },
-      { title: 'Design & Copy', detail: 'Produce cohesive graphics and copy for your review in one batch.' },
-      { title: 'Publish & Refine', detail: 'Schedule posts cleanly and carry top performers into future months.' },
+      { title: 'Channel & Tone Review', detail: 'Audit your bio, past posts, and how customers ask questions.' },
+      { title: 'Monthly Calendar Plan', detail: 'Map four weeks of organic topics, carousels, and short reel prompts.' },
+      { title: 'Batch Approval & Scheduling', detail: 'Share the full month in advance for quick edits, then queue posts.' },
+      { title: 'Community & Monthly Recap', detail: 'Keep comments answered and review which organic topics brought enquiries.' },
     ],
     tools: [
       { label: 'Meta Business Suite', icon: '/assets/icons/meta.svg' },
-      { label: 'Photoshop', icon: '/assets/icons/adobephotoshop.svg' },
-      { label: 'Illustrator', icon: '/assets/icons/adobeillustrator.svg' },
+      { label: 'Google Analytics', icon: '/assets/icons/googleanalytics.svg' },
       { label: 'Figma', icon: '/assets/icons/figma.svg' },
+    ],
+    sections: [
+      {
+        heading: 'What Organic Social Media Management Malta Covers',
+        paragraphs: [
+          'Good social media management Malta teams rely on is built around steady organic communication, not boosted posts or guesswork. Paid campaigns bring new eyes to your profile, yet many buyers check your grid and recent comments before they ever fill in a form. If your last post was four months ago, even strong ads lose trust right before the enquiry. Keeping your Instagram, Facebook, and LinkedIn feeds active shows buyers your team is open, responsive, and grounded in Malta.',
+          'This service covers purely the organic running of your channels: planning monthly content calendars around real customer questions, writing captions people actually finish reading, scheduling posts reliably, and staying on top of comments and inbox triage. Whenever your calendar needs bespoke campaign graphics, custom carousels, or paid variation packs, I pair it directly with my [ad creatives and social media design](/services/ad-creatives/) service.',
+        ],
+      },
+      {
+        heading: 'Content Calendars, Community Management & Clear Reports',
+        paragraphs: [
+          'Instead of scrambling each morning for what to upload, every month begins with one structured schedule broken into four repeatable pillars: service education, behind-the-scenes proof, answers to common buyer objections, and clear calls to message or book. Businesses across Hospitality in St. Julian’s, salons in Mosta, clinics, and B2B suppliers in Qormi can review all captions and topics in a single batch before anything publishes.',
+          'Consistency also relies on responsive community management. Answering genuine questions politely, pointing pricing queries to the right contact route, and keeping opening hours and WhatsApp links accurate turns casual profile visits into warm conversations. If you later want to push a winning organic post to a wider local audience, we connect that directly to dedicated [Meta ads](/services/meta-ads/) campaigns so organic and paid stay cleanly measured.',
+        ],
+      },
+      {
+        heading: 'Monthly Metrics That Actually Matter to Malta Owners',
+        paragraphs: [
+          'Vanity likes rarely pay the bills. At the close of each month, you receive a concise report in plain English showing post reach, saves, link clicks, WhatsApp taps, and which post topics started real chats. Rather than chasing viral trends that attract followers outside Malta and Gozo, the calendar focuses tightly on buyers who live or operate nearby.',
+          'Because I work Monday to Friday during 09:00–17:00 CET/CEST Malta business hours, calendar feedback and urgent topical updates happen within one business day without chasing an agency account coordinator.',
+        ],
+      },
     ],
     faqs: [
       {
-        q: 'How many posts per month are included?',
-        a: 'Packages are tailored to your business—typically 8 to 16 designed feed posts plus supporting stories each month, adjusted around your campaigns.',
+        q: 'How is social media management different from paid ads or graphic design?',
+        a: 'Social media management covers organic planning, caption writing, scheduling, community management, and monthly organic reporting. Paid media buying sits under [Meta ads](/services/meta-ads/), while standalone campaign visual packs are covered under [ad creatives and social design](/services/ad-creatives/).',
       },
       {
-        q: 'Do I approve the content before anything goes live?',
-        a: 'Yes. You review the full monthly batch of graphics and captions upfront so edits are quick and stress-free.',
+        q: 'How many organic posts per month are included?',
+        a: 'Most Malta businesses start with 8 to 16 feed posts per month—mixing single posts, educational carousels, and reel covers—plus supporting stories tailored to seasonal promotions.',
       },
       {
-        q: 'Can social media management be paired with Meta Ads?',
-        a: 'Definitely. Many clients pair consistent organic posting with paid lead campaigns so paid clicks land on an active, trustworthy profile.',
+        q: 'Do I approve the monthly content calendar before anything publishes?',
+        a: 'Yes. You review all captions, dates, and post topics together before scheduling begins, so edits are simple and you stay in full control of what represents your business.',
+      },
+      {
+        q: 'Who handles replies to comments and direct messages?',
+        a: 'I monitor comments, filter spam, reply to routine FAQs using agreed answers, and escalate sales or booking enquiries straight to your WhatsApp or front desk.',
+      },
+      {
+        q: 'Can you manage organic posting while another team runs paid ads?',
+        a: 'Yes. Whether I manage your paid campaigns or coordinate alongside another media buyer, an organised organic calendar gives ad traffic a credible profile to inspect.',
       },
     ],
   },
@@ -349,6 +401,11 @@ export const SERVICES = [
     metaDescription:
       'Technical, on-page, and local SEO for businesses in Malta. Clean site structure, Google Business Profile optimization, and content that earns organic traffic.',
     eyebrow: 'Digital Marketing',
+    cardHeading: 'Technical & Local Visibility',
+    cardBlurb: 'Technical & local SEO',
+    cardFootnote: 'Clean HTML & schema · Honest timelines',
+    hubSummary:
+      'Clean page architecture, Google Business Profile fixes, schema markup, and local search copy built for lasting traffic.',
     summary:
       'Technical cleanup, local Malta SEO, Google Business Profile optimization, and search-structured pages that earn steady organic leads.',
     promise:
@@ -423,231 +480,211 @@ export const SERVICES = [
   {
     slug: 'lead-generation',
     group: 'digital-marketing',
-    name: 'Lead Generation Funnels',
+    name: 'Lead Generation Systems',
     shortName: 'Lead Generation',
+    h1: 'Lead Generation Systems in Malta',
     featuredOnHome: false,
     accent: 'orange',
     tapeClass: 'tape-pink',
     doodle: 'funnel',
-    title: 'Lead Generation Campaigns in Malta | Rizal Rahman',
+    title: 'Lead Generation Systems in Malta | Rizal Rahman',
     metaDescription:
-      'Full-funnel lead generation campaigns in Malta. Paid ads, high-converting lead forms or landing pages, and WhatsApp routing for qualified enquiries.',
+      'Full lead generation systems in Malta: qualifying forms, landing pages, WhatsApp lead follow-up, tracking and CRM setup for clinics and local firms.',
     eyebrow: 'Digital Marketing',
+    cardHeading: 'End-to-End Lead Architecture',
+    cardBlurb: 'Forms, WhatsApp & CRM',
+    cardFootnote: 'Platform-neutral funnels · Lead quality focus',
+    hubSummary:
+      'Connected capture flows combining qualifying lead forms, fast landing pages, WhatsApp follow-up, and CRM lead tracking.',
     summary:
-      'End-to-end acquisition systems pairing targeted ads, landing pages or qualifying lead forms, and WhatsApp/CRM follow-up paths.',
+      'Complete lead funnels built from click to consultation: qualifying forms, focused landing pages, WhatsApp follow-up flows, and simple CRM tracking.',
     promise:
-      'Connected ad-to-enquiry funnels built to filter out tyre-kickers and send ready-to-talk prospects straight to your sales team.',
-    whatsappText: "Hi Rizal, I'm interested in setting up a Lead Generation funnel.",
+      'Traffic only turns into bookings when what happens after the click is built properly—from landing page clarity to instant WhatsApp follow-up and CRM tracking.',
+    whatsappText: "Hi Rizal, I'm interested in setting up a Lead Generation system.",
     included: [
-      'Offer framing and lead magnet or consultation hook positioning',
-      'Paid traffic setup across Meta, Google, TikTok, or Snapchat depending on buyer intent',
-      'Landing page wireframe/copy or native Instant Form with qualifying questions',
-      'Direct WhatsApp, email, or CRM lead routing with conversion tracking',
-      'Thank-you page and follow-up timing recommendations to lift close rates',
-      'Weekly cost-per-qualified-lead tracking rather than vanity clicks',
+      'Offer framing and consultation hook positioning across search and social traffic',
+      'Custom landing page structure or multi-step lead form with qualifying questions',
+      'WhatsApp Business greeting, quick-reply templates, and 7-day follow-up cadence',
+      'Lead tracking sheet or CRM pipeline tagging (New, Contacted, Booked, Customer)',
+      'GDPR-conscious GA4 and Tag Manager event tracking for forms and WhatsApp clicks',
+      'Cost-per-qualified-lead and close-rate feedback loops rather than raw click counts',
     ],
     whoFor: [
-      'Clinics, training institutes, and service brands needing booked consultations',
-      'Sales teams overwhelmed by low-intent or accidental lead form submissions',
-      'Businesses launching a new offer that needs validated demand quickly',
+      'Dental studios, specialist clinics, and physiotherapy practices seeking booked visits',
+      'Training institutes and B2B firms tired of enquiries who never pick up the phone',
+      'Sales teams losing warm prospects because messages sit unanswered for hours',
     ],
     process: [
-      { title: 'Map Buyer Journey', detail: 'Clarify what makes a lead qualified for your team before launching ads.' },
-      { title: 'Build Capture Flow', detail: 'Design the ad angle, qualifying questions, and landing/form experience.' },
-      { title: 'Launch & Track', detail: 'Connect ads with verified form/WhatsApp tracking events.' },
-      { title: 'Filter & Optimize', detail: 'Tune targeting and form friction based on real sales feedback.' },
+      { title: 'Qualify Criteria', detail: 'Define what separates a genuine customer from a casual browser.' },
+      { title: 'Capture & Page', detail: 'Build a focused landing page and form that filter location and intent.' },
+      { title: 'WhatsApp & CRM Flow', detail: 'Connect instant alerts, greeting replies, and simple lead status logs.' },
+      { title: 'Review & Tighten', detail: 'Use actual sales outcomes to refine questions and follow-up timing.' },
     ],
     tools: [
-      { label: 'Meta Ads', icon: '/assets/icons/meta.svg' },
       { label: 'Google Analytics', icon: '/assets/icons/googleanalytics.svg' },
+      { label: 'WhatsApp Business', icon: '/assets/icons/googleanalytics.svg' },
       { label: 'Figma', icon: '/assets/icons/figma.svg' },
-      { label: 'Photoshop', icon: '/assets/icons/adobephotoshop.svg' },
     ],
     sections: [
       {
-        heading: 'Proven Healthcare & Clinical Lead Generation Experience (KSA Track Record)',
+        heading: 'Why Lead Generation Malta Campaigns Need a Full Post-Click System',
         paragraphs: [
-          'Medical marketing requires far higher trust, clarity, and sensitivity than everyday retail ads. Patients choosing a specialist clinic, homecare nurse, dental procedure, or certified medical course want reassurance before handing over their phone number. Generic hype backfires quickly in healthcare.',
-          'My healthcare lead generation systems are grounded in real campaigns managed for medical and clinical training organisations in Saudi Arabia. For RPM – Response Plus Medical Complex, I ran Meta Ads (Facebook and Instagram) lead generation alongside a dedicated Homecare service campaign. For Prometheus Training Center KSA, I managed Meta Ads lead generation campaigns driving enrolments for CPR and medical training programmes.',
+          'Most businesses treat lead generation Malta wide as an advertising problem alone. They boost a post or buy search clicks, collect twenty phone numbers in a spreadsheet, and wonder why only two people answer the phone. Very often the traffic source worked fine—the leak sat inside the capture form, the slow landing page, or a three-hour delay before anyone replied on WhatsApp.',
+          'True lead funnels connect every step after someone taps your ad or organic link. Whether your traffic arrives from search results, [Meta ads](/services/meta-ads/), TikTok, or referral directories, the capture system must explain what happens next, ask one or two smart qualifying questions, and route every prospect straight into an organised follow-up workflow.',
         ],
       },
       {
-        heading: 'Building Trust-First Funnels for Clinics & Medical Centres in Malta & GCC',
+        heading: 'Forms, Landing Pages & Tourist Filtering for Malta Businesses',
         paragraphs: [
-          'Bringing enquiries into a clinic only works when front-desk teams receive clear, qualified requests rather than accidental taps. I structure healthcare funnels around clear service expectations, reassuring clinical visuals, and smart qualification steps—either via Instant Forms with specific treatment/location questions or structured landing pages routed straight into your clinic’s WhatsApp or reception CRM.',
-          'Whether you run a private multi-speciality clinic, dental studio, physiotherapy practice, aesthetics centre, diagnostic lab, or medical training provider in Malta, Gozo, or the GCC, campaigns pair respectful educational copy with accurate Google Search and Meta retargeting capture.',
+          'A one-tap form invites accidental submissions, while a slow twenty-field questionnaire scares off genuine buyers. I structure dedicated landing pages and multi-step forms that keep friction in the right places: asking which town in Malta or Gozo the person lives in (critical on an island with heavy short-stay tourism), when they want to start, and what service they need.',
+          'Pairing clear pricing expectations and local credibility markers on the landing page with GA4 conversion events ensures your tracking measures committed prospects, not curious browsers.',
         ],
       },
       {
-        heading: 'Creative Strategy & GDPR-Conscious Tracking for Healthcare',
+        heading: 'WhatsApp Lead Follow-Up & Simple CRM Pipeline Control',
         paragraphs: [
-          'Healthcare advertising also comes with strict platform policies regarding personal health claims and before/after messaging. I design compliant ad creatives and copy that highlight clinician expertise, convenience (such as homecare availability or fast appointment scheduling), and clear next steps without triggering ad disapprovals.',
-          'On the measurement side, tracking respects patient privacy: GA4, Google Ads, and Meta Pixel events track form completions and booking button clicks securely inside accounts your clinic owns, giving management transparent visibility into which treatments generate the strongest enquiry demand.',
+          'Across Sliema, Birkirkara, Mosta, and St. Paul’s Bay, customers frequently prefer WhatsApp over phone calls from unknown numbers. Setting up structured WhatsApp lead follow-up cuts response lag down to minutes: automated greeting messages reassure enquirers immediately, while saved day-one, day-three, and day-seven quick replies give your reception team a polite way to follow up without sounding pushy.',
+          'To close the loop, every lead feeds into a clean CRM board or shared Google Sheet tracking source campaign, contact status, appointment date, and revenue value. Without that status log, sales feedback never reaches marketing, leaving teams guessing which channel actually pays back.',
+        ],
+      },
+      {
+        heading: 'Clinical & Healthcare Lead Generation Experience (International Track Record)',
+        paragraphs: [
+          'Trust-heavy sectors need calm, compliant funnels. Internationally in Saudi Arabia, I managed digital campaigns for RPM – Response Plus Medical Complex (including dedicated home-care outreach) and Prometheus Training Center KSA for CPR and medical certification courses. Presenting services clearly while respecting patient privacy and platform health-claim rules taught me how reception teams handle real booking volume.',
+          'Today I apply those same funnel discipline principles to private clinics, dental practices, aesthetics studios, and training centres across Malta and Gozo—pairing [Google Search capture](/services/google-ads/) or social acquisition with compliant enquiry routing.',
         ],
       },
     ],
     faqs: [
       {
-        q: 'What healthcare brands have you actually run campaigns for?',
-        a: 'I ran Meta Ads (Facebook & Instagram) lead generation and a Homecare campaign for RPM – Response Plus Medical Complex in Saudi Arabia, plus Meta Ads lead generation for CPR and medical training courses at Prometheus Training Center KSA.',
+        q: 'What is included in a lead generation system besides running ads?',
+        a: 'A full system covers the landing page or qualifying lead form, location filtering for residents, instant WhatsApp notification rules, pre-written follow-up messages, and a simple CRM or tracking sheet to log booked customers.',
       },
       {
-        q: 'How do you keep healthcare ads compliant with Meta and Google policies?',
-        a: 'By avoiding intrusive personal-attribute claims and exaggerated promises, focusing instead on clinic credibility, treatment clarity, convenience, and clean educational visuals.',
+        q: 'Can you connect this lead system with different ad platforms?',
+        a: 'Yes. The lead funnel is platform-neutral and works whether enquiries come from [Google Ads](/services/google-ads/), [Meta ads](/services/meta-ads/), organic SEO pages, or TikTok campaigns—everything lands in one clean tracking flow.',
       },
       {
-        q: 'How do you improve lead quality, not just lead volume?',
-        a: 'By matching ad copy tightly to price/service expectations and adding smart qualifying steps in forms or landing pages so unqualified clicks self-filter.',
+        q: 'How do you stop short-stay tourists from filling in local service forms?',
+        a: 'By stating clearly that the offer serves residents in Malta and Gozo, adding a mandatory town question on the form, and checking ad location rules so temporary visitors self-filter before submitting.',
       },
       {
-        q: 'Can leads go directly to WhatsApp?',
-        a: 'Yes. Many businesses in Malta and GCC markets convert faster over WhatsApp—we can send qualified enquiries directly with pre-filled context.',
+        q: 'Do you help with healthcare and clinic lead generation?',
+        a: 'Yes. My international work in Saudi Arabia includes campaigns for RPM – Response Plus Medical Complex and Prometheus Training Center KSA, focusing on compliant messaging and reception-ready booking requests.',
       },
       {
-        q: 'Do you work with both medical clinics in Malta and providers in Saudi Arabia/GCC?',
-        a: 'Yes. My remote working hours align comfortably with Malta CET/CEST and overlap cleanly with GCC morning/afternoon teams.',
+        q: 'Do we need expensive CRM software to track our leads?',
+        a: 'Not to start. Small Malta teams often perform best with a cleanly structured Google Sheet or HubSpot Free pipeline tracking date, channel source, contact stage, and confirmed sale value.',
       },
       {
-        q: 'What industries have you generated leads for?',
-        a: 'Healthcare & medical homecare, CPR & clinical training centres, furniture & sofas, and local B2C services.',
-      },
-    ],
-  },
-  {
-    slug: 'social-media-design',
-    group: 'graphic-design',
-    name: 'Social Media Design',
-    shortName: 'Social Design',
-    featuredOnHome: false,
-    accent: 'blue',
-    tapeClass: 'tape-blue',
-    doodle: 'palette',
-    title: 'Social Media Design in Malta | Rizal Rahman',
-    metaDescription:
-      'Custom social media design in Malta. Branded Instagram, Facebook, and LinkedIn posts, carousels, stories, and templates ready for consistent publishing.',
-    eyebrow: 'Graphic Design',
-    summary:
-      'Branded Instagram grids, educational carousels, story templates, and campaign graphics designed for clarity on small screens.',
-    promise:
-      'Clean typography, deliberate hierarchy, and scroll-stopping visual systems that make your social channels look unmistakably yours.',
-    whatsappText: "Hi Rizal, I'm interested in Social Media Design.",
-    included: [
-      'Custom static posts, multi-slide carousels, and vertical story layouts',
-      'Cohesive Instagram/LinkedIn grid visual system built around your brand palette',
-      'Reusable Figma or Photoshop templates if your team also posts internally',
-      'Print/web-matched promotional banners for offers, events, and launches',
-      'Mobile readability checks so headlines pop even on compact phone screens',
-      'Ready-to-upload exports plus organized source files',
-    ],
-    whoFor: [
-      'Brands whose feeds look pieced together from generic Canva templates',
-      'Teams launching seasonal campaigns or new products that need cohesive visuals',
-      'Founders who write their own posts but want sharp designer-made graphics',
-    ],
-    process: [
-      { title: 'Visual Direction', detail: 'Review your existing brand assets and align on clean grid references.' },
-      { title: 'Layout System', detail: 'Create modular post, carousel, and story layouts with strong type hierarchy.' },
-      { title: 'Batch Production', detail: 'Design your monthly set or template kit in a single coherent sprint.' },
-      { title: 'Export & Handover', detail: 'Deliver crisp PNG/JPG exports and editable source files.' },
-    ],
-    tools: [
-      { label: 'Photoshop', icon: '/assets/icons/adobephotoshop.svg' },
-      { label: 'Illustrator', icon: '/assets/icons/adobeillustrator.svg' },
-      { label: 'Figma', icon: '/assets/icons/figma.svg' },
-    ],
-    faqs: [
-      {
-        q: 'Can you design reusable templates for our internal team?',
-        a: 'Yes. I can deliver editable Figma or Photoshop templates alongside finished campaign posts so your team can swap text quickly.',
-      },
-      {
-        q: 'Do you write the text on the graphics too?',
-        a: 'Yes—I help tighten headlines and bullet hierarchy on the visual itself so each post reads clearly in under two seconds.',
-      },
-      {
-        q: 'What turnaround time should we expect?',
-        a: 'Individual campaign sets typically turn around in 3–5 business days; monthly batches run on a predictable calendar schedule.',
+        q: 'How do you track WhatsApp and website form conversions without violating privacy?',
+        a: 'Conversions track through GDPR-aware Google Tag Manager and GA4 event triggers inside accounts your business owns directly, logging form completions and WhatsApp click intent without storing sensitive patient notes in ad platforms.',
       },
     ],
   },
   {
     slug: 'ad-creatives',
     group: 'graphic-design',
-    name: 'Ad Creatives',
-    shortName: 'Ad Creatives',
+    name: 'Ad Creatives & Social Media Design',
+    shortName: 'Ad Creatives & Social',
+    h1: 'Ad Creatives & Social Media Design in Malta',
     featuredOnHome: true,
     accent: 'pink',
     tapeClass: 'tape-pink',
     doodle: 'brush',
-    title: 'Ad Creative Design in Malta | Rizal Rahman',
+    title: 'Ad Creatives & Social Design in Malta | Rizal Rahman',
     metaDescription:
-      'High-converting ad creative design in Malta. Static and carousel concepts, hooks, A/B variations, and platform-native formats for Meta, TikTok, and Google.',
+      'Hire a graphic designer in Malta for scroll-stopping ad creatives, Instagram posts, carousels, stories and editable social templates. Fast turnaround.',
     eyebrow: 'Graphic Design',
+    cardHeading: 'Ads + Social Feed Visuals',
+    cardBlurb: 'Ad creatives & social visuals',
+    cardFootnote: '3–5 day turnaround · Editable Figma & PSD',
+    hubSummary:
+      'Scroll-stopping paid ad variations paired with cohesive Instagram grids, educational carousels, story layouts, and editable templates.',
     summary:
-      'Performance-driven static, carousel, and motion ad creatives built with clear hooks, proof blocks, and A/B test variations.',
+      'Combined ad creative design and organic social media graphics built for small phone screens—giving your campaigns and feeds one sharp visual voice.',
     promise:
-      'Creatives engineered as media-buying assets—not pretty posters—so your ads win clicks and hold down cost per lead.',
-    whatsappText: "Hi Rizal, I'm interested in Ad Creative Design.",
+      'Work directly with a freelance graphic designer Malta brands trust for static and motion ad creatives alongside Instagram posts, carousels, and reusable template kits.',
+    whatsappText: "Hi Rizal, I'm interested in Ad Creatives & Social Media Design.",
     included: [
-      'Multi-angle static ad concepts (before/after, benefit callouts, offer cards, comparison)',
-      'Carousel storyboards built to drive swipe-through curiosity',
-      'Safe-zone formatted crops for Feed (4:5 / 1:1) and Stories/Reels/TikTok (9:16)',
-      'Headline & CTA badge variations ready for systematic A/B creative testing',
-      'Retouching, product cutouts, and realistic lighting composites in Photoshop',
-      'Light motion / animated hook variations where short movement beats static',
+      'Direct-response static ads (comparison frames, offer cards, proof badges, product cutouts)',
+      'Custom Instagram post design, multi-slide educational carousels, and vertical story kits',
+      'Safe-zone crops across Feed (4:5 / 1:1) and Stories, Reels, or TikTok (9:16)',
+      'Reusable Figma or Photoshop templates so your internal team can update text quickly',
+      'Mobile legibility checks and headline hierarchy tightening before export',
+      'Retouching, realistic lighting composites in Photoshop, and light motion hook edits',
     ],
     whoFor: [
-      'Media buyers and founders whose winning ads are hitting creative fatigue',
-      'E-commerce and service brands running Meta, TikTok, or Google Display campaigns',
-      'Businesses launching offers that need multiple angles tested simultaneously',
+      'Malta businesses whose Instagram feeds rely on generic overused Canva templates',
+      'Media buyers needing fresh A/B ad creative angles without slowing campaign tests',
+      'Brands launching seasonal offers, events, or new products needing one cohesive look',
     ],
     process: [
-      { title: 'Angle Mapping', detail: 'Pick 3–4 distinct buyer pains, objections, and proof points to illustrate.' },
-      { title: 'Hook & Layout', detail: 'Design punchy visual hooks with unmistakable offer clarity.' },
-      { title: 'Format & Safe Zones', detail: 'Adapt cleanly for Feed and 9:16 vertical UI overlays.' },
-      { title: 'Iterate on Winners', detail: 'Produce fresh colour, headline, and visual variants around top ads.' },
+      { title: 'Visual Audit & Angles', detail: 'Review existing brand colours, grid layout, and key buyer offers.' },
+      { title: 'Modular Design System', detail: 'Set clear typography rules across paid ad concepts and organic posts.' },
+      { title: 'Batch Production', detail: 'Design static ads, carousels, story slides, and safe-zone crops together.' },
+      { title: 'Export & Handover', detail: 'Deliver ready-to-upload files plus organised Figma or PSD source kits.' },
     ],
     tools: [
       { label: 'Photoshop', icon: '/assets/icons/adobephotoshop.svg' },
-      { label: 'After Effects', icon: '/assets/icons/adobeaftereffects.svg' },
       { label: 'Illustrator', icon: '/assets/icons/adobeillustrator.svg' },
       { label: 'Figma', icon: '/assets/icons/figma.svg' },
+      { label: 'After Effects', icon: '/assets/icons/adobeaftereffects.svg' },
     ],
     sections: [
       {
-        heading: 'Visual Design Built for Commercial Clarity—Not Just Decoration',
+        heading: 'Why Hire a Graphic Designer Malta Campaigns Can Actually Convert With',
         paragraphs: [
-          'Good design makes a business look credible in half a second. Great marketing design does even more: it guides the eye straight to the offer, builds instant trust before a prospect clicks, and keeps your brand consistent whether someone spots your Instagram grid, receives a brochure in Malta, or picks a product off a retail shelf.',
-          'As a freelance graphic designer serving Malta remotely alongside clients like Liyan Studio (Saudi Arabia) and Zviz coconut water powder (India), I combine Adobe Photoshop, Illustrator, After Effects, Figma, and Blender 3D with real performance-marketing instincts. Every layout starts with hierarchy, legibility on compact mobile screens, and clear calls to action.',
+          'Pretty posters do not guarantee clicks, and messy discount banners hurt brand trust. Most Malta businesses end up splitting work between one person making generic social graphics and a media buyer asking for urgent ad variations. Working directly with a hands-on graphic designer Malta teams can brief in plain English brings both jobs under one roof.',
+          'Alongside client design projects such as Liyan Studio (Saudi Arabia) and Zviz (India), I run paid social campaigns myself—so every graphic starts with commercial clarity. Before opening Photoshop or Figma, I look at what happens when a buyer in Sliema, Valletta, or Birkirkara glances at a 4:5 post on a bright phone screen outdoors: can they read the headline in two seconds, understand the benefit, and spot what to do next?',
         ],
       },
       {
-        heading: 'Social Media & Ad Creative Packs Built for Malta Campaigns',
+        heading: 'Ad Creative Design Engineered for Paid Social Testing',
         paragraphs: [
-          'Generic template feeds make growing brands blend into the background. My design work pairs custom Instagram & Facebook carousels, story frames, and campaign banners with performance-tested static ad variations—comparison frames, benefit callouts, product cutouts, offer badges, and 4:5 + 9:16 safe-zone exports ready for immediate A/B testing on Meta, TikTok, and Google Display.',
+          'Modern ad algorithms treat creative as targeting. Strong ad creative design gives platforms multiple visual hooks to test across distinct buyer pains instead of repeating one image until frequency climbs and costs double. Every ad pack covers distinct formats: direct comparison cards, product hero cutouts, social-proof callouts, step-by-step explainers, and crisp offer frames.',
+          'Exports arrive sized cleanly for every placement: 4:5 portrait and 1:1 square for feeds, plus 9:16 vertical layouts designed strictly inside Reels and TikTok safe zones so usernames and captions never cover your pricing or call to action. For ongoing campaign execution, this pairs naturally with [Meta ads management](/services/meta-ads/).',
+        ],
+      },
+      {
+        heading: 'Social Media Design Malta Grids, Carousels & Story Templates',
+        paragraphs: [
+          'A cohesive organic profile validates every paid click. Social media design Malta brands receive here goes beyond one-off promotional tiles: I build complete visual systems across Instagram post design, multi-slide educational carousels, Facebook event headers, LinkedIn feature cards, and branded Story sets that stay unmistakably yours.',
+          'Need your own staff to publish quick weekly updates, staff announcements, or menu specials internally? Along with finished campaign batches, I create modular Figma or Photoshop template kits locked to your fonts and brand palette—giving non-designers guardrails so quality never slips between launches. When you also want monthly scheduling and caption writing handled, link this design kit into [social media management](/services/social-media-management/).',
+        ],
+      },
+      {
+        heading: 'Photoshop Retouching, Product Compositing & Fast Malta Turnaround',
+        paragraphs: [
+          'Not every business has time for a full commercial studio shoot before launching a promotion. Using Adobe Photoshop retouching, colour grading, shadow reconstruction, and Illustrator vector icons, crisp phone photos of dishes, skincare bottles, furniture, or clinic rooms become clean campaign visuals ready for feeds and websites.',
+          'Single campaign packs typically wrap up within 3 to 5 business days, with revisions handled directly during Monday to Friday 09:00–17:00 CET/CEST Malta hours. Every package includes print-ready or web-optimised PNG/JPG files plus organised source documents.',
         ],
       },
     ],
     faqs: [
       {
-        q: 'Why hire a designer who also runs paid ads?',
-        a: 'Because creative is the biggest lever in modern Meta and TikTok algorithms. Designing with CPM, thumb-stop rate, and offer clarity in mind avoids pretty ads that fail to convert.',
+        q: 'Why work with an ad creative designer who also understands paid campaigns?',
+        a: 'Because creative quality drives click-through rate and cost per lead more than tiny targeting tweaks. Knowing how Meta and TikTok auctions read engagement stops us from designing cluttered graphics that nobody taps.',
       },
       {
-        q: 'Can you design both ongoing social media posts and paid ad creatives?',
-        a: 'Yes. Many clients combine organic social feed design with paid ad variation packs so both their organic profile and active ads feel sharp and unified.',
+        q: 'Can you deliver both finished social posts and reusable templates for our staff?',
+        a: 'Yes. Many teams order a core batch of finished Instagram posts and ad graphics alongside clean editable Figma or Photoshop templates so in-house staff can swap dates or offers quickly.',
       },
       {
-        q: 'How many ad creative variations come in a pack?',
-        a: 'Starter creative sprints typically cover 8 to 12 deliverables across angles and aspect ratios (4:5 and 9:16) so your campaigns have room to test.',
+        q: 'Do you help write short headlines and layout copy on the graphics?',
+        a: 'Yes. Keeping on-image headlines brief makes mobile readability dramatically stronger. I tighten bulky paragraphs into punchy visual bullets and clear call-to-action lines before finalising artwork.',
       },
       {
-        q: 'How fast is turnaround for ad creative and social design sets in Malta?',
-        a: 'Single campaign sets typically turn around within 3–5 business days, and monthly social calendars follow an agreed schedule with Mon–Fri Malta hours communication.',
+        q: 'How many ad variations or social posts come in a typical sprint?',
+        a: 'A standard ad sprint covers 8 to 12 static or carousel creatives across 4:5 and 9:16 aspect ratios, giving campaigns three or four clear visual hooks to test side by side.',
       },
       {
-        q: 'Can you work with product phone photos if we lack studio shoots?',
-        a: 'Yes. With Photoshop compositing, colour grading, and clean typography, everyday product photos can be elevated into crisp paid-social creatives.',
+        q: 'What turnaround time should we expect for graphic design sets in Malta?',
+        a: 'One-off ad creative or launch packs normally turn around within 3 to 5 business days, while ongoing monthly social design sets follow an agreed calendar aligned with Malta working hours.',
+      },
+      {
+        q: 'Can you use smartphone photos if we do not have professional photography yet?',
+        a: 'Yes. Clean product cutouts, background cleanup, colour balance, and sharp typographic framing in Photoshop turn everyday phone shots into trustworthy social and ad assets.',
       },
     ],
   },
@@ -664,6 +701,11 @@ export const SERVICES = [
     metaDescription:
       'Brand identity design in Malta. Logo systems, colour palettes, typography, packaging accents, and practical brand guidelines built for digital and print.',
     eyebrow: 'Graphic Design',
+    cardHeading: 'Complete Brand Systems',
+    cardBlurb: 'Logos & brand guides',
+    cardFootnote: 'Master vector files · Full ownership',
+    hubSummary:
+      'Vector logo suites, font pairings, colour tokens, and practical guidelines ready for screens, print, and packaging.',
     summary:
       'Logos, typography pairings, colour systems, and practical brand guidelines designed to work cleanly from favicons to signage.',
     promise:
@@ -721,6 +763,11 @@ export const SERVICES = [
     metaDescription:
       'Print-ready packaging design in Malta. Dielines, label layouts, hierarchy, shelf impact, and clean production files ready for manufacturers.',
     eyebrow: 'Graphic Design',
+    cardHeading: 'Print-Ready Product Packaging',
+    cardBlurb: 'Boxes, pouches & labels',
+    cardFootnote: 'Manufacturer dielines · CMYK pre-press files',
+    hubSummary:
+      'Pouch, box, and label layouts built straight onto printer dielines with Blender 3D previews before print runs.',
     summary:
       'Shelf-ready boxes, pouches, and product labels with clean hierarchy, compliance space, and press-ready vector artwork.',
     promise:

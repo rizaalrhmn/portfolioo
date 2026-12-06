@@ -54,7 +54,9 @@
     { "source": "/graphic-design-malta", "destination": "/services/ad-creatives/", "statusCode": 301 },
     { "source": "/graphic-design-malta/", "destination": "/services/ad-creatives/", "statusCode": 301 },
     { "source": "/thank-you", "destination": "/contact/", "statusCode": 301 },
-    { "source": "/thank-you/", "destination": "/contact/", "statusCode": 301 }
+    { "source": "/thank-you/", "destination": "/contact/", "statusCode": 301 },
+    { "source": "/services/social-media-design", "destination": "/services/ad-creatives/", "statusCode": 301 },
+    { "source": "/services/social-media-design/", "destination": "/services/ad-creatives/", "statusCode": 301 }
   ],
   "headers": [
     {

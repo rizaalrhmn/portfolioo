@@ -151,6 +151,7 @@
   visibility: visible;
   pointer-events: auto;
   transform: translateX(-50%) translateY(0);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0s;
 }
 
 @media (hover: hover) {
@@ -293,11 +294,13 @@
     transition: transform 0.2s ease, opacity 0.2s ease, visibility 0.2s ease;
   }
 
+  /* Open state: visibility is immediate so keyboard focus moves into menu at t=0 */
   .seo-page .mobile-nav-drawer.open {
     transform: translateY(0);
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+    transition: transform 0.2s ease, opacity 0.2s ease, visibility 0s linear 0s;
   }
 
   .seo-page .mobile-drawer-list {
@@ -412,6 +415,9 @@
 .seo-page .crumbs a {
   color: var(--ink-secondary);
   text-decoration: none;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
 }
 
 .seo-page .crumbs a:hover {
@@ -739,6 +745,9 @@
   font-size: 0.82rem;
   font-weight: 700;
   color: var(--color-pink);
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
 }
 
 .seo-page .card-top-row {
@@ -1167,7 +1176,8 @@
   padding-bottom: 1.6rem;
 }
 
-.seo-page .seo-footer-grid h4 {
+.seo-page .seo-footer-grid h4,
+.seo-page .seo-footer-grid .footer-col-heading {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 700;
@@ -1175,6 +1185,12 @@
   letter-spacing: 0.06em;
   color: var(--ink-primary);
   margin: 0 0 0.75rem;
+}
+
+.seo-page .card-h3-style {
+  font-size: 1.18rem;
+  font-weight: 700;
+  margin: 0 0 0.4rem;
 }
 
 .seo-page .seo-footer-grid ul {
@@ -1189,6 +1205,9 @@
   color: var(--ink-secondary);
   font-weight: 600;
   font-size: 0.92rem;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
 }
 
 .seo-page .seo-footer-grid a:hover {
@@ -1240,6 +1259,11 @@
   box-shadow: 3px 3px 0 var(--ink-primary);
 }
 
+.seo-page .insights-search:focus-within {
+  outline: 3px solid var(--color-pink);
+  outline-offset: 2px;
+}
+
 .seo-page .insights-search input {
   border: 0;
   outline: 0;
@@ -1247,6 +1271,15 @@
   color: var(--ink-primary);
   font: inherit;
   width: 100%;
+}
+
+.seo-page :is(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-pink);
+  outline-offset: 2px;
+}
+
+.seo-page .insights-search input:focus-visible {
+  outline: none;
 }
 
 .seo-page .insights-pills {

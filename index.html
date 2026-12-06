@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-MT">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
@@ -82,6 +82,7 @@
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PRQG6RKG" height="0" width="0"
       style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#main">Skip to content</a>
 
   <!-- Unique Scrapbook Scroll Progress Bar (Top of Viewport) -->
   <div class="scrapbook-scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true">
@@ -115,7 +116,7 @@
 
         <div class="header-actions">
           <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch to dark mode"
-            title="Toggle Dark / Light Mode">
+            aria-pressed="false" title="Toggle Dark / Light Mode">
             <span class="theme-icon-sun" aria-hidden="true">☀️</span>
             <span class="theme-icon-moon" aria-hidden="true">🌙</span>
           </button>
@@ -125,7 +126,7 @@
         </div>
 
         <!-- Mobile Hamburger Toggle -->
-        <button class="mobile-nav-toggle" id="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <button type="button" class="mobile-nav-toggle" id="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
           <span></span>
           <span></span>
           <span></span>
@@ -135,7 +136,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <!-- ==========================================================================
          HERO SECTION: SCRAPBOOK COVER (SLIDE 1 REFERENCE)
          ========================================================================== -->
@@ -215,8 +216,8 @@
 
               <!-- Call to Action Buttons -->
               <div class="hero-actions-group">
-                <a href="#projects" class="btn-scrapbook-primary">
-                  Explore Projects <span>↓</span>
+                <a href="/projects/" class="btn-scrapbook-primary">
+                  Explore Projects <span aria-hidden="true">→</span>
                 </a>
                 <a href="/contact/" class="btn-scrapbook-secondary">
                   Book a free 15-minute audit <span>✦</span>
@@ -1139,7 +1140,7 @@
         </div>
 
         <!-- Proven Campaign Results -->
-        <div style="margin-top: 4rem;" aria-labelledby="proof-h">
+        <div role="region" style="margin-top: 4rem;" aria-labelledby="proof-h">
           <div class="projects-header-group" style="margin-bottom: 2rem;">
             <h2 class="section-marker-title purple" id="proof-h"
               style="font-size: clamp(1.8rem, 3.8vw, 2.7rem); margin-bottom: 0.8rem;">Proven Campaign Results &amp;
@@ -1176,7 +1177,7 @@
         </div>
 
         <!-- Industries Across Malta & Gozo -->
-        <div style="margin-top: 4rem;" aria-labelledby="industries-h">
+        <div role="region" style="margin-top: 4rem;" aria-labelledby="industries-h">
           <h2 class="section-marker-title blue" id="industries-h"
             style="font-size: clamp(1.8rem, 3.8vw, 2.7rem); margin-bottom: 2rem;">Industries I Help Grow Across Malta
             &amp; Gozo</h2>
@@ -1220,7 +1221,7 @@
         </div>
 
         <!-- Working With Malta Remotely -->
-        <div class="categories-inner-card" style="margin-top: 4rem;" aria-labelledby="remote-h">
+        <div role="region" class="categories-inner-card" style="margin-top: 4rem;" aria-labelledby="remote-h">
           <h2 class="section-marker-title blue" id="remote-h"
             style="font-size: clamp(1.7rem, 3.5vw, 2.4rem); margin-bottom: 1.6rem;">Working With Malta Remotely</h2>
           <div class="projects-showcase-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
@@ -1241,7 +1242,7 @@
         </div>
 
         <!-- Malta Q&A -->
-        <div style="margin-top: 4rem;" aria-labelledby="faq-h">
+        <div role="region" style="margin-top: 4rem;" aria-labelledby="faq-h">
           <h2 class="section-marker-title purple" id="faq-h"
             style="font-size: clamp(1.6rem, 3.2vw, 2.3rem); margin-bottom: 1.8rem;">Frequently Asked Questions About
             Hiring a Freelance Digital Marketer in Malta</h2>
@@ -1535,7 +1536,7 @@
     <!-- ==========================================================================
          CLIENT ENDORSEMENTS: PASTEL STICKY NOTES
          ========================================================================== -->
-    <section class="scrapbook-testimonials" id="testimonials">
+    <section class="scrapbook-testimonials" id="testimonials" hidden aria-hidden="true">
       <div class="container">
 
         <div class="projects-header-group reveal-on-scroll" style="margin-bottom: 2rem;">
@@ -1543,7 +1544,6 @@
           <h2 class="section-marker-title pink">Sticky Praise</h2>
         </div>
 
-        <!-- TODO(verify-testimonials): Please confirm each testimonial below is from a real, named client who agreed to be quoted. Not included in JSON-LD until verified. -->
         <div class="sticky-notes-grid reveal-stagger">
 
           <!-- Sticky Note 1 (Yellow Post-It) -->
@@ -1626,7 +1626,7 @@
                   <span class="contact-label">Direct Email</span>
                   <span class="contact-val">
                     <a href="mailto:rizalrahman8055@gmail.com">rizalrahman8055@gmail.com</a>
-                    <button class="btn-copy-email" id="copy-email-btn" title="Copy to clipboard">Copy</button>
+                    <button type="button" class="btn-copy-email" id="copy-email-btn" title="Copy to clipboard">Copy</button>
                   </span>
                 </div>
 
@@ -1665,7 +1665,7 @@
               <!-- Slide 2 Hand-Drawn Retro Phone Receiver with Curly Looping Cord -->
               <div class="phone-doodle-container">
                 <svg class="phone-svg-art" viewBox="0 0 280 220" fill="none" stroke="currentColor" stroke-width="3.5"
-                  stroke-linecap="round" stroke-linejoin="round">
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                   <!-- Telephone Receiver Handset (Slide 2) -->
                   <path
                     d="M 40 50 C 35 25 60 10 85 25 C 100 35 90 60 75 75 C 65 85 70 105 85 120 C 100 135 120 140 130 130 C 145 115 170 105 180 120 C 195 145 180 170 155 165 C 115 160 55 110 40 50 Z"
@@ -1693,7 +1693,7 @@
 
               <h3 class="notepad-form-title">Send a Quick Note ✎</h3>
 
-              <form class="scrapbook-form" id="contact-form">
+              <form class="scrapbook-form" id="contact-form" novalidate>
 
                 <div class="form-group">
                   <label for="contact-name" class="form-label">Your Name</label>
@@ -1706,8 +1706,8 @@
                 </div>
 
                 <div class="form-group">
-                  <label class="form-label">Services You Need</label>
-                  <div class="services-checkbox-grid">
+                  <span class="form-label" id="services-group-label">Services You Need</span>
+                  <div class="services-checkbox-grid" role="group" aria-labelledby="services-group-label">
                     <label class="service-check-item">
                       <input type="checkbox" name="services" value="Meta Ads"> Meta Ads
                     </label>
@@ -1731,6 +1731,9 @@
                       Ad Creatives
                     </label>
                     <label class="service-check-item">
+                      <input type="checkbox" name="services" value="Brand Identity &amp; Packaging"> Brand Identity &amp; Packaging
+                    </label>
+                    <label class="service-check-item">
                       <input type="checkbox" name="services" value="Other"> Other
                     </label>
                   </div>
@@ -1743,8 +1746,12 @@
                 </div>
 
                 <button type="submit" class="btn-send-message">
-                  Deliver Message <span>✈</span>
+                  Deliver Message <span aria-hidden="true">✈</span>
                 </button>
+
+                <div id="contact-form-error" class="contact-form-error" role="alert" aria-live="assertive" hidden
+                  style="margin-top: 0.75rem; padding: 0.75rem 1rem; border-radius: 10px; border: 1.5px solid #DC2626; background: #FEF2F2; color: #991B1B; font-size: 0.9rem; font-weight: 600;">
+                </div>
 
                 <div id="contact-form-status" class="contact-form-status" role="status" aria-live="polite" hidden
                   style="margin-top: 0.75rem; padding: 0.75rem 1rem; border-radius: 10px; border: 1.5px solid var(--color-mint); background: var(--color-mint-soft); color: #064E3B; font-size: 0.9rem; font-weight: 600;">
@@ -1771,10 +1778,10 @@
           <a href="/" class="footer-home-link" aria-label="Rizal Rahman Home">RIZAL RAHMAN<span
               style="color: var(--color-pink);">®</span></a>
           <!-- Subtle Cartoon Character Sketch Icon -->
-          <span id="secret-walker-trigger"
-            style="display: inline-flex; align-items: center; cursor: pointer; transition: transform 0.25s ease;"
+          <button type="button" id="secret-walker-trigger" aria-label="Open Sketchbook Mini-Games Arcade" aria-controls="secret-game-modal"
+            style="background: none; border: 0; padding: 0; display: inline-flex; align-items: center; cursor: pointer; transition: transform 0.25s ease;"
             onclick="this.style.transform='scale(1.15)'">
-            <svg width="34" height="36" viewBox="0 0 80 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg width="34" height="36" viewBox="0 0 80 86" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
               <ellipse cx="40" cy="80" rx="14" ry="3" fill="rgba(24, 24, 27, 0.14)" />
               <path d="M 35 55 L 30 72" stroke="#18181B" stroke-width="4" stroke-linecap="round" />
               <ellipse cx="27" cy="75" rx="7" ry="4" fill="#F43F5E" stroke="#18181B" stroke-width="2" />
@@ -1788,7 +1795,7 @@
               <circle cx="37" cy="22" r="2.2" fill="#18181B" />
               <path d="M 38 27 Q 42 31 46 27" stroke="#18181B" stroke-width="2" stroke-linecap="round" fill="none" />
             </svg>
-          </span>
+          </button>
         </div>
 
         <div>
@@ -1801,7 +1808,7 @@
             style="text-decoration: underline;">العربية</a>
         </div>
 
-        <button class="btn-back-top" id="back-to-top-btn" title="Back to top">
+        <button type="button" class="btn-back-top" id="back-to-top-btn" title="Back to top">
           Back to Top ↑
         </button>
       </div>
@@ -1809,7 +1816,7 @@
   </footer>
 
   <!-- Secret 4-Game Scrapbook Arcade Modal (Opens only when clicking the character icon) -->
-  <div class="scrapbook-modal-backdrop" id="secret-game-modal" aria-hidden="true" role="dialog">
+  <div class="scrapbook-modal-backdrop" id="secret-game-modal" aria-hidden="true" inert role="dialog" aria-modal="true" aria-label="Scrapbook Mini-Games Arcade">
     <div class="modal-paper-window" style="max-width: 880px; padding: 2rem 1.8rem 1.8rem;">
       <button type="button" class="modal-close-btn" id="secret-game-close" aria-label="Close">✕</button>
       <div class="washi-tape tape-tl tape-yellow"></div>
@@ -1990,23 +1997,23 @@
 
         <div id="ttt-board"
           style="display: grid; grid-template-columns: repeat(3, 96px); gap: 0.6rem; justify-content: center; margin: 0 auto 0.8rem;">
-          <button type="button" class="ttt-cell" data-idx="0"
+          <button type="button" class="ttt-cell" data-idx="0" aria-label="Row 1, Column 1"
             style="width:96px;height:96px;border:2.5px solid #18181B;border-radius:14px;background:#FFFFFF;font-family:var(--font-cutout);font-size:2.4rem;font-weight:700;cursor:pointer;box-shadow:3px 4px 0px #18181B;"></button>
-          <button type="button" class="ttt-cell" data-idx="1"
+          <button type="button" class="ttt-cell" data-idx="1" aria-label="Row 1, Column 2"
             style="width:96px;height:96px;border:2.5px solid #18181B;border-radius:14px;background:#FFFFFF;font-family:var(--font-cutout);font-size:2.4rem;font-weight:700;cursor:pointer;box-shadow:3px 4px 0px #18181B;"></button>
-          <button type="button" class="ttt-cell" data-idx="2"
+          <button type="button" class="ttt-cell" data-idx="2" aria-label="Row 1, Column 3"
             style="width:96px;height:96px;border:2.5px solid #18181B;border-radius:14px;background:#FFFFFF;font-family:var(--font-cutout);font-size:2.4rem;font-weight:700;cursor:pointer;box-shadow:3px 4px 0px #18181B;"></button>
-          <button type="button" class="ttt-cell" data-idx="3"
+          <button type="button" class="ttt-cell" data-idx="3" aria-label="Row 2, Column 1"
             style="width:96px;height:96px;border:2.5px solid #18181B;border-radius:14px;background:#FFFFFF;font-family:var(--font-cutout);font-size:2.4rem;font-weight:700;cursor:pointer;box-shadow:3px 4px 0px #18181B;"></button>
-          <button type="button" class="ttt-cell" data-idx="4"
+          <button type="button" class="ttt-cell" data-idx="4" aria-label="Row 2, Column 2"
             style="width:96px;height:96px;border:2.5px solid #18181B;border-radius:14px;background:#FFFFFF;font-family:var(--font-cutout);font-size:2.4rem;font-weight:700;cursor:pointer;box-shadow:3px 4px 0px #18181B;"></button>
-          <button type="button" class="ttt-cell" data-idx="5"
+          <button type="button" class="ttt-cell" data-idx="5" aria-label="Row 2, Column 3"
             style="width:96px;height:96px;border:2.5px solid #18181B;border-radius:14px;background:#FFFFFF;font-family:var(--font-cutout);font-size:2.4rem;font-weight:700;cursor:pointer;box-shadow:3px 4px 0px #18181B;"></button>
-          <button type="button" class="ttt-cell" data-idx="6"
+          <button type="button" class="ttt-cell" data-idx="6" aria-label="Row 3, Column 1"
             style="width:96px;height:96px;border:2.5px solid #18181B;border-radius:14px;background:#FFFFFF;font-family:var(--font-cutout);font-size:2.4rem;font-weight:700;cursor:pointer;box-shadow:3px 4px 0px #18181B;"></button>
-          <button type="button" class="ttt-cell" data-idx="7"
+          <button type="button" class="ttt-cell" data-idx="7" aria-label="Row 3, Column 2"
             style="width:96px;height:96px;border:2.5px solid #18181B;border-radius:14px;background:#FFFFFF;font-family:var(--font-cutout);font-size:2.4rem;font-weight:700;cursor:pointer;box-shadow:3px 4px 0px #18181B;"></button>
-          <button type="button" class="ttt-cell" data-idx="8"
+          <button type="button" class="ttt-cell" data-idx="8" aria-label="Row 3, Column 3"
             style="width:96px;height:96px;border:2.5px solid #18181B;border-radius:14px;background:#FFFFFF;font-family:var(--font-cutout);font-size:2.4rem;font-weight:700;cursor:pointer;box-shadow:3px 4px 0px #18181B;"></button>
         </div>
       </div>
@@ -2017,9 +2024,9 @@
   <!-- ==========================================================================
        CASE STUDY MODAL (POPUP ON PROJECT CLICK)
        ========================================================================== -->
-  <div class="scrapbook-modal-backdrop" id="case-study-modal" aria-hidden="true" role="dialog">
+  <div class="scrapbook-modal-backdrop" id="case-study-modal" aria-hidden="true" inert role="dialog" aria-modal="true" aria-label="Project Case Study">
     <div class="modal-paper-window">
-      <button class="modal-close-btn" id="modal-close-btn" aria-label="Close dialog">✕</button>
+      <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close dialog">✕</button>
 
       <div class="washi-tape tape-tl tape-yellow"></div>
       <div class="washi-tape tape-tr tape-pink"></div>
@@ -2068,7 +2075,7 @@
   </div>
 
   <!-- Article Reader Modal (Read Blogs Directly on Homepage) -->
-  <div class="scrapbook-modal-backdrop" id="article-modal" aria-hidden="true" role="dialog">
+  <div class="scrapbook-modal-backdrop" id="article-modal" aria-hidden="true" inert role="dialog" aria-modal="true" aria-label="Blog Article">
     <div class="article-modal-window ruled-paper">
       <button class="modal-close-btn" id="article-modal-close" aria-label="Close article">✕</button>
 

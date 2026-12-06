@@ -2462,13 +2462,16 @@ button {
   justify-content: center;
   padding: 1.5rem;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
 }
 
 .scrapbook-modal-backdrop.open {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
+  transition: opacity 0.3s ease, visibility 0s linear 0s;
 }
 
 .modal-paper-window {
@@ -4167,4 +4170,64 @@ textarea:focus-visible,
   color: var(--ink-secondary);
   font-size: 0.95rem;
   line-height: 1.65;
+}
+
+/* ==========================================================================
+   WCAG 2.2 AA ACCESSIBILITY UTILITIES (SKIP LINK, FOCUS RINGS, HIT TARGETS)
+   ========================================================================== */
+.skip {
+  position: fixed;
+  top: -120px;
+  left: 1rem;
+  z-index: 2000;
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+.skip:focus {
+  top: 1rem;
+  background: var(--bg-paper-aged, #FDFBF7);
+  color: var(--ink-primary, #111827);
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--ink-primary, #111827);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 var(--ink-primary, #111827);
+  outline: 3px solid var(--color-pink, #EF4466);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:is(a, button, input, textarea, select, summary, [role="button"], [tabindex]):focus-visible {
+  outline: 3px solid var(--color-pink, #EF4466);
+  outline-offset: 2px;
+}
+
+.snake-icon-node:focus-visible,
+.form-input:focus-visible,
+.form-textarea:focus-visible {
+  outline: 3px solid var(--color-pink, #EF4466);
+  outline-offset: 2px;
+}
+
+.scrapbook-footer a,
+.seo-latest a,
+.contact-val a {
+  min-height: 26px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.service-check-item {
+  min-height: 24px;
 }

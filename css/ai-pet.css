@@ -254,13 +254,15 @@
   overflow: hidden;
   transform-origin: bottom left;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   transform: scale(0.88) translateY(20px);
-  transition: opacity 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: opacity 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), visibility 0.28s ease;
 }
 
 .ai-pet-widget.is-open .ai-pet-panel {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
   transform: scale(1) translateY(0);
 }
@@ -561,6 +563,16 @@
   background: #FFFFFF;
 }
 
+.ai-chat-input:focus-visible,
+.ai-icon-btn:focus-visible,
+.ai-chip-btn:focus-visible,
+.ai-mic-btn:focus-visible,
+.ai-send-btn:focus-visible,
+.ai-pet-Launcher:focus-visible {
+  outline: 3px solid #EF4466;
+  outline-offset: 2px;
+}
+
 .ai-mic-btn {
   width: 36px;
   height: 36px;
@@ -705,5 +717,16 @@
 
 [data-theme="dark"] .ai-pet-input::placeholder {
   color: #9CA3AF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-pet-Launcher,
+  .ai-pet-aura-ring,
+  .ai-pet-speech-bubble,
+  .ai-pet-widget.is-listening .ai-mic-btn,
+  .ai-pet-panel {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 

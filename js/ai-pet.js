@@ -27,7 +27,7 @@
     widget.className = 'ai-pet-widget';
     widget.innerHTML = `
       <!-- ChatGPT / Gemini / Siri Conversation Window -->
-      <div class="ai-pet-panel" id="ai-pet-panel" role="dialog" aria-label="Rizz AI Assistant">
+      <div class="ai-pet-panel" id="ai-pet-panel" role="dialog" aria-modal="false" aria-hidden="true" inert aria-label="Rizz AI Assistant">
         <div class="ai-panel-header">
           <div class="ai-header-brand">
             <div class="ai-header-mini-pet" id="ai-pet-head-pat" title="Click to pet Rizz AI!">🤖</div>
@@ -39,9 +39,9 @@
             </div>
           </div>
           <div class="ai-header-actions">
-            <button class="ai-icon-btn is-active" id="ai-tts-toggle" title="Toggle Voice Speech Output (On/Off)">🔊</button>
-            <button class="ai-icon-btn" id="ai-clear-chat" title="Reset Conversation">↺</button>
-            <button class="ai-icon-btn" id="ai-panel-close" title="Minimize">✕</button>
+            <button type="button" class="ai-icon-btn is-active" id="ai-tts-toggle" aria-label="Toggle voice speech output" aria-pressed="true" title="Toggle Voice Speech Output (On/Off)">🔊</button>
+            <button type="button" class="ai-icon-btn" id="ai-clear-chat" aria-label="Reset conversation" title="Reset Conversation">↺</button>
+            <button type="button" class="ai-icon-btn" id="ai-panel-close" aria-label="Minimize Rizz AI assistant" title="Minimize">✕</button>
           </div>
         </div>
 
@@ -51,7 +51,7 @@
             <span></span><span></span><span></span><span></span><span></span>
           </div>
           <div class="siri-orb-status-text" id="ai-siri-status">Listening to your voice...</div>
-          <button class="ai-icon-btn" id="ai-stop-voice" style="width:24px;height:24px;font-size:0.7rem;">■</button>
+          <button type="button" class="ai-icon-btn" id="ai-stop-voice" aria-label="Stop voice listening" style="width:24px;height:24px;font-size:0.7rem;">■</button>
         </div>
 
         <!-- Messages Stream -->
@@ -59,26 +59,26 @@
 
         <!-- Quick Prompt Chips -->
         <div class="ai-quick-chips" id="ai-quick-chips">
-          <button class="ai-chip-btn" data-prompt="Tell me about the Digital Marketing Guide blog!">📖 Digital Marketing Blog</button>
-          <button class="ai-chip-btn" data-prompt="Who is Rizal Rahman?">✨ Who is Rizal?</button>
-          <button class="ai-chip-btn" data-prompt="What softwares and tools does Rizal use?">🛠️ Software Stack</button>
-          <button class="ai-chip-btn" data-prompt="Show me Rizal's best projects">🚀 Top Projects</button>
-          <button class="ai-chip-btn" data-prompt="How can I contact or hire Rizal?">📩 Hire Rizal</button>
+          <button type="button" class="ai-chip-btn" data-prompt="Tell me about the Digital Marketing Guide blog!">📖 Digital Marketing Blog</button>
+          <button type="button" class="ai-chip-btn" data-prompt="Who is Rizal Rahman?">✨ Who is Rizal?</button>
+          <button type="button" class="ai-chip-btn" data-prompt="What softwares and tools does Rizal use?">🛠️ Software Stack</button>
+          <button type="button" class="ai-chip-btn" data-prompt="Show me Rizal's best projects">🚀 Top Projects</button>
+          <button type="button" class="ai-chip-btn" data-prompt="How can I contact or hire Rizal?">📩 Hire Rizal</button>
         </div>
 
         <!-- Input Bar with Siri/Gemini Mic & Send -->
         <form class="ai-input-bar" id="ai-chat-form">
-          <button type="button" class="ai-mic-btn" id="ai-mic-btn" title="Talk with Voice (Siri / Gemini Live Mode)">🎙️</button>
-          <input type="text" class="ai-chat-input" id="ai-chat-input" placeholder="Ask Rizz AI anything or tap 🎙️..." autocomplete="off">
+          <button type="button" class="ai-mic-btn" id="ai-mic-btn" aria-label="Talk with voice" title="Talk with Voice (Siri / Gemini Live Mode)">🎙️</button>
+          <input type="text" class="ai-chat-input" id="ai-chat-input" aria-label="Ask Rizz AI a question" placeholder="Ask Rizz AI anything or tap 🎙️..." autocomplete="off">
           <button type="submit" class="ai-send-btn" aria-label="Send message">➤</button>
         </form>
       </div>
 
       <!-- Small Moving Full-Body Robot Pet (Rizz AI) -->
-      <button class="ai-pet-Launcher" id="ai-pet-launcher" aria-label="Open Rizz AI Robot Assistant">
+      <button type="button" class="ai-pet-Launcher" id="ai-pet-launcher" aria-label="Open Rizz AI Robot Assistant" aria-expanded="false" aria-controls="ai-pet-panel">
         <div class="ai-pet-aura-ring"></div>
         <span class="ai-pet-status-dot"></span>
-        <svg class="ai-pet-svg" viewBox="0 0 100 108" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg class="ai-pet-svg" viewBox="0 0 100 108" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="petBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#FFFFFF"/>
@@ -210,13 +210,27 @@
     const togglePanel = (forceState) => {
       const willOpen = typeof forceState === 'boolean' ? forceState : !widget.classList.contains('is-open');
       widget.classList.toggle('is-open', willOpen);
+      panel.setAttribute('aria-hidden', willOpen ? 'false' : 'true');
+      launcher.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
       if (willOpen) {
+        panel.removeAttribute('inert');
         setTimeout(() => chatInput.focus(), 180);
+      } else {
+        panel.setAttribute('inert', '');
       }
     };
 
     launcher.addEventListener('click', () => togglePanel());
-    closeBtn.addEventListener('click', () => togglePanel(false));
+    closeBtn.addEventListener('click', () => {
+      togglePanel(false);
+      launcher.focus();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && widget.classList.contains('is-open')) {
+        togglePanel(false);
+        launcher.focus();
+      }
+    });
 
     // Petting the AI Companion
     headPat.addEventListener('click', () => {

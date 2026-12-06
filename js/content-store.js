@@ -802,7 +802,10 @@ window.shareBlogArticle = function (postId) {
     modal.id = 'blog-share-modal';
     modal.className = 'scrapbook-modal-backdrop';
     modal.setAttribute('aria-hidden', 'true');
+    modal.setAttribute('inert', '');
     modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Share article');
     modal.innerHTML = `
       <div class="modal-paper-window blog-share-window" style="max-width: 480px; padding: 2rem 1.75rem;">
         <button type="button" class="modal-close-btn" id="blog-share-close" aria-label="Close share dialog">✕</button>
@@ -835,11 +838,19 @@ window.shareBlogArticle = function (postId) {
     const closeShare = () => {
       modal.classList.remove('open');
       modal.setAttribute('aria-hidden', 'true');
+      modal.setAttribute('inert', '');
       document.body.style.overflow = '';
+      if (window._lastShareFocus && typeof window._lastShareFocus.focus === 'function') {
+        window._lastShareFocus.focus();
+        window._lastShareFocus = null;
+      }
     };
     document.getElementById('blog-share-close').addEventListener('click', closeShare);
     modal.addEventListener('click', (e) => {
       if (e.target === modal) closeShare();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeShare();
     });
   }
 
@@ -897,9 +908,13 @@ window.shareBlogArticle = function (postId) {
     nativeBtn.style.display = 'none';
   }
 
+  window._lastShareFocus = document.activeElement;
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
+  modal.removeAttribute('inert');
   document.body.style.overflow = 'hidden';
+  const shareCloseBtn = document.getElementById('blog-share-close');
+  if (shareCloseBtn) setTimeout(() => shareCloseBtn.focus(), 60);
 };
 
 // Automatically sync published blog posts from Vercel API on HTTP/HTTPS load

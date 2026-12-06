@@ -82,7 +82,7 @@ export const PROJECTS = [
     image: '/assets/images/brand-identity-social-media-design.webp',
     imageAlt: 'Purple geometric graphic for Liyan Studio brand identity design',
     tags: ['Brand Identity', 'Social Media Design'],
-    serviceSlugs: ['brand-identity', 'social-media-design'],
+    serviceSlugs: ['brand-identity', 'ad-creatives'],
     summary: 'Brand identity and social media design visuals for Liyan Studio in Saudi Arabia.',
     result: '', // TODO: add verified client metric if available
   },

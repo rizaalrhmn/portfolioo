@@ -45,7 +45,7 @@ const EXCLUDE = new Set([
   '.github',
   'image-backup-originals',
 ]);
-const EXCLUDE_FILES = /^(site\.config\.mjs|package(-lock)?\.json|vercel(\.after-domain)?\.json|.*\.md|\.env.*|\.gitignore)$/i;
+const EXCLUDE_FILES = /^(site\.config\.mjs|package(-lock)?\.json|vercel(\.after-domain)?\.json|.*\.md|.*\.sql|\.env.*|\.gitignore)$/i;
 
 const WA_NUMBER = String(SITE.whatsapp || '919633710746').replace(/\D/g, '');
 const encodeWa = (s) => encodeURIComponent(s).replace(/'/g, '%27');
@@ -64,6 +64,14 @@ const esc = (s = '') =>
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+
+const stripRichLinks = (s = '') => String(s).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+
+const renderRichText = (s = '') =>
+  esc(s).replace(
+    /\[([^\]]+)\]\((\/[^)\s]+)\)/g,
+    '<a href="$2" style="color:var(--ink-primary);text-decoration:underline;font-weight:600;">$1</a>'
+  );
 
 const abs = (p) => SITE.url + p;
 
@@ -123,7 +131,7 @@ function write(rel, content) {
 
 // ── Inline Hand-Drawn SVG Doodles (aria-hidden, pointer-events: none) ──
 function doodleSvg(key = 'sparkle', size = 28) {
-  const attrs = `width="${size}" height="${size}" viewBox="0 0 48 48" fill="none" aria-hidden="true" style="pointer-events:none;flex-shrink:0;"`;
+  const attrs = `width="${size}" height="${size}" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false" style="pointer-events:none;flex-shrink:0;"`;
   switch (key) {
     case 'megaphone':
       return `<svg ${attrs}><path d="M8 20L32 10V36L8 26Z" fill="#FEF08A" stroke="#111111" stroke-width="2.2" stroke-linejoin="round"/><rect x="4" y="19" width="5" height="8" rx="1.5" fill="#EF4466" stroke="#111111" stroke-width="2"/><path d="M12 27L15 38L21 36L17 28" fill="#BAE6FD" stroke="#111111" stroke-width="2" stroke-linejoin="round"/><path d="M37 16L43 12M38 23H45M37 30L43 34" stroke="#EF4466" stroke-width="2.2" stroke-linecap="round"/></svg>`;
@@ -220,7 +228,7 @@ const faqLd = (idSuffix, faqs) => ({
   mainEntity: faqs.map(([q, a]) => ({
     '@type': 'Question',
     name: q,
-    acceptedAnswer: { '@type': 'Answer', text: a },
+    acceptedAnswer: { '@type': 'Answer', text: stripRichLinks(a) },
   })),
 });
 
@@ -246,10 +254,10 @@ function headerHtml(activeNav, activeServiceSlug = '', isArabic = false) {
     const isActive = activeNav === href;
     if (href === '/services/') {
       return `<li class="nav-dropdown-item" data-nav-dropdown>
-        <a href="/services/" class="nav-link${isActive ? ' active' : ''}"${isActive ? ' aria-current="page"' : ''} data-nav-dropdown-toggle aria-expanded="false" aria-haspopup="true">
+        <a href="/services/" class="nav-link${isActive ? ' active' : ''}"${isActive ? ' aria-current="page"' : ''} data-nav-dropdown-toggle aria-expanded="false" aria-haspopup="true" aria-controls="services-nav-menu">
           ${esc(label)} <span class="nav-dropdown-caret" aria-hidden="true">▾</span>
         </a>
-        <div class="nav-dropdown-panel" id="services-nav-menu" aria-hidden="true">
+        <div class="nav-dropdown-panel" id="services-nav-menu" aria-hidden="true" inert>
           <div class="nav-dropdown-cols">
             <div>
               <p class="nav-dropdown-group-label">Digital Marketing</p>
@@ -290,9 +298,9 @@ function headerHtml(activeNav, activeServiceSlug = '', isArabic = false) {
       return `<li>
         <div style="display:flex;align-items:center;gap:0.4rem;">
           <a href="/services/" class="mobile-drawer-link${isActive ? ' active' : ''}" style="flex:1;">Services</a>
-          <button type="button" class="mobile-services-btn" data-mobile-services-toggle aria-expanded="false" aria-label="Toggle Services Submenu" style="width:auto;border:1.5px solid var(--ink-primary);">▾</button>
+          <button type="button" class="mobile-services-btn" data-mobile-services-toggle aria-expanded="false" aria-controls="mobileServicesPanel" aria-label="Toggle Services Submenu" style="width:auto;border:1.5px solid var(--ink-primary);">▾</button>
         </div>
-        <div class="mobile-services-panel" id="mobileServicesPanel">
+        <div class="mobile-services-panel" id="mobileServicesPanel" inert>
           <p class="mobile-services-group-title">Digital Marketing</p>
           ${dmServices
             .map(
@@ -322,25 +330,25 @@ function headerHtml(activeNav, activeServiceSlug = '', isArabic = false) {
         <ul class="nav-links-list">${desktopNav}</ul>
       </nav>
       <div class="header-actions">
-        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch to dark mode" title="Toggle Dark / Light Mode">
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle Dark / Light Mode">
           <span class="theme-icon-sun" aria-hidden="true">☀️</span>
           <span class="theme-icon-moon" aria-hidden="true">🌙</span>
         </button>
-        <a href="${navWa}" target="_blank" rel="noopener noreferrer" class="header-cta-btn">Get a Quote <span>✎</span></a>
+        <a href="${navWa}" target="_blank" rel="noopener noreferrer" class="header-cta-btn">Get a Quote <span aria-hidden="true">✎</span></a>
       </div>
-      <button type="button" class="mobile-nav-toggle" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+      <button type="button" class="mobile-nav-toggle" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer">
         <span></span><span></span><span></span>
       </button>
     </div>
   </div>
-  <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation">
+  <nav class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation" inert>
     <ul class="mobile-drawer-list">
       ${mobileLinks}
     </ul>
     <div style="margin-top:1rem;">
       <a href="${navWa}" target="_blank" rel="noopener noreferrer" class="btn-scrapbook-primary" style="width:100%;">Get a Free Consultation →</a>
     </div>
-  </div>
+  </nav>
 </header>`;
 }
 
@@ -359,13 +367,13 @@ function footerHtml(isArabic = false) {
         <p><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a> · <a href="${footWa}" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
       </div>
       <div>
-        <h4>Navigation</h4>
+        <h2 class="footer-col-heading">Navigation</h2>
         <ul>
           ${NAV_LINKS.map(([href, label]) => `<li><a href="${href}">${esc(label)}</a></li>`).join('')}
         </ul>
       </div>
       <div>
-        <h4>Core Service Pages</h4>
+        <h2 class="footer-col-heading">Services</h2>
         <ul>
           ${['meta-ads', 'google-ads', 'seo', 'tiktok-snapchat-ads', 'ad-creatives', 'lead-generation']
             .map((slug) => SERVICES.find((s) => s.slug === slug))
@@ -393,7 +401,7 @@ function layout({
   ogImage = null,
   ogType = 'website',
   ogLocale = 'en_GB',
-  htmlLang = 'en-MT',
+  htmlLang = 'en',
   dir = '',
   alternateLinks = [],
   noindex = false,
@@ -521,7 +529,7 @@ function faqAccordionHtml(faqs, heading = 'Frequently Asked Questions') {
       <h3>${esc(q)}</h3>
       <span class="faq-doodle-toggle" aria-hidden="true"></span>
     </summary>
-    <p class="faq-accordion-answer">${esc(a)}</p>
+    <p class="faq-accordion-answer">${renderRichText(a)}</p>
   </details>`
     )
     .join('')}
@@ -686,7 +694,7 @@ function buildServicesOverviewPage() {
             <span class="card-doodle-badge ${esc(s.accent)}">${doodleSvg(s.doodle, 26)}</span>
           </div>
           <h3>${esc(s.name)}</h3>
-          <p>${esc(s.summary)}</p>
+          <p>${esc(s.hubSummary || s.summary)}</p>
           <span class="paper-card-link-cta">See deliverables &amp; FAQs →</span>
         </a>`
       )
@@ -697,22 +705,24 @@ function buildServicesOverviewPage() {
   <div class="services-stage-container wrap" style="position:relative;">
     <div id="services-doodle-stage" class="services-doodle-layer is-active" aria-hidden="true"></div>
     <div class="section-head-center" style="position:relative;z-index:2;">
-      <span class="eyebrow-pill pink">10 Dedicated Services · Malta &amp; Beyond</span>
+      <span class="eyebrow-pill pink">${SERVICES.length} Dedicated Services · Malta &amp; Beyond</span>
       <h1>Services</h1>
       <p class="lead">Choose a focus area to switch categories, or open any service card for deliverables, workflow, and FAQs.</p>
     </div>
 
     <div class="filter-tabs-bar" role="tablist" aria-label="Service Categories" style="position:relative;z-index:2;">
-      <button type="button" class="filter-tab-btn active" role="tab" aria-selected="true" data-service-tab="digital-marketing">📢 Digital Marketing (${dmCards.length})</button>
-      <button type="button" class="filter-tab-btn" role="tab" aria-selected="false" data-service-tab="graphic-design">🎨 Graphic Design (${gdCards.length})</button>
+      <button type="button" class="filter-tab-btn active" id="tab-digital-marketing" role="tab" aria-selected="true" aria-controls="panel-digital-marketing" data-service-tab="digital-marketing">📢 Digital Marketing (${dmCards.length})</button>
+      <button type="button" class="filter-tab-btn" id="tab-graphic-design" role="tab" aria-selected="false" aria-controls="panel-graphic-design" data-service-tab="graphic-design">🎨 Graphic Design (${gdCards.length})</button>
     </div>
 
-    <div data-service-panel="digital-marketing" class="active" style="position:relative;z-index:2;">
+    <div id="panel-digital-marketing" role="tabpanel" aria-labelledby="tab-digital-marketing" data-service-panel="digital-marketing" class="active" style="position:relative;z-index:2;">
+      <h2 class="sr-only">Digital Marketing Services</h2>
       <p style="text-align:center;color:var(--ink-secondary);margin-bottom:1.5rem;">${esc(SERVICE_GROUPS[0].tagline)}</p>
       ${renderCards(dmCards)}
     </div>
 
-    <div data-service-panel="graphic-design" hidden style="position:relative;z-index:2;">
+    <div id="panel-graphic-design" role="tabpanel" aria-labelledby="tab-graphic-design" data-service-panel="graphic-design" hidden style="position:relative;z-index:2;">
+      <h2 class="sr-only">Graphic Design Services</h2>
       <p style="text-align:center;color:var(--ink-secondary);margin-bottom:1.5rem;">${esc(SERVICE_GROUPS[1].tagline)}</p>
       ${renderCards(gdCards)}
     </div>
@@ -730,9 +740,9 @@ ${ctaBandHtml(
     layout({
       pathName: '/services/',
       activeNav: '/services/',
-      title: 'Digital Marketing & Design Services Malta | Rizal Rahman',
+      title: 'Services: Ads, SEO & Design | Rizal Rahman',
       description:
-        'Explore Meta Ads, Google Ads, TikTok & Snapchat Ads, SEO, Lead Generation, Ad Creatives, Social Media Design, Brand Identity & Packaging in Malta.',
+        'Explore nine specialist services: Meta, Google, TikTok & Snapchat ads, SEO, social management, lead systems, ad creatives, branding and packaging.',
       body,
       crumbs: [['Home', '/'], ['Services', '/services/']],
       graph: [personLd(), professionalServiceLd()],
@@ -741,12 +751,14 @@ ${ctaBandHtml(
   );
 }
 
-// ── 4. All 10 Individual Service Pages (/services/<slug>/) ────
+// ── 4. Individual Service Pages (/services/<slug>/) ────
 function buildServiceDetailPages() {
   for (const s of SERVICES) {
     const p = `/services/${s.slug}/`;
     const related = PROJECTS.filter((pr) => pr.serviceSlugs.includes(s.slug));
-    const otherServices = SERVICES.filter((other) => other.slug !== s.slug && other.group === s.group).slice(0, 3);
+    const otherServices = SERVICES.filter(
+      (other) => other.slug !== s.slug && other.group === s.group && !(s.slug === 'lead-generation' && other.slug === 'meta-ads')
+    ).slice(0, 3);
 
     const includedHtml = `<ul class="checklist-ul">
       ${s.included.map((item) => `<li><span class="check-dot">✓</span><span>${esc(item)}</span></li>`).join('')}
@@ -800,7 +812,7 @@ function buildServiceDetailPages() {
               ${projectThumbHtml(pr)}
               <span class="eyebrow-pill">${esc(pr.country)}</span>
               <h3>${esc(pr.client)}</h3>
-              ${isRealValue(pr.summary) ? `<p>${esc(pr.summary)}</p>` : ''}
+              ${isRealValue(pr.title) ? `<p>${esc(pr.title)}</p>` : ''}
               ${isRealValue(pr.result) ? `<div class="project-result-pill">Result: ${esc(pr.result)}</div>` : ''}
             </article>`
               )
@@ -821,7 +833,7 @@ function buildServiceDetailPages() {
         .map(
           (sec) => `<article class="longform-block">
         <h2>${esc(sec.heading)}</h2>
-        ${sec.paragraphs.map((para) => `<p>${esc(para)}</p>`).join('')}
+        ${sec.paragraphs.map((para) => `<p>${renderRichText(para)}</p>`).join('')}
       </article>`
         )
         .join('')}
@@ -838,7 +850,7 @@ function buildServiceDetailPages() {
     <div class="mp-hero-grid">
       <div>
         <span class="eyebrow-pill ${esc(s.accent)}">${esc(s.eyebrow)} · Malta</span>
-        <h1>${esc(s.name)} in Malta</h1>
+        <h1>${esc(s.h1 || `${s.name} in Malta`)}</h1>
         <p class="lead">${esc(s.promise)}</p>
         <div class="cta-row">
           <a href="${waLink()}" target="_blank" rel="noopener noreferrer" class="btn-scrapbook-primary">Get a ${esc(s.shortName)} Quote on WhatsApp →</a>
@@ -851,9 +863,9 @@ function buildServiceDetailPages() {
           <span class="eyebrow-pill">At a Glance</span>
           <span class="card-doodle-badge ${esc(s.accent)}">${doodleSvg(s.doodle, 28)}</span>
         </div>
-        <h3>Built for Real Enquiries</h3>
+        <h2 class="card-h3-style">${esc(s.cardHeading || s.name)}</h2>
         <p>${esc(s.summary)}</p>
-        <p style="margin-top:0.5rem;font-family:var(--font-mono);font-size:0.8rem;color:var(--ink-primary);">✓ Direct execution · Mon–Fri Malta hours overlap</p>
+        <p style="margin-top:0.5rem;font-family:var(--font-mono);font-size:0.8rem;color:var(--ink-primary);">✓ ${esc(s.cardFootnote || 'Work direct with Rizal · Malta hours overlap')}</p>
       </div>
     </div>
   </div>
@@ -922,7 +934,7 @@ ${ctaBandHtml(
         .map(
           (o) => `<a href="/services/${o.slug}/" class="paper-card">
         <h4>${esc(o.name)}</h4>
-        <p>${esc(o.summary)}</p>
+        <p>${esc(o.cardBlurb || o.shortName)}</p>
         <span class="paper-card-link-cta">Explore →</span>
       </a>`
         )
@@ -935,7 +947,7 @@ ${ctaBandHtml(
       {
         '@type': 'Service',
         '@id': abs(p + '#service'),
-        name: `${s.name} in Malta`,
+        name: s.h1 || `${s.name} in Malta`,
         description: s.metaDescription,
         url: abs(p),
         provider: { '@id': personId },
@@ -988,7 +1000,7 @@ function filmProductionSectionHtml({
       <div class="chips-row">
         ${item.tags.map((t) => `<span class="chip-tag">${esc(t)}</span>`).join('')}
       </div>
-      <!-- TODO: add trailer/video link -->
+      ${item.link ? `<p style="margin-top:0.65rem;"><a href="${esc(item.link)}" target="_blank" rel="noopener noreferrer" class="paper-card-link-cta">Watch trailer →</a></p>` : ''}
     </article>`
     )
     .join('');
@@ -1000,7 +1012,7 @@ function filmProductionSectionHtml({
       <h2>${esc(heading)}</h2>
       <p class="lead">${esc(subheading)}</p>
     </div>
-    <div class="mp-grid-3">${cards}</div>
+    <div class="mp-grid-3"><h2 class="sr-only">Client Portfolio Projects</h2>${cards}</div>
   </div>
 </section>`;
 }
@@ -1057,7 +1069,7 @@ function buildProjectsPage() {
         .join('')}
     </div>
 
-    <div class="mp-grid-3">${cards}</div>
+    <div class="mp-grid-3"><h2 class="sr-only">Client Portfolio Projects</h2>${cards}</div>
   </div>
 </section>
 
@@ -1139,7 +1151,7 @@ async function buildBlogPages(posts) {
     <div class="prose">${row.content || ''}</div>
     ${tags.length ? `<div class="chips-row" style="margin-top:1.5rem;">${tags.map((t) => `<span class="chip-tag">#${esc(t)}</span>`).join('')}</div>` : ''}
     <div class="paper-card" style="margin-top:2rem;">
-      <h3>Need help applying this in Malta?</h3>
+      <h2>Need help applying this in Malta?</h2>
       <p>Explore my <a href="/services/" style="color:var(--color-pink);font-weight:700;">Digital Marketing &amp; Design services</a> or <a href="/contact/" style="color:var(--color-pink);font-weight:700;">send a quick note</a>.</p>
     </div>
   </div>
@@ -1224,13 +1236,13 @@ ${ctaBandHtml('Want help growing your business?', 'Let’s review your ads, crea
               (c) => `<a href="/blog/${c.slug}/" class="paper-card" data-cat="${esc(c.category)}" data-search="${esc((c.title + ' ' + c.description + ' ' + c.category + ' ' + c.tags.join(' ')).toLowerCase())}">
             ${c.cover ? `<img src="${esc(c.cover)}" alt="" class="project-thumb" width="600" height="315" loading="lazy" decoding="async">` : ''}
             <span class="eyebrow-pill">${esc(c.category)}</span>
-            <h3>${esc(c.title)}</h3>
+            <h2 class="card-h3-style">${esc(c.title)}</h2>
             <p>${esc(c.description)}</p>
             <span class="paper-card-link-cta">Read article →</span>
           </a>`
             )
             .join('')}</div><div id="blog-empty" class="paper-card" style="display:none;text-align:center;">No matching articles found. Try clearing your search.</div>`
-        : '<div class="paper-card" style="text-align:center;"><h3>Articles Coming Soon</h3><p>New digital marketing and design breakdowns are on the way.</p></div>'
+        : '<div class="paper-card" style="text-align:center;"><h2 class="card-h3-style">Articles Coming Soon</h2><p>New digital marketing and design breakdowns are on the way.</p></div>'
     }
   </div>
 </section>
@@ -1266,7 +1278,7 @@ function buildContactPage() {
           <div class="contact-title-group">
             <h1 class="contact-lead-doodle">
               Contact Me
-              <svg class="curly-phone-icon" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" aria-hidden="true">
+              <svg class="curly-phone-icon" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" aria-hidden="true" focusable="false">
                 <path d="M 10 30 Q 30 10 50 30 T 90 30" />
               </svg>
             </h1>
@@ -1314,7 +1326,7 @@ function buildContactPage() {
           </div>
 
           <div class="phone-doodle-container">
-            <svg class="phone-svg-art" viewBox="0 0 280 220" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="phone-svg-art" viewBox="0 0 280 220" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <path d="M 40 50 C 35 25 60 10 85 25 C 100 35 90 60 75 75 C 65 85 70 105 85 120 C 100 135 120 140 130 130 C 145 115 170 105 180 120 C 195 145 180 170 155 165 C 115 160 55 110 40 50 Z" fill="#FFFFFF" />
               <path d="M 85 120 C 60 145 60 175 80 190 C 105 205 125 180 115 160 C 105 140 85 155 90 175 C 95 195 130 200 150 185 C 175 165 170 130 150 115 C 130 100 115 120 125 140 C 135 160 185 170 210 140 C 235 110 240 70 270 40" stroke="#18181B" stroke-dasharray="6 6" />
             </svg>
@@ -1327,7 +1339,7 @@ function buildContactPage() {
 
           <h2 class="notepad-form-title">Send a Quick Note ✎</h2>
 
-          <form class="scrapbook-form" id="contact-form">
+          <form class="scrapbook-form" id="contact-form" novalidate>
             <div class="form-group">
               <label for="contact-name" class="form-label">Your Name</label>
               <input type="text" id="contact-name" class="form-input" placeholder="e.g. Maya Lin" required>
@@ -1339,8 +1351,8 @@ function buildContactPage() {
             </div>
 
             <div class="form-group">
-              <span class="form-label">Services You Need</span>
-              <div class="services-checkbox-grid">
+              <span class="form-label" id="contact-services-label">Services You Need</span>
+              <div class="services-checkbox-grid" role="group" aria-labelledby="contact-services-label">
                 <label class="service-check-item">
                   <input type="checkbox" name="services" value="Meta Ads"> Meta Ads
                 </label>
@@ -1363,6 +1375,9 @@ function buildContactPage() {
                   <input type="checkbox" name="services" value="Graphic Design & Ad Creatives"> Graphic Design &amp; Ad Creatives
                 </label>
                 <label class="service-check-item">
+                  <input type="checkbox" name="services" value="Brand Identity &amp; Packaging"> Brand Identity &amp; Packaging
+                </label>
+                <label class="service-check-item">
                   <input type="checkbox" name="services" value="Other"> Other
                 </label>
               </div>
@@ -1374,8 +1389,10 @@ function buildContactPage() {
             </div>
 
             <button type="submit" class="btn-send-message">
-              Deliver Message <span>✈</span>
+              Deliver Message <span aria-hidden="true">✈</span>
             </button>
+
+            <div id="contact-form-error" class="contact-form-error" role="alert" aria-live="assertive" hidden style="margin-top: 0.75rem; padding: 0.75rem 1rem; border-radius: 10px; border: 1.5px solid #DC2626; background: #FEF2F2; color: #991B1B; font-size: 0.9rem; font-weight: 600;"></div>
 
             <div id="contact-form-status" class="contact-form-status" role="status" aria-live="polite" hidden style="margin-top: 0.75rem; padding: 0.75rem 1rem; border-radius: 10px; border: 1.5px solid var(--color-mint); background: var(--color-mint-soft); color: #064E3B; font-size: 0.9rem; font-weight: 600;"></div>
           </form>
@@ -1639,12 +1656,17 @@ async function patchHomeHtml(cards) {
 }
 
 async function patchCopiedAssets() {
-  const files = (await walk(DIST)).filter((f) => /\.(html|xml|txt|webmanifest|json)$/i.test(f));
+  const files = (await walk(DIST)).filter((f) => /\.(html|xml|txt|webmanifest|json|js)$/i.test(f));
   for (const f of files) {
+    const rel = path.relative(DIST, f).replace(/\\/g, '/');
+    if (rel === 'js/lenis.min.js') continue;
     let s = await fs.readFile(f, 'utf8');
     const before = s;
-    if (SITE.url !== SITE.legacyHost) s = s.split(SITE.legacyHost).join(SITE.url);
-    const rel = path.relative(DIST, f).replace(/\\/g, '/');
+    const isJs = /\.js$/i.test(f);
+    if (!isJs && SITE.url !== SITE.legacyHost) s = s.split(SITE.legacyHost).join(SITE.url);
+    if (SITE.email !== 'rizalrahman8055@gmail.com' && (isJs || /\.html$/i.test(f))) {
+      s = s.split('rizalrahman8055@gmail.com').join(SITE.email);
+    }
     if (rel === 'admin.html' && !/name="robots"/i.test(s)) {
       s = s.replace('</head>', '<meta name="robots" content="noindex, nofollow">\n</head>');
     }

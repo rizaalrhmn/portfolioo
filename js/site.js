@@ -26,6 +26,8 @@
     navDropdown.classList.toggle('open', open);
     navDropdownBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     navDropdownMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (open) navDropdownMenu.removeAttribute('inert');
+    else navDropdownMenu.setAttribute('inert', '');
   }
 
   if (navDropdown && navDropdownBtn && navDropdownMenu) {
@@ -34,6 +36,10 @@
       e.stopPropagation();
       const isOpen = navDropdown.classList.contains('open');
       setDropdownOpen(!isOpen);
+      if (!isOpen) {
+        const firstItem = navDropdownMenu.querySelector('a');
+        if (firstItem) setTimeout(() => firstItem.focus(), 20);
+      }
     });
 
     document.addEventListener('click', function (e) {
@@ -44,8 +50,12 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
+        const wasDropdownOpen = navDropdown.classList.contains('open');
+        const wasDrawerOpen = mobileNavDrawer && mobileNavDrawer.classList.contains('open');
         setDropdownOpen(false);
         closeMobileMenu();
+        if (wasDropdownOpen) navDropdownBtn.focus();
+        else if (wasDrawerOpen && mobileMenuBtn) mobileMenuBtn.focus();
       }
     });
   }
@@ -60,6 +70,7 @@
     if (!mobileMenuBtn || !mobileNavDrawer) return;
     mobileMenuBtn.classList.remove('active');
     mobileNavDrawer.classList.remove('open');
+    mobileNavDrawer.setAttribute('inert', '');
     mobileMenuBtn.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('menu-open');
   }
@@ -71,6 +82,13 @@
       mobileNavDrawer.classList.toggle('open', next);
       mobileMenuBtn.setAttribute('aria-expanded', next ? 'true' : 'false');
       document.body.classList.toggle('menu-open', next);
+      if (next) {
+        mobileNavDrawer.removeAttribute('inert');
+        const firstLink = mobileNavDrawer.querySelector('a, button');
+        if (firstLink) setTimeout(() => firstLink.focus(), 20);
+      } else {
+        mobileNavDrawer.setAttribute('inert', '');
+      }
     });
 
     mobileNavDrawer.querySelectorAll('a').forEach(function (link) {
@@ -83,6 +101,8 @@
       const next = !mobileServicesPanel.classList.contains('open');
       mobileServicesPanel.classList.toggle('open', next);
       mobileServicesBtn.setAttribute('aria-expanded', next ? 'true' : 'false');
+      if (next) mobileServicesPanel.removeAttribute('inert');
+      else mobileServicesPanel.setAttribute('inert', '');
     });
   }
 
@@ -166,19 +186,80 @@
     });
   });
 
-  // ── 7. Contact "Send a Quick Note" Form -> WhatsApp + Thank You ──
+  // ── 7. Contact "Send a Quick Note" Form -> WhatsApp ────────
   const contactForm = document.getElementById('contact-form') || document.getElementById('quickContactForm');
   if (contactForm) {
+    const nameEl = document.getElementById('contact-name') || document.getElementById('qf-name');
+    const emailEl = document.getElementById('contact-email') || document.getElementById('qf-email');
+    const msgEl = document.getElementById('contact-message') || document.getElementById('qf-message');
+    const errEl = document.getElementById('contact-form-error');
+
+    [nameEl, emailEl, msgEl].forEach(function (el) {
+      if (!el) return;
+      el.addEventListener('input', function () {
+        el.removeAttribute('aria-invalid');
+        el.removeAttribute('aria-describedby');
+        if (errEl && !errEl.hidden) {
+          errEl.hidden = true;
+          errEl.textContent = '';
+        }
+      });
+    });
+
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!contactForm.reportValidity()) return;
 
-      const nameEl = document.getElementById('contact-name') || document.getElementById('qf-name');
-      const emailEl = document.getElementById('contact-email') || document.getElementById('qf-email');
-      const msgEl = document.getElementById('contact-message') || document.getElementById('qf-message');
       const name = (nameEl && nameEl.value || '').trim();
       const email = (emailEl && emailEl.value || '').trim();
       const message = (msgEl && msgEl.value || '').trim();
+      const errors = [];
+      let firstInvalid = null;
+
+      [nameEl, emailEl, msgEl].forEach(function (el) {
+        if (el) {
+          el.removeAttribute('aria-invalid');
+          el.removeAttribute('aria-describedby');
+        }
+      });
+
+      if (!name) {
+        errors.push('please enter your name');
+        if (nameEl) {
+          nameEl.setAttribute('aria-invalid', 'true');
+          nameEl.setAttribute('aria-describedby', 'contact-form-error');
+          if (!firstInvalid) firstInvalid = nameEl;
+        }
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errors.push('please enter a valid email address');
+        if (emailEl) {
+          emailEl.setAttribute('aria-invalid', 'true');
+          emailEl.setAttribute('aria-describedby', 'contact-form-error');
+          if (!firstInvalid) firstInvalid = emailEl;
+        }
+      }
+      if (!message) {
+        errors.push('please describe your project');
+        if (msgEl) {
+          msgEl.setAttribute('aria-invalid', 'true');
+          msgEl.setAttribute('aria-describedby', 'contact-form-error');
+          if (!firstInvalid) firstInvalid = msgEl;
+        }
+      }
+
+      if (errors.length) {
+        if (errEl) {
+          errEl.textContent = 'Please fix the following: ' + errors.join('; ') + '.';
+          errEl.hidden = false;
+        }
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      if (errEl) {
+        errEl.hidden = true;
+        errEl.textContent = '';
+      }
       const selectedServices = Array.from(contactForm.querySelectorAll('input[name="services"]:checked'))
         .map(function (cb) {
           return cb.parentElement ? cb.parentElement.textContent.trim() : cb.value;
