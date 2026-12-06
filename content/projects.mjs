@@ -67,9 +67,9 @@ export const PROJECTS = [
     logoWidth: 390,
     logoHeight: 280,
     logoBg: '#87c47f',
-    tags: ['Coconut Water Powder', 'TODO: add services'],
-    serviceSlugs: [],
-    summary: 'Coconut water powder brand in India. TODO: add services and deliverables.',
+    tags: ['Packaging Design', 'FMCG', 'Coconut Water Powder'],
+    serviceSlugs: ['packaging-design'],
+    summary: 'Packaging design and brand visuals for Zviz coconut water powder in India.',
     result: '', // TODO: add verified client metric if available
   },
   {
@@ -83,7 +83,7 @@ export const PROJECTS = [
     imageAlt: 'Purple geometric graphic for Liyan Studio brand identity design',
     tags: ['Brand Identity', 'Social Media Design'],
     serviceSlugs: ['brand-identity', 'social-media-design'],
-    summary: 'TODO: add services and project overview.',
+    summary: 'Brand identity and social media design visuals for Liyan Studio in Saudi Arabia.',
     result: '', // TODO: add verified client metric if available
   },
   {

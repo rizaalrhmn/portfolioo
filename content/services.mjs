@@ -59,14 +59,45 @@ export const SERVICES = [
       { label: 'Figma', icon: '/assets/icons/figma.svg' },
       { label: 'Photoshop', icon: '/assets/icons/adobephotoshop.svg' },
     ],
+    sections: [
+      {
+        heading: 'Why Paid Social in Malta Needs Strategy & Creative Together',
+        paragraphs: [
+          'Running Facebook ads in Malta or Instagram ads in Malta presents a unique island-market dynamic. Compared to large countries, audience pools across Valletta, Sliema, St. Julian’s, Birkirkara, Mosta, and Gozo are compact. When an ad shows the same visual week after week, frequency climbs fast, cost per lead rises, and engagement stalls. Treating media buying and graphic design as two separate jobs usually slows campaigns down right when creative rotation matters most.',
+          'As a freelance Meta ads specialist serving Malta remotely from India with Monday to Friday business-hour overlap (09:00–17:00 CET/CEST), I plan your campaign structure, set up Meta Pixel and Conversions API tracking, write direct-response copy, and design the static, carousel, and vertical creatives myself. Everything inside Ads Manager stays under your own Business Manager account so you maintain complete control of audience history and data.',
+        ],
+      },
+      {
+        heading: 'How I Structure Facebook Ads & Instagram Ads for Malta Businesses',
+        paragraphs: [
+          'Successful Meta campaigns avoid random post boosting. Boosted posts optimise for cheap reactions rather than genuine buying intent. Instead, every campaign is segmented cleanly by funnel goal: cold prospecting to introduce your service clearly to buyers in Malta or Gozo, warm retargeting for website visitors, video viewers, and Instagram profile engagers, and conversion campaigns focused on qualified Instant Forms, WhatsApp chats, or website bookings.',
+          'For consumer services, retail, hospitality, aesthetics, dental practices, and fitness or training programmes, Meta remains one of the fastest channels for predictable lead flow. By pairing tight local radius targeting—covering Maltese towns or broader commercial corridors—with multi-angle creative testing, Meta’s algorithm quickly learns which visual hook brings enquiries that actually turn into customers.',
+        ],
+      },
+      {
+        heading: 'Creative Testing, Pixel & Conversions API Accuracy',
+        paragraphs: [
+          'Modern browser privacy rules mean pixel-only tracking misses a significant share of mobile conversions. Before scaling budget, I audit your Meta Business Manager domain verification, event deduplication, and Conversions API (CAPI) signals alongside UTM parameters feeding into Google Analytics 4. When lead quality matters more than raw form volume, we build smart friction directly into lead forms—using tailored qualifying questions so tyre-kickers filter themselves out before reaching your inbox or WhatsApp.',
+          'Experience across competitive healthcare, medical training, and consumer campaigns in Saudi Arabia and India heavily informs how I manage Maltese ad accounts today: rapid angle testing in the first two weeks, weekly search-free budget reallocation, fresh design variations before ad fatigue sets in, and straightforward reporting focused on leads, cost per result, and downstream sales feedback.',
+        ],
+      },
+    ],
     faqs: [
       {
         q: 'Do you handle both the ad strategy and the ad graphics?',
         a: 'Yes. Because I do both paid media and graphic design, your campaign strategy and ad creatives are built together instead of handed off between two people.',
       },
       {
+        q: 'How do you handle small audience sizes across Malta and Gozo?',
+        a: 'Because Malta is compact, creative variety is key. I launch multiple distinct hooks upfront and refresh visuals regularly so frequency stays healthy without exhausting local buyers.',
+      },
+      {
         q: 'Should we send traffic to Instant Forms, WhatsApp, or a landing page?',
         a: 'It depends on your ticket size and sales process. We test the cleanest path—often instant forms with qualifying questions or direct landing pages—to balance lead volume and quality.',
+      },
+      {
+        q: 'Who owns the Meta Ads account and ad spend billing?',
+        a: 'You retain 100% ownership of your Business Manager, ad account, Pixel data, and card billing. I work inside your account as an authorised partner.',
       },
       {
         q: 'How do you manage Malta time-zone communication from India?',
@@ -116,10 +147,41 @@ export const SERVICES = [
       { label: 'Google Tag Manager', icon: '/assets/icons/googleanalytics.svg' },
       { label: 'Figma', icon: '/assets/icons/figma.svg' },
     ],
+    sections: [
+      {
+        heading: 'Capturing High-Intent Buyers Through Search & PPC in Malta',
+        paragraphs: [
+          'While social feeds interrupt people mid-scroll, Google Search captures prospects at the exact moment they type what they need—whether that is an emergency service in Birkirkara, a dental appointment in Sliema, or a B2B supplier across Mrieħel CBD. However, running PPC in Malta without strict structure quickly drains budget on broad matches, job-seekers, out-of-country clicks, and irrelevant informational queries.',
+          'As a Google Ads freelancer serving Malta remotely, I rebuild messy or brand-new accounts around clear commercial intent. Each core service receives its own dedicated ad group, tightly paired responsive search headlines, relevant extensions, and a landing experience that makes contacting your team effortless on both desktop and mobile.',
+        ],
+      },
+      {
+        heading: 'Location Precision, Search-Term Hygiene & Waste Prevention',
+        paragraphs: [
+          'One of the most common PPC mistakes in Malta is leaving Google’s default location setting on “Presence or interest”, which quietly spends budget showing your ads to people outside Malta who merely searched about the island. Fixing location targeting to physical presence across Malta and Gozo—or excluding mismatched regions—often improves lead relevance from week one.',
+          'Beyond geo-settings, ongoing search-term pruning is essential. Every week I review the actual queries triggering your ads, lock out non-buying searches with negative keyword lists, verify mobile versus desktop performance (vital in Malta where desktop share remains strong), and adjust bidding strategies only once sufficient verified conversion signals exist in Google Analytics 4.',
+        ],
+      },
+      {
+        heading: 'Clean GA4, Tag Manager & Lead Quality Verification',
+        paragraphs: [
+          'Clicks mean very little if you cannot separate real customer enquiries from accidental taps. Before running active campaigns, I verify Google Tag Manager (GTM) and Google Analytics 4 events for form submissions, Click-to-WhatsApp actions, and telephone taps—making sure Google Ads optimises toward genuine business outcomes rather than simple page views.',
+          'My workflow combines technical precision with direct collaboration during Monday–Friday Malta working hours (09:00–17:00 CET/CEST). Because I also design landing-page visuals and social ads, we can easily reinforce your Google Search traffic with remarketing or multi-channel Meta support when needed, all with one specialist overseeing the full picture.',
+        ],
+      },
+    ],
     faqs: [
       {
         q: 'Can you audit an existing Google Ads account before taking over?',
         a: 'Yes. I review wasted search terms, location settings, conversion tracking accuracy, and quality score issues so we know exactly what to fix first.',
+      },
+      {
+        q: 'How fast can Google Ads start generating enquiries in Malta?',
+        a: 'Because Search targets people already looking for a solution, campaigns often begin bringing clicks and enquiries within days of launch, with performance tightening over the first 4–8 weeks.',
+      },
+      {
+        q: 'What is the difference between PPC and SEO for a Malta business?',
+        a: 'PPC puts you at the top of search results immediately whenever budget runs, whereas SEO builds compounding organic visibility over 3–6 months. Together, PPC fills immediate demand while SEO lowers long-term reliance on paid clicks.',
       },
       {
         q: 'What budget is needed to start Google Ads in Malta?',
@@ -174,6 +236,29 @@ export const SERVICES = [
       { label: 'Photoshop', icon: '/assets/icons/adobephotoshop.svg' },
       { label: 'Google Analytics', icon: '/assets/icons/googleanalytics.svg' },
     ],
+    sections: [
+      {
+        heading: 'Capturing Fast-Moving Mobile Buyers Beyond Traditional Feeds',
+        paragraphs: [
+          'As competition intensifies on traditional social placements, short-form vertical platforms offer high reach and attention when creative speaks the native language of the feed. Serving as a hands-on TikTok ads manager and Snapchat campaign strategist, I help retail, furniture, hospitality, food, and consumer lifestyle brands convert casual swipes into real enquiries.',
+          'For example, in my campaign management for Al Kharj Furniture in Saudi Arabia, I handled end-to-end TikTok Ads strategy, creatives, and campaign optimisation alongside dedicated Snapchat lead ads tailored for sofa and home furniture buyers—connecting attention straight into high-intent conversations.',
+        ],
+      },
+      {
+        heading: 'Why Vertical Creative & Hook Speed Make or Break Campaigns',
+        paragraphs: [
+          'Recycled horizontal banners rarely perform well on TikTok or Snapchat. Users decide in the first two seconds whether to swipe past. Instead of slow brand intros, effective vertical ads lead immediately with the product transformation, clear problem/solution contrast, motion typography, or authentic handheld demonstrations built specifically for 9:16 mobile safe zones.',
+          'Because I am both a graphic designer and video/motion editor alongside media buying, I plan hooks, edit kinetic visuals and After Effects callouts, and keep a steady creative rotation schedule inside Ads Manager so CPMs stay efficient even as campaigns run week over week.',
+        ],
+      },
+      {
+        heading: 'Native Lead Forms, Pixel Events & WhatsApp Routing',
+        paragraphs: [
+          'TikTok and Snapchat are not solely awareness channels. With TikTok Instant Forms, Snapchat Lead Generation Ads, and Click-to-WhatsApp landing flows, mobile users can submit their name, phone number, and product interest in seconds without waiting for a heavy external site to load.',
+          'Whether you are launching product offers to younger buyers in Malta and Gozo or targeting consumer audiences across Saudi Arabia and the GCC, I manage pixel installation, audience testing, daily pacing, and creative refreshes under one roof.',
+        ],
+      },
+    ],
     faqs: [
       {
         q: 'Do I need polished studio videos for TikTok and Snapchat ads?',
@@ -186,6 +271,10 @@ export const SERVICES = [
       {
         q: 'Do you also run TikTok and Snapchat campaigns for MENA/GCC markets?',
         a: 'Yes—for example, I managed full TikTok Ads strategy and Snapchat lead ads for Al Kharj Furniture in Saudi Arabia.',
+      },
+      {
+        q: 'How often should vertical creatives be refreshed?',
+        a: 'Typically every 2–4 weeks depending on daily spend and audience size, which is why having design and media buying handled together keeps results consistent.',
       },
     ],
   },
@@ -289,6 +378,29 @@ export const SERVICES = [
       { label: 'Search Console', icon: '/assets/icons/googleanalytics.svg' },
       { label: 'Figma', icon: '/assets/icons/figma.svg' },
     ],
+    sections: [
+      {
+        heading: 'How Search Engine Optimisation Works in Malta’s Local Market',
+        paragraphs: [
+          'Maltese businesses often lose organic leads not because competitors have massive budgets, but because core website foundations are neglected: multiple services crammed onto one generic page, slow mobile layouts, duplicate title tags, broken redirects after a redesign, or an unoptimised Google Business Profile. When search engines cannot clearly understand what you do and where you serve, ready-to-buy visitors go elsewhere.',
+          'Working as a dedicated SEO freelancer for Malta SMEs, I start with technical clarity before chasing volume. One strong, dedicated landing page per service cluster—paired with clean canonical tags, XML sitemaps, descriptive headings, and natural local context—gives Google and Bing unmistakable signals for commercial queries across Valletta, Sliema, St. Julian’s, Mosta, Birkirkara, and Victoria in Gozo.',
+        ],
+      },
+      {
+        heading: 'Local SEO Malta, Map Pack & AI-Search Readiness',
+        paragraphs: [
+          'For clinics, restaurants, trades, property agencies, and local retailers, local SEO in Malta centres heavily on the Google Map Pack alongside organic blue links. Strengthening your Google Business Profile categories, service descriptions, local citations, photo hygiene, and consistent business details across trusted Maltese directories helps capture high-intent “near me” and town-level searches.',
+          'Search is also shifting toward AI Overviews and conversational answers. Clear, straightforward Q&A blocks, factual copy without fluff, fast Core Web Vitals loading, and valid JSON-LD structured data (Person, ProfessionalService, Service, FAQPage, and BreadcrumbList) make your site easier for both classic search crawlers and modern answer engines to cite accurately.',
+        ],
+      },
+      {
+        heading: 'Honest SEO Execution Without Empty Ranking Guarantees',
+        paragraphs: [
+          'No honest SEO practitioner can guarantee #1 Google rankings, because search algorithms are constantly updated by Google and Bing. What I commit to instead is transparent, auditable progress: fixing technical crawl blockers in week one, tightening internal links and metadata, building helpful service and blog content over 3 to 6 months, and tracking real Search Console impressions, clicks, and enquiries.',
+          'Because I work directly on both front-end HTML/SEO implementation and graphic/UX layout, technical recommendations do not get stuck in developer queues. From optimising static sites and Vercel deployments to guiding WordPress structures and Bing Webmaster Tools via IndexNow, you work straight with one specialist.',
+        ],
+      },
+    ],
     faqs: [
       {
         q: 'How long does SEO take to show traction in Malta?',
@@ -297,6 +409,10 @@ export const SERVICES = [
       {
         q: 'Do you implement schema markup and technical fixes directly?',
         a: 'Yes—on static HTML/JS sites, Webflow, WordPress, or modern frontends, I can prepare or implement clean metadata, canonicals, and JSON-LD directly.',
+      },
+      {
+        q: 'Do you also optimise for Bing and AI Overviews?',
+        a: 'Yes. Desktop searches on Bing remain meaningful for B2B buyers in Malta, and structured FAQs plus clean entity schema improve eligibility in both Bing and AI search summaries.',
       },
       {
         q: 'Do you promise #1 Google rankings?',
@@ -347,7 +463,38 @@ export const SERVICES = [
       { label: 'Figma', icon: '/assets/icons/figma.svg' },
       { label: 'Photoshop', icon: '/assets/icons/adobephotoshop.svg' },
     ],
+    sections: [
+      {
+        heading: 'Proven Healthcare & Clinical Lead Generation Experience (KSA Track Record)',
+        paragraphs: [
+          'Medical marketing requires far higher trust, clarity, and sensitivity than everyday retail ads. Patients choosing a specialist clinic, homecare nurse, dental procedure, or certified medical course want reassurance before handing over their phone number. Generic hype backfires quickly in healthcare.',
+          'My healthcare lead generation systems are grounded in real campaigns managed for medical and clinical training organisations in Saudi Arabia. For RPM – Response Plus Medical Complex, I ran Meta Ads (Facebook and Instagram) lead generation alongside a dedicated Homecare service campaign. For Prometheus Training Center KSA, I managed Meta Ads lead generation campaigns driving enrolments for CPR and medical training programmes.',
+        ],
+      },
+      {
+        heading: 'Building Trust-First Funnels for Clinics & Medical Centres in Malta & GCC',
+        paragraphs: [
+          'Bringing enquiries into a clinic only works when front-desk teams receive clear, qualified requests rather than accidental taps. I structure healthcare funnels around clear service expectations, reassuring clinical visuals, and smart qualification steps—either via Instant Forms with specific treatment/location questions or structured landing pages routed straight into your clinic’s WhatsApp or reception CRM.',
+          'Whether you run a private multi-speciality clinic, dental studio, physiotherapy practice, aesthetics centre, diagnostic lab, or medical training provider in Malta, Gozo, or the GCC, campaigns pair respectful educational copy with accurate Google Search and Meta retargeting capture.',
+        ],
+      },
+      {
+        heading: 'Creative Strategy & GDPR-Conscious Tracking for Healthcare',
+        paragraphs: [
+          'Healthcare advertising also comes with strict platform policies regarding personal health claims and before/after messaging. I design compliant ad creatives and copy that highlight clinician expertise, convenience (such as homecare availability or fast appointment scheduling), and clear next steps without triggering ad disapprovals.',
+          'On the measurement side, tracking respects patient privacy: GA4, Google Ads, and Meta Pixel events track form completions and booking button clicks securely inside accounts your clinic owns, giving management transparent visibility into which treatments generate the strongest enquiry demand.',
+        ],
+      },
+    ],
     faqs: [
+      {
+        q: 'What healthcare brands have you actually run campaigns for?',
+        a: 'I ran Meta Ads (Facebook & Instagram) lead generation and a Homecare campaign for RPM – Response Plus Medical Complex in Saudi Arabia, plus Meta Ads lead generation for CPR and medical training courses at Prometheus Training Center KSA.',
+      },
+      {
+        q: 'How do you keep healthcare ads compliant with Meta and Google policies?',
+        a: 'By avoiding intrusive personal-attribute claims and exaggerated promises, focusing instead on clinic credibility, treatment clarity, convenience, and clean educational visuals.',
+      },
       {
         q: 'How do you improve lead quality, not just lead volume?',
         a: 'By matching ad copy tightly to price/service expectations and adding smart qualifying steps in forms or landing pages so unqualified clicks self-filter.',
@@ -355,6 +502,10 @@ export const SERVICES = [
       {
         q: 'Can leads go directly to WhatsApp?',
         a: 'Yes. Many businesses in Malta and GCC markets convert faster over WhatsApp—we can send qualified enquiries directly with pre-filled context.',
+      },
+      {
+        q: 'Do you work with both medical clinics in Malta and providers in Saudi Arabia/GCC?',
+        a: 'Yes. My remote working hours align comfortably with Malta CET/CEST and overlap cleanly with GCC morning/afternoon teams.',
       },
       {
         q: 'What industries have you generated leads for?',
@@ -462,14 +613,37 @@ export const SERVICES = [
       { label: 'Illustrator', icon: '/assets/icons/adobeillustrator.svg' },
       { label: 'Figma', icon: '/assets/icons/figma.svg' },
     ],
+    sections: [
+      {
+        heading: 'Visual Design Built for Commercial Clarity—Not Just Decoration',
+        paragraphs: [
+          'Good design makes a business look credible in half a second. Great marketing design does even more: it guides the eye straight to the offer, builds instant trust before a prospect clicks, and keeps your brand consistent whether someone spots your Instagram grid, receives a brochure in Malta, or picks a product off a retail shelf.',
+          'As a freelance graphic designer serving Malta remotely alongside clients like Liyan Studio (Saudi Arabia) and Zviz coconut water powder (India), I combine Adobe Photoshop, Illustrator, After Effects, Figma, and Blender 3D with real performance-marketing instincts. Every layout starts with hierarchy, legibility on compact mobile screens, and clear calls to action.',
+        ],
+      },
+      {
+        heading: 'Social Media & Ad Creative Packs Built for Malta Campaigns',
+        paragraphs: [
+          'Generic template feeds make growing brands blend into the background. My design work pairs custom Instagram & Facebook carousels, story frames, and campaign banners with performance-tested static ad variations—comparison frames, benefit callouts, product cutouts, offer badges, and 4:5 + 9:16 safe-zone exports ready for immediate A/B testing on Meta, TikTok, and Google Display.',
+        ],
+      },
+    ],
     faqs: [
       {
         q: 'Why hire a designer who also runs paid ads?',
         a: 'Because creative is the biggest lever in modern Meta and TikTok algorithms. Designing with CPM, thumb-stop rate, and offer clarity in mind avoids pretty ads that fail to convert.',
       },
       {
+        q: 'Can you design both ongoing social media posts and paid ad creatives?',
+        a: 'Yes. Many clients combine organic social feed design with paid ad variation packs so both their organic profile and active ads feel sharp and unified.',
+      },
+      {
         q: 'How many ad creative variations come in a pack?',
         a: 'Starter creative sprints typically cover 8 to 12 deliverables across angles and aspect ratios (4:5 and 9:16) so your campaigns have room to test.',
+      },
+      {
+        q: 'How fast is turnaround for ad creative and social design sets in Malta?',
+        a: 'Single campaign sets typically turn around within 3–5 business days, and monthly social calendars follow an agreed schedule with Mon–Fri Malta hours communication.',
       },
       {
         q: 'Can you work with product phone photos if we lack studio shoots?',

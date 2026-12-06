@@ -40,7 +40,21 @@
     { "source": "/assets/images/sarkeet.webp", "destination": "/assets/images/sarkeet-movie-poster-vfx.webp", "permanent": true },
     { "source": "/assets/images/shabab-al-bomb-2-film.webp", "destination": "/assets/images/shabab-al-bomb-2-movie-poster-vfx.webp", "permanent": true },
     { "source": "/assets/images/shabab-al-bomb-film.webp", "destination": "/assets/images/shabab-al-bomb-movie-poster-vfx.webp", "permanent": true },
-    { "source": "/assets/images/rpm-aster-hajj-ad.webp", "destination": "/assets/images/rpm-aster-hajj-ad-film-production.webp", "permanent": true }
+    { "source": "/assets/images/rpm-aster-hajj-ad.webp", "destination": "/assets/images/rpm-aster-hajj-ad-film-production.webp", "permanent": true },
+    { "source": "/meta-ads-malta", "destination": "/services/meta-ads/", "statusCode": 301 },
+    { "source": "/meta-ads-malta/", "destination": "/services/meta-ads/", "statusCode": 301 },
+    { "source": "/google-ads-malta", "destination": "/services/google-ads/", "statusCode": 301 },
+    { "source": "/google-ads-malta/", "destination": "/services/google-ads/", "statusCode": 301 },
+    { "source": "/seo-malta", "destination": "/services/seo/", "statusCode": 301 },
+    { "source": "/seo-malta/", "destination": "/services/seo/", "statusCode": 301 },
+    { "source": "/tiktok-snapchat-ads", "destination": "/services/tiktok-snapchat-ads/", "statusCode": 301 },
+    { "source": "/tiktok-snapchat-ads/", "destination": "/services/tiktok-snapchat-ads/", "statusCode": 301 },
+    { "source": "/lead-generation-healthcare", "destination": "/services/lead-generation/", "statusCode": 301 },
+    { "source": "/lead-generation-healthcare/", "destination": "/services/lead-generation/", "statusCode": 301 },
+    { "source": "/graphic-design-malta", "destination": "/services/ad-creatives/", "statusCode": 301 },
+    { "source": "/graphic-design-malta/", "destination": "/services/ad-creatives/", "statusCode": 301 },
+    { "source": "/thank-you", "destination": "/contact/", "statusCode": 301 },
+    { "source": "/thank-you/", "destination": "/contact/", "statusCode": 301 }
   ],
   "headers": [
     {
