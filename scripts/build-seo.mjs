@@ -1656,19 +1656,18 @@ function buildContactPage() {
           <h2 class="notepad-form-title">Send a Quick Note ✎</h2>
 
           <form class="scrapbook-form" id="contact-form" novalidate>
-            <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
-              <label for="contact-botcheck">Leave this field empty</label>
-              <input type="text" id="contact-botcheck" name="botcheck" tabindex="-1" autocomplete="off" value="">
-            </div>
+            <input type="checkbox" id="contact-botcheck" name="botcheck" tabindex="-1" autocomplete="off" style="display:none;" aria-hidden="true">
 
             <div class="form-group">
               <label for="contact-name" class="form-label">Your Name</label>
               <input type="text" id="contact-name" class="form-input" placeholder="e.g. Maya Lin" required>
+              <p id="contact-name-error" class="field-error" hidden></p>
             </div>
 
             <div class="form-group">
               <label for="contact-email" class="form-label">Email Address</label>
               <input type="email" id="contact-email" class="form-input" placeholder="maya@example.com" required>
+              <p id="contact-email-error" class="field-error" hidden></p>
             </div>
 
             <div class="form-group">
@@ -1707,10 +1706,11 @@ function buildContactPage() {
             <div class="form-group">
               <label for="contact-message" class="form-label">Tell Me About Your Project</label>
               <textarea id="contact-message" class="form-textarea" rows="4" placeholder="Briefly describe your goals, timeline, and vision..." required></textarea>
+              <p id="contact-message-error" class="field-error" hidden></p>
             </div>
 
             <button type="submit" class="btn-send-message">
-              Deliver Message <span aria-hidden="true">✈</span>
+              Send Message <span aria-hidden="true">✈</span>
             </button>
 
             <div id="contact-form-error" class="contact-form-error" role="alert" aria-live="assertive" hidden style="margin-top: 0.75rem; padding: 0.75rem 1rem; border-radius: 10px; border: 1.5px solid #DC2626; background: #FEF2F2; color: #991B1B; font-size: 0.9rem; font-weight: 600;"></div>
@@ -1719,6 +1719,18 @@ function buildContactPage() {
           </form>
         </div>
       </div>
+    </div>
+  </div>
+
+  <div class="scrapbook-modal-backdrop" id="contact-thankyou-modal" aria-hidden="true" inert role="dialog" aria-modal="true" aria-labelledby="contact-thankyou-title">
+    <div class="modal-paper-window">
+      <div class="washi-tape tape-tl tape-yellow"></div>
+      <div class="washi-tape tape-tr tape-pink"></div>
+      <button type="button" class="modal-close-btn" id="contact-thankyou-close" aria-label="Close thank-you popup">✕</button>
+      <div style="font-size: 2.4rem; margin-bottom: 0.5rem;" aria-hidden="true">✉️</div>
+      <h3 id="contact-thankyou-title" class="modal-title" style="padding-right: 0; font-size: 1.55rem; margin-bottom: 0.75rem;">Enquiry Sent!</h3>
+      <p id="contact-thankyou-message" style="color: var(--ink-secondary); font-size: 1rem; line-height: 1.6; margin-bottom: 1.5rem;"></p>
+      <button type="button" class="btn-scrapbook-primary" id="contact-thankyou-done">Close</button>
     </div>
   </div>
 </section>

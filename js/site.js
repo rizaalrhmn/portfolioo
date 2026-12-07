@@ -206,19 +206,74 @@
     });
   });
 
-  // ── 7. Contact "Send a Quick Note" Form -> WhatsApp ────────
+  // ── 7. Contact "Send a Quick Note" Form -> Web3Forms ────────
   const contactForm = document.getElementById('contact-form') || document.getElementById('quickContactForm');
   if (contactForm) {
     const nameEl = document.getElementById('contact-name') || document.getElementById('qf-name');
     const emailEl = document.getElementById('contact-email') || document.getElementById('qf-email');
     const msgEl = document.getElementById('contact-message') || document.getElementById('qf-message');
+    const phoneEl = contactForm.querySelector('#contact-phone, input[name="phone"]');
+    const nameErrEl = document.getElementById('contact-name-error');
+    const emailErrEl = document.getElementById('contact-email-error');
+    const msgErrEl = document.getElementById('contact-message-error');
     const errEl = document.getElementById('contact-form-error');
+    const tyModal = document.getElementById('contact-thankyou-modal');
+    const tyMsg = document.getElementById('contact-thankyou-message');
+    const tyCloseBtn = document.getElementById('contact-thankyou-close');
+    const tyDoneBtn = document.getElementById('contact-thankyou-done');
 
-    [nameEl, emailEl, msgEl].forEach(function (el) {
+    let lastFocus = null;
+    const closeThankYou = function () {
+      if (!tyModal) return;
+      tyModal.classList.remove('open');
+      tyModal.setAttribute('aria-hidden', 'true');
+      tyModal.setAttribute('inert', '');
+      document.body.style.overflow = '';
+      if (lastFocus && typeof lastFocus.focus === 'function') {
+        lastFocus.focus();
+        lastFocus = null;
+      }
+    };
+    const openThankYou = function (visitorName) {
+      if (!tyModal) return;
+      if (tyMsg) {
+        tyMsg.textContent = 'Thank you, ' + visitorName + "! Your enquiry has been sent. I'll get back to you within 24 hours.";
+      }
+      lastFocus = document.activeElement;
+      tyModal.classList.add('open');
+      tyModal.setAttribute('aria-hidden', 'false');
+      tyModal.removeAttribute('inert');
+      document.body.style.overflow = 'hidden';
+      if (tyCloseBtn) setTimeout(function () { tyCloseBtn.focus(); }, 50);
+    };
+    if (tyCloseBtn) tyCloseBtn.addEventListener('click', closeThankYou);
+    if (tyDoneBtn) tyDoneBtn.addEventListener('click', closeThankYou);
+    if (tyModal) {
+      tyModal.addEventListener('click', function (ev) {
+        if (ev.target === tyModal) closeThankYou();
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && tyModal.classList.contains('open')) closeThankYou();
+      });
+    }
+
+    const clearFieldError = function (inputEl, fErr) {
+      if (inputEl) {
+        inputEl.removeAttribute('aria-invalid');
+        inputEl.removeAttribute('aria-describedby');
+      }
+      if (fErr) {
+        fErr.hidden = true;
+        fErr.textContent = '';
+      }
+    };
+
+    [[nameEl, nameErrEl], [emailEl, emailErrEl], [msgEl, msgErrEl]].forEach(function (pair) {
+      const el = pair[0];
+      const fErr = pair[1];
       if (!el) return;
       el.addEventListener('input', function () {
-        el.removeAttribute('aria-invalid');
-        el.removeAttribute('aria-describedby');
+        clearFieldError(el, fErr);
         if (errEl && !errEl.hidden) {
           errEl.hidden = true;
           errEl.textContent = '';
@@ -230,65 +285,72 @@
       e.preventDefault();
 
       const botEl = contactForm.querySelector('input[name="botcheck"]');
-      if (botEl && botEl.value.trim() !== '') {
+      if (botEl && (botEl.type === 'checkbox' ? botEl.checked : botEl.value.trim() !== '')) {
         return;
       }
 
       const name = (nameEl && nameEl.value || '').trim();
       const email = (emailEl && emailEl.value || '').trim();
+      const phone = (phoneEl && phoneEl.value || '').trim();
       const message = (msgEl && msgEl.value || '').trim();
-      const errors = [];
       let firstInvalid = null;
 
-      [nameEl, emailEl, msgEl].forEach(function (el) {
-        if (el) {
-          el.removeAttribute('aria-invalid');
-          el.removeAttribute('aria-describedby');
-        }
-      });
+      clearFieldError(nameEl, nameErrEl);
+      clearFieldError(emailEl, emailErrEl);
+      clearFieldError(msgEl, msgErrEl);
 
       if (!name) {
-        errors.push('please enter your name');
+        if (nameErrEl) {
+          nameErrEl.textContent = 'Please enter your name.';
+          nameErrEl.hidden = false;
+        }
         if (nameEl) {
           nameEl.setAttribute('aria-invalid', 'true');
-          nameEl.setAttribute('aria-describedby', 'contact-form-error');
+          nameEl.setAttribute('aria-describedby', 'contact-name-error');
           if (!firstInvalid) firstInvalid = nameEl;
         }
       }
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        errors.push('please enter a valid email address');
+      if (!email) {
+        if (emailErrEl) {
+          emailErrEl.textContent = 'Please enter your email address.';
+          emailErrEl.hidden = false;
+        }
         if (emailEl) {
           emailEl.setAttribute('aria-invalid', 'true');
-          emailEl.setAttribute('aria-describedby', 'contact-form-error');
+          emailEl.setAttribute('aria-describedby', 'contact-email-error');
+          if (!firstInvalid) firstInvalid = emailEl;
+        }
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        if (emailErrEl) {
+          emailErrEl.textContent = 'Please enter a valid email address.';
+          emailErrEl.hidden = false;
+        }
+        if (emailEl) {
+          emailEl.setAttribute('aria-invalid', 'true');
+          emailEl.setAttribute('aria-describedby', 'contact-email-error');
           if (!firstInvalid) firstInvalid = emailEl;
         }
       }
       if (!message) {
-        errors.push('please describe your project');
+        if (msgErrEl) {
+          msgErrEl.textContent = 'Please enter your message.';
+          msgErrEl.hidden = false;
+        }
         if (msgEl) {
           msgEl.setAttribute('aria-invalid', 'true');
-          msgEl.setAttribute('aria-describedby', 'contact-form-error');
+          msgEl.setAttribute('aria-describedby', 'contact-message-error');
           if (!firstInvalid) firstInvalid = msgEl;
         }
       }
 
-      if (errors.length) {
-        if (errEl) {
-          errEl.textContent = 'Please fix the following: ' + errors.join('; ') + '.';
-          errEl.hidden = false;
-        }
-        if (firstInvalid) firstInvalid.focus();
+      if (firstInvalid) {
+        firstInvalid.focus();
         return;
       }
 
       if (errEl) {
         errEl.hidden = true;
         errEl.textContent = '';
-      }
-      const statusEl = document.getElementById('contact-form-status');
-      if (statusEl) {
-        statusEl.hidden = true;
-        statusEl.textContent = '';
       }
 
       const submitBtn = contactForm.querySelector('button[type="submit"]');
@@ -303,86 +365,44 @@
           return cb.parentElement ? cb.parentElement.textContent.trim() : cb.value;
         });
       const services = selectedServices.join(', ');
-      const page = window.location.pathname || '/contact/';
-      const submitted_at = new Date().toISOString();
-      const accessKey = document.body.getAttribute('data-web3forms-key') || '<WEB3FORMS_ACCESS_KEY>';
-      const leadPayload = { name: name, email: email, services: services, message: message, page: page, submitted_at: submitted_at };
+      const accessKey = document.body.getAttribute('data-web3forms-key') || '[PASTE YOUR KEY]';
 
-      async function sendWeb3Forms() {
+      try {
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
             access_key: accessKey,
-            subject: 'New website lead – ' + name,
-            from_name: 'rizalrhmn.com',
-            replyto: email,
+            subject: 'New enquiry from rizalrhmn.com',
+            from_name: 'Portfolio Website',
             name: name,
             email: email,
+            phone: phone,
             services: services,
             message: message,
-            page: page,
+            botcheck: '',
           }),
         });
-        if (!res.ok) throw new Error('Web3Forms HTTP ' + res.status);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         if (!data || data.success !== true) throw new Error('Web3Forms failed');
-        return data;
-      }
 
-      async function sendApiLead() {
-        const res = await fetch('/api/lead', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(leadPayload),
-        });
-        if (!res.ok) throw new Error('API Lead HTTP ' + res.status);
-        const data = await res.json();
-        if (!data || data.ok !== true) throw new Error('API Lead failed');
-        return data;
-      }
-
-      const results = await Promise.allSettled([sendWeb3Forms(), sendApiLead()]);
-      const anySucceeded = results.some(function (r) { return r.status === 'fulfilled'; });
-
-      if (anySucceeded) {
-        try {
-          sessionStorage.setItem('lead', JSON.stringify({ name: name, services: services, message: message }));
-        } catch {}
-        trackAnalyticsEvent('generate_lead', { form_location: page });
-        window.location.href = '/thank-you/';
-        return;
-      }
-
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalBtnHtml;
-      }
-
-      const waLines = [
-        'Hi Rizal, I tried sending the form on rizalrhmn.com:',
-        'Name: ' + name,
-        'Email: ' + email,
-        services ? 'Services: ' + services : '',
-        'Message: ' + message,
-      ].filter(Boolean);
-      const waUrl = 'https://wa.me/' + getWaNumber() + '?text=' + encodeURIComponent(waLines.join('\n')).replace(/'/g, '%27');
-
-      if (errEl) {
-        errEl.innerHTML = '';
-        errEl.appendChild(document.createTextNode('Sorry, something went wrong. Please message me on WhatsApp instead. '));
-        const wrap = document.createElement('div');
-        wrap.style.marginTop = '0.65rem';
-        const waBtn = document.createElement('a');
-        waBtn.href = waUrl;
-        waBtn.target = '_blank';
-        waBtn.rel = 'noopener noreferrer';
-        waBtn.className = 'btn-scrapbook-primary';
-        waBtn.setAttribute('data-wa-source', 'contact-form-fallback');
-        waBtn.textContent = 'Message me on WhatsApp';
-        wrap.appendChild(waBtn);
-        errEl.appendChild(wrap);
-        errEl.hidden = false;
+        trackAnalyticsEvent('generate_lead', { form_location: window.location.pathname || '/contact/' });
+        contactForm.reset();
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHtml;
+        }
+        openThankYou(name);
+      } catch (err) {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHtml;
+        }
+        if (errEl) {
+          errEl.textContent = 'Something went wrong. Please try again or message me on WhatsApp.';
+          errEl.hidden = false;
+        }
       }
     });
   }

@@ -4324,6 +4324,17 @@ textarea:focus-visible,
   min-height: 24px;
 }
 
+.field-error {
+  margin-top: 0.35rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #DC2626;
+}
+
+[data-theme="dark"] .field-error {
+  color: #FCA5A5;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

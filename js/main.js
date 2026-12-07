@@ -813,13 +813,70 @@ function initContactForm() {
   const nameInput = document.getElementById('contact-name');
   const emailInput = document.getElementById('contact-email');
   const msgInput = document.getElementById('contact-message');
+  const phoneInput = form.querySelector('#contact-phone, input[name="phone"]');
+  const nameErrEl = document.getElementById('contact-name-error');
+  const emailErrEl = document.getElementById('contact-email-error');
+  const msgErrEl = document.getElementById('contact-message-error');
   const errEl = document.getElementById('contact-form-error');
+  const tyModal = document.getElementById('contact-thankyou-modal');
+  const tyMsg = document.getElementById('contact-thankyou-message');
+  const tyCloseBtn = document.getElementById('contact-thankyou-close');
+  const tyDoneBtn = document.getElementById('contact-thankyou-done');
 
-  [nameInput, emailInput, msgInput].forEach((el) => {
+  let lastFocus = null;
+  const closeThankYou = () => {
+    if (!tyModal) return;
+    tyModal.classList.remove('open');
+    tyModal.setAttribute('aria-hidden', 'true');
+    tyModal.setAttribute('inert', '');
+    document.body.style.overflow = '';
+    if (lastFocus && typeof lastFocus.focus === 'function') {
+      lastFocus.focus();
+      lastFocus = null;
+    }
+  };
+  const openThankYou = (visitorName) => {
+    if (!tyModal) return;
+    if (tyMsg) {
+      tyMsg.textContent = `Thank you, ${visitorName}! Your enquiry has been sent. I'll get back to you within 24 hours.`;
+    }
+    lastFocus = document.activeElement;
+    tyModal.classList.add('open');
+    tyModal.setAttribute('aria-hidden', 'false');
+    tyModal.removeAttribute('inert');
+    document.body.style.overflow = 'hidden';
+    if (tyCloseBtn) setTimeout(() => tyCloseBtn.focus(), 50);
+  };
+  if (tyCloseBtn) tyCloseBtn.addEventListener('click', closeThankYou);
+  if (tyDoneBtn) tyDoneBtn.addEventListener('click', closeThankYou);
+  if (tyModal) {
+    tyModal.addEventListener('click', (ev) => {
+      if (ev.target === tyModal) closeThankYou();
+    });
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && tyModal.classList.contains('open')) closeThankYou();
+    });
+  }
+
+  const clearFieldError = (inputEl, fieldErrEl) => {
+    if (inputEl) {
+      inputEl.removeAttribute('aria-invalid');
+      inputEl.removeAttribute('aria-describedby');
+    }
+    if (fieldErrEl) {
+      fieldErrEl.hidden = true;
+      fieldErrEl.textContent = '';
+    }
+  };
+
+  [
+    [nameInput, nameErrEl],
+    [emailInput, emailErrEl],
+    [msgInput, msgErrEl],
+  ].forEach(([el, fErr]) => {
     if (!el) return;
     el.addEventListener('input', () => {
-      el.removeAttribute('aria-invalid');
-      el.removeAttribute('aria-describedby');
+      clearFieldError(el, fErr);
       if (errEl && !errEl.hidden) {
         errEl.hidden = true;
         errEl.textContent = '';
@@ -831,65 +888,72 @@ function initContactForm() {
     e.preventDefault();
 
     const botEl = form.querySelector('input[name="botcheck"]');
-    if (botEl && botEl.value.trim() !== '') {
+    if (botEl && (botEl.type === 'checkbox' ? botEl.checked : botEl.value.trim() !== '')) {
       return;
     }
 
     const name = (nameInput?.value || '').trim();
     const email = (emailInput?.value || '').trim();
+    const phone = (phoneInput?.value || '').trim();
     const message = (msgInput?.value || '').trim();
-    const errors = [];
     let firstInvalid = null;
 
-    [nameInput, emailInput, msgInput].forEach((el) => {
-      if (el) {
-        el.removeAttribute('aria-invalid');
-        el.removeAttribute('aria-describedby');
-      }
-    });
+    clearFieldError(nameInput, nameErrEl);
+    clearFieldError(emailInput, emailErrEl);
+    clearFieldError(msgInput, msgErrEl);
 
     if (!name) {
-      errors.push('please enter your name');
+      if (nameErrEl) {
+        nameErrEl.textContent = 'Please enter your name.';
+        nameErrEl.hidden = false;
+      }
       if (nameInput) {
         nameInput.setAttribute('aria-invalid', 'true');
-        nameInput.setAttribute('aria-describedby', 'contact-form-error');
+        nameInput.setAttribute('aria-describedby', 'contact-name-error');
         if (!firstInvalid) firstInvalid = nameInput;
       }
     }
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      errors.push('please enter a valid email address');
+    if (!email) {
+      if (emailErrEl) {
+        emailErrEl.textContent = 'Please enter your email address.';
+        emailErrEl.hidden = false;
+      }
       if (emailInput) {
         emailInput.setAttribute('aria-invalid', 'true');
-        emailInput.setAttribute('aria-describedby', 'contact-form-error');
+        emailInput.setAttribute('aria-describedby', 'contact-email-error');
+        if (!firstInvalid) firstInvalid = emailInput;
+      }
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (emailErrEl) {
+        emailErrEl.textContent = 'Please enter a valid email address.';
+        emailErrEl.hidden = false;
+      }
+      if (emailInput) {
+        emailInput.setAttribute('aria-invalid', 'true');
+        emailInput.setAttribute('aria-describedby', 'contact-email-error');
         if (!firstInvalid) firstInvalid = emailInput;
       }
     }
     if (!message) {
-      errors.push('please describe your project');
+      if (msgErrEl) {
+        msgErrEl.textContent = 'Please enter your message.';
+        msgErrEl.hidden = false;
+      }
       if (msgInput) {
         msgInput.setAttribute('aria-invalid', 'true');
-        msgInput.setAttribute('aria-describedby', 'contact-form-error');
+        msgInput.setAttribute('aria-describedby', 'contact-message-error');
         if (!firstInvalid) firstInvalid = msgInput;
       }
     }
 
-    if (errors.length) {
-      if (errEl) {
-        errEl.textContent = 'Please fix the following: ' + errors.join('; ') + '.';
-        errEl.hidden = false;
-      }
-      if (firstInvalid) firstInvalid.focus();
+    if (firstInvalid) {
+      firstInvalid.focus();
       return;
     }
 
     if (errEl) {
       errEl.hidden = true;
       errEl.textContent = '';
-    }
-    const statusEl = document.getElementById('contact-form-status');
-    if (statusEl) {
-      statusEl.hidden = true;
-      statusEl.textContent = '';
     }
 
     const submitBtn = form.querySelector('button[type="submit"]');
@@ -902,87 +966,44 @@ function initContactForm() {
     const selectedServices = Array.from(form.querySelectorAll('input[name="services"]:checked'))
       .map((cb) => cb.parentElement ? cb.parentElement.textContent.trim() : cb.value);
     const services = selectedServices.join(', ');
-    const page = window.location.pathname || '/';
-    const submitted_at = new Date().toISOString();
-    const accessKey = document.body.getAttribute('data-web3forms-key') || '<WEB3FORMS_ACCESS_KEY>';
-    const leadPayload = { name, email, services, message, page, submitted_at };
+    const accessKey = document.body.getAttribute('data-web3forms-key') || '[PASTE YOUR KEY]';
 
-    const sendWeb3Forms = async () => {
+    try {
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: accessKey,
-          subject: 'New website lead – ' + name,
-          from_name: 'rizalrhmn.com',
-          replyto: email,
+          subject: 'New enquiry from rizalrhmn.com',
+          from_name: 'Portfolio Website',
           name,
           email,
+          phone,
           services,
           message,
-          page,
+          botcheck: '',
         }),
       });
-      if (!res.ok) throw new Error('Web3Forms HTTP ' + res.status);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
       if (!data || data.success !== true) throw new Error('Web3Forms failed');
-      return data;
-    };
 
-    const sendApiLead = async () => {
-      const res = await fetch('/api/lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(leadPayload),
-      });
-      if (!res.ok) throw new Error('API Lead HTTP ' + res.status);
-      const data = await res.json();
-      if (!data || data.ok !== true) throw new Error('API Lead failed');
-      return data;
-    };
-
-    const results = await Promise.allSettled([sendWeb3Forms(), sendApiLead()]);
-    const anySucceeded = results.some((r) => r.status === 'fulfilled');
-
-    if (anySucceeded) {
-      try {
-        sessionStorage.setItem('lead', JSON.stringify({ name, services, message }));
-      } catch {}
-      trackAnalyticsEvent('generate_lead', { form_location: page });
-      window.location.href = '/thank-you/';
-      return;
-    }
-
-    if (submitBtn) {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = originalBtnHtml;
-    }
-
-    const waNum = document.body.getAttribute('data-wa') || '919633710746';
-    const waLines = [
-      'Hi Rizal, I tried sending the form on rizalrhmn.com:',
-      'Name: ' + name,
-      'Email: ' + email,
-      services ? 'Services: ' + services : '',
-      'Message: ' + message,
-    ].filter(Boolean);
-    const waUrl = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(waLines.join('\n')).replace(/'/g, '%27');
-
-    if (errEl) {
-      errEl.innerHTML = '';
-      errEl.appendChild(document.createTextNode('Sorry, something went wrong. Please message me on WhatsApp instead. '));
-      const wrap = document.createElement('div');
-      wrap.style.marginTop = '0.65rem';
-      const waBtn = document.createElement('a');
-      waBtn.href = waUrl;
-      waBtn.target = '_blank';
-      waBtn.rel = 'noopener noreferrer';
-      waBtn.className = 'btn-scrapbook-primary';
-      waBtn.setAttribute('data-wa-source', 'contact-form-fallback');
-      waBtn.textContent = 'Message me on WhatsApp';
-      wrap.appendChild(waBtn);
-      errEl.appendChild(wrap);
-      errEl.hidden = false;
+      trackAnalyticsEvent('generate_lead', { form_location: window.location.pathname || '/' });
+      form.reset();
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+      }
+      openThankYou(name);
+    } catch {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+      }
+      if (errEl) {
+        errEl.textContent = 'Something went wrong. Please try again or message me on WhatsApp.';
+        errEl.hidden = false;
+      }
     }
   });
 }

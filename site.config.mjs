@@ -48,7 +48,7 @@ export const SITE = {
   gtmId: 'GTM-PRQG6RKG',  // Google Tag Manager container ID
 
   // Web3Forms public access key (set WEB3FORMS_ACCESS_KEY in Vercel or replace placeholder)
-  web3formsAccessKey: process.env.WEB3FORMS_ACCESS_KEY || '<WEB3FORMS_ACCESS_KEY>',
+  web3formsAccessKey: process.env.WEB3FORMS_ACCESS_KEY || '[PASTE YOUR KEY]',
 
   // IndexNow key (Bing, Yandex, Seznam…). The build writes /<key>.txt automatically.
   indexNowKey: '6450663701d9cf6dc2c8d9734b4e4e6c',
