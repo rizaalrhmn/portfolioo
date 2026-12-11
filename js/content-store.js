@@ -460,7 +460,8 @@ window.processPortfolioImageUpload = function (file) {
         canvas.height = height;
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, width, height);
-        resolve(canvas.toDataURL('image/jpeg', 0.82));
+        const webpUrl = canvas.toDataURL('image/webp', 0.80);
+        resolve(webpUrl.startsWith('data:image/webp') ? webpUrl : canvas.toDataURL('image/jpeg', 0.82));
       };
       img.src = rawDataUrl;
     };

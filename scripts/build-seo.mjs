@@ -1412,6 +1412,8 @@ async function fetchPosts() {
 }
 
 async function saveCover(slug, cover) {
+  const preOptimized = `/images/blog/${slug}.webp`;
+  if (fsSync.existsSync(path.join(ROOT, preOptimized.slice(1)))) return preOptimized;
   if (!cover) return null;
   const m = /^data:image\/(png|jpe?g|webp|gif);base64,(.+)$/i.exec(cover);
   if (!m) return cover;
@@ -1419,6 +1421,11 @@ async function saveCover(slug, cover) {
   const rel = `/images/blog/${slug}.${ext}`;
   await write(rel.slice(1), Buffer.from(m[2], 'base64'));
   return rel;
+}
+
+function getCoverThumb(slug, cover) {
+  const thumbRel = `/images/blog/${slug}-600w.webp`;
+  return fsSync.existsSync(path.join(ROOT, thumbRel.slice(1))) ? thumbRel : cover;
 }
 
 async function buildBlogPages(posts) {
@@ -1430,6 +1437,7 @@ async function buildBlogPages(posts) {
     const slug = slugify(row.slug || row.title);
     const p = `/blog/${slug}/`;
     const cover = await saveCover(slug, row.cover_image);
+    const coverThumb = cover ? getCoverThumb(slug, cover) : null;
     const coverAbs = cover ? (cover.startsWith('http') ? cover : abs(cover)) : null;
     const text = String(row.content || '').replace(/<[^>]+>/g, ' ');
     const words = text.split(/\s+/).filter(Boolean).length;
@@ -1449,7 +1457,7 @@ async function buildBlogPages(posts) {
     <p style="font-family:var(--font-mono);font-size:0.82rem;color:var(--ink-secondary);">
       By <a href="/about/" rel="author" style="color:var(--ink-primary);font-weight:700;">${esc(row.author || SITE.name)}</a> · <time datetime="${published}">${dateLabel}</time> · ${Math.max(1, Math.round(words / 220))} min read
     </p>
-    ${cover ? `<img class="cover" src="${esc(cover)}" alt="${esc(row.title)}" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async">` : ''}
+    ${cover ? `<img class="cover" src="${esc(cover)}"${coverThumb && coverThumb !== cover ? ` srcset="${esc(coverThumb)} 600w, ${esc(cover)} 1200w" sizes="(max-width: 768px) 100vw, 820px"` : ''} alt="${esc(row.title)}" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async">` : ''}
     <div class="prose">${row.content || ''}</div>
     ${tags.length ? `<div class="chips-row" style="margin-top:1.5rem;">${tags.map((t) => `<span class="chip-tag">#${esc(t)}</span>`).join('')}</div>` : ''}
     <div class="paper-card" style="margin-top:2rem;">
@@ -1508,6 +1516,7 @@ ${ctaBandHtml('Want help growing your business?', 'Let’s review your ads, crea
       title: row.title,
       description,
       cover,
+      coverThumb,
       dateLabel,
       readTime: row.read_time || '5 min read',
       views: row.views || 0,
@@ -1546,7 +1555,7 @@ ${ctaBandHtml('Want help growing your business?', 'Let’s review your ads, crea
         ? `<div class="mp-grid-3" id="blog-grid">${cards
             .map(
               (c) => `<a href="/blog/${c.slug}/" class="paper-card" data-cat="${esc(c.category)}" data-search="${esc((c.title + ' ' + c.description + ' ' + c.category + ' ' + c.tags.join(' ')).toLowerCase())}">
-            ${c.cover ? `<img src="${esc(c.cover)}" alt="" class="project-thumb" width="600" height="315" loading="lazy" decoding="async">` : ''}
+            ${c.coverThumb || c.cover ? `<img src="${esc(c.coverThumb || c.cover)}" alt="" class="project-thumb" width="600" height="315" loading="lazy" decoding="async">` : ''}
             <span class="eyebrow-pill">${esc(c.category)}</span>
             <h2 class="card-h3-style">${esc(c.title)}</h2>
             <p>${esc(c.description)}</p>
@@ -2037,12 +2046,12 @@ async function patchHomeHtml(cards) {
         .map((c, idx) => {
           const tapeClass = tapeColors[idx % tapeColors.length];
           const articleUrl = `/blog/${encodeURIComponent(c.slug)}/`;
-          const coverImg = c.cover || '/assets/images/mihdab-perfume-brand-identity-design.webp';
+          const coverImg = c.coverThumb || c.cover || '/assets/images/mihdab-perfume-brand-identity-design.webp';
           return `<article class="blog-card" data-post-slug="${esc(c.slug)}">
         <div class="blog-card-media">
           <span class="blog-badge-category">${esc(c.category)}</span>
           <div class="washi-tape tape-tr ${tapeClass}"></div>
-          <img src="${esc(coverImg)}" alt="${esc(c.title)}" width="640" height="360" loading="lazy" decoding="async">
+          <img src="${esc(coverImg)}" alt="${esc(c.title)}" width="600" height="315" loading="lazy" decoding="async">
         </div>
         <div class="blog-card-content">
           <div class="blog-meta-row">
