@@ -1225,7 +1225,7 @@ ${ctaBandHtml(
           (o) => `<a href="/services/${o.slug}/" class="paper-card">
         <h4>${esc(o.name)}</h4>
         <p>${esc(o.cardBlurb || o.shortName)}</p>
-        <span class="paper-card-link-cta">Explore →</span>
+        <span class="paper-card-link-cta">Explore ${esc(o.shortName)} in Malta →</span>
       </a>`
         )
         .join('')}
@@ -1452,6 +1452,12 @@ async function buildBlogPages(posts) {
       new Date(published)
     );
 
+    const matchedSvc = SERVICES.find((sv) =>
+      `${row.category || ''} ${row.title || ''}`.toLowerCase().includes(sv.shortName.toLowerCase())
+    );
+    const svcHref = matchedSvc ? `/services/${matchedSvc.slug}/` : '/services/';
+    const svcLabel = matchedSvc ? `${matchedSvc.h1 || matchedSvc.name}` : 'Digital Marketing & Design services in Malta';
+
     const body = `<article class="page-section post">
   <div class="wrap post-article-wrap">
     <p style="margin-bottom:0.85rem;"><a href="/blog/" class="btn-scrapbook-secondary" style="padding:0.45rem 1rem;font-size:0.88rem;">← Back to Blog</a></p>
@@ -1465,7 +1471,7 @@ async function buildBlogPages(posts) {
     ${tags.length ? `<div class="chips-row" style="margin-top:1.5rem;">${tags.map((t) => `<span class="chip-tag">#${esc(t)}</span>`).join('')}</div>` : ''}
     <div class="paper-card" style="margin-top:2rem;">
       <h2>Need help applying this in Malta?</h2>
-      <p>Explore my <a href="/services/" style="color:var(--color-pink);font-weight:700;">Digital Marketing &amp; Design services</a> or <a href="/contact/" style="color:var(--color-pink);font-weight:700;">send a quick note</a>.</p>
+      <p>Explore my <a href="${svcHref}" style="color:var(--color-pink);font-weight:700;">${esc(svcLabel)}</a> service or <a href="/contact/" style="color:var(--color-pink);font-weight:700;">send a quick note</a>.</p>
     </div>
   </div>
 </article>
