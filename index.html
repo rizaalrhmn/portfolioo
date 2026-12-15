@@ -36,13 +36,36 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "@id": "https://rizalrhmn.com/#website",
+        "url": "https://rizalrhmn.com/",
+        "name": "Rizal Rahman — Freelance Digital Marketing in Malta",
+        "inLanguage": ["en", "ar"],
+        "publisher": { "@id": "https://rizalrhmn.com/#person" }
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://rizalrhmn.com/#profilepage",
+        "url": "https://rizalrhmn.com/",
+        "name": "Freelance Digital Marketing in Malta | Rizal Rahman",
+        "isPartOf": { "@id": "https://rizalrhmn.com/#website" },
+        "mainEntity": { "@id": "https://rizalrhmn.com/#person" }
+      },
+      {
         "@type": "Person",
         "@id": "https://rizalrhmn.com/#person",
         "name": "Rizal Rahman",
-        "jobTitle": "Digital Marketer & Graphic Designer",
+        "alternateName": "Rizal Rahman MK",
+        "jobTitle": "Freelance Digital Marketer",
         "url": "https://rizalrhmn.com/",
+        "image": "https://rizalrhmn.com/images/rizal-rahman-freelance-digital-marketer-malta.webp",
+        "email": "rizalrahman8055@gmail.com",
+        "telephone": "+919633710746",
         "worksFor": { "@type": "Organization", "name": "Monochrome FX" },
-        "alumniOf": { "@type": "EducationalOrganization", "name": "CDA Academy", "url": "https://cda.academy" }
+        "alumniOf": { "@type": "EducationalOrganization", "name": "CDA Academy", "url": "https://cda.academy" },
+        "knowsAbout": ["Meta Ads", "Google Ads", "SEO", "Local SEO", "TikTok Ads", "Snapchat Ads", "Lead Generation", "Social Media Management", "Graphic Design"],
+        "areaServed": [{ "@type": "Country", "name": "Malta" }],
+        "sameAs": ["https://www.facebook.com/meet.rizal", "https://www.instagram.com/meet.rizal/"]
       },
       {
         "@type": "ProfessionalService",
@@ -50,7 +73,7 @@
         "name": "Rizal Rahman — Freelance Digital Marketing in Malta",
         "url": "https://rizalrhmn.com/",
         "description": "Freelance digital marketing for Malta and Gozo: Meta Ads, Google Ads, SEO and campaign creative by Rizal Rahman, working remotely.",
-        "areaServed": ["Malta", "Gozo", "Saudi Arabia", "India"],
+        "areaServed": [{ "@type": "Country", "name": "Malta" }],
         "founder": { "@id": "https://rizalrhmn.com/#person" }
       }
     ]

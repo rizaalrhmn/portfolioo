@@ -30,11 +30,10 @@ export const SITE = {
   portrait: '/images/rizal-rahman-freelance-digital-marketer-malta.webp',
   ogImage: '/images/rizal-rahman-digital-marketing-malta-og.jpg',
 
-  // TODO: add each profile URL once it exists (LinkedIn, Clutch, Tminta, BeBee, Sortlist…)
+  // Social profile URLs for Person.sameAs schema
   sameAs: [
-    // 'https://www.linkedin.com/in/your-profile/',
-    // 'https://clutch.co/profile/your-profile',
-    // 'https://tminta.com/services/your-listing/',
+    'https://www.facebook.com/meet.rizal',
+    'https://www.instagram.com/meet.rizal/',
   ],
 
   // Track B (remote, serving Malta). Never add a fake Malta street address.
