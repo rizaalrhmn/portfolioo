@@ -1190,6 +1190,12 @@
   margin-top: 2rem;
 }
 
+.seo-page .post .prose h3 {
+  margin-top: 1.35rem;
+  margin-bottom: 0.45rem;
+  font-size: clamp(1.06rem, 1.5vw, 1.22rem);
+}
+
 .seo-page .post .prose p,
 .seo-page .post .prose ul,
 .seo-page .post .prose ol {

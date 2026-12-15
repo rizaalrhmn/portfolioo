@@ -1,0 +1,356 @@
+{
+  "generatedAt": "2026-12-15T13:01:21.931Z",
+  "pages": [
+    {
+      "page": "home",
+      "path": "/",
+      "mobile": {
+        "cls": 0.012,
+        "lcpMs": 952,
+        "fcpMs": 952,
+        "longTasks": 1,
+        "tbtApproxMs": 245
+      },
+      "desktop": {
+        "cls": 0.3241,
+        "lcpMs": 260,
+        "fcpMs": 260,
+        "longTasks": 2,
+        "tbtApproxMs": 99
+      }
+    },
+    {
+      "page": "about",
+      "path": "/about/",
+      "mobile": {
+        "cls": 0,
+        "lcpMs": 432,
+        "fcpMs": 432,
+        "longTasks": 2,
+        "tbtApproxMs": 377
+      },
+      "desktop": {
+        "cls": 0,
+        "lcpMs": 76,
+        "fcpMs": 76,
+        "longTasks": 0,
+        "tbtApproxMs": 0
+      }
+    },
+    {
+      "page": "services",
+      "path": "/services/",
+      "mobile": {
+        "cls": 0,
+        "lcpMs": 504,
+        "fcpMs": 300,
+        "longTasks": 3,
+        "tbtApproxMs": 211
+      },
+      "desktop": {
+        "cls": 0,
+        "lcpMs": 112,
+        "fcpMs": 68,
+        "longTasks": 0,
+        "tbtApproxMs": 0
+      }
+    },
+    {
+      "page": "meta-ads",
+      "path": "/services/meta-ads/",
+      "mobile": {
+        "cls": 0,
+        "lcpMs": 320,
+        "fcpMs": 320,
+        "longTasks": 2,
+        "tbtApproxMs": 237
+      },
+      "desktop": {
+        "cls": 0.013,
+        "lcpMs": 92,
+        "fcpMs": 64,
+        "longTasks": 0,
+        "tbtApproxMs": 0
+      }
+    },
+    {
+      "page": "projects",
+      "path": "/projects/",
+      "mobile": {
+        "cls": 0,
+        "lcpMs": 548,
+        "fcpMs": 280,
+        "longTasks": 1,
+        "tbtApproxMs": 65
+      },
+      "desktop": {
+        "cls": 0.1934,
+        "lcpMs": 64,
+        "fcpMs": 64,
+        "longTasks": 0,
+        "tbtApproxMs": 0
+      }
+    },
+    {
+      "page": "blog",
+      "path": "/blog/",
+      "mobile": {
+        "cls": 0,
+        "lcpMs": 536,
+        "fcpMs": 320,
+        "longTasks": 2,
+        "tbtApproxMs": 103
+      },
+      "desktop": {
+        "cls": 0.2381,
+        "lcpMs": 96,
+        "fcpMs": 64,
+        "longTasks": 0,
+        "tbtApproxMs": 0
+      }
+    },
+    {
+      "page": "blog-post",
+      "path": "/blog/5-google-algorithms-that-quietly-decide-who-wins-page-one/",
+      "mobile": {
+        "cls": 0,
+        "lcpMs": 360,
+        "fcpMs": 360,
+        "longTasks": 2,
+        "tbtApproxMs": 263
+      },
+      "desktop": {
+        "cls": 0.0748,
+        "lcpMs": 64,
+        "fcpMs": 64,
+        "longTasks": 0,
+        "tbtApproxMs": 0
+      }
+    },
+    {
+      "page": "contact",
+      "path": "/contact/",
+      "mobile": {
+        "cls": 0,
+        "lcpMs": 592,
+        "fcpMs": 356,
+        "longTasks": 3,
+        "tbtApproxMs": 328
+      },
+      "desktop": {
+        "cls": 0.0128,
+        "lcpMs": 136,
+        "fcpMs": 76,
+        "longTasks": 0,
+        "tbtApproxMs": 0
+      }
+    },
+    {
+      "page": "ar",
+      "path": "/ar/",
+      "mobile": {
+        "cls": 0.0001,
+        "lcpMs": 720,
+        "fcpMs": 720,
+        "longTasks": 2,
+        "tbtApproxMs": 683
+      },
+      "desktop": {
+        "cls": 0.089,
+        "lcpMs": 164,
+        "fcpMs": 164,
+        "longTasks": 0,
+        "tbtApproxMs": 0
+      }
+    }
+  ],
+  "homeMobileDetail": {
+    "cls": 0,
+    "shifts": [],
+    "lcp": 1196,
+    "lcpEl": "p.hero-description-note.hero-intro",
+    "fcp": 1196,
+    "longTasks": [
+      {
+        "start": 2250,
+        "dur": 295
+      }
+    ]
+  },
+  "homeDesktopDetail": {
+    "cls": 0.32412514378233837,
+    "shifts": [
+      {
+        "value": 0.3232,
+        "startTime": 194,
+        "sources": [
+          {
+            "node": "div.hero-grid-sheet",
+            "prev": [
+              305,
+              154,
+              816,
+              746
+            ],
+            "curr": [
+              305,
+              238,
+              816,
+              662
+            ]
+          },
+          {
+            "node": "div.blob-pastel.blob-1",
+            "prev": [
+              0,
+              172,
+              260,
+              340
+            ],
+            "curr": [
+              0,
+              183,
+              260,
+              340
+            ]
+          },
+          {
+            "node": "div.hero-metrics-strip",
+            "prev": [
+              341,
+              821,
+              729,
+              79
+            ],
+            "curr": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "node": "div.blob-pastel.blob-3",
+            "prev": [
+              991,
+              222,
+              220,
+              220
+            ],
+            "curr": [
+              991,
+              239,
+              220,
+              220
+            ]
+          },
+          {
+            "node": "div.blob-pastel.blob-2",
+            "prev": [
+              1195,
+              748,
+              230,
+              152
+            ],
+            "curr": [
+              1195,
+              854,
+              230,
+              46
+            ]
+          }
+        ]
+      },
+      {
+        "value": 0.0004,
+        "startTime": 690,
+        "sources": [
+          {
+            "node": "span.hero-role-badge",
+            "prev": [
+              526,
+              537,
+              373,
+              45
+            ],
+            "curr": [
+              567,
+              537,
+              292,
+              43
+            ]
+          }
+        ]
+      }
+    ],
+    "lcp": 144,
+    "lcpEl": "p.hero-description-note.hero-intro",
+    "fcp": 144,
+    "longTasks": []
+  },
+  "coverage": {
+    "jsTotalKB": 102.9,
+    "jsUnusedKB": 0,
+    "jsFiles": [
+      {
+        "url": "/",
+        "totalKB": 0.7,
+        "unusedKB": 0
+      },
+      {
+        "url": "/",
+        "totalKB": 2,
+        "unusedKB": 0
+      },
+      {
+        "url": "/",
+        "totalKB": 0.5,
+        "unusedKB": 0
+      },
+      {
+        "url": "/js/lenis-init.js?v=mxoltr4u",
+        "totalKB": 2.1,
+        "unusedKB": 0
+      },
+      {
+        "url": "/js/content-store.js?v=mxoltr4u",
+        "totalKB": 31.1,
+        "unusedKB": 0
+      },
+      {
+        "url": "/js/animations.js?v=mxoltr4u",
+        "totalKB": 8.9,
+        "unusedKB": 0
+      },
+      {
+        "url": "/js/main.js?v=mxoltr4u",
+        "totalKB": 35.8,
+        "unusedKB": 0
+      },
+      {
+        "url": "/js/lenis.min.js?v=mxoltr4u",
+        "totalKB": 21.8,
+        "unusedKB": 0
+      },
+      {
+        "url": "/",
+        "totalKB": 0,
+        "unusedKB": 0
+      }
+    ],
+    "cssTotalKB": 107.8,
+    "cssUnusedKB": 46.3,
+    "cssFiles": [
+      {
+        "id": "style-sheet-5404-13",
+        "totalKB": 13.5,
+        "unusedKB": 2
+      },
+      {
+        "id": "style-sheet-5404-16",
+        "totalKB": 94.3,
+        "unusedKB": 44.3
+      }
+    ]
+  }
+}

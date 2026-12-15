@@ -1,0 +1,253 @@
+{
+  "generatedAt": "2026-12-15T13:49:04.204Z",
+  "pages": [
+    {
+      "page": "home",
+      "path": "/",
+      "mobile": {
+        "cls": 0,
+        "lcpMs": 384,
+        "fcpMs": 384,
+        "longTasks": 1,
+        "tbtApproxMs": 139
+      },
+      "desktop": {
+        "cls": 0.0007,
+        "lcpMs": 180,
+        "fcpMs": 180,
+        "longTasks": 0,
+        "tbtApproxMs": 0
+      }
+    },
+    {
+      "page": "about",
+      "path": "/about/",
+      "mobile": {
+        "cls": 0,
+        "lcpMs": 380,
+        "fcpMs": 380,
+        "longTasks": 2,
+        "tbtApproxMs": 304
+      },
+      "desktop": {
+        "cls": 0,
+        "lcpMs": 124,
+        "fcpMs": 124,
+        "longTasks": 0,
+        "tbtApproxMs": 0
+      }
+    },
+    {
+      "page": "services",
+      "path": "/services/",
+      "mobile": {
+        "cls": 0,
+        "lcpMs": 388,
+        "fcpMs": 388,
+        "longTasks": 2,
+        "tbtApproxMs": 226
+      },
+      "desktop": {
+        "cls": 0,
+        "lcpMs": 76,
+        "fcpMs": 76,
+        "longTasks": 0,
+        "tbtApproxMs": 0
+      }
+    },
+    {
+      "page": "meta-ads",
+      "path": "/services/meta-ads/",
+      "mobile": {
+        "cls": 0,
+        "lcpMs": 380,
+        "fcpMs": 380,
+        "longTasks": 2,
+        "tbtApproxMs": 337
+      },
+      "desktop": {
+        "cls": 0.013,
+        "lcpMs": 124,
+        "fcpMs": 84,
+        "longTasks": 0,
+        "tbtApproxMs": 0
+      }
+    },
+    {
+      "page": "projects",
+      "path": "/projects/",
+      "mobile": {
+        "cls": 0,
+        "lcpMs": 424,
+        "fcpMs": 380,
+        "longTasks": 1,
+        "tbtApproxMs": 9
+      },
+      "desktop": {
+        "cls": 0.0666,
+        "lcpMs": 68,
+        "fcpMs": 68,
+        "longTasks": 0,
+        "tbtApproxMs": 0
+      }
+    },
+    {
+      "page": "blog",
+      "path": "/blog/",
+      "mobile": {
+        "cls": 0,
+        "lcpMs": 496,
+        "fcpMs": 332,
+        "longTasks": 2,
+        "tbtApproxMs": 96
+      },
+      "desktop": {
+        "cls": 0.0041,
+        "lcpMs": 100,
+        "fcpMs": 64,
+        "longTasks": 0,
+        "tbtApproxMs": 0
+      }
+    },
+    {
+      "page": "blog-post",
+      "path": "/blog/5-google-algorithms-that-quietly-decide-who-wins-page-one/",
+      "mobile": {
+        "cls": 0,
+        "lcpMs": 372,
+        "fcpMs": 372,
+        "longTasks": 2,
+        "tbtApproxMs": 290
+      },
+      "desktop": {
+        "cls": 0,
+        "lcpMs": 76,
+        "fcpMs": 76,
+        "longTasks": 0,
+        "tbtApproxMs": 0
+      }
+    },
+    {
+      "page": "contact",
+      "path": "/contact/",
+      "mobile": {
+        "cls": 0,
+        "lcpMs": 576,
+        "fcpMs": 380,
+        "longTasks": 1,
+        "tbtApproxMs": 236
+      },
+      "desktop": {
+        "cls": 0.0183,
+        "lcpMs": 128,
+        "fcpMs": 92,
+        "longTasks": 0,
+        "tbtApproxMs": 0
+      }
+    },
+    {
+      "page": "ar",
+      "path": "/ar/",
+      "mobile": {
+        "cls": 0,
+        "lcpMs": 576,
+        "fcpMs": 308,
+        "longTasks": 1,
+        "tbtApproxMs": 39
+      },
+      "desktop": {
+        "cls": 0.0255,
+        "lcpMs": 92,
+        "fcpMs": 92,
+        "longTasks": 0,
+        "tbtApproxMs": 0
+      }
+    }
+  ],
+  "slow4gHome": {
+    "cls": 0.03023817253045894,
+    "shifts": [
+      {
+        "value": 0.0257,
+        "startTime": 1309
+      },
+      {
+        "value": 0.0022,
+        "startTime": 1403
+      },
+      {
+        "value": 0.0023,
+        "startTime": 3031
+      },
+      {
+        "value": 0,
+        "startTime": 3387
+      }
+    ],
+    "lcp": 608,
+    "fcp": 608,
+    "longTasks": []
+  },
+  "screenshotDiffs": [
+    {
+      "file": "home-390.png",
+      "diffPct": 10.645
+    },
+    {
+      "file": "home-768.png",
+      "diffPct": 6.994
+    },
+    {
+      "file": "home-1440.png",
+      "diffPct": 5.104
+    },
+    {
+      "file": "about-390.png",
+      "diffPct": 0
+    },
+    {
+      "file": "about-768.png",
+      "diffPct": 0
+    },
+    {
+      "file": "about-1440.png",
+      "diffPct": 0.01
+    },
+    {
+      "file": "services-390.png",
+      "diffPct": 0.124
+    },
+    {
+      "file": "services-768.png",
+      "diffPct": 0.057
+    },
+    {
+      "file": "services-1440.png",
+      "diffPct": 0.187
+    },
+    {
+      "file": "meta-ads-390.png",
+      "diffPct": 0
+    },
+    {
+      "file": "meta-ads-768.png",
+      "diffPct": 0
+    },
+    {
+      "file": "meta-ads-1440.png",
+      "diffPct": 0.01
+    },
+    {
+      "file": "projects-390.png",
+      "diffPct": 0.329
+    },
+    {
+      "file": "projects-768.png",
+      "diffPct": 0
+    },
+    {
+      "file": "projects-1440.png",
+      "diffPct": 0.013
+    }
+  ]
+}
