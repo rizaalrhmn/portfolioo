@@ -148,7 +148,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 .mobile-nav-toggle span { width: 100%; height: 3px; background-color: var(--ink-primary); border-radius: 2px; }
 
 .scrapbook-hero { padding: 3.5rem 0 4rem; position: relative; overflow: hidden; }
-.hero-bg-blobs { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.hero-bg-blobs { position: absolute; inset: 0; pointer-events: none; z-index: 0; contain: layout; }
 .blob-pastel { position: absolute; border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; filter: blur(28px); opacity: 0.55; }
 [data-theme="dark"] .hero-bg-blobs .blob-pastel { opacity: 0.14; }
 .blob-1 { width: 340px; height: 340px; background-color: #E0F2FE; top: 10%; left: -80px; }
@@ -186,6 +186,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 [data-theme="dark"] .scrapbook-stat-counter-chip { background-color: var(--bg-paper); border-color: #414653; color: var(--ink-primary); }
 .metric-counter-number { display: inline-block; font-variant-numeric: tabular-nums; }
 .scrapbook-scroll-progress-bar { position: fixed; top: 0; left: 0; width: 100%; height: 5px; background-color: rgba(24, 24, 27, 0.05); z-index: 10001; pointer-events: none; }
+.paper-toast { position: fixed; bottom: 2rem; right: 2rem; opacity: 0; transform: translateY(20px); pointer-events: none; z-index: 2000; }
 .scroll-progress-fill { height: 100%; width: 100%; transform-origin: left center; transform: scaleX(0); }
 
 @media (max-width: 980px) {
