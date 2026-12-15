@@ -26,7 +26,15 @@
     scheduleChunk(next);
   };
 
+  let cachedDocHeight = Math.max(0, document.documentElement.scrollHeight - document.documentElement.clientHeight);
+  const refreshDocHeight = () => {
+    cachedDocHeight = Math.max(0, document.documentElement.scrollHeight - document.documentElement.clientHeight);
+  };
+  window.addEventListener('resize', () => requestAnimationFrame(refreshDocHeight), { passive: true });
+  window.addEventListener('load', refreshDocHeight, { once: true });
+
   const bootAnimations = () => {
+    refreshDocHeight();
     runChunkedTasks([
       initScrollRevealEngine,
       initScrollProgressBar,
@@ -34,6 +42,7 @@
       init3DCardTiltPhysics,
       initParallaxElements,
       initCircularBackToTop,
+      initOffscreenAnimationPause,
       initCustomSmoothScroll
     ]);
   };
@@ -68,23 +77,23 @@
     if (!fill) return;
 
     let ticking = false;
+    let lastComplete = null;
 
     const updateProgress = () => {
       const scrollY = window.pageYOffset || document.documentElement.scrollTop;
-      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const docHeight = cachedDocHeight || Math.max(0, document.documentElement.scrollHeight - document.documentElement.clientHeight);
       const progress = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
 
       fill.style.transform = `scaleX(${progress})`;
 
-      // Dynamic nib rotation based on velocity
+      // Dynamic nib rotation based on velocity (only mutate textContent on state flip)
       if (nib) {
-        if (progress > 0.98) {
-          nib.textContent = '★';
-          nib.style.transform = 'rotate(0deg) scale(1.2)';
-        } else {
-          nib.textContent = '✏️';
-          nib.style.transform = `rotate(${15 + progress * 20}deg)`;
+        const isComplete = progress > 0.98;
+        if (isComplete !== lastComplete) {
+          nib.textContent = isComplete ? '★' : '✏️';
+          lastComplete = isComplete;
         }
+        nib.style.transform = isComplete ? 'rotate(0deg) scale(1.2)' : `rotate(${15 + progress * 20}deg)`;
       }
 
       ticking = false;
@@ -341,24 +350,37 @@
       progressCircle.style.strokeDashoffset = `${circumference}`;
     }
 
+    let bttTicking = false;
+    let lastOffsetStr = '';
+    let lastVisible = null;
+
     const updateRing = () => {
       const scrollY = window.pageYOffset || document.documentElement.scrollTop;
-      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const docHeight = cachedDocHeight || Math.max(0, document.documentElement.scrollHeight - document.documentElement.clientHeight);
       const progress = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
 
       if (progressCircle) {
-        const offset = circumference - (progress * circumference);
-        progressCircle.style.strokeDashoffset = `${offset.toFixed(1)}`;
+        const offsetStr = (circumference - (progress * circumference)).toFixed(1);
+        if (offsetStr !== lastOffsetStr) {
+          progressCircle.style.strokeDashoffset = offsetStr;
+          lastOffsetStr = offsetStr;
+        }
       }
 
-      if (scrollY > 280) {
-        btn.classList.add('visible');
-      } else {
-        btn.classList.remove('visible');
+      const isVisible = scrollY > 280;
+      if (isVisible !== lastVisible) {
+        btn.classList.toggle('visible', isVisible);
+        lastVisible = isVisible;
       }
+      bttTicking = false;
     };
 
-    window.addEventListener('scroll', updateRing, { passive: true });
+    window.addEventListener('scroll', () => {
+      if (!bttTicking) {
+        bttTicking = true;
+        requestAnimationFrame(updateRing);
+      }
+    }, { passive: true });
     updateRing();
 
     btn.addEventListener('click', (e) => {
@@ -391,6 +413,22 @@
         }
       });
     }
+  }
+
+  function initOffscreenAnimationPause() {
+    document.addEventListener('visibilitychange', () => {
+      document.documentElement.classList.toggle('tab-hidden', document.hidden);
+    }, { passive: true });
+
+    if (!('IntersectionObserver' in window)) return;
+    const targets = document.querySelectorAll('.scrapbook-hero, .services-scrapbook-section, .snake-stage-container, .cartoon-walker-wrap');
+    if (!targets.length) return;
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        entry.target.classList.toggle('anim-paused', !entry.isIntersecting);
+      }
+    }, { rootMargin: '120px 0px' });
+    targets.forEach((el) => io.observe(el));
   }
 
   /* ==========================================================================

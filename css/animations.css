@@ -251,7 +251,6 @@
 }
 
 .counter-animated {
-  will-change: transform, opacity;
   animation: counterPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
@@ -351,7 +350,6 @@
   stroke-linecap: round;
   stroke-dasharray: 126;
   stroke-dashoffset: 126;
-  transition: stroke-dashoffset 0.1s linear;
 }
 
 .back-to-top-icon {
@@ -414,8 +412,20 @@ article:hover .washi-tape::after,
 .ruled-paper:hover .washi-tape::after,
 .sticky-note-card:hover .washi-tape::after,
 .blog-hero-sheet:hover .washi-tape::after {
-  will-change: transform;
   animation: washiSheenSweep 0.8s ease forwards;
+}
+
+.anim-paused .blob-pastel,
+.anim-paused .svc-doodle,
+.anim-paused .cartoon-walker-wrap,
+.anim-paused .cartoon-walker-wrap *,
+.anim-paused .snake-stage-container *,
+.tab-hidden .blob-pastel,
+.tab-hidden .svc-doodle,
+.tab-hidden .cartoon-walker-wrap,
+.tab-hidden .cartoon-walker-wrap *,
+.tab-hidden .snake-stage-container * {
+  animation-play-state: paused !important;
 }
 
 @keyframes washiSheenSweep {
