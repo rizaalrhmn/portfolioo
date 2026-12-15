@@ -225,12 +225,12 @@ export const CONTACT_FAQS = [
 ];
 
 export const ABOUT = {
-  title: 'About Rizal Rahman | Digital Marketer & Designer',
+  title: 'Rizal Rahman | Freelance Digital Marketer',
   description:
-    'Meet Rizal Rahman, digital marketer and graphic designer helping businesses in Malta, Saudi Arabia and India turn paid ads into steady enquiries.',
+    'Meet Rizal Rahman, a freelance digital marketer helping Malta businesses grow with Meta Ads, Google Ads, SEO and ad creative. Request a free audit.',
   ogDescription:
     'Background, skills and CDA Academy training of Rizal Rahman — hands-on paid ads, SEO, social media and graphic design from strategy to delivery.',
-  h1: "Hi, I'm Rizal Rahman",
+  h1: 'About Rizal Rahman, Freelance Digital Marketer',
   lead:
     'Digital marketer and graphic designer based in Kerala, India, supporting Malta and international businesses with paid ads and creative production.',
   paragraphs: [

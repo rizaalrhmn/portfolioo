@@ -991,8 +991,8 @@ function buildServicesOverviewPage() {
     <div id="services-doodle-stage" class="services-doodle-layer is-active" aria-hidden="true"></div>
     <div class="section-head-center" style="position:relative;z-index:2;">
       <span class="eyebrow-pill pink">${SERVICES.length} Dedicated Services · Malta &amp; Beyond</span>
-      <h1>Digital Marketing &amp; Design Services for Malta Businesses</h1>
-      <p class="lead">Choose a focus area to switch categories, or open any service card for deliverables, workflow, and FAQs.</p>
+      <h1>Digital Marketing Services in Malta</h1>
+      <p class="lead">Direct freelance digital marketing services Malta businesses rely on—built for Valletta, Sliema, St. Julian’s, Birkirkara, and Gozo. Switch categories below or open any service for deliverables, process, and FAQs.</p>
     </div>
 
     <div class="filter-tabs-bar" role="tablist" aria-label="Service Categories" style="position:relative;z-index:2;">
@@ -1025,9 +1025,9 @@ ${ctaBandHtml(
     layout({
       pathName: '/services/',
       activeNav: '/services/',
-      title: 'Services: Ads, SEO & Design | Rizal Rahman',
+      title: 'Digital Marketing Services Malta | Rizal Rahman',
       description:
-        'Explore nine specialist services: Meta, Google, TikTok & Snapchat ads, SEO, social management, lead systems, ad creatives, branding and packaging.',
+        'Explore digital marketing services Malta businesses use: Meta, Google & TikTok ads, SEO, lead gen, social media & design. Request a free audit.',
       ogDescription:
         'Compare all nine freelance marketing and design services from Rizal Rahman — paid social, Google Search, SEO, lead funnels, creatives and print.',
       ogImage: abs('/images/og/services.jpg'),

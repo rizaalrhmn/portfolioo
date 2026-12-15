@@ -21,14 +21,14 @@ export const SERVICES = [
     group: 'digital-marketing',
     name: 'Meta Ads',
     shortName: 'Meta Ads',
-    h1: 'Meta Ads Specialist in Malta',
+    h1: 'Meta Ads Freelancer in Malta',
     featuredOnHome: true,
     accent: 'pink',
     tapeClass: 'tape-pink',
     doodle: 'megaphone',
-    title: 'Meta Ads Specialist in Malta | Rizal Rahman',
+    title: 'Meta Ads Freelancer Malta | Rizal Rahman',
     metaDescription:
-      'Work with a Meta ads specialist in Malta for Facebook and Instagram campaigns. Pixel & CAPI tracking, custom ad visuals and weekly optimisation.',
+      'Hire a Meta ads freelancer Malta businesses trust for Facebook and Instagram ads, Pixel plus CAPI tracking and weekly optimisation. Request a free audit.',
     ogDescription:
       'Facebook and Instagram lead campaigns built for Malta and Gozo audiences, combining strategy, Pixel plus CAPI tracking and fresh weekly creatives.',
     eyebrow: 'Digital Marketing',
@@ -40,7 +40,7 @@ export const SERVICES = [
     summary:
       'Facebook & Instagram lead generation, retargeting, and creative testing built to turn local attention into qualified enquiries.',
     promise:
-      'Work directly with a Meta ads specialist in Malta who plans your Facebook and Instagram campaigns, builds the visuals, and verifies Pixel tracking.',
+      'Work directly with a Meta ads freelancer Malta businesses rely on to plan Facebook and Instagram campaigns, build custom creatives, and verify Pixel tracking.',
     whatsappText: "Hi Rizal, I'm interested in Meta Ads management for my business.",
     included: [
       'Meta Business Manager, Pixel & Conversions API audit or setup',
@@ -123,9 +123,9 @@ export const SERVICES = [
     accent: 'blue',
     tapeClass: 'tape-blue',
     doodle: 'target',
-    title: 'Google Ads Freelancer in Malta | Rizal Rahman',
+    title: 'Google Ads Freelancer Malta | Rizal Rahman',
     metaDescription:
-      'Work with a Google Ads freelancer in Malta for high-intent Search campaigns. Tight negative keywords, GA4 conversion tracking and bid control.',
+      'Work with a Google Ads freelancer Malta SMEs trust for Search & PPC campaigns. Negative keywords, GA4 tracking and bid control. Request a free audit.',
     ogDescription:
       'Capture buyers actively searching Google in Malta and Gozo with tightly grouped Search ads, weekly query pruning and clean Tag Manager tracking.',
     eyebrow: 'Digital Marketing',
@@ -137,7 +137,7 @@ export const SERVICES = [
     summary:
       'High-intent Search and Performance Max campaigns capturing people actively searching for what you offer in Malta.',
     promise:
-      'Intent-driven Google Search and display campaigns with tight negative keywords and clean GA4 conversion tracking.',
+      'Work with a Google Ads freelancer Malta companies trust for intent-driven Search and PPC campaigns with tight negative keywords and clean GA4 conversion tracking.',
     whatsappText: "Hi Rizal, I'm interested in Google Ads management for my business.",
     included: [
       'Account structure, keyword intent mapping, and competitor research',
@@ -214,13 +214,14 @@ export const SERVICES = [
     group: 'digital-marketing',
     name: 'TikTok & Snapchat Ads',
     shortName: 'TikTok & Snapchat',
+    h1: 'TikTok Ads Malta & Snapchat Advertising',
     featuredOnHome: true,
     accent: 'yellow',
     tapeClass: 'tape-yellow',
     doodle: 'phone',
-    title: 'TikTok & Snapchat Ads in Malta | Rizal Rahman',
+    title: 'TikTok Ads Malta & Snapchat Ads | Rizal Rahman',
     metaDescription:
-      'TikTok and Snapchat Ads in Malta. Short-form vertical creatives, pixel setup, audience testing, and lead forms tailored for mobile-first consumers.',
+      'Run high-converting TikTok ads Malta and Snapchat ads Malta campaigns. 9:16 vertical creatives, pixel setup & native lead forms. Request a free audit.',
     ogDescription:
       'Vertical 9:16 video hooks, kinetic callouts and native instant lead forms on TikTok and Snapchat to reach mobile-first shoppers quickly.',
     eyebrow: 'Digital Marketing',
@@ -232,7 +233,7 @@ export const SERVICES = [
     summary:
       'Full-funnel TikTok and Snapchat paid campaigns, creative direction, and native lead forms built for fast mobile discovery.',
     promise:
-      'Platform-native vertical ad campaigns—proven in competitive GCC furniture & retail markets—designed to stop thumbs and capture leads.',
+      'Platform-native TikTok ads Malta and Snapchat ads Malta campaigns—proven in competitive GCC furniture & retail markets—designed to stop thumbs and capture leads.',
     whatsappText: "Hi Rizal, I'm interested in TikTok & Snapchat Ads for my business.",
     included: [
       'TikTok Ads Manager & Snapchat Ads Manager account and Pixel setup',
@@ -306,14 +307,14 @@ export const SERVICES = [
     group: 'digital-marketing',
     name: 'Social Media Management',
     shortName: 'Social Media',
-    h1: 'Social Media Management in Malta',
+    h1: 'Social Media Manager in Malta',
     featuredOnHome: false,
     accent: 'mint',
     tapeClass: 'tape-yellow',
     doodle: 'sparkle',
-    title: 'Social Media Management in Malta | Rizal Rahman',
+    title: 'Social Media Manager Malta | Rizal Rahman',
     metaDescription:
-      'Organic social media management in Malta: monthly content calendars, consistent posting, community replies and clear reports for local businesses.',
+      'Work with a freelance social media manager Malta businesses rely on for monthly content calendars, posting and clear reporting. Request a free audit.',
     ogDescription:
       'Keep your Instagram, Facebook and LinkedIn pages active with planned calendars, steady publishing, polite community replies and simple reports.',
     eyebrow: 'Digital Marketing',
@@ -325,7 +326,7 @@ export const SERVICES = [
     summary:
       'Steady organic publishing for Instagram, Facebook, and LinkedIn so prospective buyers see an active, trustworthy local business.',
     promise:
-      'Reliable social media management Malta businesses can hand over with confidence—covering monthly content calendars, scheduling, community management, and clear organic reports.',
+      'Work with a freelance social media manager Malta businesses can hand over with confidence—covering monthly content calendars, scheduling, community management, and clear organic reports.',
     whatsappText: "Hi Rizal, I'm interested in Social Media Management.",
     included: [
       'Monthly content calendar planned around your services, seasonal offers, and buyer questions',
@@ -402,13 +403,14 @@ export const SERVICES = [
     group: 'digital-marketing',
     name: 'SEO & Local Search',
     shortName: 'SEO',
+    h1: 'SEO Freelancer in Malta',
     featuredOnHome: true,
     accent: 'purple',
     tapeClass: 'tape-blue',
     doodle: 'search',
-    title: 'SEO & Local Search in Malta | Rizal Rahman',
+    title: 'SEO Freelancer Malta | Rizal Rahman',
     metaDescription:
-      'Technical, on-page and local SEO for Malta businesses. Clean site structure, Google Business Profile fixes and content built for organic leads.',
+      'Hire an SEO freelancer Malta businesses trust for local SEO Malta, technical fixes, Google Business Profile and organic leads. Request a free audit.',
     ogDescription:
       'Improve Google Search and Map Pack visibility across Malta and Gozo with technical cleanups, valid JSON-LD schema and local search foundations.',
     eyebrow: 'Digital Marketing',
@@ -420,7 +422,7 @@ export const SERVICES = [
     summary:
       'Technical cleanup, local Malta SEO, Google Business Profile optimization, and search-structured pages that earn steady organic leads.',
     promise:
-      'Clean technical foundations, structured service pages, and local search signals so customers find you without paying for every click.',
+      'Work with an SEO freelancer Malta businesses count on for technical foundations, local SEO Malta signals, and structured service pages that earn steady organic leads.',
     whatsappText: "Hi Rizal, I'm interested in SEO for my website.",
     included: [
       'Technical site crawl: indexing, canonicals, redirects, speed, and schema markup',
@@ -493,14 +495,14 @@ export const SERVICES = [
     group: 'digital-marketing',
     name: 'Lead Generation Systems',
     shortName: 'Lead Generation',
-    h1: 'Lead Generation Systems in Malta',
+    h1: 'Lead Generation in Malta',
     featuredOnHome: false,
     accent: 'orange',
     tapeClass: 'tape-pink',
     doodle: 'funnel',
-    title: 'Lead Generation Systems in Malta | Rizal Rahman',
+    title: 'Lead Generation Malta | Rizal Rahman',
     metaDescription:
-      'Full lead generation systems in Malta: qualifying forms, landing pages, WhatsApp lead follow-up, tracking and CRM setup for clinics and local firms.',
+      'Full lead generation Malta systems for B2B & local firms: qualifying forms, landing pages, WhatsApp follow-up and CRM tracking. Request a free audit.',
     ogDescription:
       'Stop ad leads going cold: build qualifying forms, fast landing pages, instant WhatsApp follow-ups and clear CRM tracking for Malta businesses.',
     eyebrow: 'Digital Marketing',
@@ -512,7 +514,7 @@ export const SERVICES = [
     summary:
       'Complete lead funnels built from click to consultation: qualifying forms, focused landing pages, WhatsApp follow-up flows, and simple CRM tracking.',
     promise:
-      'Traffic only turns into bookings when what happens after the click is built properly—from landing page clarity to instant WhatsApp follow-up and CRM tracking.',
+      'Traffic only turns into bookings when lead generation Malta systems are built properly—from landing page clarity and B2B qualifying forms to instant WhatsApp follow-up and CRM tracking.',
     whatsappText: "Hi Rizal, I'm interested in setting up a Lead Generation system.",
     included: [
       'Offer framing and consultation hook positioning across search and social traffic',
@@ -600,14 +602,14 @@ export const SERVICES = [
     group: 'graphic-design',
     name: 'Ad Creatives & Social Media Design',
     shortName: 'Ad Creatives & Social',
-    h1: 'Ad Creatives & Social Media Design in Malta',
+    h1: 'Ad Creatives & Ad Design in Malta',
     featuredOnHome: true,
     accent: 'pink',
     tapeClass: 'tape-pink',
     doodle: 'brush',
-    title: 'Ad Creatives & Social Design in Malta | Rizal Rahman',
+    title: 'Ad Creatives Malta | Rizal Rahman',
     metaDescription:
-      'Hire a graphic designer in Malta for scroll-stopping ad creatives, Instagram posts, carousels, stories and editable social templates. Fast turnaround.',
+      'Get scroll-stopping ad creatives Malta brands use across Facebook, Instagram & TikTok. Custom static ads, carousels & templates. Request a free audit.',
     ogDescription:
       'One designer for paid social ad packs, Instagram carousels, story graphics and reusable Figma or Photoshop templates tailored for phone screens.',
     eyebrow: 'Graphic Design',
@@ -619,7 +621,7 @@ export const SERVICES = [
     summary:
       'Combined ad creative design and organic social media graphics built for small phone screens—giving your campaigns and feeds one sharp visual voice.',
     promise:
-      'Work directly with a freelance graphic designer Malta brands trust for static and motion ad creatives alongside Instagram posts, carousels, and reusable template kits.',
+      'Work directly with a designer for ad creatives Malta brands trust—custom static and motion ad creative design alongside Instagram posts, carousels, and reusable template kits.',
     whatsappText: "Hi Rizal, I'm interested in Ad Creatives & Social Media Design.",
     included: [
       'Direct-response static ads (comparison frames, offer cards, proof badges, product cutouts)',
@@ -713,9 +715,9 @@ export const SERVICES = [
     accent: 'yellow',
     tapeClass: 'tape-yellow',
     doodle: 'pentool',
-    title: 'Brand Identity Design in Malta | Rizal Rahman',
+    title: 'Brand Identity Design Malta | Rizal Rahman',
     metaDescription:
-      'Brand identity design in Malta. Logo systems, colour palettes, typography, packaging accents, and practical brand guidelines built for digital and print.',
+      'Bespoke brand identity design Malta businesses need: logo systems, colour palettes, typography and practical brand guidelines. Request a free audit.',
     ogDescription:
       'Build a recognisable visual identity in Malta with crisp vector logos, balanced colour systems, clean typography and practical brand guidelines.',
     eyebrow: 'Graphic Design',
@@ -727,8 +729,31 @@ export const SERVICES = [
     summary:
       'Logos, typography pairings, colour systems, and practical brand guidelines designed to work cleanly from favicons to signage.',
     promise:
-      'Distinct, uncluttered visual identities built with vector precision so your brand stays consistent everywhere customers meet you.',
+      'Bespoke brand identity design Malta startups and growing SMEs can use everywhere—distinct vector logo suites, colour tokens, typography, and clear guidelines built for digital and print.',
     whatsappText: "Hi Rizal, I'm interested in Brand Identity design.",
+    sections: [
+      {
+        heading: 'Why Brand Identity Design Matters in Malta’s Compact Market',
+        paragraphs: [
+          'Malta is a tight-knit market across Valletta, Sliema, St. Julian’s, Birkirkara, the Mrieħel CBD, and Gozo. Buyers frequently see the same business on Instagram, Google Maps, shop signage, and printed brochures within the same week. When your logo, colours, and typography look mismatched across those touchpoints, trust drops before anyone reads your offer.',
+          'Strong brand identity design Malta companies rely on solves that before you scale paid traffic. Instead of paying for a generic template logo that blurs on mobile avatars or fails at a local printer, you get a clean vector identity engineered for both phone screens and physical production.',
+        ],
+      },
+      {
+        heading: 'How I Build Brand Systems Remotely for Malta & Gozo',
+        paragraphs: [
+          'Working remotely from Kerala, India during Malta weekday hours (Mon–Fri, 09:00–17:00 CET/CEST), I handle every stage personally—no agency account-manager layers or junior hand-offs. After a short brief on your audience and positioning, I test logo concepts directly on social avatars, website headers, and signage mockups.',
+          'My design background includes brand identity and visual systems for [MIHDAB](/projects/) and consumer product work for [Zviz](/projects/), alongside coordinating creative production at Monochrome FX. Every brand kit ships with master AI, SVG, EPS, and PDF vector files, exact CMYK/RGB/Hex values, and a concise guidelines document your team or printer can follow immediately.',
+        ],
+      },
+      {
+        heading: 'Malta Industries Suited to a Brand Identity Refresh',
+        paragraphs: [
+          'This service fits hospitality venues and restaurants updating menus and signage, retail and e-commerce stores launching new lines, clinics and healthcare practices building patient trust, real estate and professional services firms in Mrieħel, and B2B iGaming suppliers needing crisp presentation decks.',
+          'Once your visual system is locked in, it connects straight into [Ad Creatives & Social Media Design](/services/ad-creatives/), [Packaging Design](/services/packaging-design/), and [Meta Ads](/services/meta-ads/) without losing visual consistency.',
+        ],
+      },
+    ],
     included: [
       'Primary logo mark, secondary lockup, and compact icon/favicon variations',
       'Curated colour system with hex, RGB, and print CMYK specifications',
@@ -766,6 +791,10 @@ export const SERVICES = [
         q: 'Can you apply the new identity straight onto packaging or social templates?',
         a: 'Yes, brand identity projects pair smoothly with packaging design and social media template kits.',
       },
+      {
+        q: 'How does remote brand identity collaboration work with Malta clients?',
+        a: 'We align on brief and feedback during weekday Malta business hours (09:00–17:00 CET/CEST) via Google Meet, email, or WhatsApp, with clear milestone previews before final vector handover.',
+      },
     ],
   },
   {
@@ -777,9 +806,9 @@ export const SERVICES = [
     accent: 'mint',
     tapeClass: 'tape-blue',
     doodle: 'package',
-    title: 'Packaging Design in Malta | Rizal Rahman',
+    title: 'Packaging Design Malta | Rizal Rahman',
     metaDescription:
-      'Print-ready packaging design in Malta. Dielines, label layouts, hierarchy, shelf impact, and clean production files ready for manufacturers.',
+      'Print-ready packaging design Malta brands rely on: manufacturer dielines, retail labels, 3D mockups and CMYK pre-press files. Request a free audit.',
     ogDescription:
       'Shelf-ready box, pouch and label layouts designed directly on manufacturer dielines with realistic Blender 3D mockups before printing.',
     eyebrow: 'Graphic Design',
@@ -791,8 +820,30 @@ export const SERVICES = [
     summary:
       'Shelf-ready boxes, pouches, and product labels with clean hierarchy, compliance space, and press-ready vector artwork.',
     promise:
-      'Tactile, eye-catching packaging artwork built directly onto printer dielines—including 3D mockups before you pay for print runs.',
+      'Print-ready packaging design Malta product brands rely on—tactile box, pouch, and label layouts built directly onto manufacturer dielines with 3D mockups before you pay for print runs.',
     whatsappText: "Hi Rizal, I'm interested in Packaging Design.",
+    sections: [
+      {
+        heading: 'Shelf Impact & Print Precision for Malta Product Brands',
+        paragraphs: [
+          'Whether you sell artisan food, beverages, skincare, or supplements in Malta supermarkets, boutique shops in Valletta and Victoria, or online across the EU, your packaging has seconds to earn attention. Good packaging design Malta brands invest in balances front-of-pack shelf punch with crisp legibility on every side panel.',
+          'Because I work directly on your manufacturer’s exact dieline PDF or AI template, bleed zones, folds, barcodes, nutrition tables, and bilingual or EU regulatory copy sit cleanly inside safe print margins—preventing costly press-run mistakes.',
+        ],
+      },
+      {
+        heading: 'From Manufacturer Dieline to Blender 3D Previews',
+        paragraphs: [
+          'Before you commit to printing plates or pouch cylinders, I build realistic Blender 3D and Photoshop mockups so you can inspect proportions, colour contrast, and finish from multiple angles. Those same 3D renders can also be reused immediately in your [Ad Creatives](/services/ad-creatives/), [Meta Ads](/services/meta-ads/), and online store listings.',
+          'I have designed pouch packaging and campaign visuals for consumer brands including [Zviz](/projects/) coconut water powder and [COCOZEST](/projects/). Working remotely from India with Mon–Fri Malta hour overlap, I deliver press-ready CMYK PDF and AI files with outlined fonts and clearly separated spot or foil layers.',
+        ],
+      },
+      {
+        heading: 'Ideal Products & Industries in Malta',
+        paragraphs: [
+          'This service suits local Maltese food and beverage producers, olive oil and condiment makers, coffee roasters, health and supplement stockists, cosmetics labels, and retail/e-commerce brands rolling out multi-flavour SKUs. Pair it with [Brand Identity Design](/services/brand-identity/) when launching a new line from scratch.',
+        ],
+      },
+    ],
     included: [
       'Front-of-pack visual hierarchy designed to stand out on shelves and in product photos',
       'Accurate artwork placement on your manufacturer dieline with bleed and safe margins',
@@ -829,6 +880,10 @@ export const SERVICES = [
       {
         q: 'What food & consumer packaging work have you handled?',
         a: 'I designed packaging and campaign visuals for brands including Zviz coconut water powder in India.',
+      },
+      {
+        q: 'Can you prepare files for European and Maltese printers?',
+        a: 'Yes. Final artwork is exported in press-ready CMYK PDF/AI format with 3mm+ bleeds, outlined typography, and cleanly separated die/spot layers matching your printer specification.',
       },
     ],
   },
