@@ -12,7 +12,7 @@ export const SITE = {
 
   name: 'Rizal Rahman',
   brand: 'Rizal Rahman — Freelance Digital Marketing in Malta',
-  jobTitle: 'Manager',
+  jobTitle: 'Freelance Digital Marketer',
   tagline: 'Freelance Digital Marketing in Malta Built for Measurable Pipeline',
 
   // Single source of truth for contact email (change here to switch to @rizalrhmn.com later).
@@ -33,6 +33,7 @@ export const SITE = {
   // Social profile URLs for Person.sameAs schema
   sameAs: [
     'https://www.facebook.com/meet.rizal',
+    'https://x.com/rizalra96',
     'https://www.instagram.com/meet.rizal/',
   ],
 

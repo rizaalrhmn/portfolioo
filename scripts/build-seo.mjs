@@ -436,7 +436,7 @@ const personLd = () => ({
   '@id': personId,
   name: SITE.name,
   alternateName: 'Rizal Rahman MK',
-  jobTitle: 'Freelance Digital Marketer',
+  jobTitle: SITE.jobTitle,
   url: abs('/'),
   image: abs(SITE.portrait),
   email: SITE.email,
