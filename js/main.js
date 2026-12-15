@@ -20,7 +20,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const deferredTasks = [
     initNavigationScrollSpy,
-    initDynamicContent,
+    () => { if (typeof getProjects === 'function') renderDynamicProjects(); },
+    () => { if (typeof getProjects === 'function') renderDynamicTestimonials(); },
+    () => { if (typeof getProjects === 'function') renderDynamicProfile(); },
+    initHomeBlogSync,
     initCaseStudyModal,
     initProjectsSectionVisibility,
     initCreativeStudioInteractivity,
@@ -337,14 +340,9 @@ function initProjectsSectionVisibility() {
 /* ==========================================================================
    3. DYNAMIC CONTENT SYNCHRONIZATION WITH ADMIN STORE
    ========================================================================== */
-function initDynamicContent() {
+function initHomeBlogSync() {
   if (typeof getProjects !== 'function') return;
-
-  renderDynamicProjects();
-  renderDynamicTestimonials();
-  renderDynamicProfile();
   renderDynamicHomeBlogs();
-
   window.addEventListener('rizal:blogs-synced', () => {
     renderDynamicHomeBlogs();
   });

@@ -275,6 +275,7 @@ async function buildJsBundles() {
     src = src
       .replace(/import\('\/js\/ai-pet\.js'\)/g, `import('/js/ai-pet.js?v=${ASSET_V}')`)
       .replace(/import\('\/js\/sketch-game\.js'\)/g, `import('/js/sketch-game.js?v=${ASSET_V}')`)
+      .replace(/import\('\/js\/blog-share\.js'\)/g, `import('/js/blog-share.js?v=${ASSET_V}')`)
       .replace(/'\/css\/ai-pet\.min\.css'/g, `'/css/ai-pet.min.css?v=${ASSET_V}'`)
       .replace(/'\/js\/lenis\.min\.js'/g, `'/js/lenis.min.js?v=${ASSET_V}'`);
     await fs.writeFile(filePath, minifyJs(src));
