@@ -19,27 +19,27 @@ const ACCENTS = {
 };
 
 const PAGES = [
-  { slug: 'home', pill: 'MALTA & GOZO', title: 'Freelance Digital Marketing in Malta', sub: 'Paid ads, SEO, lead funnels & graphic design built together', accent: 'pink' },
+  { slug: 'home', pill: 'MALTA & GOZO', title: 'Freelance Digital Marketing in Dammam', sub: 'Paid ads, SEO, lead funnels & graphic design built together', accent: 'pink' },
   { slug: 'about', pill: 'ABOUT', title: 'About Rizal Rahman', sub: 'Digital Marketer & Graphic Designer · Monochrome FX & CDA Academy', accent: 'blue' },
   { slug: 'services', pill: '9 SERVICES', title: 'Services: Ads, SEO & Design', sub: 'Meta, Google, TikTok & Snapchat ads, SEO, social & brand design', accent: 'pink' },
-  { slug: 'meta-ads', pill: 'DIGITAL MARKETING', title: 'Meta Ads Specialist in Malta', sub: 'Facebook & Instagram campaigns, Pixel + CAPI tracking & ad visuals', accent: 'pink' },
-  { slug: 'google-ads', pill: 'DIGITAL MARKETING', title: 'Google Ads Freelancer in Malta', sub: 'High-intent Search campaigns, negative keywords & GA4 tracking', accent: 'blue' },
-  { slug: 'seo', pill: 'DIGITAL MARKETING', title: 'SEO & Local Search in Malta', sub: 'Technical SEO, structured schema & Google Business Profile growth', accent: 'purple' },
-  { slug: 'tiktok-snapchat-ads', pill: 'DIGITAL MARKETING', title: 'TikTok & Snapchat Ads in Malta', sub: '9:16 vertical creative hooks & native lead forms for mobile buyers', accent: 'yellow' },
-  { slug: 'lead-generation', pill: 'DIGITAL MARKETING', title: 'Lead Generation Systems in Malta', sub: 'Qualifying forms, landing pages, WhatsApp follow-up & CRM tracking', accent: 'orange' },
-  { slug: 'social-media-management', pill: 'DIGITAL MARKETING', title: 'Social Media Management in Malta', sub: 'Monthly organic content calendars, scheduling & community replies', accent: 'mint' },
-  { slug: 'ad-creatives', pill: 'GRAPHIC DESIGN', title: 'Ad Creatives & Social Media Design in Malta', sub: 'Scroll-stopping ad visuals, Instagram carousels & reusable templates', accent: 'pink' },
-  { slug: 'brand-identity', pill: 'GRAPHIC DESIGN', title: 'Brand Identity Design in Malta', sub: 'Vector logo suites, colour palettes, typography & brand guidelines', accent: 'yellow' },
-  { slug: 'packaging-design', pill: 'GRAPHIC DESIGN', title: 'Packaging Design in Malta', sub: 'Manufacturer dieline artwork for boxes, pouches & 3D mockups', accent: 'mint' },
+  { slug: 'meta-ads', pill: 'DIGITAL MARKETING', title: 'Meta Ads Specialist in Dammam', sub: 'Facebook & Instagram campaigns, Pixel + CAPI tracking & ad visuals', accent: 'pink' },
+  { slug: 'google-ads', pill: 'DIGITAL MARKETING', title: 'Google Ads Freelancer in Dammam', sub: 'High-intent Search campaigns, negative keywords & GA4 tracking', accent: 'blue' },
+  { slug: 'seo', pill: 'DIGITAL MARKETING', title: 'SEO & Local Search in Dammam', sub: 'Technical SEO, structured schema & Google Business Profile growth', accent: 'purple' },
+  { slug: 'tiktok-snapchat-ads', pill: 'DIGITAL MARKETING', title: 'TikTok & Snapchat Ads in Dammam', sub: '9:16 vertical creative hooks & native lead forms for mobile buyers', accent: 'yellow' },
+  { slug: 'lead-generation', pill: 'DIGITAL MARKETING', title: 'Lead Generation Systems in Dammam', sub: 'Qualifying forms, landing pages, WhatsApp follow-up & CRM tracking', accent: 'orange' },
+  { slug: 'social-media-management', pill: 'DIGITAL MARKETING', title: 'Social Media Management in Dammam', sub: 'Monthly organic content calendars, scheduling & community replies', accent: 'mint' },
+  { slug: 'ad-creatives', pill: 'GRAPHIC DESIGN', title: 'Ad Creatives & Social Media Design in Dammam', sub: 'Scroll-stopping ad visuals, Instagram carousels & reusable templates', accent: 'pink' },
+  { slug: 'brand-identity', pill: 'GRAPHIC DESIGN', title: 'Brand Identity Design in Dammam', sub: 'Vector logo suites, colour palettes, typography & brand guidelines', accent: 'yellow' },
+  { slug: 'packaging-design', pill: 'GRAPHIC DESIGN', title: 'Packaging Design in Dammam', sub: 'Manufacturer dieline artwork for boxes, pouches & 3D mockups', accent: 'mint' },
   { slug: 'projects', pill: 'PORTFOLIO', title: 'Projects & Case Studies', sub: 'International paid social, brand design, packaging & film VFX credits', accent: 'blue' },
-  { slug: 'blog', pill: 'BLOG', title: 'Digital Marketing Blog for Malta', sub: 'Plain-English guides on paid ads, lead follow-up, SEO & design', accent: 'pink' },
-  { slug: 'contact', pill: 'CONTACT', title: 'Contact Rizal Rahman', sub: 'WhatsApp +91 96337 10746 · Mon–Fri Malta working-hour replies', accent: 'mint' },
+  { slug: 'blog', pill: 'BLOG', title: 'Digital Marketing Blog for Dammam', sub: 'Plain-English guides on paid ads, lead follow-up, SEO & design', accent: 'pink' },
+  { slug: 'contact', pill: 'CONTACT', title: 'Contact Rizal Rahman', sub: 'WhatsApp +91 96337 10746 · Mon–Fri Dammam working-hour replies', accent: 'mint' },
   { slug: 'ar', pill: 'النسخة العربية', title: 'ريزال رحمن — تسويق رقمي وتصميم جرافيك', sub: 'إعلانات ميتا وتيك توك وسناب شات وجوجل وتصاميم إبداعية للأعمال', accent: 'pink', rtl: true },
-  { slug: '5-google-algorithms-that-quietly-decide-who-wins-page-one', pill: 'SEO GUIDE', title: '5 Google Algorithms That Quietly Decide Who Wins Page One', sub: 'How rankings work and what Malta business owners should fix first', accent: 'purple' },
+  { slug: '5-google-algorithms-that-quietly-decide-who-wins-page-one', pill: 'SEO GUIDE', title: '5 Google Algorithms That Quietly Decide Who Wins Page One', sub: 'How rankings work and what Dammam business owners should fix first', accent: 'purple' },
 ];
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
-const portraitB64 = fs.readFileSync(path.join(ROOT, 'images/rizal-rahman-freelance-digital-marketer-malta.webp')).toString('base64');
+const portraitB64 = fs.readFileSync(path.join(ROOT, 'images/freelance-digital-marketing-consultant-dammam.webp')).toString('base64');
 const portraitSrc = `data:image/webp;base64,${portraitB64}`;
 
 function buildHtml(p) {

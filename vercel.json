@@ -28,9 +28,11 @@
     { "source": "/pricing/", "destination": "/services/", "permanent": true },
     { "source": "/pricing-malta", "destination": "/services/", "permanent": true },
     { "source": "/pricing-malta/", "destination": "/services/", "permanent": true },
-    { "source": "/images/freelance-digital-marketing-in-malta.webp", "destination": "/images/rizal-rahman-freelance-digital-marketer-malta.webp", "permanent": true },
-    { "source": "/images/freelance-digital-marketing-in-malta-480w.webp", "destination": "/images/rizal-rahman-freelance-digital-marketer-malta-480w.webp", "permanent": true },
-    { "source": "/images/og-default.jpg", "destination": "/images/rizal-rahman-digital-marketing-malta-og.jpg", "permanent": true },
+    { "source": "/images/freelance-digital-marketing-in-malta.webp", "destination": "/images/freelance-digital-marketing-consultant-dammam.webp", "permanent": true },
+    { "source": "/images/freelance-digital-marketing-in-malta-480w.webp", "destination": "/images/freelance-digital-marketing-consultant-dammam-480w.webp", "permanent": true },
+    { "source": "/images/rizal-rahman-freelance-digital-marketer-malta.webp", "destination": "/images/freelance-digital-marketing-consultant-dammam.webp", "permanent": true },
+    { "source": "/images/rizal-rahman-freelance-digital-marketer-malta-480w.webp", "destination": "/images/freelance-digital-marketing-consultant-dammam-480w.webp", "permanent": true },
+    { "source": "/images/og-default.jpg", "destination": "/images/og-freelance-digital-marketing-consultant-dammam.webp", "permanent": true },
     { "source": "/assets/images/signature.webp", "destination": "/assets/images/rizal-rahman-handwritten-signature.webp", "permanent": true },
     { "source": "/assets/images/project-saudi-rpm.webp", "destination": "/assets/images/saudi-rpm-client-logo.webp", "permanent": true },
     { "source": "/assets/images/project-prometheus-medical-international.webp", "destination": "/assets/images/prometheus-training-center-ksa-logo.webp", "permanent": true },
@@ -41,7 +43,8 @@
     { "source": "/assets/images/project-3-art.webp", "destination": "/assets/images/zviz-pouch-packaging-design.webp", "permanent": true },
     { "source": "/assets/images/project-4-card.webp", "destination": "/assets/images/brand-identity-social-media-design.webp", "permanent": true },
     { "source": "/assets/images/project-5-card.webp", "destination": "/assets/images/kinetix-motion-ad-creatives-design.webp", "permanent": true },
-    { "source": "/assets/images/project-6-card.webp", "destination": "/assets/images/seo-freelancer-malta-local-seo.webp", "permanent": true },
+    { "source": "/assets/images/project-6-card.webp", "destination": "/assets/images/meta-ads-campaign-dammam-saudi-arabia.webp", "permanent": true },
+    { "source": "/assets/images/seo-freelancer-malta-local-seo.webp", "destination": "/assets/images/meta-ads-campaign-dammam-saudi-arabia.webp", "permanent": true },
     { "source": "/assets/images/vanitha-mess.webp", "destination": "/assets/images/vanitha-mess-movie-poster-vfx-coordinator.webp", "permanent": true },
     { "source": "/assets/images/sarkeet.webp", "destination": "/assets/images/sarkeet-movie-poster-vfx.webp", "permanent": true },
     { "source": "/assets/images/shabab-al-bomb-2-film.webp", "destination": "/assets/images/shabab-al-bomb-2-movie-poster-vfx.webp", "permanent": true },
@@ -84,7 +87,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://api.web3forms.com https://hfymxwfozvxpxjnprzvz.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'self' https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://hfymxwfozvxpxjnprzvz.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://*.googletagmanager.com; frame-src 'self' https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com"
         }
       ]
     },

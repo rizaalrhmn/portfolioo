@@ -6,7 +6,7 @@
 //   - /                (Summary Home, 9 sections)
 //   - /about/          (Story, skills, platforms, Brands I've Worked With)
 //   - /services/       (Digital Marketing & Graphic Design overview + doodles)
-//   - /services/<slug>/ (10 individual Malta-focused service pages)
+//   - /services/<slug>/ (10 individual Dammam, Saudi Arabia-focused service pages)
 //   - /projects/       (Filterable portfolio grid)
 //   - /blog/           (Published blog listing from Supabase)
 //   - /blog/<slug>/    (Pre-rendered articles with extracted cover images)
@@ -458,7 +458,7 @@ const personLd = () => ({
     'Social Media Management',
     'Graphic Design',
   ],
-  areaServed: [{ '@type': 'Country', name: 'Malta' }],
+  areaServed: [{ '@type': 'City', name: 'Dammam' }, { '@type': 'AdministrativeArea', name: 'Eastern Province' }, { '@type': 'Country', name: 'Saudi Arabia' }],
   ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
 });
 
@@ -471,7 +471,7 @@ const professionalServiceLd = (nameOverride = null) => ({
   email: SITE.email,
   ...(SITE.whatsapp ? { telephone: '+' + SITE.whatsapp } : {}),
   founder: { '@id': personId },
-  areaServed: ['Malta', 'Gozo', 'Saudi Arabia', 'India'],
+  areaServed: ['Dammam', 'Eastern Province', 'Saudi Arabia'],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Digital Marketing & Graphic Design Services',
@@ -637,7 +637,7 @@ function footerHtml(isArabic = false) {
           <a href="/" class="footer-home-link" aria-label="Rizal Rahman Home">RIZAL RAHMAN<span style="color:var(--color-pink);">®</span></a>
         </div>
         <p style="font-weight:700;color:var(--ink-primary);">Freelance Digital Marketing &amp; Graphic Design</p>
-        <p>Based in ${esc(SITE.basedIn)} · Remote partner for businesses in Malta, Saudi Arabia &amp; India.</p>
+        <p>Based in ${esc(SITE.basedIn)} · Remote partner for businesses in Dammam, Saudi Arabia, Saudi Arabia &amp; India.</p>
         <p>Working hours: ${esc(SITE.workingOverlap)}</p>
         <p><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a> · <a href="${footWa}" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
       </div>
@@ -732,7 +732,8 @@ ${gtmHead}<title>${esc(title)}</title>
 ${pathName !== '/404' ? `<link rel="canonical" href="${canonical}">\n` : ''}${hreflangTags ? hreflangTags + '\n' : ''}<meta name="robots" content="${robotsValue}">
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="${esc(siteName)}">
-<meta property="og:locale" content="${esc(ogLocale)}">
+<meta property="og:locale" content="${esc(ogLocale === 'en_GB' ? 'en_US' : ogLocale)}">
+<meta property="og:locale:alternate" content="${esc(ogLocale === 'ar_SA' ? 'en_US' : 'ar_SA')}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(ogDesc)}">
 <meta property="og:url" content="${canonical}">
@@ -760,7 +761,7 @@ ${dir === 'rtl'
 ${extraHead}
 ${graph.length ? ldScript(graph) : ''}
 </head>
-<body class="seo-page" data-wa="${esc(WA_NUMBER)}" data-email="${esc(SITE.email)}" data-web3forms-key="${esc(SITE.web3formsAccessKey)}">
+<body class="seo-page" data-wa="${esc(WA_NUMBER)}" data-email="${esc(SITE.email)}" data-apps-script-url="${esc(SITE.appsScriptUrl)}">
 ${gtmBody}<a class="skip" href="#main">Skip to content</a>
 ${headerHtml(activeNav, activeServiceSlug, dir === 'rtl')}
 <main id="main">
@@ -878,7 +879,7 @@ function buildAboutPage() {
         <div class="washi-tape tape-tl tape-pink"></div>
         ${portraitPictureHtml({ alt: 'Rizal Rahman – Digital Marketer & Graphic Designer' })}
         <div class="mp-hero-caption">
-          <span>Kerala, India → Malta Remote</span>
+          <span>Kerala, India → Dammam, Saudi Arabia Remote</span>
           <span>Monochrome FX</span>
         </div>
       </div>
@@ -902,7 +903,7 @@ function buildAboutPage() {
     <div class="section-head-center">
       <span class="eyebrow-pill yellow">Client Experience</span>
       <h2>Brands I’ve Worked With</h2>
-      <p class="lead">Trusted by brands in Saudi Arabia and India, now helping businesses in Malta grow online.</p>
+      <p class="lead">Trusted by brands in Saudi Arabia and India, now helping businesses in Dammam, Saudi Arabia grow online.</p>
     </div>
     <div class="brands-cards-grid">${brandCards}</div>
   </div>
@@ -990,9 +991,9 @@ function buildServicesOverviewPage() {
   <div class="services-stage-container wrap" style="position:relative;">
     <div id="services-doodle-stage" class="services-doodle-layer is-active" aria-hidden="true"></div>
     <div class="section-head-center" style="position:relative;z-index:2;">
-      <span class="eyebrow-pill pink">${SERVICES.length} Dedicated Services · Malta &amp; Beyond</span>
-      <h1>Digital Marketing Services in Malta</h1>
-      <p class="lead">Direct freelance digital marketing services Malta businesses rely on—built for Valletta, Sliema, St. Julian’s, Birkirkara, and Gozo. Switch categories below or open any service for deliverables, process, and FAQs.</p>
+      <span class="eyebrow-pill pink">${SERVICES.length} Dedicated Services · Dammam, Saudi Arabia &amp; Beyond</span>
+      <h1>Digital Marketing Services in Dammam, Saudi Arabia</h1>
+      <p class="lead">Direct freelance digital marketing services Dammam, Saudi Arabia businesses rely on—built for Dammam, Khobar, Dhahran, Jubail, and across Saudi Arabia. Switch categories below or open any service for deliverables, process, and FAQs.</p>
     </div>
 
     <div class="filter-tabs-bar" role="tablist" aria-label="Service Categories" style="position:relative;z-index:2;">
@@ -1016,7 +1017,7 @@ function buildServicesOverviewPage() {
 
 ${ctaBandHtml(
   'Not sure which channel to prioritise first?',
-  'Tell me your business model and target audience in Malta and I will recommend the sharpest starting mix.',
+  'Tell me your business model and target audience in Dammam, Saudi Arabia and I will recommend the sharpest starting mix.',
   "Hi Rizal, can you help me choose the right marketing or design service?"
 )}`;
 
@@ -1025,9 +1026,9 @@ ${ctaBandHtml(
     layout({
       pathName: '/services/',
       activeNav: '/services/',
-      title: 'Digital Marketing Services Malta | Rizal Rahman',
+      title: 'Digital Marketing Services Dammam, Saudi Arabia | Rizal Rahman',
       description:
-        'Explore digital marketing services Malta businesses use: Meta, Google & TikTok ads, SEO, lead gen, social media & design. Request a free audit.',
+        'Explore digital marketing services Dammam, Saudi Arabia businesses use: Meta, Google & TikTok ads, SEO, lead gen, social media & design. Request a free audit.',
       ogDescription:
         'Compare all nine freelance marketing and design services from Rizal Rahman — paid social, Google Search, SEO, lead funnels, creatives and print.',
       ogImage: abs('/images/og/services.jpg'),
@@ -1139,8 +1140,8 @@ function buildServiceDetailPages() {
   <div class="wrap">
     <div class="mp-hero-grid">
       <div>
-        <span class="eyebrow-pill ${esc(s.accent)}">${esc(s.eyebrow)} · Malta</span>
-        <h1>${esc(s.h1 || `${s.name} in Malta`)}</h1>
+        <span class="eyebrow-pill ${esc(s.accent)}">${esc(s.eyebrow)} · Dammam, Saudi Arabia</span>
+        <h1>${esc(s.h1 || `${s.name} in Dammam, Saudi Arabia`)}</h1>
         <p class="lead">${esc(s.promise)}</p>
         <div class="cta-row">
           <a href="${waLink()}" target="_blank" rel="noopener noreferrer" class="btn-scrapbook-primary">Get a ${esc(s.shortName)} Quote on WhatsApp →</a>
@@ -1155,7 +1156,7 @@ function buildServiceDetailPages() {
         </div>
         <h2 class="card-h3-style">${esc(s.cardHeading || s.name)}</h2>
         <p>${esc(s.summary)}</p>
-        <p style="margin-top:0.5rem;font-family:var(--font-mono);font-size:0.8rem;color:var(--ink-primary);">✓ ${esc(s.cardFootnote || 'Work direct with Rizal · Malta hours overlap')}</p>
+        <p style="margin-top:0.5rem;font-family:var(--font-mono);font-size:0.8rem;color:var(--ink-primary);">✓ ${esc(s.cardFootnote || 'Work direct with Rizal · Dammam, Saudi Arabia hours overlap')}</p>
       </div>
     </div>
   </div>
@@ -1210,7 +1211,7 @@ ${relatedHtml}
 </section>
 
 ${ctaBandHtml(
-  `Ready to launch ${s.shortName} in Malta?`,
+  `Ready to launch ${s.shortName} in Dammam, Saudi Arabia?`,
   'Message me on WhatsApp with your goal and current setup, and I will outline next steps clearly.',
   s.whatsappText,
   s.doodle
@@ -1225,7 +1226,7 @@ ${ctaBandHtml(
           (o) => `<a href="/services/${o.slug}/" class="paper-card">
         <h4>${esc(o.name)}</h4>
         <p>${esc(o.cardBlurb || o.shortName)}</p>
-        <span class="paper-card-link-cta">Explore ${esc(o.shortName)} in Malta →</span>
+        <span class="paper-card-link-cta">Explore ${esc(o.shortName)} in Dammam, Saudi Arabia →</span>
       </a>`
         )
         .join('')}
@@ -1238,11 +1239,11 @@ ${ctaBandHtml(
         '@type': 'Service',
         '@id': abs(p + '#service'),
         serviceType: s.name,
-        name: s.h1 || `${s.name} in Malta`,
+        name: s.h1 || `${s.name} in Dammam, Saudi Arabia`,
         description: s.metaDescription,
         url: abs(p),
         provider: { '@id': personId },
-        areaServed: [{ '@type': 'Country', name: 'Malta' }],
+        areaServed: [{ '@type': 'Country', name: 'Dammam, Saudi Arabia' }],
       },
       personLd(),
       faqLd(p + '#faq', faqPairs),
@@ -1258,7 +1259,7 @@ ${ctaBandHtml(
         description: s.metaDescription,
         ogDescription: s.ogDescription,
         ogImage: abs(`/images/og/${s.slug}.jpg`),
-        ogImageAlt: `${s.h1 || `${s.name} in Malta`} — Rizal Rahman`,
+        ogImageAlt: `${s.h1 || `${s.name} in Dammam, Saudi Arabia`} — Rizal Rahman`,
         body,
         crumbs: [['Home', '/'], ['Services', '/services/'], [s.name, p]],
         lastmod: fileLastmod('content/services.mjs', 'content/projects.mjs'),
@@ -1353,7 +1354,7 @@ function buildProjectsPage() {
     <div class="section-head-center">
       <span class="eyebrow-pill blue">Portfolio</span>
       <h1>Projects &amp; Client Work</h1>
-      <p class="lead">Selected paid advertising, creative systems, and search architecture work across Saudi Arabia, India, and Malta.</p>
+      <p class="lead">Selected paid advertising, creative systems, and search architecture work across Saudi Arabia, India, and Dammam, Saudi Arabia.</p>
     </div>
 
     <div class="filter-tabs-bar" role="group" aria-label="Filter projects by category">
@@ -1387,7 +1388,7 @@ ${ctaBandHtml(
       description:
         'Browse real client work by Rizal Rahman across healthcare Meta ads, TikTok and Snapchat furniture campaigns, product packaging and brand design.',
       ogDescription:
-        'Real paid social campaigns, packaging artwork, brand systems and film VFX credits delivered by Rizal Rahman across Saudi Arabia, India and Malta.',
+        'Real paid social campaigns, packaging artwork, brand systems and film VFX credits delivered by Rizal Rahman across Saudi Arabia, India and Dammam, Saudi Arabia.',
       ogImage: abs('/images/og/projects.jpg'),
       ogImageAlt: 'Projects & Case Studies — Rizal Rahman',
       body,
@@ -1456,7 +1457,7 @@ async function buildBlogPages(posts) {
       `${row.category || ''} ${row.title || ''}`.toLowerCase().includes(sv.shortName.toLowerCase())
     );
     const svcHref = matchedSvc ? `/services/${matchedSvc.slug}/` : '/services/';
-    const svcLabel = matchedSvc ? `${matchedSvc.h1 || matchedSvc.name}` : 'Digital Marketing & Design services in Malta';
+    const svcLabel = matchedSvc ? `${matchedSvc.h1 || matchedSvc.name}` : 'Digital Marketing & Design services in Dammam, Saudi Arabia';
 
     const body = `<article class="page-section post">
   <div class="wrap post-article-wrap">
@@ -1470,8 +1471,8 @@ async function buildBlogPages(posts) {
     <div class="prose">${row.content || ''}</div>
     ${tags.length ? `<div class="chips-row" style="margin-top:1.5rem;">${tags.map((t) => `<span class="chip-tag">#${esc(t)}</span>`).join('')}</div>` : ''}
     <div class="paper-card" style="margin-top:2rem;">
-      <h2>Need help applying this in Malta?</h2>
-      <p>Explore my <a href="${svcHref}" style="color:var(--color-pink);font-weight:700;">${esc(svcLabel)}</a> service or <a href="/contact/" style="color:var(--color-pink);font-weight:700;">send a quick note</a>.</p>
+      <h2>Need help applying this in Dammam, Saudi Arabia?</h2>
+      <p>Learn more from a <a href="/" style="color:var(--color-pink);font-weight:700;">Freelance Digital Marketing Consultant in Dammam, Saudi Arabia</a> or explore <a href="${svcHref}" style="color:var(--color-pink);font-weight:700;">${esc(svcLabel)}</a> or <a href="/contact/" style="color:var(--color-pink);font-weight:700;">send a quick note</a>.</p>
     </div>
   </div>
 </article>
@@ -1508,7 +1509,7 @@ ${ctaBandHtml('Want help growing your business?', 'Let’s review your ads, crea
         activeNav: '/blog/',
         title: `${row.title} | Rizal Rahman`,
         description,
-        ogDescription: `Read "${row.title}" by Rizal Rahman — practical digital marketing and design insights for Malta businesses.`.slice(0, 195),
+        ogDescription: `Read "${row.title}" by Rizal Rahman — practical digital marketing and design insights for Dammam, Saudi Arabia businesses.`.slice(0, 195),
         body,
         graph,
         ogImage: ogFileRel ? abs(ogFileRel) : coverAbs,
@@ -1556,7 +1557,7 @@ ${ctaBandHtml('Want help growing your business?', 'Let’s review your ads, crea
     <div class="section-head-center">
       <span class="eyebrow-pill pink">Blog &amp; Field Notes</span>
       <h1>Digital Marketing Blog</h1>
-      <p class="lead">Practical notes and guides on SEO, Google Ads, Meta Ads, creative testing, and growth in Malta.</p>
+      <p class="lead">Practical notes and guides on SEO, Google Ads, Meta Ads, creative testing, and growth in Dammam, Saudi Arabia.</p>
     </div>
     ${controls}
     ${
@@ -1584,8 +1585,8 @@ ${ctaBandHtml()}${filterScript}`;
       pathName: '/blog/',
       activeNav: '/blog/',
       title: 'Blog | Digital Marketing & Design Guides | Rizal Rahman',
-      description: 'Practical, plain-English guides on Meta ads, Google Ads, TikTok, SEO and design for small businesses in Malta – written from real campaign work.',
-      ogDescription: 'Read hands-on marketing, lead follow-up, SEO and creative tips tailored for Malta small business owners looking to turn ad clicks into customers.',
+      description: 'Practical, plain-English guides on Meta ads, Google Ads, TikTok, SEO and design for small businesses in Dammam, Saudi Arabia – written from real campaign work.',
+      ogDescription: 'Read hands-on marketing, lead follow-up, SEO and creative tips tailored for Dammam, Saudi Arabia small business owners looking to turn ad clicks into customers.',
       ogImage: abs('/images/og/blog.jpg'),
       ogImageAlt: 'Digital Marketing Blog — Rizal Rahman',
       body: listBody,
@@ -1638,11 +1639,11 @@ function buildContactPage() {
             </div>
 
             <div class="contact-detail-row">
-              <span class="contact-label">Location &amp; Malta Overlap</span>
+              <span class="contact-label">Location &amp; Dammam, Saudi Arabia Overlap</span>
               <span class="contact-val" style="flex-direction: column; align-items: flex-start; gap: 0.2rem;">
-                <span><strong>Remote, serving Malta &amp; Gozo</strong></span>
+                <span><strong>Remote, serving Dammam &amp; Eastern Province</strong></span>
                 <span style="font-size: 0.84rem; font-weight: 500; color: var(--ink-secondary);">Live overlap: ${esc(SITE.workingOverlap)}</span>
-                <span style="font-size: 0.84rem;">Malta time now: <span id="malta-clock">—</span></span>
+                <span style="font-size: 0.84rem;">Saudi Arabia time now: <span id="malta-clock">—</span></span>
               </span>
             </div>
 
@@ -1748,7 +1749,11 @@ function buildContactPage() {
       <div style="font-size: 2.4rem; margin-bottom: 0.5rem;" aria-hidden="true">✉️</div>
       <h3 id="contact-thankyou-title" class="modal-title" style="padding-right: 0; font-size: 1.55rem; margin-bottom: 0.75rem;">Enquiry Sent!</h3>
       <p id="contact-thankyou-message" style="color: var(--ink-secondary); font-size: 1rem; line-height: 1.6; margin-bottom: 1.5rem;"></p>
-      <button type="button" class="btn-scrapbook-primary" id="contact-thankyou-done">Close</button>
+      <button type="button" class="btn-scrapbook-primary" id="contact-thankyou-done" style="display:none;">Close</button>
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;">
+        <a id="contact-thankyou-wa" href="https://wa.me/919633710746" target="_blank" rel="noopener noreferrer" class="btn-scrapbook-primary" style="background:#25D366;color:#111827;border-color:#111827;">💬 Continue on WhatsApp</a>
+        <button type="button" class="btn-scrapbook-secondary" onclick="document.getElementById('contact-thankyou-done')?.click()">Close</button>
+      </div>
     </div>
   </div>
 </section>
@@ -1768,13 +1773,13 @@ function buildContactPage() {
     layout({
       pathName: '/contact/',
       activeNav: '/contact/',
-      title: 'Contact Rizal Rahman | Digital Marketing & Design Malta',
+      title: 'Contact Rizal Rahman | Digital Marketing & Design Dammam, Saudi Arabia',
       description:
-        'Send a quick project note or message Rizal Rahman on WhatsApp for Meta ads, Google Ads, TikTok, SEO or graphic design across Malta and Gozo.',
+        'Send a quick project note or message Rizal Rahman on WhatsApp for Meta ads, Google Ads, TikTok, SEO or graphic design across Dammam and the Eastern Province.',
       ogDescription:
-        'Reach Rizal Rahman directly on WhatsApp or via the quick note form. Mon–Fri Malta working-hour replies within one business day.',
+        'Reach Rizal Rahman directly on WhatsApp or via the quick note form. Sun–Thu Dammam, Saudi Arabia working-hour replies within one business day.',
       ogImage: abs('/images/og/contact.jpg'),
-      ogImageAlt: 'Contact Rizal Rahman — Digital Marketing & Design Malta',
+      ogImageAlt: 'Contact Rizal Rahman — Digital Marketing & Design Dammam, Saudi Arabia',
       body,
       crumbs: [['Home', '/'], ['Contact', '/contact/']],
       lastmod: fileLastmod('content/pages.mjs', 'scripts/build-seo.mjs'),
@@ -1798,7 +1803,7 @@ function buildThankYouPage() {
       <div class="washi-tape tape-tr tape-pink"></div>
       <span class="eyebrow-pill blue">Enquiry Sent</span>
       <h1 id="thank-you-heading" tabindex="-1">Thank you – your message is on its way!</h1>
-      <p class="lead" style="max-width:600px;margin:0.75rem auto 1.75rem;">I've received your details and will reply within one business day (Mon–Fri, 09:00–17:00 Malta time). Want a faster answer? Send me the same message on WhatsApp.</p>
+      <p class="lead" style="max-width:600px;margin:0.75rem auto 1.75rem;">I've received your details and will reply within one business day (Sun–Thu, 09:00–17:00 Saudi Arabia time). Want a faster answer? Send me the same message on WhatsApp.</p>
       <div class="cta-row" style="justify-content:center;margin-bottom:1.5rem;">
         <a id="thank-you-wa-btn" href="${fallbackWa}" target="_blank" rel="noopener noreferrer" class="btn-scrapbook-primary" data-wa-source="thank-you" aria-label="Message me on WhatsApp">Message me on WhatsApp</a>
       </div>
@@ -2016,9 +2021,9 @@ async function patchHomeHtml(cards) {
   if (SITE.url !== SITE.legacyHost) s = s.split(SITE.legacyHost).join(SITE.url);
   s = s.split('rizalrahman8055@gmail.com').join(SITE.email);
   if (!/data-wa="/.test(s)) {
-    s = s.replace('<body', `<body data-wa="${esc(WA_NUMBER)}" data-email="${esc(SITE.email)}" data-web3forms-key="${esc(SITE.web3formsAccessKey)}"`);
+    s = s.replace('<body', `<body data-wa="${esc(WA_NUMBER)}" data-email="${esc(SITE.email)}" data-apps-script-url="${esc(SITE.appsScriptUrl)}"`);
   } else if (!/data-web3forms-key="/.test(s)) {
-    s = s.replace('<body', `<body data-web3forms-key="${esc(SITE.web3formsAccessKey)}"`);
+    s = s.replace('<body', `<body data-apps-script-url="${esc(SITE.appsScriptUrl)}"`);
   }
   s = s.replace(
     /<!--\s*Main Stylesheets[\s\S]*?<link rel="stylesheet" href="\/css\/lenis\.css(?:\?v=[^"]+)?">/,
@@ -2039,7 +2044,7 @@ async function patchHomeHtml(cards) {
   }
   const graph = [
     { '@type': 'WebSite', '@id': websiteId, url: abs('/'), name: SITE.brand, inLanguage: ['en', 'ar'], publisher: { '@id': personId } },
-    { '@type': 'ProfilePage', '@id': abs('/#profilepage'), url: abs('/'), name: 'Freelance Digital Marketing in Malta | Rizal Rahman', isPartOf: { '@id': websiteId }, mainEntity: { '@id': personId } },
+    { '@type': 'ProfilePage', '@id': abs('/#profilepage'), url: abs('/'), name: 'Freelance Digital Marketing in Dammam, Saudi Arabia | Rizal Rahman', isPartOf: { '@id': websiteId }, mainEntity: { '@id': personId } },
     personLd(),
     professionalServiceLd(),
     faqLd('/#faq', HOME_FAQS),

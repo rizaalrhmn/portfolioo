@@ -11,9 +11,9 @@ export const SITE = {
   legacyHost: 'https://rizalrhmn.vercel.app',
 
   name: 'Rizal Rahman',
-  brand: 'Rizal Rahman — Freelance Digital Marketing in Malta',
-  jobTitle: 'Freelance Digital Marketer',
-  tagline: 'Freelance Digital Marketing in Malta Built for Measurable Pipeline',
+  brand: 'Rizal Rahman',
+  jobTitle: 'Freelance Digital Marketing Consultant',
+  tagline: 'Freelance Digital Marketing Consultant in Dammam, Saudi Arabia',
 
   // Single source of truth for contact email (change here to switch to @rizalrhmn.com later).
   email: 'rizalrahman8055@gmail.com',
@@ -27,8 +27,8 @@ export const SITE = {
   calendarUrl: '',
 
   // Portrait image & default Open Graph preview image
-  portrait: '/images/rizal-rahman-freelance-digital-marketer-malta.webp',
-  ogImage: '/images/rizal-rahman-digital-marketing-malta-og.jpg',
+  portrait: '/images/freelance-digital-marketing-consultant-dammam.webp',
+  ogImage: '/images/og-freelance-digital-marketing-consultant-dammam.webp',
 
   // Social profile URLs for Person.sameAs schema
   sameAs: [
@@ -37,18 +37,18 @@ export const SITE = {
     'https://www.instagram.com/meet.rizal/',
   ],
 
-  // Track B (remote, serving Malta). Never add a fake Malta street address.
+  // Remote, serving Dammam & Eastern Province, Saudi Arabia. Never add a fake Dammam street address.
   basedIn: 'Kerala, India',
-  workingOverlap: 'Mon–Fri, 09:00–17:00 CET/CEST (Malta time)',
-  responseSla: 'Reply within 1 business day (Malta time)',
+  workingOverlap: 'Sun–Thu, 09:00–17:00 AST (Saudi Arabia time)',
+  responseSla: 'Reply within 24 hours',
 
   // Search engine verification & analytics codes
   googleVerification: '', // Google Search Console → HTML tag method
   bingVerification: '',   // Bing Webmaster Tools → meta tag method
   gtmId: 'GTM-PRQG6RKG',  // Google Tag Manager container ID
 
-  // Web3Forms public access key (set WEB3FORMS_ACCESS_KEY in Vercel or replace placeholder)
-  web3formsAccessKey: process.env.WEB3FORMS_ACCESS_KEY || '[PASTE YOUR KEY]',
+  // Google Apps Script Web App URL for contact form -> Google Sheet + Email
+  appsScriptUrl: process.env.APPS_SCRIPT_URL || 'https://script.google.com/macros/s/AKfycbzTRHfV6npW7CeiKmibge4yi6pCc0V26B0p7oRKRnk1LKg_bCt_2Mwna69KhICnr8e2Cg/exec',
 
   // IndexNow key (Bing, Yandex, Seznam…). The build writes /<key>.txt automatically.
   indexNowKey: '6450663701d9cf6dc2c8d9734b4e4e6c',

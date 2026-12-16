@@ -3,7 +3,7 @@
 // Reads from image-backup-originals/, resizes to max 2x display size (capped at 2000px,
 // never upscaling), strips EXIF metadata, steps quality down (min 60) if over targetKB,
 // and writes SEO-renamed .webp files to the workspace.
-// Exceptions kept as JPG/PNG: images/rizal-rahman-digital-marketing-malta-og.jpg, favicon*.png, apple-touch-icon.png
+// Exceptions kept as JPG/PNG: images/og-freelance-digital-marketing-consultant-dammam.webp, favicon*.png, apple-touch-icon.png
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -20,7 +20,7 @@ const EXCEPTIONS = new Set([
 
 const TARGET_SPECS = {
   'images/freelance-digital-marketing-in-malta.jpg': {
-    out: 'images/rizal-rahman-freelance-digital-marketer-malta.webp',
+    out: 'images/freelance-digital-marketing-consultant-dammam.webp',
     maxW: 800, maxH: 1067, quality: 80, targetKB: 150, responsive480: true,
   },
   'assets/images/signature.png': {
@@ -28,7 +28,7 @@ const TARGET_SPECS = {
     maxW: 480, maxH: 160, quality: 90, targetKB: 15,
   },
   'assets/images/project-saudi-rpm.png': {
-    out: 'assets/images/saudi-rpm-client-logo.webp',
+    out: 'assets/images/saudi-rpm-logo.webp',
     maxW: 560, maxH: 280, quality: 90, targetKB: 30,
   },
   'assets/images/project-prometheus-medical-international.png': {
@@ -64,7 +64,7 @@ const TARGET_SPECS = {
     maxW: 400, maxH: 500, quality: 80, targetKB: 100,
   },
   'assets/images/project-6-card.jpg': {
-    out: 'assets/images/seo-freelancer-malta-local-seo.webp',
+    out: 'assets/images/meta-ads-campaign-dammam-saudi-arabia.webp',
     maxW: 400, maxH: 500, quality: 80, targetKB: 100,
   },
   'assets/images/vanitha-mess.jpg': {

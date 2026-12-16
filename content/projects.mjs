@@ -6,7 +6,7 @@ export const PROJECTS = [
     country: 'Saudi Arabia 🇸🇦',
     category: 'ads',
     categoryLabel: 'Ads',
-    image: '/assets/images/saudi-rpm-client-logo.webp',
+    image: '/assets/images/saudi-rpm-logo.webp',
     imageAlt: 'Saudi RPM logo, healthcare lead generation client',
     isLogo: true,
     logoWidth: 560,
@@ -109,20 +109,20 @@ export const PROJECTS = [
   {
     id: 'malta-seo-architecture',
     title: 'Multi-Page SEO & Local Search System',
-    client: 'Malta Service & Digital Funnel Architecture (Own Project)',
+    client: 'Dammam, Saudi Arabia Service & Digital Funnel Architecture (Own Project)',
     country: 'Concept · Own Project',
     isConcept: true,
     conceptLabel: 'Concept · Own Project',
     category: 'seo',
     categoryLabel: 'SEO',
-    image: '/assets/images/seo-freelancer-malta-local-seo.webp',
-    imageAlt: 'Dark geometric graphic for Malta local SEO architecture system',
+    image: '/assets/images/meta-ads-campaign-dammam-saudi-arabia.webp',
+    imageAlt: 'Dark geometric graphic for Dammam, Saudi Arabia local SEO architecture system',
     tags: ['Concept Project', 'SEO', 'Schema Markup', 'Core Web Vitals'],
     serviceSlugs: ['seo', 'google-ads'],
     summary:
       'Own concept project mapping clean service URLs, self-referencing canonicals, JSON-LD schema, and search-intent landing pages.',
     challenge:
-      'Built as an own concept project to test a clean multi-page SEO architecture for Malta local search.',
+      'Built as an own concept project to test a clean multi-page SEO architecture for Dammam, Saudi Arabia local search.',
     whatIDid:
       'Structured individual service URLs, canonicals, JSON-LD structured data, and fast static landing templates.',
     result: '', // TODO: add verified client metric if available

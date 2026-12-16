@@ -365,29 +365,36 @@
           return cb.parentElement ? cb.parentElement.textContent.trim() : cb.value;
         });
       const services = selectedServices.join(', ');
-      const accessKey = document.body.getAttribute('data-web3forms-key') || '[PASTE YOUR KEY]';
+      const APPS_SCRIPT_URL = document.body.getAttribute('data-apps-script-url') || '[PASTE YOUR APPS SCRIPT WEB APP URL]';
+      const isAr = document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl';
 
       try {
-        const res = await fetch('https://api.web3forms.com/submit', {
+        const res = await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
-            access_key: accessKey,
-            subject: 'New enquiry from rizalrhmn.com',
-            from_name: 'Portfolio Website',
             name: name,
             email: email,
             phone: phone,
-            services: services,
+            service: services,
+            budget: (contactForm.querySelector('[name="budget"]') ? contactForm.querySelector('[name="budget"]').value : '').trim(),
             message: message,
-            botcheck: '',
+            page: window.location.href,
+            lang: isAr ? 'AR' : 'EN',
+            website: '',
           }),
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
-        if (!data || data.success !== true) throw new Error('Web3Forms failed');
+        if (!data || data.ok !== true) throw new Error('Apps Script failed');
 
-        trackAnalyticsEvent('generate_lead', { form_location: window.location.pathname || '/contact/' });
+        trackAnalyticsEvent('form_submit', { form_location: window.location.pathname || '/contact/' });
+        const waBtn = document.getElementById('contact-thankyou-wa');
+        if (waBtn) {
+          const waText = 'Hi Rizal, I just sent an enquiry on your website.\nName: ' + name + '\nService: ' + (services || 'Not specified') + '\nMessage: ' + message;
+          waBtn.href = 'https://wa.me/919633710746?text=' + encodeURIComponent(waText);
+          waBtn.onclick = function () { trackAnalyticsEvent('whatsapp_click', { source: 'thankyou_popup' }); };
+        }
         contactForm.reset();
         if (submitBtn) {
           submitBtn.disabled = false;
@@ -400,7 +407,7 @@
           submitBtn.innerHTML = originalBtnHtml;
         }
         if (errEl) {
-          errEl.textContent = 'Something went wrong. Please try again or message me on WhatsApp.';
+          errEl.innerHTML = 'Something went wrong. Please try again or <a href="https://wa.me/919633710746" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;font-weight:700;">message me on WhatsApp</a>.';
           errEl.hidden = false;
         }
       }
@@ -436,7 +443,7 @@
     });
   }
 
-  // ── 8. Copy Email Button & Live Malta Clock (/contact/) ────
+  // ── 8. Copy Email Button & Live Dammam, Saudi Arabia Clock (/contact/) ────
   const copyEmailBtn = document.getElementById('copy-email-btn');
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener('click', function () {
@@ -454,22 +461,22 @@
 
   const maltaClockEl = document.getElementById('malta-clock');
   if (maltaClockEl) {
-    const startMaltaClock = function () {
-      const maltaFmt = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Europe/Malta',
+    const startSaudiClock = function () {
+      const saudiFmt = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Riyadh',
         hour: '2-digit',
         minute: '2-digit',
       });
       const tickClock = function () {
-        maltaClockEl.textContent = maltaFmt.format(new Date());
+        maltaClockEl.textContent = saudiFmt.format(new Date());
       };
       tickClock();
       window.setInterval(tickClock, 30000);
     };
     if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(startMaltaClock, { timeout: 2500 });
+      window.requestIdleCallback(startSaudiClock, { timeout: 2500 });
     } else {
-      window.setTimeout(startMaltaClock, 250);
+      window.setTimeout(startSaudiClock, 250);
     }
   }
 })();

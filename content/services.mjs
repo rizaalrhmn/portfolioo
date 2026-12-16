@@ -4,7 +4,7 @@ export const SERVICE_GROUPS = [
     label: 'Digital Marketing',
     shortLabel: 'Digital Marketing',
     accent: 'pink',
-    tagline: 'Paid acquisition, search visibility, and lead funnels tuned for buyers in Malta.',
+    tagline: 'Paid acquisition, search visibility, and lead funnels tuned for buyers in Dammam, Saudi Arabia.',
   },
   {
     id: 'graphic-design',
@@ -21,31 +21,31 @@ export const SERVICES = [
     group: 'digital-marketing',
     name: 'Meta Ads',
     shortName: 'Meta Ads',
-    h1: 'Meta Ads Freelancer in Malta',
+    h1: 'Meta Ads Freelancer in Dammam, Saudi Arabia',
     featuredOnHome: true,
     accent: 'pink',
     tapeClass: 'tape-pink',
     doodle: 'megaphone',
-    title: 'Meta Ads Freelancer Malta | Rizal Rahman',
+    title: 'Meta Ads Freelancer Dammam | Rizal Rahman',
     metaDescription:
-      'Hire a Meta ads freelancer Malta businesses trust for Facebook and Instagram ads, Pixel plus CAPI tracking and weekly optimisation. Request a free audit.',
+      'Hire a Meta ads freelancer Dammam businesses trust for Facebook and Instagram ads, Pixel plus CAPI tracking and weekly optimisation. Request a free audit.',
     ogDescription:
-      'Facebook and Instagram lead campaigns built for Malta and Gozo audiences, combining strategy, Pixel plus CAPI tracking and fresh weekly creatives.',
+      'Facebook and Instagram lead campaigns built for Dammam and Eastern Province audiences, combining strategy, Pixel plus CAPI tracking and fresh weekly creatives.',
     eyebrow: 'Digital Marketing',
     cardHeading: 'Meta Ads Campaign Control',
     cardBlurb: 'Facebook and Instagram ads',
-    cardFootnote: 'Full account ownership · Malta working hours',
+    cardFootnote: 'Full account ownership · Dammam working hours',
     hubSummary:
-      'Structured Facebook and Instagram campaigns tuned for compact Malta audiences, reliable CAPI tracking, and fresh weekly creatives.',
+      'Structured Facebook and Instagram campaigns tuned for compact Dammam audiences, reliable CAPI tracking, and fresh weekly creatives.',
     summary:
       'Facebook & Instagram lead generation, retargeting, and creative testing built to turn local attention into qualified enquiries.',
     promise:
-      'Work directly with a Meta ads freelancer Malta businesses rely on to plan Facebook and Instagram campaigns, build custom creatives, and verify Pixel tracking.',
+      'Work directly with a Meta ads freelancer Dammam businesses rely on to plan Facebook and Instagram campaigns, build custom creatives, and verify Pixel tracking.',
     whatsappText: "Hi Rizal, I'm interested in Meta Ads management for my business.",
     included: [
       'Meta Business Manager, Pixel & Conversions API audit or setup',
       'Campaign structure for cold prospecting, warm retargeting, and leads',
-      'Audience research covering Malta, Gozo, or targeted international niches',
+      'Audience research covering Dammam, Eastern Province, or targeted international niches',
       'Static & carousel ad creative concepts paired with direct-response copy',
       'Weekly budget pacing, creative fatigue checks, and CPA optimization',
       'Clear monthly performance summary focused on leads and cost per result',
@@ -69,24 +69,24 @@ export const SERVICES = [
     ],
     sections: [
       {
-        heading: 'Why Paid Social in Malta Needs Strategy & Creative Together',
+        heading: 'Why Paid Social in Dammam, Saudi Arabia Needs Strategy & Creative Together',
         paragraphs: [
-          'Running Facebook ads in Malta or Instagram ads in Malta presents a unique island-market dynamic. Compared to large countries, audience pools across Valletta, Sliema, St. Julian’s, Birkirkara, Mosta, and Gozo are compact. When an ad shows the same visual week after week, frequency climbs fast, cost per lead rises, and engagement stalls. Treating media buying and graphic design as two separate jobs usually slows campaigns down right when creative rotation matters most.',
-          'As a freelance Meta ads specialist serving Malta remotely from India with Monday to Friday business-hour overlap (09:00–17:00 CET/CEST), I plan your campaign structure, set up Meta Pixel and Conversions API tracking, write direct-response copy, and design [static, carousel, and vertical ad creatives](/services/ad-creatives/) myself. Everything inside Ads Manager stays under your own Business Manager account so you maintain complete control of audience history and data.',
+          'Running Facebook ads in Dammam, Saudi Arabia or Instagram ads in Dammam, Saudi Arabia presents a unique island-market dynamic. Compared to large countries, audience pools across Dammam, Dammam, Dammam, Dammam, Mosta, and Eastern Province are compact. When an ad shows the same visual week after week, frequency climbs fast, cost per lead rises, and engagement stalls. Treating media buying and graphic design as two separate jobs usually slows campaigns down right when creative rotation matters most.',
+          'As a freelance Meta ads specialist serving Dammam remotely from India with Monday to Friday business-hour overlap (09:00–17:00 CET/CEST), I plan your campaign structure, set up Meta Pixel and Conversions API tracking, write direct-response copy, and design [static, carousel, and vertical ad creatives](/services/ad-creatives/) myself. Everything inside Ads Manager stays under your own Business Manager account so you maintain complete control of audience history and data.',
         ],
       },
       {
-        heading: 'How I Structure Facebook Ads & Instagram Ads for Malta Businesses',
+        heading: 'How I Structure Facebook Ads & Instagram Ads for Dammam Businesses',
         paragraphs: [
-          'Successful Meta campaigns avoid random post boosting. Boosted posts optimise for cheap reactions rather than genuine buying intent. Instead, every campaign is segmented cleanly by funnel goal: cold prospecting to introduce your service clearly to buyers in Malta or Gozo, warm retargeting for website visitors, video viewers, and Instagram profile engagers, and conversion campaigns focused on qualified Instant Forms, WhatsApp chats, or website bookings.',
-          'For consumer services, retail, hospitality, aesthetics, dental practices, and fitness or training programmes, Meta remains one of the fastest channels for predictable lead flow. By pairing tight local radius targeting—covering Maltese towns or broader commercial corridors—with multi-angle creative testing, Meta’s algorithm quickly learns which visual hook brings enquiries that actually turn into customers.',
+          'Successful Meta campaigns avoid random post boosting. Boosted posts optimise for cheap reactions rather than genuine buying intent. Instead, every campaign is segmented cleanly by funnel goal: cold prospecting to introduce your service clearly to buyers in Dammam, Saudi Arabia or Eastern Province, warm retargeting for website visitors, video viewers, and Instagram profile engagers, and conversion campaigns focused on qualified Instant Forms, WhatsApp chats, or website bookings.',
+          'For consumer services, retail, hospitality, aesthetics, dental practices, and fitness or training programmes, Meta remains one of the fastest channels for predictable lead flow. By pairing tight local radius targeting—covering Saudi towns or broader commercial corridors—with multi-angle creative testing, Meta’s algorithm quickly learns which visual hook brings enquiries that actually turn into customers.',
         ],
       },
       {
         heading: 'Creative Testing, Pixel & Conversions API Accuracy',
         paragraphs: [
           'Modern browser privacy rules mean pixel-only tracking misses a significant share of mobile conversions. Before scaling budget, I audit your Meta Business Manager domain verification, event deduplication, and Conversions API (CAPI) signals alongside UTM parameters feeding into Google Analytics 4. When lead quality matters more than raw form volume, we build smart friction directly into [lead generation forms and WhatsApp follow-up systems](/services/lead-generation/) so tyre-kickers filter themselves out before reaching your inbox.',
-          'Experience across competitive healthcare, medical training, and consumer campaigns in Saudi Arabia and India heavily informs how I manage Maltese ad accounts today: rapid angle testing in the first two weeks, weekly budget reallocation, fresh design variations before ad fatigue sets in, and straightforward reporting focused on leads, cost per result, and downstream sales feedback. Instead of chasing vague impressions, every monthly review breaks down which visual hook and audience group produced real enquiries, calls, or bookings so your budget moves decisively toward profitable campaigns without guesswork across Malta and Gozo.',
+          'Experience across competitive healthcare, medical training, and consumer campaigns in Saudi Arabia and India heavily informs how I manage Saudi ad accounts today: rapid angle testing in the first two weeks, weekly budget reallocation, fresh design variations before ad fatigue sets in, and straightforward reporting focused on leads, cost per result, and downstream sales feedback. Instead of chasing vague impressions, every monthly review breaks down which visual hook and audience group produced real enquiries, calls, or bookings so your budget moves decisively toward profitable campaigns without guesswork across Dammam and Eastern Province.',
         ],
       },
     ],
@@ -96,8 +96,8 @@ export const SERVICES = [
         a: 'Yes. Because I do both paid media and graphic design, your campaign strategy and ad creatives are built together instead of handed off between two people. When your campaigns need broader organic feed assets too, we can add [ad creatives and social design](/services/ad-creatives/) alongside paid media.',
       },
       {
-        q: 'How do you handle small audience sizes across Malta and Gozo?',
-        a: 'Because Malta is compact, creative variety is key. I launch multiple distinct hooks upfront and refresh visuals regularly so frequency stays healthy without exhausting local buyers.',
+        q: 'How do you handle small audience sizes across Dammam and Eastern Province?',
+        a: 'Because Dammam is compact, creative variety is key. I launch multiple distinct hooks upfront and refresh visuals regularly so frequency stays healthy without exhausting local buyers.',
       },
       {
         q: 'Should we send traffic to Instant Forms, WhatsApp, or a landing page?',
@@ -108,8 +108,8 @@ export const SERVICES = [
         a: 'You retain 100% ownership of your Business Manager, ad account, Pixel data, and card billing. I work inside your account as an authorised partner.',
       },
       {
-        q: 'How do you manage Malta time-zone communication from India?',
-        a: 'I work standard Monday–Friday hours overlapping 09:00–17:00 CET/CEST (Malta time), with campaign reviews and WhatsApp/email replies within one business day.',
+        q: 'How do you manage Dammam time-zone communication from India?',
+        a: 'I work standard Monday–Friday hours overlapping 09:00–17:00 CET/CEST (Dammam time), with campaign reviews and WhatsApp/email replies within one business day.',
       },
     ],
   },
@@ -118,16 +118,16 @@ export const SERVICES = [
     group: 'digital-marketing',
     name: 'Google Ads',
     shortName: 'Google Ads',
-    h1: 'Google Ads Freelancer in Malta',
+    h1: 'Google Ads Freelancer in Dammam, Saudi Arabia',
     featuredOnHome: true,
     accent: 'blue',
     tapeClass: 'tape-blue',
     doodle: 'target',
-    title: 'Google Ads Freelancer Malta | Rizal Rahman',
+    title: 'Google Ads Freelancer Dammam | Rizal Rahman',
     metaDescription:
-      'Work with a Google Ads freelancer Malta SMEs trust for Search & PPC campaigns. Negative keywords, GA4 tracking and bid control. Request a free audit.',
+      'Work with a Google Ads freelancer Dammam SMEs trust for Search & PPC campaigns. Negative keywords, GA4 tracking and bid control. Request a free audit.',
     ogDescription:
-      'Capture buyers actively searching Google in Malta and Gozo with tightly grouped Search ads, weekly query pruning and clean Tag Manager tracking.',
+      'Capture buyers actively searching Google in Dammam and Eastern Province with tightly grouped Search ads, weekly query pruning and clean Tag Manager tracking.',
     eyebrow: 'Digital Marketing',
     cardHeading: 'High-Intent Search Capture',
     cardBlurb: 'Google Search & PPC',
@@ -135,21 +135,21 @@ export const SERVICES = [
     hubSummary:
       'Tight keyword groups, negative keyword exclusions, and clean Tag Manager tracking that catch people ready to buy.',
     summary:
-      'High-intent Search and Performance Max campaigns capturing people actively searching for what you offer in Malta.',
+      'High-intent Search and Performance Max campaigns capturing people actively searching for what you offer in Dammam, Saudi Arabia.',
     promise:
-      'Work with a Google Ads freelancer Malta companies trust for intent-driven Search and PPC campaigns with tight negative keywords and clean GA4 conversion tracking.',
+      'Work with a Google Ads freelancer Dammam companies trust for intent-driven Search and PPC campaigns with tight negative keywords and clean GA4 conversion tracking.',
     whatsappText: "Hi Rizal, I'm interested in Google Ads management for my business.",
     included: [
       'Account structure, keyword intent mapping, and competitor research',
       'Extensive negative keyword lists to block irrelevant clicks early',
       'Responsive Search Ad copywriting with sitelink, callout, and call extensions',
       'GA4 & Google Tag Manager conversion tracking setup for forms, calls, and purchases',
-      'Geo-targeting across Malta, Gozo, or key commercial zones',
+      'Geo-targeting across Dammam, Eastern Province, or key commercial zones',
       'Ongoing search-term pruning, bid adjustments, and landing-page feedback',
     ],
     whoFor: [
       'Service providers where buyers search Google the moment they need help',
-      'Healthcare, dental, clinics, training institutes, and B2B teams in Malta',
+      'Healthcare, dental, clinics, training institutes, and B2B teams in Dammam, Saudi Arabia',
       'Businesses wasting spend on broad match keywords without proper exclusions',
     ],
     process: [
@@ -165,24 +165,24 @@ export const SERVICES = [
     ],
     sections: [
       {
-        heading: 'Capturing High-Intent Buyers Through Search & PPC in Malta',
+        heading: 'Capturing High-Intent Buyers Through Search & PPC in Dammam, Saudi Arabia',
         paragraphs: [
-          'While social feeds interrupt people mid-scroll, Google Search captures prospects at the exact moment they type what they need—whether that is an emergency service in Birkirkara, a dental appointment in Sliema, or a B2B supplier across Mrieħel CBD. However, running PPC in Malta without strict structure quickly drains budget on broad matches, job-seekers, out-of-country clicks, and irrelevant informational queries.',
-          'As a Google Ads freelancer serving Malta remotely, I rebuild messy or brand-new accounts around clear commercial intent. Each core service receives its own dedicated ad group, tightly paired responsive search headlines, relevant extensions, and a landing experience that makes contacting your team effortless on both desktop and mobile.',
+          'While social feeds interrupt people mid-scroll, Google Search captures prospects at the exact moment they type what they need—whether that is an emergency service in Dammam, a dental appointment in Dammam, or a B2B supplier across Dammam CBD. However, running PPC in Dammam, Saudi Arabia without strict structure quickly drains budget on broad matches, job-seekers, out-of-country clicks, and irrelevant informational queries.',
+          'As a Google Ads freelancer serving Dammam remotely, I rebuild messy or brand-new accounts around clear commercial intent. Each core service receives its own dedicated ad group, tightly paired responsive search headlines, relevant extensions, and a landing experience that makes contacting your team effortless on both desktop and mobile.',
         ],
       },
       {
         heading: 'Location Precision, Search-Term Hygiene & Waste Prevention',
         paragraphs: [
-          'One of the most common PPC mistakes in Malta is leaving Google’s default location setting on “Presence or interest”, which quietly spends budget showing your ads to people outside Malta who merely searched about the island. Fixing location targeting to physical presence across Malta and Gozo—or excluding mismatched regions—often improves lead relevance from week one.',
-          'Beyond geo-settings, ongoing search-term pruning is essential. Every week I review the actual queries triggering your ads, lock out non-buying searches with negative keyword lists, verify mobile versus desktop performance (vital in Malta where desktop share remains strong), and adjust bidding strategies only once sufficient verified conversion signals exist in Google Analytics 4.',
+          'One of the most common PPC mistakes in Dammam, Saudi Arabia is leaving Google’s default location setting on “Presence or interest”, which quietly spends budget showing your ads to people outside Dammam who merely searched about the island. Fixing location targeting to physical presence across Dammam and Eastern Province—or excluding mismatched regions—often improves lead relevance from week one.',
+          'Beyond geo-settings, ongoing search-term pruning is essential. Every week I review the actual queries triggering your ads, lock out non-buying searches with negative keyword lists, verify mobile versus desktop performance (vital in Dammam, Saudi Arabia where desktop share remains strong), and adjust bidding strategies only once sufficient verified conversion signals exist in Google Analytics 4.',
         ],
       },
       {
         heading: 'Clean GA4, Tag Manager & Lead Quality Verification',
         paragraphs: [
           'Clicks mean very little if you cannot separate real customer enquiries from accidental taps. Before running active campaigns, I verify Google Tag Manager (GTM) and Google Analytics 4 events for form submissions, Click-to-WhatsApp actions, and telephone taps—making sure Google Ads optimises toward genuine business outcomes rather than simple page views.',
-          'My workflow combines technical precision with direct collaboration during Monday–Friday Malta working hours (09:00–17:00 CET/CEST). Because I also design landing-page visuals and social ads, we can easily reinforce your Google Search traffic with remarketing or multi-channel Meta support when needed, all with one specialist overseeing the full picture.',
+          'My workflow combines technical precision with direct collaboration during Monday–Friday Dammam working hours (09:00–17:00 CET/CEST). Because I also design landing-page visuals and social ads, we can easily reinforce your Google Search traffic with remarketing or multi-channel Meta support when needed, all with one specialist overseeing the full picture.',
         ],
       },
     ],
@@ -192,16 +192,16 @@ export const SERVICES = [
         a: 'Yes. I review wasted search terms, location settings, conversion tracking accuracy, and quality score issues so we know exactly what to fix first.',
       },
       {
-        q: 'How fast can Google Ads start generating enquiries in Malta?',
+        q: 'How fast can Google Ads start generating enquiries in Dammam, Saudi Arabia?',
         a: 'Because Search targets people already looking for a solution, campaigns often begin bringing clicks and enquiries within days of launch, with performance tightening over the first 4–8 weeks.',
       },
       {
-        q: 'What is the difference between PPC and SEO for a Malta business?',
+        q: 'What is the difference between PPC and SEO for a Dammam business?',
         a: 'PPC puts you at the top of search results immediately whenever budget runs, whereas SEO builds compounding organic visibility over 3–6 months. Together, PPC fills immediate demand while SEO lowers long-term reliance on paid clicks.',
       },
       {
-        q: 'What budget is needed to start Google Ads in Malta?',
-        a: 'Malta search volumes are smaller than large European markets, so focused campaigns often start efficiently with a modest monthly ad spend once keywords are tightly grouped.',
+        q: 'What budget is needed to start Google Ads in Dammam, Saudi Arabia?',
+        a: 'Dammam search volumes are smaller than large Saudi and GCC markets, so focused campaigns often start efficiently with a modest monthly ad spend once keywords are tightly grouped.',
       },
       {
         q: 'Do I keep full ownership of my Google Ads and Analytics accounts?',
@@ -214,14 +214,14 @@ export const SERVICES = [
     group: 'digital-marketing',
     name: 'TikTok & Snapchat Ads',
     shortName: 'TikTok & Snapchat',
-    h1: 'TikTok Ads Malta & Snapchat Advertising',
+    h1: 'TikTok Ads Dammam & Snapchat Advertising',
     featuredOnHome: true,
     accent: 'yellow',
     tapeClass: 'tape-yellow',
     doodle: 'phone',
-    title: 'TikTok Ads Malta & Snapchat Ads | Rizal Rahman',
+    title: 'TikTok Ads Dammam & Snapchat Ads | Rizal Rahman',
     metaDescription:
-      'Run high-converting TikTok ads Malta and Snapchat ads Malta campaigns. 9:16 vertical creatives, pixel setup & native lead forms. Request a free audit.',
+      'Run high-converting TikTok ads Dammam and Snapchat ads Dammam campaigns. 9:16 vertical creatives, pixel setup & native lead forms. Request a free audit.',
     ogDescription:
       'Vertical 9:16 video hooks, kinetic callouts and native instant lead forms on TikTok and Snapchat to reach mobile-first shoppers quickly.',
     eyebrow: 'Digital Marketing',
@@ -233,7 +233,7 @@ export const SERVICES = [
     summary:
       'Full-funnel TikTok and Snapchat paid campaigns, creative direction, and native lead forms built for fast mobile discovery.',
     promise:
-      'Platform-native TikTok ads Malta and Snapchat ads Malta campaigns—proven in competitive GCC furniture & retail markets—designed to stop thumbs and capture leads.',
+      'Platform-native TikTok ads Dammam and Snapchat ads Dammam campaigns—proven in competitive GCC furniture & retail markets—designed to stop thumbs and capture leads.',
     whatsappText: "Hi Rizal, I'm interested in TikTok & Snapchat Ads for my business.",
     included: [
       'TikTok Ads Manager & Snapchat Ads Manager account and Pixel setup',
@@ -246,7 +246,7 @@ export const SERVICES = [
     whoFor: [
       'Furniture, retail, food & beverage, and lifestyle brands targeting mobile-first buyers',
       'Businesses seeing rising CPMs on Meta that want a high-reach second channel',
-      'Brands expanding across Malta or regional MENA/GCC consumer markets',
+      'Brands expanding across Dammam and Saudi Arabia or regional MENA/GCC consumer markets',
     ],
     process: [
       { title: 'Angle & Hook Brief', detail: 'Define 3–5 opening visual hooks tailored to how users scroll TikTok and Snap.' },
@@ -279,7 +279,7 @@ export const SERVICES = [
         heading: 'Native Lead Forms, Pixel Events & WhatsApp Routing',
         paragraphs: [
           'TikTok and Snapchat are not solely awareness channels. With TikTok Instant Forms, Snapchat Lead Generation Ads, and Click-to-WhatsApp landing flows, mobile users can submit their name, phone number, and product interest in seconds without waiting for a heavy external site to load.',
-          'Whether you are launching product offers to younger buyers in Malta and Gozo or targeting consumer audiences across Saudi Arabia and the GCC, I manage pixel installation, audience testing, daily pacing, and creative refreshes under one roof.',
+          'Whether you are launching product offers to younger buyers in Dammam and Eastern Province or targeting consumer audiences across Saudi Arabia and the GCC, I manage pixel installation, audience testing, daily pacing, and creative refreshes under one roof.',
         ],
       },
     ],
@@ -307,14 +307,14 @@ export const SERVICES = [
     group: 'digital-marketing',
     name: 'Social Media Management',
     shortName: 'Social Media',
-    h1: 'Social Media Manager in Malta',
+    h1: 'Social Media Manager in Dammam, Saudi Arabia',
     featuredOnHome: false,
     accent: 'mint',
     tapeClass: 'tape-yellow',
     doodle: 'sparkle',
-    title: 'Social Media Manager Malta | Rizal Rahman',
+    title: 'Social Media Manager Dammam | Rizal Rahman',
     metaDescription:
-      'Work with a freelance social media manager Malta businesses rely on for monthly content calendars, posting and clear reporting. Request a free audit.',
+      'Work with a freelance social media manager Dammam businesses rely on for monthly content calendars, posting and clear reporting. Request a free audit.',
     ogDescription:
       'Keep your Instagram, Facebook and LinkedIn pages active with planned calendars, steady publishing, polite community replies and simple reports.',
     eyebrow: 'Digital Marketing',
@@ -326,7 +326,7 @@ export const SERVICES = [
     summary:
       'Steady organic publishing for Instagram, Facebook, and LinkedIn so prospective buyers see an active, trustworthy local business.',
     promise:
-      'Work with a freelance social media manager Malta businesses can hand over with confidence—covering monthly content calendars, scheduling, community management, and clear organic reports.',
+      'Work with a freelance social media manager Dammam businesses can hand over with confidence—covering monthly content calendars, scheduling, community management, and clear organic reports.',
     whatsappText: "Hi Rizal, I'm interested in Social Media Management.",
     included: [
       'Monthly content calendar planned around your services, seasonal offers, and buyer questions',
@@ -337,7 +337,7 @@ export const SERVICES = [
       'Monthly organic report tracking reach, saves, profile visits, and website or WhatsApp taps',
     ],
     whoFor: [
-      'Maltese businesses in Sliema, Valletta, or Birkirkara whose pages sit untouched for weeks',
+      'Saudi businesses in Dammam, Dammam, or Dammam whose pages sit untouched for weeks',
       'Founders who want steady organic visibility while keeping paid ad work separate',
       'Service providers whose ad clicks inspect their Instagram feed before messaging on WhatsApp',
     ],
@@ -354,24 +354,24 @@ export const SERVICES = [
     ],
     sections: [
       {
-        heading: 'What Organic Social Media Management Malta Covers',
+        heading: 'What Organic Social Media Management Dammam Covers',
         paragraphs: [
-          'Good social media management Malta teams rely on is built around steady organic communication, not boosted posts or guesswork. Paid campaigns bring new eyes to your profile, yet many buyers check your grid and recent comments before they ever fill in a form. If your last post was four months ago, even strong ads lose trust right before the enquiry. Keeping your Instagram, Facebook, and LinkedIn feeds active shows buyers your team is open, responsive, and grounded in Malta.',
+          'Good social media management Dammam teams rely on is built around steady organic communication, not boosted posts or guesswork. Paid campaigns bring new eyes to your profile, yet many buyers check your grid and recent comments before they ever fill in a form. If your last post was four months ago, even strong ads lose trust right before the enquiry. Keeping your Instagram, Facebook, and LinkedIn feeds active shows buyers your team is open, responsive, and grounded in Dammam, Saudi Arabia.',
           'This service covers purely the organic running of your channels: planning monthly content calendars around real customer questions, writing captions people actually finish reading, scheduling posts reliably, and staying on top of comments and inbox triage. Whenever your calendar needs bespoke campaign graphics, custom carousels, or paid variation packs, I pair it directly with my [ad creatives and social media design](/services/ad-creatives/) service.',
         ],
       },
       {
         heading: 'Content Calendars, Community Management & Clear Reports',
         paragraphs: [
-          'Instead of scrambling each morning for what to upload, every month begins with one structured schedule broken into four repeatable pillars: service education, behind-the-scenes proof, answers to common buyer objections, and clear calls to message or book. Businesses across Hospitality in St. Julian’s, salons in Mosta, clinics, and B2B suppliers in Qormi can review all captions and topics in a single batch before anything publishes.',
+          'Instead of scrambling each morning for what to upload, every month begins with one structured schedule broken into four repeatable pillars: service education, behind-the-scenes proof, answers to common buyer objections, and clear calls to message or book. Businesses across Hospitality in Dammam, salons in Mosta, clinics, and B2B suppliers in Qormi can review all captions and topics in a single batch before anything publishes.',
           'Consistency also relies on responsive community management. Answering genuine questions politely, pointing pricing queries to the right contact route, and keeping opening hours and WhatsApp links accurate turns casual profile visits into warm conversations. If you later want to push a winning organic post to a wider local audience, we connect that directly to dedicated [Meta ads](/services/meta-ads/) campaigns so organic and paid stay cleanly measured.',
         ],
       },
       {
-        heading: 'Monthly Metrics That Actually Matter to Malta Owners',
+        heading: 'Monthly Metrics That Actually Matter to Dammam Owners',
         paragraphs: [
-          'Vanity likes rarely pay the bills. At the close of each month, you receive a concise report in plain English showing post reach, saves, link clicks, WhatsApp taps, and which post topics started real chats. Rather than chasing viral trends that attract followers outside Malta and Gozo, the calendar focuses tightly on buyers who live or operate nearby.',
-          'Because I work Monday to Friday during 09:00–17:00 CET/CEST Malta business hours, calendar feedback and urgent topical updates happen within one business day without chasing an agency account coordinator.',
+          'Vanity likes rarely pay the bills. At the close of each month, you receive a concise report in plain English showing post reach, saves, link clicks, WhatsApp taps, and which post topics started real chats. Rather than chasing viral trends that attract followers outside Dammam and Eastern Province, the calendar focuses tightly on buyers who live or operate nearby.',
+          'Because I work Monday to Friday during 09:00–17:00 CET/CEST Dammam business hours, calendar feedback and urgent topical updates happen within one business day without chasing an agency account coordinator.',
         ],
       },
     ],
@@ -382,7 +382,7 @@ export const SERVICES = [
       },
       {
         q: 'How many organic posts per month are included?',
-        a: 'Most Malta businesses start with 8 to 16 feed posts per month—mixing single posts, educational carousels, and reel covers—plus supporting stories tailored to seasonal promotions.',
+        a: 'Most Dammam businesses start with 8 to 16 feed posts per month—mixing single posts, educational carousels, and reel covers—plus supporting stories tailored to seasonal promotions.',
       },
       {
         q: 'Do I approve the monthly content calendar before anything publishes?',
@@ -403,16 +403,16 @@ export const SERVICES = [
     group: 'digital-marketing',
     name: 'SEO & Local Search',
     shortName: 'SEO',
-    h1: 'SEO Freelancer in Malta',
+    h1: 'SEO Freelancer in Dammam, Saudi Arabia',
     featuredOnHome: true,
     accent: 'purple',
     tapeClass: 'tape-blue',
     doodle: 'search',
-    title: 'SEO Freelancer Malta | Rizal Rahman',
+    title: 'SEO Freelancer Dammam | Rizal Rahman',
     metaDescription:
-      'Hire an SEO freelancer Malta businesses trust for local SEO Malta, technical fixes, Google Business Profile and organic leads. Request a free audit.',
+      'Hire an SEO freelancer Dammam businesses trust for local SEO Dammam, technical fixes, Google Business Profile and organic leads. Request a free audit.',
     ogDescription:
-      'Improve Google Search and Map Pack visibility across Malta and Gozo with technical cleanups, valid JSON-LD schema and local search foundations.',
+      'Improve Google Search and Map Pack visibility across Dammam and Eastern Province with technical cleanups, valid JSON-LD schema and local search foundations.',
     eyebrow: 'Digital Marketing',
     cardHeading: 'Technical & Local Visibility',
     cardBlurb: 'Technical & local SEO',
@@ -420,25 +420,25 @@ export const SERVICES = [
     hubSummary:
       'Clean page architecture, Google Business Profile fixes, schema markup, and local search copy built for lasting traffic.',
     summary:
-      'Technical cleanup, local Malta SEO, Google Business Profile optimization, and search-structured pages that earn steady organic leads.',
+      'Technical cleanup, local Dammam SEO, Google Business Profile optimization, and search-structured pages that earn steady organic leads.',
     promise:
-      'Work with an SEO freelancer Malta businesses count on for technical foundations, local SEO Malta signals, and structured service pages that earn steady organic leads.',
+      'Work with an SEO freelancer Dammam businesses count on for technical foundations, local SEO Dammam signals, and structured service pages that earn steady organic leads.',
     whatsappText: "Hi Rizal, I'm interested in SEO for my website.",
     included: [
       'Technical site crawl: indexing, canonicals, redirects, speed, and schema markup',
-      'Local Malta keyword research mapped cleanly to dedicated service pages',
+      'Local Dammam keyword research mapped cleanly to dedicated service pages',
       'On-page title tags, meta descriptions, headings, and internal linking upgrades',
       'Google Business Profile optimization, categories, services, and Q&A hygiene',
       'JSON-LD structured data (LocalBusiness, Service, FAQ, BreadcrumbList)',
       'Search Console monitoring and IndexNow / sitemap health tracking',
     ],
     whoFor: [
-      'Service businesses in Malta invisible on page one for their core services',
+      'Service businesses in Dammam, Saudi Arabia invisible on page one for their core services',
       'Websites rebuilt without proper redirects, canonicals, or dedicated service URLs',
       'Founders looking to balance paid ads with compounding organic visibility',
     ],
     process: [
-      { title: 'Technical & Local Audit', detail: 'Spot crawl blockers, duplicate pages, and missed Malta search terms.' },
+      { title: 'Technical & Local Audit', detail: 'Spot crawl blockers, duplicate pages, and missed Dammam search terms.' },
       { title: 'Architecture & On-Page', detail: 'Structure titles, headings, internal links, and schema cleanly.' },
       { title: 'Local Trust Signals', detail: 'Tighten Google Business Profile and location relevance.' },
       { title: 'Content & Measure', detail: 'Publish helpful pages and monitor Search Console impressions and clicks.' },
@@ -450,16 +450,16 @@ export const SERVICES = [
     ],
     sections: [
       {
-        heading: 'How Search Engine Optimisation Works in Malta’s Local Market',
+        heading: 'How Search Engine Optimisation Works in Dammam’s Local Market',
         paragraphs: [
-          'Maltese businesses often lose organic leads not because competitors have massive budgets, but because core website foundations are neglected: multiple services crammed onto one generic page, slow mobile layouts, duplicate title tags, broken redirects after a redesign, or an unoptimised Google Business Profile. When search engines cannot clearly understand what you do and where you serve, ready-to-buy visitors go elsewhere.',
-          'Working as a dedicated SEO freelancer for Malta SMEs, I start with technical clarity before chasing volume. One strong, dedicated landing page per service cluster—paired with clean canonical tags, XML sitemaps, descriptive headings, and natural local context—gives Google and Bing unmistakable signals for commercial queries across Valletta, Sliema, St. Julian’s, Mosta, Birkirkara, and Victoria in Gozo.',
+          'Saudi businesses often lose organic leads not because competitors have massive budgets, but because core website foundations are neglected: multiple services crammed onto one generic page, slow mobile layouts, duplicate title tags, broken redirects after a redesign, or an unoptimised Google Business Profile. When search engines cannot clearly understand what you do and where you serve, ready-to-buy visitors go elsewhere.',
+          'Working as a dedicated SEO freelancer for Dammam SMEs, I start with technical clarity before chasing volume. One strong, dedicated landing page per service cluster—paired with clean canonical tags, XML sitemaps, descriptive headings, and natural local context—gives Google and Bing unmistakable signals for commercial queries across Dammam, Dammam, Dammam, Mosta, Dammam, and Victoria in Eastern Province.',
         ],
       },
       {
-        heading: 'Local SEO Malta, Map Pack & AI-Search Readiness',
+        heading: 'Local SEO Dammam, Map Pack & AI-Search Readiness',
         paragraphs: [
-          'For clinics, restaurants, trades, property agencies, and local retailers, local SEO in Malta centres heavily on the Google Map Pack alongside organic blue links. Strengthening your Google Business Profile categories, service descriptions, local citations, photo hygiene, and consistent business details across trusted Maltese directories helps capture high-intent “near me” and town-level searches.',
+          'For clinics, restaurants, trades, property agencies, and local retailers, local SEO in Dammam, Saudi Arabia centres heavily on the Google Map Pack alongside organic blue links. Strengthening your Google Business Profile categories, service descriptions, local citations, photo hygiene, and consistent business details across trusted Saudi directories helps capture high-intent “near me” and town-level searches.',
           'Search is also shifting toward AI Overviews and conversational answers. Clear, straightforward Q&A blocks, factual copy without fluff, fast Core Web Vitals loading, and valid JSON-LD structured data (Person, ProfessionalService, Service, FAQPage, and BreadcrumbList) make your site easier for both classic search crawlers and modern answer engines to cite accurately.',
         ],
       },
@@ -473,7 +473,7 @@ export const SERVICES = [
     ],
     faqs: [
       {
-        q: 'How long does SEO take to show traction in Malta?',
+        q: 'How long does SEO take to show traction in Dammam, Saudi Arabia?',
         a: 'Technical fixes and Google Business Profile improvements can lift impressions within weeks, while competitive commercial keywords typically build over 3 to 6 months.',
       },
       {
@@ -482,7 +482,7 @@ export const SERVICES = [
       },
       {
         q: 'Do you also optimise for Bing and AI Overviews?',
-        a: 'Yes. Desktop searches on Bing remain meaningful for B2B buyers in Malta, and structured FAQs plus clean entity schema improve eligibility in both Bing and AI search summaries.',
+        a: 'Yes. Desktop searches on Bing remain meaningful for B2B buyers in Dammam, Saudi Arabia, and structured FAQs plus clean entity schema improve eligibility in both Bing and AI search summaries.',
       },
       {
         q: 'Do you promise #1 Google rankings?',
@@ -495,16 +495,16 @@ export const SERVICES = [
     group: 'digital-marketing',
     name: 'Lead Generation Systems',
     shortName: 'Lead Generation',
-    h1: 'Lead Generation in Malta',
+    h1: 'Lead Generation in Dammam, Saudi Arabia',
     featuredOnHome: false,
     accent: 'orange',
     tapeClass: 'tape-pink',
     doodle: 'funnel',
-    title: 'Lead Generation Malta | Rizal Rahman',
+    title: 'Lead Generation Dammam | Rizal Rahman',
     metaDescription:
-      'Full lead generation Malta systems for B2B & local firms: qualifying forms, landing pages, WhatsApp follow-up and CRM tracking. Request a free audit.',
+      'Full lead generation Dammam systems for B2B & local firms: qualifying forms, landing pages, WhatsApp follow-up and CRM tracking. Request a free audit.',
     ogDescription:
-      'Stop ad leads going cold: build qualifying forms, fast landing pages, instant WhatsApp follow-ups and clear CRM tracking for Malta businesses.',
+      'Stop ad leads going cold: build qualifying forms, fast landing pages, instant WhatsApp follow-ups and clear CRM tracking for Dammam businesses.',
     eyebrow: 'Digital Marketing',
     cardHeading: 'End-to-End Lead Architecture',
     cardBlurb: 'Forms, WhatsApp & CRM',
@@ -514,7 +514,7 @@ export const SERVICES = [
     summary:
       'Complete lead funnels built from click to consultation: qualifying forms, focused landing pages, WhatsApp follow-up flows, and simple CRM tracking.',
     promise:
-      'Traffic only turns into bookings when lead generation Malta systems are built properly—from landing page clarity and B2B qualifying forms to instant WhatsApp follow-up and CRM tracking.',
+      'Traffic only turns into bookings when lead generation Dammam systems are built properly—from landing page clarity and B2B qualifying forms to instant WhatsApp follow-up and CRM tracking.',
     whatsappText: "Hi Rizal, I'm interested in setting up a Lead Generation system.",
     included: [
       'Offer framing and consultation hook positioning across search and social traffic',
@@ -542,23 +542,23 @@ export const SERVICES = [
     ],
     sections: [
       {
-        heading: 'Why Lead Generation Malta Campaigns Need a Full Post-Click System',
+        heading: 'Why Lead Generation Dammam Campaigns Need a Full Post-Click System',
         paragraphs: [
-          'Most businesses treat lead generation Malta wide as an advertising problem alone. They boost a post or buy search clicks, collect twenty phone numbers in a spreadsheet, and wonder why only two people answer the phone. Very often the traffic source worked fine—the leak sat inside the capture form, the slow landing page, or a three-hour delay before anyone replied on WhatsApp.',
+          'Most businesses treat lead generation Dammam wide as an advertising problem alone. They boost a post or buy search clicks, collect twenty phone numbers in a spreadsheet, and wonder why only two people answer the phone. Very often the traffic source worked fine—the leak sat inside the capture form, the slow landing page, or a three-hour delay before anyone replied on WhatsApp.',
           'True lead funnels connect every step after someone taps your ad or organic link. Whether your traffic arrives from search results, [Meta ads](/services/meta-ads/), TikTok, or referral directories, the capture system must explain what happens next, ask one or two smart qualifying questions, and route every prospect straight into an organised follow-up workflow.',
         ],
       },
       {
-        heading: 'Forms, Landing Pages & Tourist Filtering for Malta Businesses',
+        heading: 'Forms, Landing Pages & Tourist Filtering for Dammam Businesses',
         paragraphs: [
-          'A one-tap form invites accidental submissions, while a slow twenty-field questionnaire scares off genuine buyers. I structure dedicated landing pages and multi-step forms that keep friction in the right places: asking which town in Malta or Gozo the person lives in (critical on an island with heavy short-stay tourism), when they want to start, and what service they need.',
+          'A one-tap form invites accidental submissions, while a slow twenty-field questionnaire scares off genuine buyers. I structure dedicated landing pages and multi-step forms that keep friction in the right places: asking which town in Dammam, Saudi Arabia or Eastern Province the person lives in (critical on an island with heavy short-stay tourism), when they want to start, and what service they need.',
           'Pairing clear pricing expectations and local credibility markers on the landing page with GA4 conversion events ensures your tracking measures committed prospects, not curious browsers.',
         ],
       },
       {
         heading: 'WhatsApp Lead Follow-Up & Simple CRM Pipeline Control',
         paragraphs: [
-          'Across Sliema, Birkirkara, Mosta, and St. Paul’s Bay, customers frequently prefer WhatsApp over phone calls from unknown numbers. Setting up structured WhatsApp lead follow-up cuts response lag down to minutes: automated greeting messages reassure enquirers immediately, while saved day-one, day-three, and day-seven quick replies give your reception team a polite way to follow up without sounding pushy.',
+          'Across Dammam, Dammam, Mosta, and St. Paul’s Bay, customers frequently prefer WhatsApp over phone calls from unknown numbers. Setting up structured WhatsApp lead follow-up cuts response lag down to minutes: automated greeting messages reassure enquirers immediately, while saved day-one, day-three, and day-seven quick replies give your reception team a polite way to follow up without sounding pushy.',
           'To close the loop, every lead feeds into a clean CRM board or shared Google Sheet tracking source campaign, contact status, appointment date, and revenue value. Without that status log, sales feedback never reaches marketing, leaving teams guessing which channel actually pays back.',
         ],
       },
@@ -566,7 +566,7 @@ export const SERVICES = [
         heading: 'Clinical & Healthcare Lead Generation Experience (International Track Record)',
         paragraphs: [
           'Trust-heavy sectors need calm, compliant funnels. Internationally in Saudi Arabia, I managed digital campaigns for RPM – Response Plus Medical Complex (including dedicated home-care outreach) and Prometheus Training Center KSA for CPR and medical certification courses. Presenting services clearly while respecting patient privacy and platform health-claim rules taught me how reception teams handle real booking volume.',
-          'Today I apply those same funnel discipline principles to private clinics, dental practices, aesthetics studios, and training centres across Malta and Gozo—pairing [Google Search capture](/services/google-ads/) or social acquisition with compliant enquiry routing.',
+          'Today I apply those same funnel discipline principles to private clinics, dental practices, aesthetics studios, and training centres across Dammam and Eastern Province—pairing [Google Search capture](/services/google-ads/) or social acquisition with compliant enquiry routing.',
         ],
       },
     ],
@@ -581,7 +581,7 @@ export const SERVICES = [
       },
       {
         q: 'How do you stop short-stay tourists from filling in local service forms?',
-        a: 'By stating clearly that the offer serves residents in Malta and Gozo, adding a mandatory town question on the form, and checking ad location rules so temporary visitors self-filter before submitting.',
+        a: 'By stating clearly that the offer serves residents in Dammam and Eastern Province, adding a mandatory town question on the form, and checking ad location rules so temporary visitors self-filter before submitting.',
       },
       {
         q: 'Do you help with healthcare and clinic lead generation?',
@@ -589,7 +589,7 @@ export const SERVICES = [
       },
       {
         q: 'Do we need expensive CRM software to track our leads?',
-        a: 'Not to start. Small Malta teams often perform best with a cleanly structured Google Sheet or HubSpot Free pipeline tracking date, channel source, contact stage, and confirmed sale value.',
+        a: 'Not to start. Small Dammam teams often perform best with a cleanly structured Google Sheet or HubSpot Free pipeline tracking date, channel source, contact stage, and confirmed sale value.',
       },
       {
         q: 'How do you track WhatsApp and website form conversions without violating privacy?',
@@ -602,14 +602,14 @@ export const SERVICES = [
     group: 'graphic-design',
     name: 'Ad Creatives & Social Media Design',
     shortName: 'Ad Creatives & Social',
-    h1: 'Ad Creatives & Ad Design in Malta',
+    h1: 'Ad Creatives & Ad Design in Dammam, Saudi Arabia',
     featuredOnHome: true,
     accent: 'pink',
     tapeClass: 'tape-pink',
     doodle: 'brush',
-    title: 'Ad Creatives Malta | Rizal Rahman',
+    title: 'Ad Creatives Dammam | Rizal Rahman',
     metaDescription:
-      'Get scroll-stopping ad creatives Malta brands use across Facebook, Instagram & TikTok. Custom static ads, carousels & templates. Request a free audit.',
+      'Get scroll-stopping ad creatives Dammam brands use across Facebook, Instagram & TikTok. Custom static ads, carousels & templates. Request a free audit.',
     ogDescription:
       'One designer for paid social ad packs, Instagram carousels, story graphics and reusable Figma or Photoshop templates tailored for phone screens.',
     eyebrow: 'Graphic Design',
@@ -621,7 +621,7 @@ export const SERVICES = [
     summary:
       'Combined ad creative design and organic social media graphics built for small phone screens—giving your campaigns and feeds one sharp visual voice.',
     promise:
-      'Work directly with a designer for ad creatives Malta brands trust—custom static and motion ad creative design alongside Instagram posts, carousels, and reusable template kits.',
+      'Work directly with a designer for ad creatives Dammam brands trust—custom static and motion ad creative design alongside Instagram posts, carousels, and reusable template kits.',
     whatsappText: "Hi Rizal, I'm interested in Ad Creatives & Social Media Design.",
     included: [
       'Direct-response static ads (comparison frames, offer cards, proof badges, product cutouts)',
@@ -632,7 +632,7 @@ export const SERVICES = [
       'Retouching, realistic lighting composites in Photoshop, and light motion hook edits',
     ],
     whoFor: [
-      'Malta businesses whose Instagram feeds rely on generic overused Canva templates',
+      'Dammam businesses whose Instagram feeds rely on generic overused Canva templates',
       'Media buyers needing fresh A/B ad creative angles without slowing campaign tests',
       'Brands launching seasonal offers, events, or new products needing one cohesive look',
     ],
@@ -650,10 +650,10 @@ export const SERVICES = [
     ],
     sections: [
       {
-        heading: 'Why Hire a Graphic Designer Malta Campaigns Can Actually Convert With',
+        heading: 'Why Hire a Graphic Designer Dammam Campaigns Can Actually Convert With',
         paragraphs: [
-          'Pretty posters do not guarantee clicks, and messy discount banners hurt brand trust. Most Malta businesses end up splitting work between one person making generic social graphics and a media buyer asking for urgent ad variations. Working directly with a hands-on graphic designer Malta teams can brief in plain English brings both jobs under one roof.',
-          'Alongside client design projects such as Liyan Studio (Saudi Arabia) and Zviz (India), I run paid social campaigns myself—so every graphic starts with commercial clarity. Before opening Photoshop or Figma, I look at what happens when a buyer in Sliema, Valletta, or Birkirkara glances at a 4:5 post on a bright phone screen outdoors: can they read the headline in two seconds, understand the benefit, and spot what to do next?',
+          'Pretty posters do not guarantee clicks, and messy discount banners hurt brand trust. Most Dammam businesses end up splitting work between one person making generic social graphics and a media buyer asking for urgent ad variations. Working directly with a hands-on graphic designer Dammam teams can brief in plain English brings both jobs under one roof.',
+          'Alongside client design projects such as Liyan Studio (Saudi Arabia) and Zviz (India), I run paid social campaigns myself—so every graphic starts with commercial clarity. Before opening Photoshop or Figma, I look at what happens when a buyer in Dammam, Dammam, or Dammam glances at a 4:5 post on a bright phone screen outdoors: can they read the headline in two seconds, understand the benefit, and spot what to do next?',
         ],
       },
       {
@@ -664,17 +664,17 @@ export const SERVICES = [
         ],
       },
       {
-        heading: 'Social Media Design Malta Grids, Carousels & Story Templates',
+        heading: 'Social Media Design Dammam Grids, Carousels & Story Templates',
         paragraphs: [
-          'A cohesive organic profile validates every paid click. Social media design Malta brands receive here goes beyond one-off promotional tiles: I build complete visual systems across Instagram post design, multi-slide educational carousels, Facebook event headers, LinkedIn feature cards, and branded Story sets that stay unmistakably yours.',
+          'A cohesive organic profile validates every paid click. Social media design Dammam brands receive here goes beyond one-off promotional tiles: I build complete visual systems across Instagram post design, multi-slide educational carousels, Facebook event headers, LinkedIn feature cards, and branded Story sets that stay unmistakably yours.',
           'Need your own staff to publish quick weekly updates, staff announcements, or menu specials internally? Along with finished campaign batches, I create modular Figma or Photoshop template kits locked to your fonts and brand palette—giving non-designers guardrails so quality never slips between launches. When you also want monthly scheduling and caption writing handled, link this design kit into [social media management](/services/social-media-management/).',
         ],
       },
       {
-        heading: 'Photoshop Retouching, Product Compositing & Fast Malta Turnaround',
+        heading: 'Photoshop Retouching, Product Compositing & Fast Dammam Turnaround',
         paragraphs: [
           'Not every business has time for a full commercial studio shoot before launching a promotion. Using Adobe Photoshop retouching, colour grading, shadow reconstruction, and Illustrator vector icons, crisp phone photos of dishes, skincare bottles, furniture, or clinic rooms become clean campaign visuals ready for feeds and websites.',
-          'Single campaign packs typically wrap up within 3 to 5 business days, with revisions handled directly during Monday to Friday 09:00–17:00 CET/CEST Malta hours. Every package includes print-ready or web-optimised PNG/JPG files plus organised source documents.',
+          'Single campaign packs typically wrap up within 3 to 5 business days, with revisions handled directly during Monday to Friday 09:00–17:00 CET/CEST Dammam hours. Every package includes print-ready or web-optimised PNG/JPG files plus organised source documents.',
         ],
       },
     ],
@@ -696,8 +696,8 @@ export const SERVICES = [
         a: 'A standard ad sprint covers 8 to 12 static or carousel creatives across 4:5 and 9:16 aspect ratios, giving campaigns three or four clear visual hooks to test side by side.',
       },
       {
-        q: 'What turnaround time should we expect for graphic design sets in Malta?',
-        a: 'One-off ad creative or launch packs normally turn around within 3 to 5 business days, while ongoing monthly social design sets follow an agreed calendar aligned with Malta working hours.',
+        q: 'What turnaround time should we expect for graphic design sets in Dammam, Saudi Arabia?',
+        a: 'One-off ad creative or launch packs normally turn around within 3 to 5 business days, while ongoing monthly social design sets follow an agreed calendar aligned with Dammam working hours.',
       },
       {
         q: 'Can you use smartphone photos if we do not have professional photography yet?',
@@ -710,16 +710,16 @@ export const SERVICES = [
     group: 'graphic-design',
     name: 'Brand Identity',
     shortName: 'Brand Identity',
-    h1: 'Brand Identity Design in Malta',
+    h1: 'Brand Identity Design in Dammam, Saudi Arabia',
     featuredOnHome: true,
     accent: 'yellow',
     tapeClass: 'tape-yellow',
     doodle: 'pentool',
-    title: 'Brand Identity Design Malta | Rizal Rahman',
+    title: 'Brand Identity Design Dammam | Rizal Rahman',
     metaDescription:
-      'Bespoke brand identity design Malta businesses need: logo systems, colour palettes, typography and practical brand guidelines. Request a free audit.',
+      'Bespoke brand identity design Dammam businesses need: logo systems, colour palettes, typography and practical brand guidelines. Request a free audit.',
     ogDescription:
-      'Build a recognisable visual identity in Malta with crisp vector logos, balanced colour systems, clean typography and practical brand guidelines.',
+      'Build a recognisable visual identity in Dammam, Saudi Arabia with crisp vector logos, balanced colour systems, clean typography and practical brand guidelines.',
     eyebrow: 'Graphic Design',
     cardHeading: 'Complete Brand Systems',
     cardBlurb: 'Logos & brand guides',
@@ -729,27 +729,27 @@ export const SERVICES = [
     summary:
       'Logos, typography pairings, colour systems, and practical brand guidelines designed to work cleanly from favicons to signage.',
     promise:
-      'Bespoke brand identity design Malta startups and growing SMEs can use everywhere—distinct vector logo suites, colour tokens, typography, and clear guidelines built for digital and print.',
+      'Bespoke brand identity design Dammam startups and growing SMEs can use everywhere—distinct vector logo suites, colour tokens, typography, and clear guidelines built for digital and print.',
     whatsappText: "Hi Rizal, I'm interested in Brand Identity design.",
     sections: [
       {
-        heading: 'Why Brand Identity Design Matters in Malta’s Compact Market',
+        heading: 'Why Brand Identity Design Matters in Dammam’s Compact Market',
         paragraphs: [
-          'Malta is a tight-knit market across Valletta, Sliema, St. Julian’s, Birkirkara, the Mrieħel CBD, and Gozo. Buyers frequently see the same business on Instagram, Google Maps, shop signage, and printed brochures within the same week. When your logo, colours, and typography look mismatched across those touchpoints, trust drops before anyone reads your offer.',
-          'Strong brand identity design Malta companies rely on solves that before you scale paid traffic. Instead of paying for a generic template logo that blurs on mobile avatars or fails at a local printer, you get a clean vector identity engineered for both phone screens and physical production.',
+          'Dammam is a tight-knit market across Dammam, Khobar, Dhahran, Jubail, and across the Eastern Province. Buyers frequently see the same business on Instagram, Google Maps, shop signage, and printed brochures within the same week. When your logo, colours, and typography look mismatched across those touchpoints, trust drops before anyone reads your offer.',
+          'Strong brand identity design Dammam companies rely on solves that before you scale paid traffic. Instead of paying for a generic template logo that blurs on mobile avatars or fails at a local printer, you get a clean vector identity engineered for both phone screens and physical production.',
         ],
       },
       {
-        heading: 'How I Build Brand Systems Remotely for Malta & Gozo',
+        heading: 'How I Build Brand Systems Remotely for Dammam & Eastern Province',
         paragraphs: [
-          'Working remotely from Kerala, India during Malta weekday hours (Mon–Fri, 09:00–17:00 CET/CEST), I handle every stage personally—no agency account-manager layers or junior hand-offs. After a short brief on your audience and positioning, I test logo concepts directly on social avatars, website headers, and signage mockups.',
+          'Working remotely from Kerala, India during Dammam weekday hours (Mon–Fri, 09:00–17:00 CET/CEST), I handle every stage personally—no agency account-manager layers or junior hand-offs. After a short brief on your audience and positioning, I test logo concepts directly on social avatars, website headers, and signage mockups.',
           'My design background includes brand identity and visual systems for [MIHDAB](/projects/) and consumer product work for [Zviz](/projects/), alongside coordinating creative production at Monochrome FX. Every brand kit ships with master AI, SVG, EPS, and PDF vector files, exact CMYK/RGB/Hex values, and a concise guidelines document your team or printer can follow immediately.',
         ],
       },
       {
-        heading: 'Malta Industries Suited to a Brand Identity Refresh',
+        heading: 'Dammam Industries Suited to a Brand Identity Refresh',
         paragraphs: [
-          'This service fits hospitality venues and restaurants updating menus and signage, retail and e-commerce stores launching new lines, clinics and healthcare practices building patient trust, real estate and professional services firms in Mrieħel, and B2B iGaming suppliers needing crisp presentation decks.',
+          'This service fits hospitality venues and restaurants updating menus and signage, retail and e-commerce stores launching new lines, clinics and healthcare practices building patient trust, real estate and professional services firms in Dammam, and B2B iGaming suppliers needing crisp presentation decks.',
           'Once your visual system is locked in, it connects straight into [Ad Creatives & Social Media Design](/services/ad-creatives/), [Packaging Design](/services/packaging-design/), and [Meta Ads](/services/meta-ads/) without losing visual consistency.',
         ],
       },
@@ -763,7 +763,7 @@ export const SERVICES = [
       'Master vector files (AI, SVG, EPS, PDF) plus web-ready PNG exports',
     ],
     whoFor: [
-      'New businesses in Malta launching with a cohesive look from day one',
+      'New businesses in Dammam, Saudi Arabia launching with a cohesive look from day one',
       'Growing companies outgrowing an amateur early logo before scaling ads',
       'Studios, clinics, and D2C brands needing clean print + digital consistency',
     ],
@@ -792,8 +792,8 @@ export const SERVICES = [
         a: 'Yes, brand identity projects pair smoothly with packaging design and social media template kits.',
       },
       {
-        q: 'How does remote brand identity collaboration work with Malta clients?',
-        a: 'We align on brief and feedback during weekday Malta business hours (09:00–17:00 CET/CEST) via Google Meet, email, or WhatsApp, with clear milestone previews before final vector handover.',
+        q: 'How does remote brand identity collaboration work with Dammam clients?',
+        a: 'We align on brief and feedback during weekday Dammam business hours (09:00–17:00 CET/CEST) via Google Meet, email, or WhatsApp, with clear milestone previews before final vector handover.',
       },
     ],
   },
@@ -806,9 +806,9 @@ export const SERVICES = [
     accent: 'mint',
     tapeClass: 'tape-blue',
     doodle: 'package',
-    title: 'Packaging Design Malta | Rizal Rahman',
+    title: 'Packaging Design Dammam | Rizal Rahman',
     metaDescription:
-      'Print-ready packaging design Malta brands rely on: manufacturer dielines, retail labels, 3D mockups and CMYK pre-press files. Request a free audit.',
+      'Print-ready packaging design Dammam brands rely on: manufacturer dielines, retail labels, 3D mockups and CMYK pre-press files. Request a free audit.',
     ogDescription:
       'Shelf-ready box, pouch and label layouts designed directly on manufacturer dielines with realistic Blender 3D mockups before printing.',
     eyebrow: 'Graphic Design',
@@ -820,13 +820,13 @@ export const SERVICES = [
     summary:
       'Shelf-ready boxes, pouches, and product labels with clean hierarchy, compliance space, and press-ready vector artwork.',
     promise:
-      'Print-ready packaging design Malta product brands rely on—tactile box, pouch, and label layouts built directly onto manufacturer dielines with 3D mockups before you pay for print runs.',
+      'Print-ready packaging design Dammam product brands rely on—tactile box, pouch, and label layouts built directly onto manufacturer dielines with 3D mockups before you pay for print runs.',
     whatsappText: "Hi Rizal, I'm interested in Packaging Design.",
     sections: [
       {
-        heading: 'Shelf Impact & Print Precision for Malta Product Brands',
+        heading: 'Shelf Impact & Print Precision for Dammam Product Brands',
         paragraphs: [
-          'Whether you sell artisan food, beverages, skincare, or supplements in Malta supermarkets, boutique shops in Valletta and Victoria, or online across the EU, your packaging has seconds to earn attention. Good packaging design Malta brands invest in balances front-of-pack shelf punch with crisp legibility on every side panel.',
+          'Whether you sell artisan food, beverages, skincare, or supplements in Dammam, Saudi Arabia supermarkets, boutique shops in Dammam and Khobar, or online across the EU, your packaging has seconds to earn attention. Good packaging design Dammam brands invest in balances front-of-pack shelf punch with crisp legibility on every side panel.',
           'Because I work directly on your manufacturer’s exact dieline PDF or AI template, bleed zones, folds, barcodes, nutrition tables, and bilingual or EU regulatory copy sit cleanly inside safe print margins—preventing costly press-run mistakes.',
         ],
       },
@@ -834,13 +834,13 @@ export const SERVICES = [
         heading: 'From Manufacturer Dieline to Blender 3D Previews',
         paragraphs: [
           'Before you commit to printing plates or pouch cylinders, I build realistic Blender 3D and Photoshop mockups so you can inspect proportions, colour contrast, and finish from multiple angles. Those same 3D renders can also be reused immediately in your [Ad Creatives](/services/ad-creatives/), [Meta Ads](/services/meta-ads/), and online store listings.',
-          'I have designed pouch packaging and campaign visuals for consumer brands including [Zviz](/projects/) coconut water powder and [COCOZEST](/projects/). Working remotely from India with Mon–Fri Malta hour overlap, I deliver press-ready CMYK PDF and AI files with outlined fonts and clearly separated spot or foil layers.',
+          'I have designed pouch packaging and campaign visuals for consumer brands including [Zviz](/projects/) coconut water powder and [COCOZEST](/projects/). Working remotely from India with Mon–Fri Dammam hour overlap, I deliver press-ready CMYK PDF and AI files with outlined fonts and clearly separated spot or foil layers.',
         ],
       },
       {
-        heading: 'Ideal Products & Industries in Malta',
+        heading: 'Ideal Products & Industries in Dammam, Saudi Arabia',
         paragraphs: [
-          'This service suits local Maltese food and beverage producers, olive oil and condiment makers, coffee roasters, health and supplement stockists, cosmetics labels, and retail/e-commerce brands rolling out multi-flavour SKUs. Pair it with [Brand Identity Design](/services/brand-identity/) when launching a new line from scratch.',
+          'This service suits local Saudi food and beverage producers, olive oil and condiment makers, coffee roasters, health and supplement stockists, cosmetics labels, and retail/e-commerce brands rolling out multi-flavour SKUs. Pair it with [Brand Identity Design](/services/brand-identity/) when launching a new line from scratch.',
         ],
       },
     ],
@@ -882,7 +882,7 @@ export const SERVICES = [
         a: 'I designed packaging and campaign visuals for brands including Zviz coconut water powder in India.',
       },
       {
-        q: 'Can you prepare files for European and Maltese printers?',
+        q: 'Can you prepare files for Saudi and GCC and Saudi printers?',
         a: 'Yes. Final artwork is exported in press-ready CMYK PDF/AI format with 3mm+ bleeds, outlined typography, and cleanly separated die/spot layers matching your printer specification.',
       },
     ],

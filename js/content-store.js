@@ -33,7 +33,7 @@ const DEFAULT_PROFILE = {
   bioP2: 'For about 1 year I\'ve also been running paid ads on Meta, TikTok and Snapchat and managing social media for clients in Saudi Arabia and India, including healthcare, training, furniture and FMCG brands. Running a studio means I understand both sides: the business and strategy behind a campaign, and what it takes to produce the creative that runs in it.',
   bioP3: 'Today I help businesses with paid social ads, social media management and creative production, from planning and design to launch and reporting.',
   email: (typeof document !== 'undefined' && document.body && document.body.getAttribute('data-email')) || 'rizalrahman8055@gmail.com',
-  location: 'Remote, serving Malta & international clients'
+  location: 'Remote, serving Dammam & Saudi Arabia'
 };
 
 /* ==========================================================================

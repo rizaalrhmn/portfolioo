@@ -964,29 +964,36 @@ function initContactForm() {
     const selectedServices = Array.from(form.querySelectorAll('input[name="services"]:checked'))
       .map((cb) => cb.parentElement ? cb.parentElement.textContent.trim() : cb.value);
     const services = selectedServices.join(', ');
-    const accessKey = document.body.getAttribute('data-web3forms-key') || '[PASTE YOUR KEY]';
+    const APPS_SCRIPT_URL = document.body.getAttribute('data-apps-script-url') || '[PASTE YOUR APPS SCRIPT WEB APP URL]';
+    const isAr = document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl';
 
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
+      const res = await fetch(APPS_SCRIPT_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
-          access_key: accessKey,
-          subject: 'New enquiry from rizalrhmn.com',
-          from_name: 'Portfolio Website',
           name,
           email,
           phone,
-          services,
+          service: services,
+          budget: (form.querySelector('[name="budget"]')?.value || '').trim(),
           message,
-          botcheck: '',
+          page: window.location.href,
+          lang: isAr ? 'AR' : 'EN',
+          website: '',
         }),
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
-      if (!data || data.success !== true) throw new Error('Web3Forms failed');
+      if (!data || data.ok !== true) throw new Error('Apps Script failed');
 
-      trackAnalyticsEvent('generate_lead', { form_location: window.location.pathname || '/' });
+      trackAnalyticsEvent('form_submit', { form_location: window.location.pathname || '/' });
+      const waBtn = document.getElementById('contact-thankyou-wa');
+      if (waBtn) {
+        const waText = `Hi Rizal, I just sent an enquiry on your website.\nName: ${name}\nService: ${services || 'Not specified'}\nMessage: ${message}`;
+        waBtn.href = `https://wa.me/919633710746?text=${encodeURIComponent(waText)}`;
+        waBtn.onclick = () => trackAnalyticsEvent('whatsapp_click', { source: 'thankyou_popup' });
+      }
       form.reset();
       if (submitBtn) {
         submitBtn.disabled = false;
@@ -999,7 +1006,7 @@ function initContactForm() {
         submitBtn.innerHTML = originalBtnHtml;
       }
       if (errEl) {
-        errEl.textContent = 'Something went wrong. Please try again or message me on WhatsApp.';
+        errEl.innerHTML = 'Something went wrong. Please try again or <a href="https://wa.me/919633710746" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;font-weight:700;">message me on WhatsApp</a>.';
         errEl.hidden = false;
       }
     }

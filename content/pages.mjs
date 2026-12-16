@@ -3,15 +3,15 @@
 // ─────────────────────────────────────────────────────────────
 
 export const LOCALITIES = [
-  'Valletta',
-  'Sliema',
-  "St. Julian's",
-  'Gżira',
-  'Birkirkara',
-  'Mrieħel CBD',
-  "St. Paul's Bay",
-  'Mosta',
-  'Gozo',
+  'Dammam',
+  'Khobar',
+  'Dhahran',
+  'Jubail',
+  'Qatif',
+  'Al Ahsa',
+  'Riyadh',
+  'Jeddah',
+  'Eastern Province',
 ];
 
 export const BRANDS = [
@@ -102,7 +102,7 @@ export const INDUSTRIES = [
   ],
   [
     'Retail & E-commerce',
-    'Local and online retailers across Malta, Saudi Arabia, and India turning ad clicks into measurable orders.',
+    'Local and online retailers across Dammam, Eastern Province, and Saudi Arabia turning ad clicks into measurable orders.',
   ],
 ];
 
@@ -129,9 +129,9 @@ export const WHY_WORK_WITH_ME = [
     doodle: 'sparkle',
   },
   {
-    title: 'Malta Business-Hour Overlap',
+    title: 'Saudi Business-Hour Overlap',
     detail:
-      'Remote collaboration from Kerala aligned with Mon–Fri 09:00–17:00 CET/CEST (Malta time) for quick day-to-day replies.',
+      'Remote collaboration from Kerala aligned with Sun–Thu 09:00–17:00 AST (Saudi Arabia time) for quick day-to-day replies.',
     accent: 'mint',
     doodle: 'rocket',
   },
@@ -167,32 +167,24 @@ export const HOW_I_WORK = [
 // Synced with visible homepage FAQ items (pricing-free)
 export const HOME_FAQS = [
   [
-    'Why hire a freelance digital marketer in Malta instead of an agency?',
-    'You work directly with the person doing the work, so decisions are faster and nothing is lost in hand-offs, with flexible month-to-month collaboration instead of rigid agency lock-ins.',
+    'Why hire a Freelance Digital Marketing Consultant in Dammam, Saudi Arabia instead of an agency?',
+    'You work directly with the person planning your campaigns and designing your creatives, so decisions are faster and nothing is lost in hand-offs, with flexible month-to-month collaboration instead of rigid agency lock-ins.',
   ],
   [
-    'You are based in India — how does working with Malta clients work?',
-    'I work remotely and keep fixed overlap hours with Malta, Monday to Friday 09:00–17:00 CET/CEST. Calls run on Google Meet or Zoom, communication is by email or WhatsApp, and I reply within one business day Malta time.',
+    'You are based in India — how does working with Dammam and Saudi Arabia clients work?',
+    'I work remotely from Kerala, India and keep fixed overlap hours with Saudi Arabia (Sun–Thu, 09:00–17:00 AST). Calls run on Google Meet or Zoom, communication is by email or WhatsApp, and I reply within 24 hours.',
   ],
   [
-    'How long until I see results?',
-    'Paid ads on Google or Meta can bring enquiries within days of launch. SEO is slower: most Maltese SMEs see meaningful organic traction in 3 to 6 months. Every plan starts with a timeline so expectations are clear from day one.',
+    'Which ad platforms do you manage for businesses in Dammam and the Eastern Province?',
+    'I manage Meta Ads (Facebook & Instagram), TikTok Ads, Snapchat Ads, and Google Ads, alongside lead generation funnels, social media management, and graphic design.',
   ],
   [
-    'Do you manage TikTok & Snapchat Ads as well as Meta and Google?',
-    'Yes. Alongside Meta Ads and Google Ads, I manage end-to-end TikTok Ads strategy, vertical motion and static creatives, and Snapchat lead generation campaigns.',
+    'Have you worked with real Saudi brands before?',
+    'Yes. I have managed paid social and lead generation campaigns for Saudi RPM (Response Plus Medical), Prometheus Training Center KSA, and Al Kharj Furniture.',
   ],
   [
-    'Is my data GDPR-compliant?',
-    'Yes. I set up GA4, Meta and Google Ads tracking with consent mode, work only in your own accounts, and sign a data processing agreement where needed. You keep ownership of all accounts and data.',
-  ],
-  [
-    'Do you cover Gozo as well as Malta?',
-    'Yes. I work with businesses across Malta and Gozo, including Valletta, Sliema, St. Julian’s, Birkirkara, the Mrieħel CBD, St. Paul’s Bay and Victoria.',
-  ],
-  [
-    'Can you help with the Digitalise Your SME grant?',
-    'I can help plan and deliver eligible digital marketing, analytics and e-commerce upgrades. Grant eligibility and applications are handled by the scheme and your adviser, and spending must not start before official approval.',
+    'Do I keep full ownership of my ad accounts, pixels, and creative files?',
+    'Yes. All campaigns run inside your own Meta Business Manager, TikTok, Snapchat, and Google Ads accounts, and you receive full ownership of your data and design files.',
   ],
 ];
 
@@ -207,8 +199,8 @@ export const CONTACT_FAQS = [
     'Meta (Facebook and Instagram), Google Ads (Search and Performance Max), TikTok Ads, and Snapchat Ads.',
   ],
   [
-    'Do you work with clients outside India?',
-    'Yes. I have worked with brands in Saudi Arabia and India, and I help businesses in Malta and internationally grow online remotely.',
+    'Do you work with clients in Dammam and across Saudi Arabia?',
+    'Yes. I work remotely from Kerala, India with brands in Dammam, Khobar, Dhahran, Riyadh, and across Saudi Arabia, including Saudi RPM, Prometheus Training Center KSA, and Al Kharj Furniture.',
   ],
   [
     'How soon can we start?',
@@ -220,24 +212,24 @@ export const CONTACT_FAQS = [
   ],
   [
     'How do I contact you?',
-    'Message me directly on WhatsApp or submit the "Send a Quick Note" form on this page. I reply within one business day (Malta time).',
+    'Message me directly on WhatsApp or submit the "Send a Quick Note" form on this page. I reply within 24 hours.',
   ],
 ];
 
 export const ABOUT = {
-  title: 'Rizal Rahman | Freelance Digital Marketer',
+  title: 'Rizal Rahman | Freelance Digital Marketing Consultant',
   description:
-    'Meet Rizal Rahman, a freelance digital marketer helping Malta businesses grow with Meta Ads, Google Ads, SEO and ad creative. Request a free audit.',
+    'Meet Rizal Rahman, a freelance digital marketing consultant serving businesses in Dammam, Saudi Arabia with Meta, TikTok & Snapchat ads. WhatsApp now.',
   ogDescription:
-    'Background, skills and CDA Academy training of Rizal Rahman — hands-on paid ads, SEO, social media and graphic design from strategy to delivery.',
-  h1: 'About Rizal Rahman, Freelance Digital Marketer',
+    'Background, skills and CDA Academy training of Rizal Rahman — hands-on paid ads, lead generation, social media and graphic design from strategy to delivery.',
+  h1: 'About Rizal Rahman, Freelance Digital Marketing Consultant',
   lead:
-    'Digital marketer and graphic designer based in Kerala, India, supporting Malta and international businesses with paid ads and creative production.',
+    'Freelance digital marketing consultant and graphic designer based in Kerala, India, serving businesses in Dammam, Eastern Province, and across Saudi Arabia.',
   paragraphs: [
     'Day to day, I work as Manager at Monochrome FX, a creative production studio in Kerala. My role covers the operational backbone of every project: scoping briefs with clients, organising schedules, and coordinating our VFX, motion, and graphic design artists so every deliverable leaves on time and on brand.',
-    'For roughly the past year, I have also managed paid advertising and social media channels directly for international clients across Saudi Arabia and India. That work spans healthcare lead campaigns, medical training courses, furniture showrooms, and consumer packaging—giving me practical insight into both campaign numbers and visual production.',
-    'I recently completed a professional digital marketing course at [CDA Academy](https://cda.academy), training on live agency-style projects covering paid acquisition, local SEO, social planning, and GA4 analytics.',
-    'Today I collaborate remotely with businesses across Malta, Gozo, Saudi Arabia, and India. Clients deal directly with one specialist from ad setup to visual design, receiving clear reports focused on enquiries and cost per lead during weekday Malta working hours.',
+    'For roughly the past year, I have also managed paid advertising and social media channels directly for Saudi and international clients—including Saudi RPM (Response Plus Medical), Prometheus Training Center KSA, and Al Kharj Furniture—spanning healthcare lead campaigns, medical training courses, furniture showrooms, and consumer packaging.',
+    'I recently completed a professional digital marketing course at [CDA Academy](https://cda.academy), training on live agency-style projects covering paid acquisition, SEO, social planning, and GA4 analytics.',
+    'Today I collaborate remotely with businesses in Dammam, Khobar, Dhahran, and across Saudi Arabia. Clients deal directly with one specialist from ad setup to visual design, receiving clear reports focused on enquiries and cost per lead during Sun–Thu Saudi working hours.',
   ],
   skills: [
     { group: 'Paid Acquisition & Growth', items: ['Meta Ads (FB & IG)', 'Google Search & PMax', 'TikTok Ads', 'Snapchat Lead Ads', 'Lead Generation Funnels', 'Technical & Local SEO'] },
