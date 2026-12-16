@@ -459,8 +459,8 @@
     });
   }
 
-  const maltaClockEl = document.getElementById('malta-clock');
-  if (maltaClockEl) {
+  const saudiClockEl = document.getElementById('saudi-clock');
+  if (saudiClockEl) {
     const startSaudiClock = function () {
       const saudiFmt = new Intl.DateTimeFormat('en-GB', {
         timeZone: 'Asia/Riyadh',
@@ -468,7 +468,7 @@
         minute: '2-digit',
       });
       const tickClock = function () {
-        maltaClockEl.textContent = saudiFmt.format(new Date());
+        saudiClockEl.textContent = saudiFmt.format(new Date());
       };
       tickClock();
       window.setInterval(tickClock, 30000);

@@ -1642,7 +1642,7 @@ function buildContactPage() {
               <span class="contact-val" style="flex-direction: column; align-items: flex-start; gap: 0.2rem;">
                 <span><strong>Remote, serving Dammam &amp; Eastern Province</strong></span>
                 <span style="font-size: 0.84rem; font-weight: 500; color: var(--ink-secondary);">Live overlap: ${esc(SITE.workingOverlap)}</span>
-                <span style="font-size: 0.84rem;">Saudi Arabia time now: <span id="malta-clock">—</span></span>
+                <span style="font-size: 0.84rem;">Saudi Arabia time now: <span id="saudi-clock">—</span></span>
               </span>
             </div>
 

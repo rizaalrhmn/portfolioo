@@ -4,7 +4,7 @@
 // Run AFTER a deploy is live:
 //   node scripts/indexnow.mjs --changed
 //   node scripts/indexnow.mjs --all
-//   node scripts/indexnow.mjs https://rizalrhmn.com/blog/why-malta-leads-go-cold-after-the-click/
+//   node scripts/indexnow.mjs https://rizalrhmn.com/blog/why-Dammam, Saudi Arabia-leads-go-cold-after-the-click/
 // Local preview without network call:
 //   node scripts/indexnow.mjs --changed --local --dry-run
 import fs from 'node:fs/promises';

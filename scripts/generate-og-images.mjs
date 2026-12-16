@@ -19,7 +19,7 @@ const ACCENTS = {
 };
 
 const PAGES = [
-  { slug: 'home', pill: 'MALTA & GOZO', title: 'Freelance Digital Marketing in Dammam', sub: 'Paid ads, SEO, lead funnels & graphic design built together', accent: 'pink' },
+  { slug: 'home', pill: 'Dammam, Saudi Arabia & GOZO', title: 'Freelance Digital Marketing in Dammam', sub: 'Paid ads, SEO, lead funnels & graphic design built together', accent: 'pink' },
   { slug: 'about', pill: 'ABOUT', title: 'About Rizal Rahman', sub: 'Digital Marketer & Graphic Designer · Monochrome FX & CDA Academy', accent: 'blue' },
   { slug: 'services', pill: '9 SERVICES', title: 'Services: Ads, SEO & Design', sub: 'Meta, Google, TikTok & Snapchat ads, SEO, social & brand design', accent: 'pink' },
   { slug: 'meta-ads', pill: 'DIGITAL MARKETING', title: 'Meta Ads Specialist in Dammam', sub: 'Facebook & Instagram campaigns, Pixel + CAPI tracking & ad visuals', accent: 'pink' },

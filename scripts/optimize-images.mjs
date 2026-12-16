@@ -19,7 +19,7 @@ const EXCEPTIONS = new Set([
 ]);
 
 const TARGET_SPECS = {
-  'images/freelance-digital-marketing-in-malta.jpg': {
+  'images/freelance-digital-marketing-in-Dammam, Saudi Arabia.jpg': {
     out: 'images/freelance-digital-marketing-consultant-dammam.webp',
     maxW: 800, maxH: 1067, quality: 80, targetKB: 150, responsive480: true,
   },

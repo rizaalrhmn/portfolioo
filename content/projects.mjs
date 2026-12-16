@@ -107,7 +107,7 @@ export const PROJECTS = [
     result: '', // TODO: add verified client metric if available
   },
   {
-    id: 'malta-seo-architecture',
+    id: 'Dammam, Saudi Arabia-seo-architecture',
     title: 'Multi-Page SEO & Local Search System',
     client: 'Dammam, Saudi Arabia Service & Digital Funnel Architecture (Own Project)',
     country: 'Concept · Own Project',
