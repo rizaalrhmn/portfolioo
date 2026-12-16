@@ -208,7 +208,7 @@
 
   // ── 7. Contact "Send a Quick Note" Form -> Web3Forms ────────
   const contactForm = document.getElementById('contact-form') || document.getElementById('quickContactForm');
-  if (contactForm) {
+  if (false && contactForm) { // Handled by /thank-you.js
     const nameEl = document.getElementById('contact-name') || document.getElementById('qf-name');
     const emailEl = document.getElementById('contact-email') || document.getElementById('qf-email');
     const msgEl = document.getElementById('contact-message') || document.getElementById('qf-message');

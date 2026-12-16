@@ -65,7 +65,7 @@ function fileLastmod(...relPaths) {
     try {
       const ms = fsSync.statSync(path.join(ROOT, rel)).mtimeMs;
       if (ms > maxMs) maxMs = ms;
-    } catch {}
+    } catch { }
   }
   return maxMs ? new Date(maxMs).toISOString().slice(0, 10) : today;
 }
@@ -538,22 +538,22 @@ function headerHtml(activeNav, activeServiceSlug = '', isArabic = false) {
               <p class="nav-dropdown-group-label">Digital Marketing</p>
               <ul class="nav-dropdown-links">
                 ${dmServices
-                  .map(
-                    (s) =>
-                      `<li><a href="/services/${s.slug}/" class="${activeServiceSlug === s.slug ? 'active' : ''}">${esc(s.shortName)} <span>→</span></a></li>`
-                  )
-                  .join('')}
+          .map(
+            (s) =>
+              `<li><a href="/services/${s.slug}/" class="${activeServiceSlug === s.slug ? 'active' : ''}">${esc(s.shortName)} <span>→</span></a></li>`
+          )
+          .join('')}
               </ul>
             </div>
             <div>
               <p class="nav-dropdown-group-label blue">Graphic Design</p>
               <ul class="nav-dropdown-links">
                 ${gdServices
-                  .map(
-                    (s) =>
-                      `<li><a href="/services/${s.slug}/" class="${activeServiceSlug === s.slug ? 'active' : ''}">${esc(s.shortName)} <span>→</span></a></li>`
-                  )
-                  .join('')}
+          .map(
+            (s) =>
+              `<li><a href="/services/${s.slug}/" class="${activeServiceSlug === s.slug ? 'active' : ''}">${esc(s.shortName)} <span>→</span></a></li>`
+          )
+          .join('')}
               </ul>
             </div>
           </div>
@@ -578,18 +578,18 @@ function headerHtml(activeNav, activeServiceSlug = '', isArabic = false) {
         <div class="mobile-services-panel" id="mobileServicesPanel" inert>
           <p class="mobile-services-group-title">Digital Marketing</p>
           ${dmServices
-            .map(
-              (s) =>
-                `<a href="/services/${s.slug}/" class="${activeServiceSlug === s.slug ? 'active' : ''}">${esc(s.name)}</a>`
-            )
-            .join('')}
+          .map(
+            (s) =>
+              `<a href="/services/${s.slug}/" class="${activeServiceSlug === s.slug ? 'active' : ''}">${esc(s.name)}</a>`
+          )
+          .join('')}
           <p class="mobile-services-group-title" style="color:var(--color-blue);">Graphic Design</p>
           ${gdServices
-            .map(
-              (s) =>
-                `<a href="/services/${s.slug}/" class="${activeServiceSlug === s.slug ? 'active' : ''}">${esc(s.name)}</a>`
-            )
-            .join('')}
+          .map(
+            (s) =>
+              `<a href="/services/${s.slug}/" class="${activeServiceSlug === s.slug ? 'active' : ''}">${esc(s.name)}</a>`
+          )
+          .join('')}
           <a href="/services/" style="font-weight:800;margin-top:0.25rem;">All Services →</a>
         </div>
       </li>`;
@@ -651,10 +651,10 @@ function footerHtml(isArabic = false) {
         <h2 class="footer-col-heading">Services</h2>
         <ul>
           ${['meta-ads', 'google-ads', 'seo', 'tiktok-snapchat-ads', 'ad-creatives', 'lead-generation']
-            .map((slug) => SERVICES.find((s) => s.slug === slug))
-            .filter(Boolean)
-            .map((s) => `<li><a href="/services/${s.slug}/">${esc(s.name)}</a></li>`)
-            .join('')}
+      .map((slug) => SERVICES.find((s) => s.slug === slug))
+      .filter(Boolean)
+      .map((s) => `<li><a href="/services/${s.slug}/">${esc(s.name)}</a></li>`)
+      .join('')}
           <li><a href="/ar/" hreflang="ar" style="color:var(--color-pink);font-weight:700;">النسخة العربية (AR) →</a></li>
         </ul>
       </div>
@@ -702,12 +702,12 @@ function layout({
     .join('\n');
   const crumbHtml = crumbs
     ? `<nav class="crumbs" aria-label="Breadcrumb"><ol>${crumbs
-        .map(([n, p], i) =>
-          i === crumbs.length - 1
-            ? `<li aria-current="page">${esc(n)}</li>`
-            : `<li><a href="${p}">${esc(n)}</a></li>`
-        )
-        .join('')}</ol></nav>`
+      .map(([n, p], i) =>
+        i === crumbs.length - 1
+          ? `<li aria-current="page">${esc(n)}</li>`
+          : `<li><a href="${p}">${esc(n)}</a></li>`
+      )
+      .join('')}</ol></nav>`
     : '';
   if (crumbs) graph = [...graph, breadcrumbLd(crumbs)];
 
@@ -752,8 +752,8 @@ ${SITE.bingVerification ? `<meta name="msvalidate.01" content="${esc(SITE.bingVe
 <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
 ${dir === 'rtl'
-  ? `<link rel="preload" as="font" type="font/woff2" href="/fonts/cairo-arabic.woff2" crossorigin>`
-  : `<link rel="preload" as="font" type="font/woff2" href="/fonts/fredoka-latin.woff2" crossorigin>\n<link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin.woff2" crossorigin>`}
+      ? `<link rel="preload" as="font" type="font/woff2" href="/fonts/cairo-arabic.woff2" crossorigin>`
+      : `<link rel="preload" as="font" type="font/woff2" href="/fonts/fredoka-latin.woff2" crossorigin>\n<link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin.woff2" crossorigin>`}
 <style id="critical-css">${criticalInnerMin}</style>
 <link rel="stylesheet" href="/css/inner.bundle.min.css?v=${ASSET_V}" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="/css/inner.bundle.min.css?v=${ASSET_V}"></noscript>
@@ -805,16 +805,16 @@ function ctaBandHtml(
 function faqAccordionHtml(faqs, heading = 'Frequently Asked Questions') {
   return `<div class="faq-accordion-list">
   ${faqs
-    .map(
-      ([q, a], idx) => `<details class="paper-card faq-accordion-item"${idx === 0 ? ' open' : ''}>
+      .map(
+        ([q, a], idx) => `<details class="paper-card faq-accordion-item"${idx === 0 ? ' open' : ''}>
     <summary class="faq-accordion-summary">
       <h3>${esc(q)}</h3>
       <span class="faq-doodle-toggle" aria-hidden="true"></span>
     </summary>
     <p class="faq-accordion-answer">${renderRichText(a)}</p>
   </details>`
-    )
-    .join('')}
+      )
+      .join('')}
 </div>`;
 }
 
@@ -925,22 +925,22 @@ function buildAboutPage() {
     <h2>Background</h2>
     <div class="mp-grid-3" style="margin-top:1.1rem;">
       ${ABOUT.timeline
-        .map(
-          ([yr, role]) => `<div class="paper-card">
+      .map(
+        ([yr, role]) => `<div class="paper-card">
         <span class="eyebrow-pill">${esc(yr)}</span>
         <p style="margin-top:0.5rem;color:var(--ink-primary);font-weight:700;">${renderRichText(role)}</p>
       </div>`
-        )
-        .join('')}
+      )
+      .join('')}
     </div>
   </div>
 </section>
 
 ${ctaBandHtml(
-  'Want direct, senior help on your next campaign?',
-  'Send a quick message on WhatsApp or via the contact form and let’s review your goals.',
-  'Hi Rizal, I read your About page and want to discuss working together.'
-)}`;
+        'Want direct, senior help on your next campaign?',
+        'Send a quick message on WhatsApp or via the contact form and let’s review your goals.',
+        'Hi Rizal, I read your About page and want to discuss working together.'
+      )}`;
 
   return write(
     'about/index.html',
@@ -1016,10 +1016,10 @@ function buildServicesOverviewPage() {
 </section>
 
 ${ctaBandHtml(
-  'Not sure which channel to prioritise first?',
-  'Tell me your business model and target audience in Dammam, Saudi Arabia and I will recommend the sharpest starting mix.',
-  "Hi Rizal, can you help me choose the right marketing or design service?"
-)}`;
+    'Not sure which channel to prioritise first?',
+    'Tell me your business model and target audience in Dammam, Saudi Arabia and I will recommend the sharpest starting mix.',
+    "Hi Rizal, can you help me choose the right marketing or design service?"
+  )}`;
 
   return write(
     'services/index.html',
@@ -1098,16 +1098,16 @@ function buildServiceDetailPages() {
           </div>
           <div class="mp-grid-${Math.min(3, Math.max(2, related.length))}">
             ${related
-              .map(
-                (pr) => `<article class="paper-card">
+        .map(
+          (pr) => `<article class="paper-card">
               ${projectThumbHtml(pr)}
               <span class="eyebrow-pill${pr.isConcept ? ' purple' : ''}">${esc(pr.isConcept ? (pr.conceptLabel || 'Concept · Own Project') : pr.country)}</span>
               <h3>${esc(pr.client)}</h3>
               ${isRealValue(pr.title) ? `<p>${esc(pr.title)}</p>` : ''}
               ${isRealValue(pr.result) ? `<div class="project-result-pill">Outcome: ${esc(pr.result)}</div>` : ''}
             </article>`
-              )
-              .join('')}
+        )
+        .join('')}
           </div>
         </div>
       </section>`
@@ -1121,13 +1121,13 @@ function buildServiceDetailPages() {
   <div class="wrap">
     <div class="longform-prose">
       ${s.sections
-        .map(
-          (sec) => `<article class="longform-block">
+          .map(
+            (sec) => `<article class="longform-block">
         <h2>${esc(sec.heading)}</h2>
         ${sec.paragraphs.map((para) => `<p>${renderRichText(para)}</p>`).join('')}
       </article>`
-        )
-        .join('')}
+          )
+          .join('')}
     </div>
   </div>
 </section>`
@@ -1211,11 +1211,11 @@ ${relatedHtml}
 </section>
 
 ${ctaBandHtml(
-  `Ready to launch ${s.shortName} in Dammam, Saudi Arabia?`,
-  'Message me on WhatsApp with your goal and current setup, and I will outline next steps clearly.',
-  s.whatsappText,
-  s.doodle
-)}
+      `Ready to launch ${s.shortName} in Dammam, Saudi Arabia?`,
+      'Message me on WhatsApp with your goal and current setup, and I will outline next steps clearly.',
+      s.whatsappText,
+      s.doodle
+    )}
 
 <section class="page-section page-section-alt">
   <div class="wrap">
@@ -1339,11 +1339,11 @@ function buildProjectsPage() {
       </div>
       <div style="margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.65rem;">
         ${pr.serviceSlugs
-          .map((slug) => {
-            const svc = SERVICES.find((s) => s.slug === slug);
-            return svc ? `<a href="/services/${svc.slug}/" class="paper-card-link-cta" style="padding-top:0;">${esc(svc.shortName)} Service →</a>` : '';
-          })
-          .join('')}
+        .map((slug) => {
+          const svc = SERVICES.find((s) => s.slug === slug);
+          return svc ? `<a href="/services/${svc.slug}/" class="paper-card-link-cta" style="padding-top:0;">${esc(svc.shortName)} Service →</a>` : '';
+        })
+        .join('')}
       </div>
     </article>`
   ).join('');
@@ -1359,11 +1359,11 @@ function buildProjectsPage() {
 
     <div class="filter-tabs-bar" role="group" aria-label="Filter projects by category">
       ${filterButtons
-        .map(
-          ([key, label], idx) =>
-            `<button type="button" class="filter-tab-btn${idx === 0 ? ' active' : ''}" data-project-filter="${key}" aria-pressed="${idx === 0 ? 'true' : 'false'}">${label}</button>`
-        )
-        .join('')}
+      .map(
+        ([key, label], idx) =>
+          `<button type="button" class="filter-tab-btn${idx === 0 ? ' active' : ''}" data-project-filter="${key}" aria-pressed="${idx === 0 ? 'true' : 'false'}">${label}</button>`
+      )
+      .join('')}
     </div>
 
     <h2 class="sr-only">Digital Marketing &amp; Design Projects</h2>
@@ -1374,10 +1374,10 @@ function buildProjectsPage() {
 ${filmProductionSectionHtml()}
 
 ${ctaBandHtml(
-  'Have a campaign or brand rollout coming up?',
-  'Tell me what you want to launch and I will share relevant examples and next steps.',
-  "Hi Rizal, I checked out your Projects page and want to discuss a project."
-)}`;
+        'Have a campaign or brand rollout coming up?',
+        'Tell me what you want to launch and I will share relevant examples and next steps.',
+        "Hi Rizal, I checked out your Projects page and want to discuss a project."
+      )}`;
 
   return write(
     'projects/index.html',
@@ -1560,20 +1560,19 @@ ${ctaBandHtml('Want help growing your business?', 'Let’s review your ads, crea
       <p class="lead">Practical notes and guides on SEO, Google Ads, Meta Ads, creative testing, and growth in Dammam, Saudi Arabia.</p>
     </div>
     ${controls}
-    ${
-      cards.length
-        ? `<div class="mp-grid-3" id="blog-grid">${cards
-            .map(
-              (c) => `<a href="/blog/${c.slug}/" class="paper-card" data-cat="${esc(c.category)}" data-search="${esc((c.title + ' ' + c.description + ' ' + c.category + ' ' + c.tags.join(' ')).toLowerCase())}">
+    ${cards.length
+      ? `<div class="mp-grid-3" id="blog-grid">${cards
+        .map(
+          (c) => `<a href="/blog/${c.slug}/" class="paper-card" data-cat="${esc(c.category)}" data-search="${esc((c.title + ' ' + c.description + ' ' + c.category + ' ' + c.tags.join(' ')).toLowerCase())}">
             ${c.coverThumb || c.cover ? `<img src="${esc(c.coverThumb || c.cover)}" alt="" class="project-thumb" width="600" height="315" loading="lazy" decoding="async">` : ''}
             <span class="eyebrow-pill">${esc(c.category)}</span>
             <h2 class="card-h3-style">${esc(c.title)}</h2>
             <p>${esc(c.description)}</p>
             <span class="paper-card-link-cta">Read article →</span>
           </a>`
-            )
-            .join('')}</div><div id="blog-empty" class="paper-card" style="display:none;text-align:center;">No matching articles found. Try clearing your search.</div>`
-        : '<div class="paper-card" style="text-align:center;"><h2 class="card-h3-style">Articles Coming Soon</h2><p>New digital marketing and design breakdowns are on the way.</p></div>'
+        )
+        .join('')}</div><div id="blog-empty" class="paper-card" style="display:none;text-align:center;">No matching articles found. Try clearing your search.</div>`
+      : '<div class="paper-card" style="text-align:center;"><h2 class="card-h3-style">Articles Coming Soon</h2><p>New digital marketing and design breakdowns are on the way.</p></div>'
     }
   </div>
 </section>
@@ -1779,6 +1778,7 @@ function buildContactPage() {
       ogDescription:
         'Reach Rizal Rahman directly on WhatsApp or via the quick note form. Sun–Thu Dammam, Saudi Arabia working-hour replies within one business day.',
       ogImage: abs('/images/og/contact.jpg'),
+      extraScripts: '<script src="/thank-you.js" defer></script>',
       ogImageAlt: 'Contact Rizal Rahman — Digital Marketing & Design Dammam, Saudi Arabia',
       body,
       crumbs: [['Home', '/'], ['Contact', '/contact/']],
@@ -1950,14 +1950,14 @@ function buildArabicHomePage() {
 </section>
 
 ${filmProductionSectionHtml({
-  id: 'film-production',
-  eyebrow: 'الأفلام والمؤثرات البصرية',
-  heading: 'الأفلام والإنتاج',
-  subheading: 'أعمال المؤثرات البصرية (VFX) والإشراف الإنتاجي في الأفلام السينمائية والأعمال التلفزيونية والإعلانات.',
-  items: FILM_PRODUCTION_AR,
-  roleLabel: 'الدور',
-  sectionClass: 'page-section',
-})}
+    id: 'film-production',
+    eyebrow: 'الأفلام والمؤثرات البصرية',
+    heading: 'الأفلام والإنتاج',
+    subheading: 'أعمال المؤثرات البصرية (VFX) والإشراف الإنتاجي في الأفلام السينمائية والأعمال التلفزيونية والإعلانات.',
+    items: FILM_PRODUCTION_AR,
+    roleLabel: 'الدور',
+    sectionClass: 'page-section',
+  })}
 
 <section class="page-section page-section-alt">
   <div class="wrap">
@@ -2057,11 +2057,11 @@ async function patchHomeHtml(cards) {
   const tapeColors = ['tape-yellow', 'tape-pink', 'tape-blue'];
   const staticCardsHtml = latest3.length
     ? latest3
-        .map((c, idx) => {
-          const tapeClass = tapeColors[idx % tapeColors.length];
-          const articleUrl = `/blog/${encodeURIComponent(c.slug)}/`;
-          const coverImg = c.coverThumb || c.cover || '/assets/images/mihdab-perfume-brand-identity-design.webp';
-          return `<article class="blog-card" data-post-slug="${esc(c.slug)}">
+      .map((c, idx) => {
+        const tapeClass = tapeColors[idx % tapeColors.length];
+        const articleUrl = `/blog/${encodeURIComponent(c.slug)}/`;
+        const coverImg = c.coverThumb || c.cover || '/assets/images/mihdab-perfume-brand-identity-design.webp';
+        return `<article class="blog-card" data-post-slug="${esc(c.slug)}">
         <div class="blog-card-media">
           <span class="blog-badge-category">${esc(c.category)}</span>
           <div class="washi-tape tape-tr ${tapeClass}"></div>
@@ -2081,8 +2081,8 @@ async function patchHomeHtml(cards) {
           </div>
         </div>
       </article>`;
-        })
-        .join('')
+      })
+      .join('')
     : `<div style="grid-column: 1 / -1; text-align: center; padding: 3rem 1.25rem; border-radius: 16px; border: 2px dashed rgba(148, 163, 184, 0.45); background: var(--bg-paper);">
         <div style="font-size: 2.2rem; margin-bottom: 0.4rem;">📓</div>
         <h3 style="font-family: var(--font-cutout); font-size: 1.5rem; color: var(--ink-primary);">New articles coming soon.</h3>
