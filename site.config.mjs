@@ -32,9 +32,10 @@ export const SITE = {
 
   // Social profile URLs for Person.sameAs schema
   sameAs: [
+    'https://www.linkedin.com/in/rizal-rahman-mk',
+    'https://www.instagram.com/meet.rizal',
     'https://www.facebook.com/meet.rizal',
-    'https://x.com/rizalra96',
-    'https://www.instagram.com/meet.rizal/',
+    'https://x.com/rizalra96374963',
   ],
 
   // Remote, serving Dammam & Eastern Province, Saudi Arabia. Never add a fake Dammam street address.
