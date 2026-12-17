@@ -34,6 +34,7 @@
     { "source": "/images/rizal-rahman-freelance-digital-marketer-malta.webp", "destination": "/images/freelance-digital-marketing-consultant-dammam.webp", "permanent": true },
     { "source": "/images/rizal-rahman-freelance-digital-marketer-malta-480w.webp", "destination": "/images/freelance-digital-marketing-consultant-dammam-480w.webp", "permanent": true },
     { "source": "/images/og-default.jpg", "destination": "/images/og-freelance-digital-marketing-consultant-dammam.webp", "permanent": true },
+    { "source": "/images/rizal-rahman-digital-marketing-malta-og.jpg", "destination": "/images/og-freelance-digital-marketing-consultant-dammam.webp", "permanent": true },
     { "source": "/assets/images/signature.webp", "destination": "/assets/images/rizal-rahman-handwritten-signature.webp", "permanent": true },
     { "source": "/assets/images/project-saudi-rpm.webp", "destination": "/assets/images/saudi-rpm-client-logo.webp", "permanent": true },
     { "source": "/assets/images/project-prometheus-medical-international.webp", "destination": "/assets/images/prometheus-training-center-ksa-logo.webp", "permanent": true },
