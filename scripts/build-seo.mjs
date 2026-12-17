@@ -6,7 +6,7 @@
 //   - /                (Summary Home, 9 sections)
 //   - /about/          (Story, skills, platforms, Brands I've Worked With)
 //   - /services/       (Digital Marketing & Graphic Design overview + doodles)
-//   - /services/<slug>/ (10 individual Dammam, Saudi Arabia-focused service pages)
+//   - /services/<slug>/ (9 individual Dammam, Saudi Arabia-focused service pages)
 //   - /projects/       (Filterable portfolio grid)
 //   - /blog/           (Published blog listing from Supabase)
 //   - /blog/<slug>/    (Pre-rendered articles with extracted cover images)
@@ -46,6 +46,8 @@ const EXCLUDE = new Set([
   '.antigravity',
   '.github',
   'image-backup-originals',
+  'perf-reports',
+  'apps-script',
 ]);
 const EXCLUDE_FILES = /^(site\.config\.mjs|package(-lock)?\.json|vercel(\.after-domain)?\.json|.*\.md|.*\.sql|\.env.*|\.gitignore)$/i;
 
@@ -302,8 +304,8 @@ async function buildCssBundles() {
     throw new Error(`critical-inner.css too large: ${Buffer.byteLength(criticalInnerMin, 'utf8')} B`);
   }
 
-  // Homepage bundle: drop unused Section 9 testimonials & blog hero/admin styles; keep only AI launcher styles
-  const homeStylePruned = stripSection(styleCss, '9. CLIENT TESTIMONIALS / STICKY NOTES', '10. CONTACT ME & RETRO TELEPHONE');
+  // Homepage bundle: keep Section 9 testimonials layout styles ready for re-enabling; drop blog hero/admin styles; keep only AI launcher styles
+  const homeStylePruned = styleCss;
   let homeBlogPruned = stripSection(blogCss, '1. BLOG HERO & FILTER BAR', '2. BLOG CARDS GRID');
   homeBlogPruned = stripSection(homeBlogPruned, '4. ADMIN PORTAL SPECIFIC STYLES', '/* Dark Mode for Blog & Admin Surfaces */');
 
@@ -529,9 +531,12 @@ function headerHtml(activeNav, activeServiceSlug = '', isArabic = false) {
     const isActive = activeNav === href;
     if (href === '/services/') {
       return `<li class="nav-dropdown-item" data-nav-dropdown>
-        <a href="/services/" class="nav-link${isActive ? ' active' : ''}"${isActive ? ' aria-current="page"' : ''} data-nav-dropdown-toggle aria-expanded="false" aria-haspopup="true" aria-controls="services-nav-menu">
-          ${esc(label)} <span class="nav-dropdown-caret" aria-hidden="true">▾</span>
+        <a href="/services/" class="nav-link${isActive ? ' active' : ''}"${isActive ? ' aria-current="page"' : ''}>
+          ${esc(label)}
         </a>
+        <button type="button" class="nav-dropdown-toggle-btn" data-nav-dropdown-toggle aria-expanded="false" aria-haspopup="true" aria-controls="services-nav-menu" aria-label="Toggle Services submenu">
+          <span class="nav-dropdown-caret" aria-hidden="true">▾</span>
+        </button>
         <div class="nav-dropdown-panel" id="services-nav-menu" aria-hidden="true" inert>
           <div class="nav-dropdown-cols">
             <div>
@@ -634,12 +639,12 @@ function footerHtml(isArabic = false) {
     <div class="seo-footer-grid">
       <div>
         <div class="footer-stamp-mark" style="margin-bottom:0.65rem;">
-          <a href="/" class="footer-home-link" aria-label="Rizal Rahman Home">RIZAL RAHMAN<span style="color:var(--color-pink);">®</span></a>
+          <a href="/" class="footer-home-link" aria-label="Rizal Rahman Home">RIZAL RAHMAN</a>
         </div>
-        <p style="font-weight:700;color:var(--ink-primary);">Freelance Digital Marketing &amp; Graphic Design</p>
-        <p>Based in ${esc(SITE.basedIn)} · Remote partner for businesses in Dammam, Saudi Arabia, Saudi Arabia &amp; India.</p>
-        <p>Working hours: ${esc(SITE.workingOverlap)}</p>
-        <p><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a> · <a href="${footWa}" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+        <p style="font-weight:700;color:var(--ink-primary);">${isArabic ? 'مستشار تسويق رقمي مستقل ومصمم جرافيك' : 'Freelance Digital Marketing Consultant &amp; Graphic Designer'}</p>
+        <p>${isArabic ? 'مقري في كيرالا، الهند · أخدم الشركات عن بُعد في الدمام، السعودية والهند.' : `Based in ${esc(SITE.basedIn)} · Serving businesses remotely in Dammam, Saudi Arabia and India.`}</p>
+        <p>${isArabic ? 'ساعات العمل: الأحد إلى الخميس، 09:00–17:00 بتوقيت السعودية (AST)' : `Working hours: ${esc(SITE.workingOverlap)}`}</p>
+        <p><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a> · <a href="${footWa}" target="_blank" rel="noopener noreferrer">${isArabic ? 'واتساب: +91 96337 10746' : 'WhatsApp: +91 96337 10746'}</a></p>
         <div class="social-media-wrap">
           <p class="social-media-heading">${isArabic ? 'وسائل التواصل الاجتماعي' : 'Social Media'}</p>
           <div class="social-media-row">
@@ -651,24 +656,22 @@ function footerHtml(isArabic = false) {
         </div>
       </div>
       <div>
-        <h2 class="footer-col-heading">Navigation</h2>
+        <h2 class="footer-col-heading">${isArabic ? 'التنقل' : 'Navigation'}</h2>
         <ul>
           ${NAV_LINKS.map(([href, label]) => `<li><a href="${href}">${esc(label)}</a></li>`).join('')}
+          ${isArabic
+      ? '<li><a href="/" hreflang="en" style="color:var(--color-pink);font-weight:700;">English (EN) →</a></li>'
+      : '<li><a href="/ar/" hreflang="ar" style="color:var(--color-pink);font-weight:700;">النسخة العربية (AR) →</a></li>'}
         </ul>
       </div>
       <div>
-        <h2 class="footer-col-heading">Services</h2>
+        <h2 class="footer-col-heading">${isArabic ? 'الخدمات' : 'Services'}</h2>
         <ul>
-          ${['meta-ads', 'google-ads', 'seo', 'tiktok-snapchat-ads', 'ad-creatives', 'lead-generation']
-      .map((slug) => SERVICES.find((s) => s.slug === slug))
-      .filter(Boolean)
-      .map((s) => `<li><a href="/services/${s.slug}/">${esc(s.name)}</a></li>`)
-      .join('')}
-          <li><a href="/ar/" hreflang="ar" style="color:var(--color-pink);font-weight:700;">النسخة العربية (AR) →</a></li>
+          ${SERVICES.map((s) => `<li><a href="/services/${s.slug}/">${esc(s.name)}</a></li>`).join('')}
         </ul>
       </div>
     </div>
-    <p class="f-copy">© ${new Date().getFullYear()} ${esc(SITE.name)} · Digital Marketer &amp; Graphic Designer.</p>
+    <p class="f-copy">© ${new Date().getFullYear()} ${esc(SITE.name)} · ${isArabic ? 'مستشار تسويق رقمي مستقل ومصمم جرافيك.' : 'Freelance Digital Marketing Consultant &amp; Graphic Designer.'}</p>
   </div>
 </footer>`;
 }
@@ -687,7 +690,7 @@ function layout({
   ogImage = null,
   ogImageAlt = null,
   ogType = 'website',
-  ogLocale = 'en_GB',
+  ogLocale = 'en_US',
   htmlLang = 'en',
   dir = '',
   alternateLinks = [],
@@ -798,7 +801,7 @@ function ctaBandHtml(
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;">
         <div style="max-width:680px;">
           <h2>${esc(heading)}</h2>
-          <p class="lead" style="color:#111827;">${esc(sub)}</p>
+          <p class="lead">${esc(sub)}</p>
           <div class="cta-row">
             <a class="btn-scrapbook-primary" href="${waLink()}" target="_blank" rel="noopener noreferrer">Get a Free Consultation →</a>
             <a class="btn-scrapbook-secondary" href="/contact/">Send a Quick Note ✎</a>
@@ -912,7 +915,7 @@ function buildAboutPage() {
     <div class="section-head-center">
       <span class="eyebrow-pill yellow">Client Experience</span>
       <h2>Brands I’ve Worked With</h2>
-      <p class="lead">Trusted by brands in Saudi Arabia and India, now helping businesses in Dammam, Saudi Arabia grow online.</p>
+      <p class="lead">Trusted by healthcare, training, retail, and consumer brands across Saudi Arabia and India, serving businesses in Dammam and the Eastern Province.</p>
     </div>
     <div class="brands-cards-grid">${brandCards}</div>
   </div>
@@ -1002,7 +1005,7 @@ function buildServicesOverviewPage() {
     <div class="section-head-center" style="position:relative;z-index:2;">
       <span class="eyebrow-pill pink">${SERVICES.length} Dedicated Services · Dammam, Saudi Arabia &amp; Beyond</span>
       <h1>Digital Marketing Services in Dammam, Saudi Arabia</h1>
-      <p class="lead">Direct freelance digital marketing services Dammam, Saudi Arabia businesses rely on—built for Dammam, Khobar, Dhahran, Jubail, and across Saudi Arabia. Switch categories below or open any service for deliverables, process, and FAQs.</p>
+      <p class="lead">Direct freelance digital marketing and design services built for businesses across Dammam, Al Khobar, Dhahran, Jubail, and the wider Eastern Province. Switch categories below or open any service for deliverables, process, and FAQs.</p>
     </div>
 
     <div class="filter-tabs-bar" role="tablist" aria-label="Service Categories" style="position:relative;z-index:2;">
@@ -1252,7 +1255,11 @@ ${ctaBandHtml(
         description: s.metaDescription,
         url: abs(p),
         provider: { '@id': personId },
-        areaServed: [{ '@type': 'Country', name: 'Dammam, Saudi Arabia' }],
+        areaServed: [
+          { '@type': 'City', name: 'Dammam' },
+          { '@type': 'AdministrativeArea', name: 'Eastern Province' },
+          { '@type': 'Country', name: 'Saudi Arabia' },
+        ],
       },
       personLd(),
       faqLd(p + '#faq', faqPairs),
@@ -1363,7 +1370,7 @@ function buildProjectsPage() {
     <div class="section-head-center">
       <span class="eyebrow-pill blue">Portfolio</span>
       <h1>Projects &amp; Client Work</h1>
-      <p class="lead">Selected paid advertising, creative systems, and search architecture work across Saudi Arabia, India, and Dammam, Saudi Arabia.</p>
+      <p class="lead">Selected paid advertising, creative systems, and search architecture work across Dammam, the Eastern Province, Saudi Arabia, and India.</p>
     </div>
 
     <div class="filter-tabs-bar" role="group" aria-label="Filter projects by category">
@@ -1397,7 +1404,7 @@ ${ctaBandHtml(
       description:
         'Browse real client work by Rizal Rahman across healthcare Meta ads, TikTok and Snapchat furniture campaigns, product packaging and brand design.',
       ogDescription:
-        'Real paid social campaigns, packaging artwork, brand systems and film VFX credits delivered by Rizal Rahman across Saudi Arabia, India and Dammam, Saudi Arabia.',
+        'Real paid social campaigns, packaging artwork, brand systems and film VFX credits delivered by Rizal Rahman across Dammam, Saudi Arabia and India.',
       ogImage: abs('/images/og/projects.jpg'),
       ogImageAlt: 'Projects & Case Studies — Rizal Rahman',
       body,
@@ -1573,7 +1580,7 @@ ${ctaBandHtml('Want help growing your business?', 'Let’s review your ads, crea
       ? `<div class="mp-grid-3" id="blog-grid">${cards
         .map(
           (c) => `<a href="/blog/${c.slug}/" class="paper-card" data-cat="${esc(c.category)}" data-search="${esc((c.title + ' ' + c.description + ' ' + c.category + ' ' + c.tags.join(' ')).toLowerCase())}">
-            ${c.coverThumb || c.cover ? `<img src="${esc(c.coverThumb || c.cover)}" alt="" class="project-thumb" width="600" height="315" loading="lazy" decoding="async">` : ''}
+            ${c.coverThumb || c.cover ? `<img src="${esc(c.coverThumb || c.cover)}" alt="${esc(c.title)}" class="project-thumb" width="600" height="315" loading="lazy" decoding="async">` : ''}
             <span class="eyebrow-pill">${esc(c.category)}</span>
             <h2 class="card-h3-style">${esc(c.title)}</h2>
             <p>${esc(c.description)}</p>
@@ -1647,7 +1654,7 @@ function buildContactPage() {
             </div>
 
             <div class="contact-detail-row">
-              <span class="contact-label">Location &amp; Dammam, Saudi Arabia Overlap</span>
+              <span class="contact-label">Location &amp; Saudi Working Hours</span>
               <span class="contact-val" style="flex-direction: column; align-items: flex-start; gap: 0.2rem;">
                 <span><strong>Remote, serving Dammam &amp; Eastern Province</strong></span>
                 <span style="font-size: 0.84rem; font-weight: 500; color: var(--ink-secondary);">Live overlap: ${esc(SITE.workingOverlap)}</span>
@@ -1785,7 +1792,7 @@ function buildContactPage() {
       description:
         'Send a quick project note or message Rizal Rahman on WhatsApp for Meta ads, Google Ads, TikTok, SEO or graphic design across Dammam and the Eastern Province.',
       ogDescription:
-        'Reach Rizal Rahman directly on WhatsApp or via the quick note form. Sun–Thu Dammam, Saudi Arabia working-hour replies within one business day.',
+        'Reach Rizal Rahman directly on WhatsApp or via the quick note form. Sunday to Thursday, 09:00–17:00 AST (Saudi Arabia time) replies within one business day.',
       ogImage: abs('/images/og/contact.jpg'),
       extraScripts: '<script src="/thank-you.js" defer></script>',
       ogImageAlt: 'Contact Rizal Rahman — Digital Marketing & Design Dammam, Saudi Arabia',
@@ -1812,7 +1819,7 @@ function buildThankYouPage() {
       <div class="washi-tape tape-tr tape-pink"></div>
       <span class="eyebrow-pill blue">Enquiry Sent</span>
       <h1 id="thank-you-heading" tabindex="-1">Thank you – your message is on its way!</h1>
-      <p class="lead" style="max-width:600px;margin:0.75rem auto 1.75rem;">I've received your details and will reply within one business day (Sun–Thu, 09:00–17:00 Saudi Arabia time). Want a faster answer? Send me the same message on WhatsApp.</p>
+      <p class="lead" style="max-width:600px;margin:0.75rem auto 1.75rem;">I've received your details and will reply within one business day (Sunday to Thursday, 09:00–17:00 AST, Saudi Arabia time). Want a faster answer? Send me the same message on WhatsApp.</p>
       <div class="cta-row" style="justify-content:center;margin-bottom:1.5rem;">
         <a id="thank-you-wa-btn" href="${fallbackWa}" target="_blank" rel="noopener noreferrer" class="btn-scrapbook-primary" data-wa-source="thank-you" aria-label="Message me on WhatsApp">Message me on WhatsApp</a>
       </div>
@@ -1911,9 +1918,9 @@ function buildArabicHomePage() {
       </div>
       <div class="mp-hero-card">
         <div class="washi-tape tape-tl tape-yellow"></div>
-        ${portraitPictureHtml({ alt: 'ريزال رحمن، مسوّق رقمي مستقل ومصمم جرافيك' })}
+        ${portraitPictureHtml({ alt: 'ريزال رحمن – مستشار تسويق رقمي مستقل في الدمام، السعودية' })}
         <div class="mp-hero-caption">
-          <span>مالطا والسعودية والخليج</span>
+          <span>الدمام · المنطقة الشرقية · السعودية</span>
           <span>Meta · Google · TikTok · Snap</span>
         </div>
       </div>
@@ -1983,7 +1990,7 @@ ${filmProductionSectionHtml({
       <div class="washi-tape tape-tr tape-pink"></div>
       <div style="max-width:720px;">
         <h2>${esc(ar.ctaHeading)}</h2>
-        <p class="lead" style="color:#111827;">${esc(ar.ctaBody)}</p>
+        <p class="lead">${esc(ar.ctaBody)}</p>
         <div class="cta-row">
           <a class="btn-scrapbook-primary" href="${waLinkAr()}" target="_blank" rel="noopener noreferrer">${esc(ar.ctaWhatsapp)} ←</a>
           <a class="btn-scrapbook-secondary" href="/contact/">${esc(ar.ctaContact)} ✎</a>
@@ -2011,7 +2018,7 @@ ${filmProductionSectionHtml({
       ogDescription: ar.ogDescription,
       ogSiteName: 'Rizal Rahman',
       ogImage: abs('/images/og/ar.jpg'),
-      ogImageAlt: 'ريزال رحمن — تسويق رقمي وتصميم جرافيك',
+      ogImageAlt: 'ريزال رحمن – مستشار تسويق رقمي مستقل في الدمام، السعودية',
       body,
       graph,
       htmlLang: 'ar',
@@ -2053,7 +2060,7 @@ async function patchHomeHtml(cards) {
   }
   const graph = [
     { '@type': 'WebSite', '@id': websiteId, url: abs('/'), name: SITE.brand, inLanguage: ['en', 'ar'], publisher: { '@id': personId } },
-    { '@type': 'ProfilePage', '@id': abs('/#profilepage'), url: abs('/'), name: 'Freelance Digital Marketing in Dammam, Saudi Arabia | Rizal Rahman', isPartOf: { '@id': websiteId }, mainEntity: { '@id': personId } },
+    { '@type': 'ProfilePage', '@id': abs('/#profilepage'), url: abs('/'), name: 'Freelance Digital Marketing Consultant in Dammam, Saudi Arabia | Rizal Rahman', isPartOf: { '@id': websiteId }, mainEntity: { '@id': personId } },
     personLd(),
     professionalServiceLd(),
     faqLd('/#faq', HOME_FAQS),
@@ -2086,7 +2093,7 @@ async function patchHomeHtml(cards) {
           <p class="blog-card-excerpt">${esc(c.description)}</p>
           <div class="blog-card-footer">
             <a class="btn-read-entry" href="${articleUrl}">Read Entry <span>↗</span></a>
-            <span class="blog-views-count">👁 ${c.views || 0}</span>
+            ${Number(c.views) > 0 ? `<span class="blog-views-count">👁 ${Number(c.views)}</span>` : ''}
           </div>
         </div>
       </article>`;
@@ -2143,7 +2150,7 @@ async function seoFiles() {
   await write(
     'sitemap.xml',
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-      .map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod></url>`)
+      .map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${today}</lastmod></url>`)
       .join('\n')}\n</urlset>\n`
   );
   await write(`${SITE.indexNowKey}.txt`, SITE.indexNowKey);

@@ -107,22 +107,22 @@ export const PROJECTS = [
     result: '', // TODO: add verified client metric if available
   },
   {
-    id: 'Dammam, Saudi Arabia-seo-architecture',
+    id: 'dammam-seo-architecture',
     title: 'Multi-Page SEO & Local Search System',
-    client: 'Dammam, Saudi Arabia Service & Digital Funnel Architecture (Own Project)',
+    client: 'Dammam Service & Digital Funnel Architecture (Own Project)',
     country: 'Concept · Own Project',
     isConcept: true,
     conceptLabel: 'Concept · Own Project',
     category: 'seo',
     categoryLabel: 'SEO',
     image: '/assets/images/meta-ads-campaign-dammam-saudi-arabia.webp',
-    imageAlt: 'Dark geometric graphic for Dammam, Saudi Arabia local SEO architecture system',
+    imageAlt: 'Dark geometric graphic for Dammam local SEO architecture system',
     tags: ['Concept Project', 'SEO', 'Schema Markup', 'Core Web Vitals'],
     serviceSlugs: ['seo', 'google-ads'],
     summary:
       'Own concept project mapping clean service URLs, self-referencing canonicals, JSON-LD schema, and search-intent landing pages.',
     challenge:
-      'Built as an own concept project to test a clean multi-page SEO architecture for Dammam, Saudi Arabia local search.',
+      'Built as an own concept project to test a clean multi-page SEO architecture for local search in Dammam and the Eastern Province.',
     whatIDid:
       'Structured individual service URLs, canonicals, JSON-LD structured data, and fast static landing templates.',
     result: '', // TODO: add verified client metric if available

@@ -148,7 +148,7 @@ function initMobileMenu() {
 
   if (!toggleBtn || !navMenu) return;
 
-  const mqMobile = window.matchMedia('(max-width: 768px)');
+  const mqMobile = window.matchMedia('(max-width: 860px)');
   const syncMobileInert = () => {
     const isOpen = navMenu.classList.contains('open');
     if (mqMobile.matches && !isOpen) {
@@ -373,7 +373,12 @@ function renderDynamicHomeBlogs() {
       const slug = post.slug || (typeof window.slugifyBlogTitle === 'function' ? window.slugifyBlogTitle(post.title) : post.id);
       const card = grid.querySelector(`.blog-card[data-post-slug="${slug}"]`);
       const vc = card ? card.querySelector('.blog-views-count') : null;
-      if (vc) vc.textContent = `👁 ${post.views || 0}`;
+      const viewsNum = Number(post.views) || 0;
+      if (viewsNum > 0) {
+        if (vc) vc.textContent = `👁 ${viewsNum}`;
+      } else if (vc) {
+        vc.remove();
+      }
     });
     return;
   }
@@ -404,7 +409,7 @@ function renderDynamicHomeBlogs() {
             <a class="btn-read-entry" href="${articleUrl}" onclick="if(!event.metaKey && !event.ctrlKey && !event.shiftKey && event.button === 0){ event.preventDefault(); window.openHomeBlogArticle('${post.id}'); }">Read Entry <span>↗</span></a>
             <div style="display: inline-flex; align-items: center; gap: 0.45rem;">
               <button type="button" class="btn-admin-action" onclick="event.stopPropagation(); window.shareBlogArticle && window.shareBlogArticle('${post.id}')" title="Share this blog post">🔗 Share</button>
-              <span class="blog-views-count">👁 ${post.views || 0}</span>
+              ${Number(post.views) > 0 ? `<span class="blog-views-count">👁 ${Number(post.views)}</span>` : ''}
             </div>
           </div>
         </div>
@@ -562,10 +567,24 @@ function renderDynamicProjects() {
 }
 
 function renderDynamicTestimonials() {
+  const section = document.getElementById('testimonials');
   const container = document.querySelector('.sticky-notes-grid');
   if (!container || typeof getTestimonials !== 'function') return;
 
-  const testimonials = getTestimonials() || [];
+  const testimonials = (getTestimonials() || []).filter(
+    (t) => t && t.quote && !/\[CLIENT QUOTE\]/i.test(String(t.quote))
+  );
+  if (!testimonials.length) {
+    if (section) {
+      section.hidden = true;
+      section.setAttribute('aria-hidden', 'true');
+    }
+    return;
+  }
+  if (section) {
+    section.hidden = false;
+    section.removeAttribute('aria-hidden');
+  }
   const colors = ['sticky-yellow', 'sticky-pink', 'sticky-blue'];
   const tapes = ['tape-center tape-cream', 'tape-center tape-yellow', 'tape-center tape-pink'];
   const fillerHtml = typeof getScrapbookFillerDoodles === 'function' ? getScrapbookFillerDoodles(testimonials.length, 3) : '';
@@ -603,7 +622,7 @@ function renderDynamicProfile() {
 
   // Hero badge
   const badgeEl = document.querySelector('.hero-role-badge');
-  if (badgeEl && p.roleBadge) {
+  if (badgeEl && p.roleBadge && p.isCustomized) {
     badgeEl.innerHTML = `<span>★</span> ${p.roleBadge.replace(/^★\s*/, '')}`;
   }
 

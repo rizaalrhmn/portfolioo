@@ -40,7 +40,7 @@ export const SITE = {
 
   // Remote, serving Dammam & Eastern Province, Saudi Arabia. Never add a fake Dammam street address.
   basedIn: 'Kerala, India',
-  workingOverlap: 'Sun–Thu, 09:00–17:00 AST (Saudi Arabia time)',
+  workingOverlap: 'Sunday to Thursday, 09:00–17:00 AST (Saudi Arabia time)',
   responseSla: 'Reply within 24 hours',
 
   // Search engine verification & analytics codes

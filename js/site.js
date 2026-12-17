@@ -13,7 +13,7 @@
       if (typeof window.gtag === 'function') {
         window.gtag('event', eventName, params || {});
       }
-    } catch {}
+    } catch { }
   }
 
   document.addEventListener('click', function (e) {
@@ -420,7 +420,7 @@
   if (thankYouHeading) {
     try {
       thankYouHeading.focus({ preventScroll: true });
-    } catch {}
+    } catch { }
   }
   if (thankYouWaBtn) {
     let waMessage = 'Hi Rizal, I just contacted you through rizalrhmn.com.';
@@ -436,14 +436,14 @@
           waMessage = parts.join(' ');
         }
       }
-    } catch {}
+    } catch { }
     thankYouWaBtn.href = 'https://wa.me/' + getWaNumber() + '?text=' + encodeURIComponent(waMessage).replace(/'/g, '%27');
     thankYouWaBtn.addEventListener('click', function () {
       trackAnalyticsEvent('whatsapp_click', { link_location: 'thank_you' });
     });
   }
 
-  // ── 8. Copy Email Button & Live Dammam, Saudi Arabia Clock (/contact/) ────
+  // ── 8. Copy Email Button & Live Saudi Arabia Clock (/contact/) ────
   const copyEmailBtn = document.getElementById('copy-email-btn');
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener('click', function () {

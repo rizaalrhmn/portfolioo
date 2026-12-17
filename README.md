@@ -44,7 +44,7 @@ A handcrafted, paper-craft & scrapbook editorial portfolio website for **Rizal R
      - Torn paper collage with graph paper centerpiece taped with washi tape.
      - Handwritten `Rizal's` script + signature giant pink marker cutout `PORTFOLIO`.
      - Digital Marketer & Graphic Designer badge.
-     - Tagline: *“I create meaningful brand experiences through strategy, and digital marketing.”*
+     - Tagline: *“I create meaningful brand experiences through strategy and digital marketing.”*
   3. **About Me & Resume (Slide 2 Reference)**:
      - Cheerful portrait of Rizal on lime crumpled collage with pink outline and black spiral squiggle.
      - Ruled notebook paper card with binder rings and red pin.

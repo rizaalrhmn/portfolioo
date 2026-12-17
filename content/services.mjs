@@ -36,7 +36,7 @@ export const SERVICES = [
     cardBlurb: 'Facebook and Instagram ads',
     cardFootnote: 'Full account ownership · Dammam working hours',
     hubSummary:
-      'Structured Facebook and Instagram campaigns tuned for compact Dammam audiences, reliable CAPI tracking, and fresh weekly creatives.',
+      'Structured Facebook and Instagram campaigns tuned for Dammam and Eastern Province audiences, reliable CAPI tracking, and fresh weekly creatives.',
     summary:
       'Facebook & Instagram lead generation, retargeting, and creative testing built to turn local attention into qualified enquiries.',
     promise:
@@ -71,8 +71,8 @@ export const SERVICES = [
       {
         heading: 'Why Paid Social in Dammam, Saudi Arabia Needs Strategy & Creative Together',
         paragraphs: [
-          'Running Facebook ads in Dammam, Saudi Arabia or Instagram ads in Dammam, Saudi Arabia presents a unique island-market dynamic. Compared to large countries, audience pools across Dammam, Dammam, Dammam, Dammam, Mosta, and Eastern Province are compact. When an ad shows the same visual week after week, frequency climbs fast, cost per lead rises, and engagement stalls. Treating media buying and graphic design as two separate jobs usually slows campaigns down right when creative rotation matters most.',
-          'As a freelance Meta ads specialist serving Dammam remotely from India with Monday to Friday business-hour overlap (09:00–17:00 CET/CEST), I plan your campaign structure, set up Meta Pixel and Conversions API tracking, write direct-response copy, and design [static, carousel, and vertical ad creatives](/services/ad-creatives/) myself. Everything inside Ads Manager stays under your own Business Manager account so you maintain complete control of audience history and data.',
+          'Running Facebook ads or Instagram ads in Saudi Arabia means competing in active, mobile-first feeds across Dammam, Al Khobar, Dhahran and the wider Eastern Province. When an ad shows the same visual week after week to local prospects, frequency climbs fast, cost per lead rises, and engagement stalls. Treating media buying and graphic design as two separate jobs usually slows campaigns down right when creative rotation matters most.',
+          'As a freelance Meta ads specialist serving Dammam remotely from Kerala, India during Sunday to Thursday, 09:00–17:00 AST (Saudi Arabia time), I plan your campaign structure, set up Meta Pixel and Conversions API tracking, write direct-response copy, and design [static, carousel, and vertical ad creatives](/services/ad-creatives/) myself. Everything inside Ads Manager stays under your own Business Manager account so you maintain complete control of audience history and data.',
         ],
       },
       {
@@ -96,8 +96,8 @@ export const SERVICES = [
         a: 'Yes. Because I do both paid media and graphic design, your campaign strategy and ad creatives are built together instead of handed off between two people. When your campaigns need broader organic feed assets too, we can add [ad creatives and social design](/services/ad-creatives/) alongside paid media.',
       },
       {
-        q: 'How do you handle small audience sizes across Dammam and Eastern Province?',
-        a: 'Because Dammam is compact, creative variety is key. I launch multiple distinct hooks upfront and refresh visuals regularly so frequency stays healthy without exhausting local buyers.',
+        q: 'How do you prevent ad fatigue across local Dammam and Eastern Province audiences?',
+        a: 'Creative variety is key in focused city-level campaigns. I launch multiple distinct visual hooks upfront across Dammam, Al Khobar, and Dhahran, then rotate fresh creatives before frequency spikes and costs climb.',
       },
       {
         q: 'Should we send traffic to Instant Forms, WhatsApp, or a landing page?',
@@ -108,8 +108,8 @@ export const SERVICES = [
         a: 'You retain 100% ownership of your Business Manager, ad account, Pixel data, and card billing. I work inside your account as an authorised partner.',
       },
       {
-        q: 'How do you manage Dammam time-zone communication from India?',
-        a: 'I work standard Monday–Friday hours overlapping 09:00–17:00 CET/CEST (Dammam time), with campaign reviews and WhatsApp/email replies within one business day.',
+        q: 'How do you manage Saudi time-zone communication from India?',
+        a: 'I work Sunday to Thursday, 09:00–17:00 AST (Saudi Arabia time), with regular campaign reviews and WhatsApp or email replies within one business day.',
       },
     ],
   },
@@ -167,22 +167,22 @@ export const SERVICES = [
       {
         heading: 'Capturing High-Intent Buyers Through Search & PPC in Dammam, Saudi Arabia',
         paragraphs: [
-          'While social feeds interrupt people mid-scroll, Google Search captures prospects at the exact moment they type what they need—whether that is an emergency service in Dammam, a dental appointment in Dammam, or a B2B supplier across Dammam CBD. However, running PPC in Dammam, Saudi Arabia without strict structure quickly drains budget on broad matches, job-seekers, out-of-country clicks, and irrelevant informational queries.',
+          'While social feeds interrupt people mid-scroll, Google Search captures prospects at the exact moment they type what they need—whether that is a homecare nurse in Dammam, a dental appointment in Al Khobar, or a B2B supplier across Dhahran and Jubail. However, running PPC in Dammam, Saudi Arabia without strict structure quickly drains budget on broad matches, job-seekers, out-of-region clicks, and irrelevant informational queries.',
           'As a Google Ads freelancer serving Dammam remotely, I rebuild messy or brand-new accounts around clear commercial intent. Each core service receives its own dedicated ad group, tightly paired responsive search headlines, relevant extensions, and a landing experience that makes contacting your team effortless on both desktop and mobile.',
         ],
       },
       {
         heading: 'Location Precision, Search-Term Hygiene & Waste Prevention',
         paragraphs: [
-          'One of the most common PPC mistakes in Dammam, Saudi Arabia is leaving Google’s default location setting on “Presence or interest”, which quietly spends budget showing your ads to people outside Dammam who merely searched about the island. Fixing location targeting to physical presence across Dammam and Eastern Province—or excluding mismatched regions—often improves lead relevance from week one.',
-          'Beyond geo-settings, ongoing search-term pruning is essential. Every week I review the actual queries triggering your ads, lock out non-buying searches with negative keyword lists, verify mobile versus desktop performance (vital in Dammam, Saudi Arabia where desktop share remains strong), and adjust bidding strategies only once sufficient verified conversion signals exist in Google Analytics 4.',
+          'One of the most common PPC mistakes in Dammam, Saudi Arabia is leaving Google’s default location setting on “Presence or interest”, which quietly spends budget showing your ads to people outside Saudi Arabia or outside your service area who merely searched the city name. Fixing location targeting to physical presence across Dammam, Al Khobar, Dhahran, and the wider Eastern Province—or excluding mismatched regions—often improves lead relevance from week one.',
+          'Beyond geo-settings, ongoing search-term pruning is essential. Every week I review the actual queries triggering your ads, lock out non-buying searches with negative keyword lists, verify mobile versus desktop performance (vital across Saudi Arabia where mobile dominates consumer queries while B2B procurement often searches on desktop), and adjust bidding strategies only once sufficient verified conversion signals exist in Google Analytics 4.',
         ],
       },
       {
         heading: 'Clean GA4, Tag Manager & Lead Quality Verification',
         paragraphs: [
           'Clicks mean very little if you cannot separate real customer enquiries from accidental taps. Before running active campaigns, I verify Google Tag Manager (GTM) and Google Analytics 4 events for form submissions, Click-to-WhatsApp actions, and telephone taps—making sure Google Ads optimises toward genuine business outcomes rather than simple page views.',
-          'My workflow combines technical precision with direct collaboration during Monday–Friday Dammam working hours (09:00–17:00 CET/CEST). Because I also design landing-page visuals and social ads, we can easily reinforce your Google Search traffic with remarketing or multi-channel Meta support when needed, all with one specialist overseeing the full picture.',
+          'My workflow combines technical precision with direct collaboration during Sunday to Thursday, 09:00–17:00 AST (Saudi Arabia time). Because I also design landing-page visuals and social ads, we can easily reinforce your Google Search traffic with remarketing or multi-channel Meta support when needed, all with one specialist overseeing the full picture.',
         ],
       },
     ],
@@ -201,7 +201,7 @@ export const SERVICES = [
       },
       {
         q: 'What budget is needed to start Google Ads in Dammam, Saudi Arabia?',
-        a: 'Dammam search volumes are smaller than large Saudi and GCC markets, so focused campaigns often start efficiently with a modest monthly ad spend once keywords are tightly grouped.',
+        a: 'Local campaigns focused on Dammam, Al Khobar, and Dhahran require far more targeted spend than nationwide campaigns, so businesses can start efficiently with a focused monthly ad budget once keywords are tightly grouped around high-intent services.',
       },
       {
         q: 'Do I keep full ownership of my Google Ads and Analytics accounts?',
@@ -337,7 +337,7 @@ export const SERVICES = [
       'Monthly organic report tracking reach, saves, profile visits, and website or WhatsApp taps',
     ],
     whoFor: [
-      'Saudi businesses in Dammam, Dammam, or Dammam whose pages sit untouched for weeks',
+      'Saudi businesses in Dammam, Al Khobar, or Dhahran whose pages sit untouched for weeks',
       'Founders who want steady organic visibility while keeping paid ad work separate',
       'Service providers whose ad clicks inspect their Instagram feed before messaging on WhatsApp',
     ],
@@ -363,7 +363,7 @@ export const SERVICES = [
       {
         heading: 'Content Calendars, Community Management & Clear Reports',
         paragraphs: [
-          'Instead of scrambling each morning for what to upload, every month begins with one structured schedule broken into four repeatable pillars: service education, behind-the-scenes proof, answers to common buyer objections, and clear calls to message or book. Businesses across Hospitality in Dammam, salons in Mosta, clinics, and B2B suppliers in Qormi can review all captions and topics in a single batch before anything publishes.',
+          'Instead of scrambling each morning for what to upload, every month begins with one structured schedule broken into four repeatable pillars: service education, behind-the-scenes proof, answers to common buyer objections, and clear calls to message or book. Restaurants and cafés in Al Khobar, clinics and salons in Dammam, and B2B suppliers across Dhahran and Jubail can review all captions and topics in a single batch before anything publishes.',
           'Consistency also relies on responsive community management. Answering genuine questions politely, pointing pricing queries to the right contact route, and keeping opening hours and WhatsApp links accurate turns casual profile visits into warm conversations. If you later want to push a winning organic post to a wider local audience, we connect that directly to dedicated [Meta ads](/services/meta-ads/) campaigns so organic and paid stay cleanly measured.',
         ],
       },
@@ -371,7 +371,7 @@ export const SERVICES = [
         heading: 'Monthly Metrics That Actually Matter to Dammam Owners',
         paragraphs: [
           'Vanity likes rarely pay the bills. At the close of each month, you receive a concise report in plain English showing post reach, saves, link clicks, WhatsApp taps, and which post topics started real chats. Rather than chasing viral trends that attract followers outside Dammam and Eastern Province, the calendar focuses tightly on buyers who live or operate nearby.',
-          'Because I work Monday to Friday during 09:00–17:00 CET/CEST Dammam business hours, calendar feedback and urgent topical updates happen within one business day without chasing an agency account coordinator.',
+          'Because I work Sunday to Thursday, 09:00–17:00 AST (Saudi Arabia time), calendar feedback and urgent topical updates happen within one business day without chasing an agency account coordinator.',
         ],
       },
     ],
@@ -453,7 +453,7 @@ export const SERVICES = [
         heading: 'How Search Engine Optimisation Works in Dammam’s Local Market',
         paragraphs: [
           'Saudi businesses often lose organic leads not because competitors have massive budgets, but because core website foundations are neglected: multiple services crammed onto one generic page, slow mobile layouts, duplicate title tags, broken redirects after a redesign, or an unoptimised Google Business Profile. When search engines cannot clearly understand what you do and where you serve, ready-to-buy visitors go elsewhere.',
-          'Working as a dedicated SEO freelancer for Dammam SMEs, I start with technical clarity before chasing volume. One strong, dedicated landing page per service cluster—paired with clean canonical tags, XML sitemaps, descriptive headings, and natural local context—gives Google and Bing unmistakable signals for commercial queries across Dammam, Dammam, Dammam, Mosta, Dammam, and Victoria in Eastern Province.',
+          'Working as a dedicated SEO freelancer for Dammam SMEs, I start with technical clarity before chasing volume. One strong, dedicated landing page per service cluster—paired with clean canonical tags, XML sitemaps, descriptive headings, and natural local context—gives Google and Bing unmistakable signals for commercial queries across Dammam, Al Khobar, Dhahran, Jubail, Qatif, and the wider Eastern Province.',
         ],
       },
       {
@@ -521,7 +521,7 @@ export const SERVICES = [
       'Custom landing page structure or multi-step lead form with qualifying questions',
       'WhatsApp Business greeting, quick-reply templates, and 7-day follow-up cadence',
       'Lead tracking sheet or CRM pipeline tagging (New, Contacted, Booked, Customer)',
-      'GDPR-conscious GA4 and Tag Manager event tracking for forms and WhatsApp clicks',
+      'Saudi PDPL-aware, privacy-compliant tracking in accounts you own (GA4 and Tag Manager events for forms and WhatsApp clicks)',
       'Cost-per-qualified-lead and close-rate feedback loops rather than raw click counts',
     ],
     whoFor: [
@@ -549,24 +549,24 @@ export const SERVICES = [
         ],
       },
       {
-        heading: 'Forms, Landing Pages & Tourist Filtering for Dammam Businesses',
+        heading: 'Forms, Landing Pages & Service-Area Filtering for Dammam Businesses',
         paragraphs: [
-          'A one-tap form invites accidental submissions, while a slow twenty-field questionnaire scares off genuine buyers. I structure dedicated landing pages and multi-step forms that keep friction in the right places: asking which town in Dammam, Saudi Arabia or Eastern Province the person lives in (critical on an island with heavy short-stay tourism), when they want to start, and what service they need.',
-          'Pairing clear pricing expectations and local credibility markers on the landing page with GA4 conversion events ensures your tracking measures committed prospects, not curious browsers.',
+          'A one-tap form invites accidental submissions, while a slow twenty-field questionnaire scares off genuine buyers. I structure dedicated landing pages and multi-step forms that keep friction in the right places: asking which city in Dammam, Al Khobar, Dhahran, or the wider Eastern Province the prospect is located in, when they want to start, and which specific service they need.',
+          'Pairing clear service expectations and local credibility markers on the landing page with GA4 conversion events ensures your tracking measures committed prospects within your Saudi service area, not out-of-region browsers.',
         ],
       },
       {
         heading: 'WhatsApp Lead Follow-Up & Simple CRM Pipeline Control',
         paragraphs: [
-          'Across Dammam, Dammam, Mosta, and St. Paul’s Bay, customers frequently prefer WhatsApp over phone calls from unknown numbers. Setting up structured WhatsApp lead follow-up cuts response lag down to minutes: automated greeting messages reassure enquirers immediately, while saved day-one, day-three, and day-seven quick replies give your reception team a polite way to follow up without sounding pushy.',
+          'Across Dammam, Al Khobar, Dhahran, and the wider Eastern Province, customers frequently prefer WhatsApp over phone calls from unknown numbers. Setting up structured WhatsApp lead follow-up cuts response lag down to minutes: automated greeting messages reassure enquirers immediately, while saved day-one, day-three, and day-seven quick replies give your reception team a polite way to follow up without sounding pushy.',
           'To close the loop, every lead feeds into a clean CRM board or shared Google Sheet tracking source campaign, contact status, appointment date, and revenue value. Without that status log, sales feedback never reaches marketing, leaving teams guessing which channel actually pays back.',
         ],
       },
       {
-        heading: 'Clinical & Healthcare Lead Generation Experience (International Track Record)',
+        heading: 'Clinical & Healthcare Lead Generation Experience in Saudi Arabia',
         paragraphs: [
-          'Trust-heavy sectors need calm, compliant funnels. Internationally in Saudi Arabia, I managed digital campaigns for RPM – Response Plus Medical Complex (including dedicated home-care outreach) and Prometheus Training Center KSA for CPR and medical certification courses. Presenting services clearly while respecting patient privacy and platform health-claim rules taught me how reception teams handle real booking volume.',
-          'Today I apply those same funnel discipline principles to private clinics, dental practices, aesthetics studios, and training centres across Dammam and Eastern Province—pairing [Google Search capture](/services/google-ads/) or social acquisition with compliant enquiry routing.',
+          'Trust-heavy sectors need calm, compliant funnels. In Saudi Arabia, I have managed digital campaigns for RPM – Response Plus Medical Complex (including dedicated home-care outreach) and Prometheus Training Center KSA for CPR and medical certification courses. Presenting services clearly while respecting patient privacy and platform health-claim rules taught me how reception teams handle real booking volume.',
+          'Today I apply those same funnel discipline principles to private clinics, dental practices, medical complexes, and training centres across Dammam and the Eastern Province—pairing [Google Search capture](/services/google-ads/) or social acquisition with compliant enquiry routing.',
         ],
       },
     ],
@@ -580,12 +580,12 @@ export const SERVICES = [
         a: 'Yes. The lead funnel is platform-neutral and works whether enquiries come from [Google Ads](/services/google-ads/), [Meta ads](/services/meta-ads/), organic SEO pages, or TikTok campaigns—everything lands in one clean tracking flow.',
       },
       {
-        q: 'How do you stop short-stay tourists from filling in local service forms?',
-        a: 'By stating clearly that the offer serves residents in Dammam and Eastern Province, adding a mandatory town question on the form, and checking ad location rules so temporary visitors self-filter before submitting.',
+        q: 'How do you stop out-of-region clicks from filling in local service forms?',
+        a: 'By stating clearly that the offer serves customers in Dammam, Al Khobar, Dhahran, and the Eastern Province, adding a mandatory city selector on the form, and tightening physical-presence ad location settings so out-of-area visitors self-filter before submitting.',
       },
       {
         q: 'Do you help with healthcare and clinic lead generation?',
-        a: 'Yes. My international work in Saudi Arabia includes campaigns for RPM – Response Plus Medical Complex and Prometheus Training Center KSA, focusing on compliant messaging and reception-ready booking requests.',
+        a: 'Yes. My healthcare and training campaign work in Saudi Arabia includes RPM – Response Plus Medical Complex and Prometheus Training Center KSA, focusing on compliant messaging and reception-ready booking requests.',
       },
       {
         q: 'Do we need expensive CRM software to track our leads?',
@@ -593,7 +593,7 @@ export const SERVICES = [
       },
       {
         q: 'How do you track WhatsApp and website form conversions without violating privacy?',
-        a: 'Conversions track through GDPR-aware Google Tag Manager and GA4 event triggers inside accounts your business owns directly, logging form completions and WhatsApp click intent without storing sensitive patient notes in ad platforms.',
+        a: 'Conversions are tracked through Saudi PDPL-aware, privacy-compliant Google Tag Manager and GA4 event triggers inside accounts you own, logging form completions and WhatsApp click intent without storing sensitive patient notes in ad platforms.',
       },
     ],
   },
@@ -653,7 +653,7 @@ export const SERVICES = [
         heading: 'Why Hire a Graphic Designer Dammam Campaigns Can Actually Convert With',
         paragraphs: [
           'Pretty posters do not guarantee clicks, and messy discount banners hurt brand trust. Most Dammam businesses end up splitting work between one person making generic social graphics and a media buyer asking for urgent ad variations. Working directly with a hands-on graphic designer Dammam teams can brief in plain English brings both jobs under one roof.',
-          'Alongside client design projects such as Liyan Studio (Saudi Arabia) and Zviz (India), I run paid social campaigns myself—so every graphic starts with commercial clarity. Before opening Photoshop or Figma, I look at what happens when a buyer in Dammam, Dammam, or Dammam glances at a 4:5 post on a bright phone screen outdoors: can they read the headline in two seconds, understand the benefit, and spot what to do next?',
+          'Alongside client design projects such as Liyan Studio (Saudi Arabia) and Zviz (India), I run paid social campaigns myself—so every graphic starts with commercial clarity. Before opening Photoshop or Figma, I look at what happens when a buyer in Dammam, Al Khobar, or Dhahran glances at a 4:5 post on a bright phone screen outdoors: can they read the headline in two seconds, understand the benefit, and spot what to do next?',
         ],
       },
       {
@@ -674,7 +674,7 @@ export const SERVICES = [
         heading: 'Photoshop Retouching, Product Compositing & Fast Dammam Turnaround',
         paragraphs: [
           'Not every business has time for a full commercial studio shoot before launching a promotion. Using Adobe Photoshop retouching, colour grading, shadow reconstruction, and Illustrator vector icons, crisp phone photos of dishes, skincare bottles, furniture, or clinic rooms become clean campaign visuals ready for feeds and websites.',
-          'Single campaign packs typically wrap up within 3 to 5 business days, with revisions handled directly during Monday to Friday 09:00–17:00 CET/CEST Dammam hours. Every package includes print-ready or web-optimised PNG/JPG files plus organised source documents.',
+          'Single campaign packs typically wrap up within 3 to 5 business days, with revisions handled directly during Sunday to Thursday, 09:00–17:00 AST (Saudi Arabia time). Every package includes print-ready or web-optimised PNG/JPG files plus organised source documents.',
         ],
       },
     ],
@@ -733,23 +733,23 @@ export const SERVICES = [
     whatsappText: "Hi Rizal, I'm interested in Brand Identity design.",
     sections: [
       {
-        heading: 'Why Brand Identity Design Matters in Dammam’s Compact Market',
+        heading: 'Why Brand Identity Design Matters in Dammam & the Eastern Province',
         paragraphs: [
-          'Dammam is a tight-knit market across Dammam, Khobar, Dhahran, Jubail, and across the Eastern Province. Buyers frequently see the same business on Instagram, Google Maps, shop signage, and printed brochures within the same week. When your logo, colours, and typography look mismatched across those touchpoints, trust drops before anyone reads your offer.',
+          'Across Dammam, Al Khobar, Dhahran, Jubail, and the wider Eastern Province, buyers frequently see the same business on Instagram, Google Maps, shop signage, and printed brochures within the same week. When your logo, colours, and typography look mismatched across those touchpoints, trust drops before anyone reads your offer.',
           'Strong brand identity design Dammam companies rely on solves that before you scale paid traffic. Instead of paying for a generic template logo that blurs on mobile avatars or fails at a local printer, you get a clean vector identity engineered for both phone screens and physical production.',
         ],
       },
       {
         heading: 'How I Build Brand Systems Remotely for Dammam & Eastern Province',
         paragraphs: [
-          'Working remotely from Kerala, India during Dammam weekday hours (Mon–Fri, 09:00–17:00 CET/CEST), I handle every stage personally—no agency account-manager layers or junior hand-offs. After a short brief on your audience and positioning, I test logo concepts directly on social avatars, website headers, and signage mockups.',
+          'Working remotely from Kerala, India during Saudi business hours (Sunday to Thursday, 09:00–17:00 AST), I handle every stage personally—no agency account-manager layers or junior hand-offs. After a short brief on your audience and positioning, I test logo concepts directly on social avatars, website headers, and signage mockups.',
           'My design background includes brand identity and visual systems for [MIHDAB](/projects/) and consumer product work for [Zviz](/projects/), alongside coordinating creative production at Monochrome FX. Every brand kit ships with master AI, SVG, EPS, and PDF vector files, exact CMYK/RGB/Hex values, and a concise guidelines document your team or printer can follow immediately.',
         ],
       },
       {
         heading: 'Dammam Industries Suited to a Brand Identity Refresh',
         paragraphs: [
-          'This service fits hospitality venues and restaurants updating menus and signage, retail and e-commerce stores launching new lines, clinics and healthcare practices building patient trust, real estate and professional services firms in Dammam, and B2B iGaming suppliers needing crisp presentation decks.',
+          'This service fits hotels, restaurants, cafés, and event venues updating menus and signage, retail and e-commerce stores launching new lines, clinics and medical or homecare services building patient trust, and real estate or B2B firms across Dammam and the Eastern Province needing crisp presentation decks.',
           'Once your visual system is locked in, it connects straight into [Ad Creatives & Social Media Design](/services/ad-creatives/), [Packaging Design](/services/packaging-design/), and [Meta Ads](/services/meta-ads/) without losing visual consistency.',
         ],
       },
@@ -793,7 +793,7 @@ export const SERVICES = [
       },
       {
         q: 'How does remote brand identity collaboration work with Dammam clients?',
-        a: 'We align on brief and feedback during weekday Dammam business hours (09:00–17:00 CET/CEST) via Google Meet, email, or WhatsApp, with clear milestone previews before final vector handover.',
+        a: 'We align on brief and feedback during Saudi working hours (Sunday to Thursday, 09:00–17:00 AST) via Google Meet, email, or WhatsApp, with clear milestone previews before final vector handover.',
       },
     ],
   },
@@ -802,6 +802,7 @@ export const SERVICES = [
     group: 'graphic-design',
     name: 'Packaging Design',
     shortName: 'Packaging Design',
+    h1: 'Packaging Design in Dammam, Saudi Arabia',
     featuredOnHome: false,
     accent: 'mint',
     tapeClass: 'tape-blue',
@@ -826,21 +827,21 @@ export const SERVICES = [
       {
         heading: 'Shelf Impact & Print Precision for Dammam Product Brands',
         paragraphs: [
-          'Whether you sell artisan food, beverages, skincare, or supplements in Dammam, Saudi Arabia supermarkets, boutique shops in Dammam and Khobar, or online across the EU, your packaging has seconds to earn attention. Good packaging design Dammam brands invest in balances front-of-pack shelf punch with crisp legibility on every side panel.',
-          'Because I work directly on your manufacturer’s exact dieline PDF or AI template, bleed zones, folds, barcodes, nutrition tables, and bilingual or EU regulatory copy sit cleanly inside safe print margins—preventing costly press-run mistakes.',
+          'Whether you sell specialty food, dates, beverages, skincare, or supplements in Dammam and Al Khobar supermarkets and pharmacies, boutique shops across the Eastern Province, or online across Saudi Arabia and the GCC, your packaging has seconds to earn attention. Good packaging design Dammam brands invest in balances front-of-pack shelf punch with crisp legibility on every side panel.',
+          'Because I work directly on your manufacturer’s exact dieline PDF or AI template, bleed zones, folds, barcodes, nutrition tables, and bilingual Arabic/English or SFDA regulatory copy sit cleanly inside safe print margins—preventing costly press-run mistakes.',
         ],
       },
       {
         heading: 'From Manufacturer Dieline to Blender 3D Previews',
         paragraphs: [
           'Before you commit to printing plates or pouch cylinders, I build realistic Blender 3D and Photoshop mockups so you can inspect proportions, colour contrast, and finish from multiple angles. Those same 3D renders can also be reused immediately in your [Ad Creatives](/services/ad-creatives/), [Meta Ads](/services/meta-ads/), and online store listings.',
-          'I have designed pouch packaging and campaign visuals for consumer brands including [Zviz](/projects/) coconut water powder and [COCOZEST](/projects/). Working remotely from India with Mon–Fri Dammam hour overlap, I deliver press-ready CMYK PDF and AI files with outlined fonts and clearly separated spot or foil layers.',
+          'I have designed pouch packaging and campaign visuals for consumer brands including [Zviz](/projects/) coconut water powder and [COCOZEST](/projects/). Working remotely from Kerala, India during Sunday to Thursday, 09:00–17:00 AST (Saudi Arabia time), I deliver press-ready CMYK PDF and AI files with outlined fonts and clearly separated spot or foil layers.',
         ],
       },
       {
         heading: 'Ideal Products & Industries in Dammam, Saudi Arabia',
         paragraphs: [
-          'This service suits local Saudi food and beverage producers, olive oil and condiment makers, coffee roasters, health and supplement stockists, cosmetics labels, and retail/e-commerce brands rolling out multi-flavour SKUs. Pair it with [Brand Identity Design](/services/brand-identity/) when launching a new line from scratch.',
+          'This service suits Saudi food and beverage producers, specialty coffee roasters, dates and confectionery brands, health and supplement stockists, cosmetics labels, and retail or e-commerce brands rolling out multi-flavour SKUs. Pair it with [Brand Identity Design](/services/brand-identity/) when launching a new line from scratch.',
         ],
       },
     ],
@@ -882,7 +883,7 @@ export const SERVICES = [
         a: 'I designed packaging and campaign visuals for brands including Zviz coconut water powder in India.',
       },
       {
-        q: 'Can you prepare files for Saudi and GCC and Saudi printers?',
+        q: 'Can you prepare files for printers in Saudi Arabia and across the GCC?',
         a: 'Yes. Final artwork is exported in press-ready CMYK PDF/AI format with 3mm+ bleeds, outlined typography, and cleanly separated die/spot layers matching your printer specification.',
       },
     ],

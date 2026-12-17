@@ -28,7 +28,7 @@
     { "source": "/pricing/", "destination": "/services/", "permanent": true },
     { "source": "/images/og-default.jpg", "destination": "/images/og-freelance-digital-marketing-consultant-dammam.webp", "permanent": true },
     { "source": "/assets/images/signature.webp", "destination": "/assets/images/rizal-rahman-handwritten-signature.webp", "permanent": true },
-    { "source": "/assets/images/project-saudi-rpm.webp", "destination": "/assets/images/saudi-rpm-client-logo.webp", "permanent": true },
+    { "source": "/assets/images/project-saudi-rpm.webp", "destination": "/assets/images/saudi-rpm-logo.webp", "permanent": true },
     { "source": "/assets/images/project-prometheus-medical-international.webp", "destination": "/assets/images/prometheus-training-center-ksa-logo.webp", "permanent": true },
     { "source": "/assets/images/project-al-kharj-furniture.webp", "destination": "/assets/images/al-kharj-furniture-client-logo.webp", "permanent": true },
     { "source": "/assets/images/project-zviz.webp", "destination": "/assets/images/zviz-client-logo.webp", "permanent": true },

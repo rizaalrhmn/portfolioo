@@ -19,10 +19,10 @@ const ACCENTS = {
 };
 
 const PAGES = [
-  { slug: 'home', pill: 'DAMMAM, SAUDI ARABIA', title: 'Freelance Digital Marketing in Dammam', sub: 'Paid ads, SEO, lead funnels & graphic design built together', accent: 'pink' },
-  { slug: 'about', pill: 'ABOUT', title: 'About Rizal Rahman', sub: 'Digital Marketer & Graphic Designer · Monochrome FX & CDA Academy', accent: 'blue' },
-  { slug: 'services', pill: '9 SERVICES', title: 'Services: Ads, SEO & Design', sub: 'Meta, Google, TikTok & Snapchat ads, SEO, social & brand design', accent: 'pink' },
-  { slug: 'meta-ads', pill: 'DIGITAL MARKETING', title: 'Meta Ads Specialist in Dammam', sub: 'Facebook & Instagram campaigns, Pixel + CAPI tracking & ad visuals', accent: 'pink' },
+  { slug: 'home', pill: 'DAMMAM, SAUDI ARABIA', title: 'Freelance Digital Marketing Consultant in Dammam, Saudi Arabia', sub: 'Meta, TikTok, Snapchat & Google Ads, SEO, lead funnels & graphic design', accent: 'pink' },
+  { slug: 'about', pill: 'ABOUT', title: 'About Rizal Rahman', sub: 'Freelance Digital Marketing Consultant · Monochrome FX & CDA Academy', accent: 'blue' },
+  { slug: 'services', pill: '9 SERVICES', title: 'Digital Marketing & Design Services', sub: 'Meta, Google, TikTok & Snapchat ads, SEO, social & brand design', accent: 'pink' },
+  { slug: 'meta-ads', pill: 'DIGITAL MARKETING', title: 'Meta Ads Freelancer in Dammam', sub: 'Facebook & Instagram campaigns, Pixel + CAPI tracking & ad visuals', accent: 'pink' },
   { slug: 'google-ads', pill: 'DIGITAL MARKETING', title: 'Google Ads Freelancer in Dammam', sub: 'High-intent Search campaigns, negative keywords & GA4 tracking', accent: 'blue' },
   { slug: 'seo', pill: 'DIGITAL MARKETING', title: 'SEO & Local Search in Dammam', sub: 'Technical SEO, structured schema & Google Business Profile growth', accent: 'purple' },
   { slug: 'tiktok-snapchat-ads', pill: 'DIGITAL MARKETING', title: 'TikTok & Snapchat Ads in Dammam', sub: '9:16 vertical creative hooks & native lead forms for mobile buyers', accent: 'yellow' },
@@ -31,10 +31,10 @@ const PAGES = [
   { slug: 'ad-creatives', pill: 'GRAPHIC DESIGN', title: 'Ad Creatives & Social Media Design in Dammam', sub: 'Scroll-stopping ad visuals, Instagram carousels & reusable templates', accent: 'pink' },
   { slug: 'brand-identity', pill: 'GRAPHIC DESIGN', title: 'Brand Identity Design in Dammam', sub: 'Vector logo suites, colour palettes, typography & brand guidelines', accent: 'yellow' },
   { slug: 'packaging-design', pill: 'GRAPHIC DESIGN', title: 'Packaging Design in Dammam', sub: 'Manufacturer dieline artwork for boxes, pouches & 3D mockups', accent: 'mint' },
-  { slug: 'projects', pill: 'PORTFOLIO', title: 'Projects & Case Studies', sub: 'International paid social, brand design, packaging & film VFX credits', accent: 'blue' },
+  { slug: 'projects', pill: 'PORTFOLIO', title: 'Projects & Case Studies', sub: 'Saudi healthcare & retail paid social, packaging, brand design & VFX', accent: 'blue' },
   { slug: 'blog', pill: 'BLOG', title: 'Digital Marketing Blog for Dammam', sub: 'Plain-English guides on paid ads, lead follow-up, SEO & design', accent: 'pink' },
-  { slug: 'contact', pill: 'CONTACT', title: 'Contact Rizal Rahman', sub: 'WhatsApp +91 96337 10746 · Mon–Fri Dammam working-hour replies', accent: 'mint' },
-  { slug: 'ar', pill: 'النسخة العربية', title: 'ريزال رحمن — تسويق رقمي وتصميم جرافيك', sub: 'إعلانات ميتا وتيك توك وسناب شات وجوجل وتصاميم إبداعية للأعمال', accent: 'pink', rtl: true },
+  { slug: 'contact', pill: 'CONTACT', title: 'Contact Rizal Rahman', sub: 'WhatsApp +91 96337 10746 · Sun–Thu 09:00–17:00 AST Saudi hours', accent: 'mint' },
+  { slug: 'ar', pill: 'الدمام · السعودية', title: 'مستشار تسويق رقمي مستقل في الدمام، السعودية', sub: 'إعلانات ميتا وتيك توك وسناب شات وجوجل وتصاميم إبداعية للأعمال', accent: 'pink', rtl: true },
   { slug: '5-google-algorithms-that-quietly-decide-who-wins-page-one', pill: 'SEO GUIDE', title: '5 Google Algorithms That Quietly Decide Who Wins Page One', sub: 'How rankings work and what Dammam business owners should fix first', accent: 'purple' },
 ];
 
@@ -335,6 +335,17 @@ try {
     const buf = Buffer.from(data, 'base64');
     fs.writeFileSync(outPath, buf);
     console.log(`Generated ${p.slug}.jpg (${(buf.length / 1024).toFixed(1)} KB)`);
+    if (p.slug === 'home') {
+      const { data: webpData } = await cdp('Page.captureScreenshot', {
+        format: 'webp',
+        quality: 84,
+        clip: { x: 0, y: 0, width: 1200, height: 630, scale: 1 },
+      }, sessionId);
+      const webpBuf = Buffer.from(webpData, 'base64');
+      const mainOgPath = path.join(ROOT, 'images/og-freelance-digital-marketing-consultant-dammam.webp');
+      fs.writeFileSync(mainOgPath, webpBuf);
+      console.log(`Generated og-freelance-digital-marketing-consultant-dammam.webp (${(webpBuf.length / 1024).toFixed(1)} KB)`);
+    }
   }
 } finally {
   chrome.kill();

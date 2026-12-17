@@ -131,7 +131,7 @@ export const WHY_WORK_WITH_ME = [
   {
     title: 'Saudi Business-Hour Overlap',
     detail:
-      'Remote collaboration from Kerala aligned with Sun–Thu 09:00–17:00 AST (Saudi Arabia time) for quick day-to-day replies.',
+      'Remote collaboration from Kerala aligned with Sunday to Thursday, 09:00–17:00 AST (Saudi Arabia time) for quick day-to-day replies.',
     accent: 'mint',
     doodle: 'rocket',
   },
@@ -164,7 +164,7 @@ export const HOW_I_WORK = [
   },
 ];
 
-// Synced with visible homepage FAQ items (pricing-free)
+// Synced word-for-word with visible homepage FAQ items
 export const HOME_FAQS = [
   [
     'Why hire a Freelance Digital Marketing Consultant in Dammam, Saudi Arabia instead of an agency?',
@@ -172,19 +172,23 @@ export const HOME_FAQS = [
   ],
   [
     'You are based in India — how does working with Dammam and Saudi Arabia clients work?',
-    'I work remotely from Kerala, India and keep fixed overlap hours with Saudi Arabia (Sun–Thu, 09:00–17:00 AST). Calls run on Google Meet or Zoom, communication is by email or WhatsApp, and I reply within 24 hours.',
+    'I work remotely from Kerala, India and keep fixed overlap hours with Saudi Arabia — Sunday to Thursday, 09:00–17:00 AST (Saudi Arabia time). Calls run on Google Meet or Zoom, communication is by email or WhatsApp, and I reply within one business day.',
   ],
   [
-    'Which ad platforms do you manage for businesses in Dammam and the Eastern Province?',
-    'I manage Meta Ads (Facebook & Instagram), TikTok Ads, Snapchat Ads, and Google Ads, alongside lead generation funnels, social media management, and graphic design.',
+    'How long until I see results from paid ads or SEO?',
+    'Paid campaigns on Meta, Google, TikTok, or Snapchat can start bringing enquiries within days of launch. SEO builds over time: most Saudi businesses see steady organic traction within 3 to 6 months. Every plan starts with clear milestones from day one.',
   ],
   [
-    'Have you worked with real Saudi brands before?',
-    'Yes. I have managed paid social and lead generation campaigns for Saudi RPM (Response Plus Medical), Prometheus Training Center KSA, and Al Kharj Furniture.',
+    'Do you manage TikTok & Snapchat Ads as well as Meta and Google?',
+    'Yes. Alongside Meta Ads (Facebook and Instagram) and Google Ads, I manage end-to-end TikTok Ads strategy, 9:16 vertical motion and static creatives, and Snapchat lead generation campaigns.',
   ],
   [
-    'Do I keep full ownership of my ad accounts, pixels, and creative files?',
-    'Yes. All campaigns run inside your own Meta Business Manager, TikTok, Snapchat, and Google Ads accounts, and you receive full ownership of your data and design files.',
+    'How do you handle data privacy and tracking compliance?',
+    'I set up Saudi PDPL-aware, privacy-compliant tracking in accounts you own — configuring GA4, Google Tag Manager, and Meta or Google conversion events directly inside your Business Manager and analytics properties so you retain full ownership of all accounts and data.',
+  ],
+  [
+    'Do you cover Al Khobar and Dhahran as well as Dammam?',
+    'Yes. I work remotely with businesses across Dammam, Al Khobar, Dhahran, Jubail, Qatif, Al Ahsa, and the wider Eastern Province, as well as clients in Riyadh and across Saudi Arabia.',
   ],
 ];
 
@@ -229,7 +233,7 @@ export const ABOUT = {
     'Day to day, I work as Manager at Monochrome FX, a creative production studio in Kerala. My role covers the operational backbone of every project: scoping briefs with clients, organising schedules, and coordinating our VFX, motion, and graphic design artists so every deliverable leaves on time and on brand.',
     'For roughly the past year, I have also managed paid advertising and social media channels directly for Saudi and international clients—including Saudi RPM (Response Plus Medical), Prometheus Training Center KSA, and Al Kharj Furniture—spanning healthcare lead campaigns, medical training courses, furniture showrooms, and consumer packaging.',
     'I recently completed a professional digital marketing course at [CDA Academy](https://cda.academy), training on live agency-style projects covering paid acquisition, SEO, social planning, and GA4 analytics.',
-    'Today I collaborate remotely with businesses in Dammam, Khobar, Dhahran, and across Saudi Arabia. Clients deal directly with one specialist from ad setup to visual design, receiving clear reports focused on enquiries and cost per lead during Sun–Thu Saudi working hours.',
+    'Today I collaborate remotely with businesses in Dammam, Al Khobar, Dhahran, and across Saudi Arabia. Clients deal directly with one specialist from ad setup to visual design, receiving clear reports focused on enquiries and cost per lead during Sunday to Thursday, 09:00–17:00 AST (Saudi Arabia time).',
   ],
   skills: [
     { group: 'Paid Acquisition & Growth', items: ['Meta Ads (FB & IG)', 'Google Search & PMax', 'TikTok Ads', 'Snapchat Lead Ads', 'Lead Generation Funnels', 'Technical & Local SEO'] },

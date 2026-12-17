@@ -115,8 +115,27 @@
 
 .seo-page .nav-dropdown-item {
   position: relative;
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  gap: 0.05rem;
+}
+
+.seo-page .nav-dropdown-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 28px;
+  margin-inline-start: -0.25rem;
+  border-radius: 999px;
+  color: var(--ink-secondary);
+  cursor: var(--cursor-pointer, pointer);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.seo-page .nav-dropdown-toggle-btn:hover {
+  background-color: var(--washi-yellow);
+  color: var(--ink-primary);
 }
 
 .seo-page .nav-dropdown-caret {
@@ -244,7 +263,21 @@
   display: none;
 }
 
-@media (max-width: 980px) {
+@media (min-width: 861px) and (max-width: 1080px) {
+  .seo-page .primary-desktop-nav .nav-links-list {
+    gap: 0.2rem;
+  }
+  .seo-page .scrapbook-header .nav-link {
+    padding: 0.4rem 0.62rem;
+    font-size: 0.78rem;
+  }
+  .seo-page .header-cta-btn {
+    padding: 0.45rem 1rem;
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 860px) {
   .seo-page .primary-desktop-nav,
   .seo-page .header-cta-btn {
     display: none !important;
@@ -1228,6 +1261,21 @@
 .seo-page .cta-band h2,
 .seo-page .cta-band p {
   color: #111827;
+}
+
+[data-theme="dark"] .seo-page .cta-band {
+  background: #2C2719;
+  border-color: var(--color-yellow);
+  box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.55);
+  color: var(--ink-primary);
+}
+
+[data-theme="dark"] .seo-page .cta-band h2 {
+  color: var(--ink-primary);
+}
+
+[data-theme="dark"] .seo-page .cta-band p {
+  color: var(--ink-secondary);
 }
 
 /* ── Shared Scrapbook Footer ── */
