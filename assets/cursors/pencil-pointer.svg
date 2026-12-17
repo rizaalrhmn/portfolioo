@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- Cartoon pencil "pointer" cursor for links & buttons. Tip (hotspot) sits at x=2, y=2. -->
+  <!-- sparkle -->
+  <path d="M25 1.5 L26.4 5.6 L30.5 7 L26.4 8.4 L25 12.5 L23.6 8.4 L19.5 7 L23.6 5.6 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M25 1.5 L26.4 5.6 L30.5 7 L26.4 8.4 L25 12.5 L23.6 8.4 L19.5 7 L23.6 5.6 Z" fill="#EF4466" stroke="#18181B" stroke-width="1.2" stroke-linejoin="round"/>
+  <g transform="translate(2 2) rotate(45)" stroke-linejoin="round" stroke-linecap="round">
+    <!-- light halo so the outline stays visible on dark backgrounds -->
+    <path d="M0 0 L9 -4.5 H30 Q34.5 -4.5 34.5 0 Q34.5 4.5 30 4.5 H9 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.6"/>
+    <!-- sharpened wood cone -->
+    <path d="M0 0 L9 -4.5 V4.5 Z" fill="#F5D6A8" stroke="#18181B" stroke-width="1.5"/>
+    <!-- graphite tip -->
+    <path d="M0 0 L3.6 -1.8 V1.8 Z" fill="#18181B" stroke="#18181B" stroke-width="1"/>
+    <!-- yellow pencil body -->
+    <rect x="9" y="-4.5" width="16" height="9" fill="#FBBF24" stroke="#18181B" stroke-width="1.5"/>
+    <path d="M10.5 0 H23.5" stroke="#D97706" stroke-width="1.1"/>
+    <!-- metal ferrule -->
+    <rect x="25" y="-4.5" width="3.4" height="9" fill="#CBD5E1" stroke="#18181B" stroke-width="1.5"/>
+    <!-- pink eraser -->
+    <path d="M28.4 -4.5 H30 Q34.5 -4.5 34.5 0 Q34.5 4.5 30 4.5 H28.4 Z" fill="#FB7185" stroke="#18181B" stroke-width="1.5"/>
+  </g>
+</svg>

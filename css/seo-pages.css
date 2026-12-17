@@ -88,7 +88,7 @@
   border-radius: var(--radius-pill);
   border: 1.5px solid transparent;
   background: transparent;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
 }
 
 .seo-page .scrapbook-header .nav-link:hover {
@@ -232,7 +232,7 @@
 }
 
 .seo-page .nav-dropdown-all-link:hover {
-  color: var(--color-pink);
+  color: var(--pink-hover-text);
 }
 
 /* ── Mobile Drawer ── */
@@ -262,7 +262,7 @@
     border: 2px solid var(--ink-primary);
     border-radius: 10px;
     box-shadow: 2px 2px 0 var(--ink-primary);
-    cursor: pointer;
+    cursor: var(--cursor-pointer, pointer);
   }
 
   .seo-page .mobile-nav-toggle span {
@@ -328,7 +328,7 @@
     color: var(--ink-primary);
     background: transparent;
     text-decoration: none;
-    cursor: pointer;
+    cursor: var(--cursor-pointer, pointer);
   }
 
   .seo-page .mobile-drawer-link.active {
@@ -421,7 +421,7 @@
 }
 
 .seo-page .crumbs a:hover {
-  color: var(--color-pink);
+  color: var(--pink-hover-text);
   text-decoration: underline;
 }
 
@@ -514,7 +514,7 @@
   font-size: 0.98rem;
   font-weight: 700;
   text-decoration: none;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
 }
 
@@ -525,7 +525,7 @@
 }
 
 .seo-page .btn-scrapbook-primary:hover {
-  background: var(--color-pink);
+  background: var(--pink-hover-bg);
   border-color: var(--ink-primary);
   color: #FFFFFF;
   transform: translate(-1px, -2px);
@@ -537,7 +537,7 @@
 }
 
 [data-theme="dark"] .seo-page .btn-scrapbook-primary:hover {
-  background: var(--color-pink);
+  background: var(--pink-hover-bg);
   color: #FFFFFF;
 }
 
@@ -607,7 +607,7 @@
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--ink-primary);
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
 }
 
 /* ── Home Hero Section ── */
@@ -874,6 +874,12 @@
 .seo-page .process-step-num.blue { background: var(--color-blue); color: #FFFFFF; }
 .seo-page .process-step-num.mint { background: var(--color-mint); color: #111827; }
 
+/* Translucent washi-yellow turns dark in dark mode, so its text must turn light */
+[data-theme="dark"] .seo-page .process-step-num:not(.pink):not(.blue):not(.mint),
+[data-theme="dark"] .seo-page .chip-tag {
+  color: var(--ink-primary);
+}
+
 @media (max-width: 900px) {
   .seo-page .process-steps-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -910,7 +916,7 @@
   font-family: var(--font-cutout);
   font-size: 0.96rem;
   font-weight: 700;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   box-shadow: 3px 3px 0 var(--ink-primary);
   transition: transform 0.15s ease, background-color 0.15s ease;
 }
@@ -1268,7 +1274,7 @@
 }
 
 .seo-page .seo-footer-grid a:hover {
-  color: var(--color-pink);
+  color: var(--pink-hover-text);
 }
 
 .seo-page .seo-footer-grid p {
@@ -1352,11 +1358,11 @@
   border-radius: 999px;
   padding: 0.35rem 0.85rem;
   font: 700 0.84rem var(--font-body);
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
 }
 
 .seo-page .insights-pills .pill.active {
-  background: var(--color-pink);
+  background: var(--pink-hover-bg);
   color: #FFFFFF;
 }
 

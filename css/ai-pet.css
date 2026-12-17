@@ -34,7 +34,7 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   transform-origin: bottom left;
   animation: aiBubbleFloat 3s ease-in-out infinite, rizzPatrolTranslate 14s ease-in-out infinite;
   transition: opacity 0.25s ease, transform 0.25s ease;
@@ -74,7 +74,7 @@
   height: 54px;
   background: transparent;
   border: none;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -304,7 +304,7 @@
   align-items: center;
   justify-content: center;
   font-size: 1.25rem;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   transition: transform 0.2s ease;
 }
 
@@ -347,7 +347,7 @@
   align-items: center;
   justify-content: center;
   font-size: 0.9rem;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   transition: all 0.2s ease;
 }
 
@@ -490,7 +490,7 @@
   font-size: 0.72rem;
   font-weight: 700;
   border-radius: 999px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   text-decoration: none;
   border: none;
   transition: transform 0.2s ease, background 0.2s ease;
@@ -526,7 +526,7 @@
   background: #FFFFFF;
   color: #18181B;
   border: 1.5px solid #CBD5E1;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   transition: all 0.2s ease;
 }
 
@@ -586,7 +586,7 @@
   align-items: center;
   justify-content: center;
   font-size: 1rem;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   flex-shrink: 0;
   transition: all 0.2s ease;
 }
@@ -621,7 +621,7 @@
   align-items: center;
   justify-content: center;
   font-size: 0.9rem;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   flex-shrink: 0;
   transition: all 0.2s ease;
 }
