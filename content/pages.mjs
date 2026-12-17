@@ -241,7 +241,6 @@ export const ABOUT = {
   ],
   timeline: [
     ['2023 — Present', 'Manager, Monochrome FX (Kerala, India) — Studio Operations, Project Delivery & Creative Team Management'],
-    ['2026', 'Professional Digital Marketing Course — [CDA Academy](https://cda.academy)'],
     ['2021 — 2022', 'Video Editor — Optic Forex'],
   ],
 };

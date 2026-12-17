@@ -384,7 +384,14 @@ function renderDynamicHomeBlogs() {
   }
   grid.setAttribute('data-rendered-slugs', nextSlugs);
   const tapeColors = ['tape-yellow', 'tape-pink', 'tape-blue', 'tape-cream'];
-  const fillerHtml = typeof getScrapbookFillerDoodles === 'function' ? getScrapbookFillerDoodles(latestPosts.length, 3) : '';
+  const homeFillerParts = [];
+  if (latestPosts.length < 2) {
+    homeFillerParts.push(`<aside class="blog-card hide-filler-mobile" style="cursor:var(--cursor-default, default);background:var(--bg-paper-aged);border:2px dashed var(--grid-line);"><div class="washi-tape tape-tl tape-pink"></div><div class="blog-card-content" style="justify-content:space-between;"><div><div class="blog-meta-row"><span style="color:var(--color-pink);font-weight:700;">FIELD TIP</span><span class="blog-meta-dot">✦</span><span>Lead Response</span></div><h3 class="blog-card-title" style="font-size:1.3rem;">Reply to Every New Lead Within 5 Minutes</h3><p class="blog-card-excerpt" style="-webkit-line-clamp:none;">Even strong Meta or Google campaigns leak revenue when messages wait hours. Pair a qualifying form with instant WhatsApp routing and verified GA4 tracking so warm buyers hear back immediately.</p></div><div class="blog-card-footer"><a class="btn-read-entry" href="/services/lead-generation/">See Lead Gen Systems <span>→</span></a></div></div></aside>`);
+  }
+  if (latestPosts.length < 3) {
+    homeFillerParts.push(`<aside class="blog-card only-desktop-3col" style="cursor:var(--cursor-default, default);background:var(--bg-paper-aged);border:2px dashed var(--grid-line);"><div class="washi-tape tape-tr tape-blue"></div><div class="blog-card-content" style="justify-content:space-between;"><div><div class="blog-meta-row"><span style="color:var(--color-blue);font-weight:700;">QUICK AUDIT</span><span class="blog-meta-dot">✦</span><span>Direct Advice</span></div><h3 class="blog-card-title" style="font-size:1.3rem;">Have a Campaign or SEO Question?</h3><p class="blog-card-excerpt" style="-webkit-line-clamp:none;">Not sure why ad spend isn’t converting or which local page to fix first? Send your website or ad account goal for a straightforward 15-minute review.</p></div><div class="blog-card-footer"><a class="btn-read-entry" href="/contact/">Ask Rizal a Question <span>→</span></a></div></div></aside>`);
+  }
+  const fillerHtml = homeFillerParts.join('');
 
   grid.innerHTML = latestPosts.map((post, idx) => {
     const tapeClass = tapeColors[idx % tapeColors.length];

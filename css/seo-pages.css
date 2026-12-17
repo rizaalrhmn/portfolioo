@@ -1278,6 +1278,44 @@
   color: var(--ink-secondary);
 }
 
+.seo-page .mp-hero-grid--stretch {
+  align-items: stretch;
+}
+
+.seo-page .mp-grid-3[data-visible-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.seo-page .mp-grid-3[data-visible-count="1"] {
+  grid-template-columns: minmax(0, 680px);
+  justify-content: center;
+}
+
+@media (min-width: 641px) and (max-width: 980px) {
+  .seo-page .mp-grid-3.grid-balance-3 > :nth-child(3):last-child {
+    grid-column: 1 / -1;
+  }
+  .seo-page .mp-grid-3[data-visible-count="3"] > article:not([hidden]):last-of-type {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 980px) {
+  .seo-page .only-desktop-3col {
+    display: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .seo-page .mp-grid-3[data-visible-count="2"],
+  .seo-page .mp-grid-3[data-visible-count="1"] {
+    grid-template-columns: 1fr;
+  }
+  .seo-page .hide-filler-mobile {
+    display: none !important;
+  }
+}
+
 /* ── Shared Scrapbook Footer ── */
 .seo-page .seo-footer-grid {
   display: grid;

@@ -316,6 +316,12 @@
               stroke-width="4" stroke-linecap="round" aria-hidden="true" focusable="false">
               <path d="M 15 20 Q 25 5 40 25 T 65 30 T 85 15 C 80 45 45 55 20 40 C 5 25 25 10 50 15" />
             </svg>
+
+            <!-- Compact Studio & Overlap Tag balancing portrait column on desktop -->
+            <div class="portrait-snapshot-note hide-filler-mobile">
+              <span class="portrait-snapshot-dot" aria-hidden="true">●</span>
+              <span>Kerala, India → Serving Dammam Remotely · Sun–Thu 09:00–17:00 AST</span>
+            </div>
           </div>
 
           <!-- Right: Ruled Notebook Paper Note with Binder Hole Punch & Red Star Pin -->
@@ -361,282 +367,249 @@
 
           <div class="resume-columns-grid">
 
-            <!-- Column 1: Experience -->
-            <div class="resume-column-left reveal-from-left">
+            <!-- Block 1: Experience (Desktop: Left Top | Tablet/Mobile: 1st) -->
+            <div class="resume-block resume-area-experience reveal-from-left">
+              <h3 class="resume-block-title">Experience</h3>
 
-              <!-- Experience Block -->
-              <div class="resume-block">
-                <h3 class="resume-block-title">Experience</h3>
-
-                <div class="resume-item">
-                  <div class="resume-item-role">Manager, Monochrome FX</div>
-                  <div class="resume-item-company">Monochrome FX (Kerala, India)</div>
-                  <div class="resume-item-date">Studio Operations, Creative Production &amp; Paid Social</div>
-                  <p class="resume-item-desc">
-                    Overseeing client relationships, project delivery from brief to final output, day-to-day operations,
-                    and our VFX, motion design and graphic design teams across films, campaigns and brand work.
-                  </p>
-                </div>
-
-                <div class="resume-item">
-                  <div class="resume-item-role">Video Editor</div>
-                  <div class="resume-item-company">Optic Forex (2021 — 2022)</div>
-                  <div class="resume-item-date">Video Editing &amp; Post-Production</div>
-                  <p class="resume-item-desc">
-                    Edited promotional videos, short-form reels, and motion graphics for digital campaigns.
-                  </p>
-                </div>
+              <div class="resume-item">
+                <div class="resume-item-role">Manager, Monochrome FX</div>
+                <div class="resume-item-company">Monochrome FX (Kerala, India)</div>
+                <div class="resume-item-date">Studio Operations, Creative Production &amp; Paid Social</div>
+                <p class="resume-item-desc">
+                  Overseeing client relationships, project delivery from brief to final output, day-to-day operations,
+                  and our VFX, motion design and graphic design teams across films, campaigns and brand work.
+                </p>
               </div>
 
-              <!-- Education Block -->
-              <div class="resume-block">
-                <h3 class="resume-block-title">Education</h3>
-
-                <div class="resume-item">
-                  <div class="resume-item-role">Professional Digital Marketing Course</div>
-                  <div class="resume-item-company"><a href="https://cda.academy" target="_blank"
-                      rel="noopener noreferrer" style="text-decoration: underline;">CDA Academy</a> (2026)</div>
-                  <div class="resume-item-date">Agency-Based Live Projects · Ads, SEO, Social Media &amp; Analytics
-                  </div>
-                </div>
+              <div class="resume-item">
+                <div class="resume-item-role">Video Editor</div>
+                <div class="resume-item-company">Optic Forex (2021 — 2022)</div>
+                <div class="resume-item-date">Video Editing &amp; Post-Production</div>
+                <p class="resume-item-desc">
+                  Edited promotional videos, short-form reels, and motion graphics for digital campaigns.
+                </p>
               </div>
-
-              <!-- Animated Software Snake (Left Column - filling the blank space!) -->
-              <div class="resume-block software-snake-card">
-                <div class="washi-tape tape-tl tape-pink"></div>
-                <div class="washi-tape tape-tr tape-yellow"></div>
-
-                <div class="software-snake-header">
-                  <div>
-                    <p class="resume-block-title" style="margin-bottom: 0.2rem;">Interactive Stack</p>
-                  </div>
-                  <span class="snake-live-tag">● ACTIVE</span>
-                </div>
-
-                <!-- Stage with 4K Icons moving along track -->
-                <div class="snake-stage-container">
-                  <!-- Winding Snake Spine SVG -->
-                  <svg class="snake-path-svg-canvas" viewBox="0 0 460 250" fill="none"
-                    xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <defs>
-                      <linearGradient id="snakeSpineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#3B82F6" />
-                        <stop offset="35%" stop-color="#A855F7" />
-                        <stop offset="70%" stop-color="#10B981" />
-                        <stop offset="100%" stop-color="#F59E0B" />
-                      </linearGradient>
-                      <filter id="glow-spine" x="-10%" y="-10%" width="120%" height="120%">
-                        <feGaussianBlur stdDeviation="3" result="blur" />
-                        <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                      </filter>
-                    </defs>
-
-                    <!-- Outer subtle shadow path -->
-                    <path
-                      d="M 45 40 C 180 40, 310 40, 410 40 C 455 40, 455 125, 410 125 C 290 125, 170 125, 55 125 C 10 125, 10 210, 55 210 C 160 210, 270 210, 395 210"
-                      stroke="#E2E8F0" stroke-width="8" stroke-linecap="round" />
-
-                    <!-- Glowing Animated Dashed Snake Spine Path -->
-                    <path class="snake-spine-track"
-                      d="M 45 40 C 180 40, 310 40, 410 40 C 455 40, 455 125, 410 125 C 290 125, 170 125, 55 125 C 10 125, 10 210, 55 210 C 160 210, 270 210, 395 210"
-                      stroke="url(#snakeSpineGrad)" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 8"
-                      filter="url(#glow-spine)" />
-
-                    <!-- Direction Arrows along track -->
-                    <polygon points="220,36 232,40 220,44" fill="#3B82F6" />
-                    <polygon points="240,121 228,125 240,129" fill="#A855F7" />
-                    <polygon points="210,206 222,210 210,214" fill="#10B981" />
-                  </svg>
-
-                  <!-- 8 4K Software Icons moving along the snake path (Original Official Brand Icons) -->
-                  <!-- Meta Ads Manager -->
-                  <div class="snake-icon-node snake-node-1" data-label="Meta Ads">
-                    <img src="assets/icons/meta.svg" alt="Meta Ads Manager" width="44" height="44" loading="lazy"
-                      decoding="async" class="software-4k-brand-img">
-                  </div>
-
-                  <!-- Photoshop -->
-                  <div class="snake-icon-node snake-node-2" data-label="Photoshop">
-                    <img src="assets/icons/adobephotoshop.svg" alt="Adobe Photoshop" width="44" height="44"
-                      loading="lazy" decoding="async" class="software-4k-brand-img">
-                  </div>
-
-                  <!-- Illustrator -->
-                  <div class="snake-icon-node snake-node-3" data-label="Illustrator">
-                    <img src="assets/icons/adobeillustrator.svg" alt="Adobe Illustrator" width="44" height="44"
-                      loading="lazy" decoding="async" class="software-4k-brand-img">
-                  </div>
-
-                  <!-- Figma -->
-                  <div class="snake-icon-node snake-node-4" data-label="Figma">
-                    <img src="assets/icons/figma.svg" alt="Figma" width="44" height="44" loading="lazy" decoding="async"
-                      class="software-4k-brand-img">
-                  </div>
-
-                  <!-- Higgsfield AI -->
-                  <div class="snake-icon-node snake-node-5" data-label="Higgsfield AI">
-                    <img src="assets/icons/higgsfield.svg" alt="Higgsfield AI" width="44" height="44" loading="lazy"
-                      decoding="async" class="software-4k-brand-img">
-                  </div>
-
-                  <!-- Google Analytics (GA4) -->
-                  <div class="snake-icon-node snake-node-6" data-label="Google Analytics">
-                    <img src="assets/icons/googleanalytics.svg" alt="Google Analytics" width="44" height="44"
-                      loading="lazy" decoding="async" class="software-4k-brand-img">
-                  </div>
-
-                  <!-- After Effects -->
-                  <div class="snake-icon-node snake-node-7" data-label="After Effects">
-                    <img src="assets/icons/adobeaftereffects.svg" alt="Adobe After Effects" width="44" height="44"
-                      loading="lazy" decoding="async" class="software-4k-brand-img">
-                  </div>
-
-                  <!-- Blender 3D -->
-                  <div class="snake-icon-node snake-node-8" data-label="Blender 3D">
-                    <img src="assets/icons/blender.svg" alt="Blender 3D" width="44" height="44" loading="lazy"
-                      decoding="async" class="software-4k-brand-img">
-                  </div>
-
-                  <!-- Leading Playful Cartoon Snake Head with Flickering Tongue -->
-                  <div class="snake-lead-head">
-                    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <ellipse cx="22" cy="24" rx="16" ry="12" fill="#10B981" stroke="#065F46" stroke-width="2.2" />
-                      <circle cx="16" cy="18" r="4.5" fill="#FFFFFF" />
-                      <circle cx="17" cy="18" r="2.2" fill="#18181B" />
-                      <circle cx="18" cy="17" r="0.8" fill="#FFFFFF" />
-
-                      <circle cx="27" cy="18" r="4.5" fill="#FFFFFF" />
-                      <circle cx="28" cy="18" r="2.2" fill="#18181B" />
-                      <circle cx="29" cy="17" r="0.8" fill="#FFFFFF" />
-
-                      <path class="snake-flicker-tongue" d="M 36 24 L 43 24 M 43 24 L 47 21 M 43 24 L 47 27"
-                        stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" />
-                    </svg>
-                  </div>
-                </div>
-
-                <div class="snake-track-footer">
-                  <span>✦</span> Tap or hover any tool icon to inspect details.
-                </div>
-              </div>
-
             </div>
 
-            <!-- Column 2: Skills & Softwares -->
-            <div class="resume-column-right reveal-from-right">
+            <!-- Block 2: Skills (Desktop: Right Top | Tablet/Mobile: 2nd) -->
+            <div class="resume-block resume-area-skills reveal-from-right">
+              <h3 class="resume-block-title">Skills</h3>
 
-              <!-- Skills Block -->
-              <div class="resume-block">
-                <h3 class="resume-block-title">Skills</h3>
-
-                <div class="skills-subgroup">
-                  <div class="skills-subgroup-title">Professional Skills</div>
-                  <div class="skills-chips-cloud">
-                    <span class="skill-chip">Digital Marketing</span>
-                    <span class="skill-chip">Graphic Design</span>
-                    <span class="skill-chip">Brand Identity</span>
-                    <span class="skill-chip">Creative Strategy</span>
-                    <span class="skill-chip">AI Visual Generation</span>
-                    <span class="skill-chip">Motion Graphics</span>
-                    <span class="skill-chip">Performance Ads</span>
-                    <span class="skill-chip">Packaging Design</span>
-                    <span class="skill-chip">Social Media Direction</span>
-                    <span class="skill-chip">UI/UX Design</span>
-                  </div>
-                </div>
-
-                <div class="skills-subgroup">
-                  <div class="skills-subgroup-title">Personal Skills</div>
-                  <div class="skills-chips-cloud">
-                    <span class="skill-chip">Team Leadership</span>
-                    <span class="skill-chip">Creative Direction</span>
-                    <span class="skill-chip">Strategic Thinking</span>
-                    <span class="skill-chip">Client Management</span>
-                    <span class="skill-chip">Fast Adaptability</span>
-                    <span class="skill-chip">Problem Solving</span>
-                  </div>
+              <div class="skills-subgroup">
+                <div class="skills-subgroup-title">Professional Skills</div>
+                <div class="skills-chips-cloud">
+                  <span class="skill-chip">Digital Marketing</span>
+                  <span class="skill-chip">Graphic Design</span>
+                  <span class="skill-chip">Brand Identity</span>
+                  <span class="skill-chip">Creative Strategy</span>
+                  <span class="skill-chip">AI Visual Generation</span>
+                  <span class="skill-chip">Motion Graphics</span>
+                  <span class="skill-chip">Performance Ads</span>
+                  <span class="skill-chip">Packaging Design</span>
+                  <span class="skill-chip">Social Media Direction</span>
+                  <span class="skill-chip">UI/UX Design</span>
                 </div>
               </div>
 
-              <!-- Tool Proficiency Block (Slide 2 Softwares Breakdown - Clean & Classic) -->
-              <div class="resume-block">
-                <h3 class="resume-block-title">Tools I Use</h3>
+              <div class="skills-subgroup">
+                <div class="skills-subgroup-title">Personal Skills</div>
+                <div class="skills-chips-cloud">
+                  <span class="skill-chip">Team Leadership</span>
+                  <span class="skill-chip">Creative Direction</span>
+                  <span class="skill-chip">Strategic Thinking</span>
+                  <span class="skill-chip">Client Management</span>
+                  <span class="skill-chip">Fast Adaptability</span>
+                  <span class="skill-chip">Problem Solving</span>
+                </div>
+              </div>
+            </div>
 
-                <div class="software-list">
-                  <div class="software-row software-row-meta">
-                    <div class="software-name-wrap">
-                      <img src="assets/icons/meta.svg" alt="Meta Ads Manager" width="24" height="24" loading="lazy"
-                        decoding="async" class="software-row-icon">
-                      <span class="software-name">Meta Ads Manager</span>
-                    </div>
-                    <span class="software-level">Advanced Strategy</span>
-                  </div>
+            <!-- Block 3: Tools I Use (Desktop: Right Bottom | Tablet/Mobile: 3rd) -->
+            <div class="resume-block resume-area-tools reveal-from-right">
+              <h3 class="resume-block-title">Tools I Use</h3>
 
-                  <div class="software-row">
-                    <div class="software-name-wrap">
-                      <img src="assets/icons/adobephotoshop.svg" alt="Adobe Photoshop" width="24" height="24"
-                        loading="lazy" decoding="async" class="software-row-icon">
-                      <span class="software-name">Adobe Photoshop</span>
-                    </div>
-                    <span class="software-level">Expert</span>
+              <div class="software-list">
+                <div class="software-row software-row-meta">
+                  <div class="software-name-wrap">
+                    <img src="assets/icons/meta.svg" alt="Meta Ads Manager" width="24" height="24" loading="lazy"
+                      decoding="async" class="software-row-icon">
+                    <span class="software-name">Meta Ads Manager</span>
                   </div>
+                  <span class="software-level">Advanced Strategy</span>
+                </div>
 
-                  <div class="software-row">
-                    <div class="software-name-wrap">
-                      <img src="assets/icons/adobeillustrator.svg" alt="Adobe Illustrator" width="24" height="24"
-                        loading="lazy" decoding="async" class="software-row-icon">
-                      <span class="software-name">Adobe Illustrator</span>
-                    </div>
-                    <span class="software-level">Expert</span>
+                <div class="software-row">
+                  <div class="software-name-wrap">
+                    <img src="assets/icons/adobephotoshop.svg" alt="Adobe Photoshop" width="24" height="24"
+                      loading="lazy" decoding="async" class="software-row-icon">
+                    <span class="software-name">Adobe Photoshop</span>
                   </div>
+                  <span class="software-level">Expert</span>
+                </div>
 
-                  <div class="software-row">
-                    <div class="software-name-wrap">
-                      <img src="assets/icons/adobeaftereffects.svg" alt="Adobe After Effects" width="24" height="24"
-                        loading="lazy" decoding="async" class="software-row-icon">
-                      <span class="software-name">Adobe After Effects</span>
-                    </div>
-                    <span class="software-level">Advanced</span>
+                <div class="software-row">
+                  <div class="software-name-wrap">
+                    <img src="assets/icons/adobeillustrator.svg" alt="Adobe Illustrator" width="24" height="24"
+                      loading="lazy" decoding="async" class="software-row-icon">
+                    <span class="software-name">Adobe Illustrator</span>
                   </div>
+                  <span class="software-level">Expert</span>
+                </div>
 
-                  <div class="software-row">
-                    <div class="software-name-wrap">
-                      <img src="assets/icons/figma.svg" alt="Figma" width="24" height="24" loading="lazy"
-                        decoding="async" class="software-row-icon">
-                      <span class="software-name">Figma</span>
-                    </div>
-                    <span class="software-level">Advanced</span>
+                <div class="software-row">
+                  <div class="software-name-wrap">
+                    <img src="assets/icons/adobeaftereffects.svg" alt="Adobe After Effects" width="24" height="24"
+                      loading="lazy" decoding="async" class="software-row-icon">
+                    <span class="software-name">Adobe After Effects</span>
                   </div>
+                  <span class="software-level">Advanced</span>
+                </div>
 
-                  <div class="software-row">
-                    <div class="software-name-wrap">
-                      <img src="assets/icons/higgsfield.svg" alt="Higgsfield AI" width="24" height="24" loading="lazy"
-                        decoding="async" class="software-row-icon">
-                      <span class="software-name">Higgsfield AI</span>
-                    </div>
-                    <span class="software-level">Expert • Gen-AI Video</span>
+                <div class="software-row">
+                  <div class="software-name-wrap">
+                    <img src="assets/icons/figma.svg" alt="Figma" width="24" height="24" loading="lazy"
+                      decoding="async" class="software-row-icon">
+                    <span class="software-name">Figma</span>
                   </div>
+                  <span class="software-level">Advanced</span>
+                </div>
 
-                  <div class="software-row">
-                    <div class="software-name-wrap">
-                      <img src="assets/icons/googleanalytics.svg" alt="Google Analytics" width="24" height="24"
-                        loading="lazy" decoding="async" class="software-row-icon">
-                      <span class="software-name">Google Analytics (GA4)</span>
-                    </div>
-                    <span class="software-level">Intermediate</span>
+                <div class="software-row">
+                  <div class="software-name-wrap">
+                    <img src="assets/icons/higgsfield.svg" alt="Higgsfield AI" width="24" height="24" loading="lazy"
+                      decoding="async" class="software-row-icon">
+                    <span class="software-name">Higgsfield AI</span>
                   </div>
+                  <span class="software-level">Expert • Gen-AI Video</span>
+                </div>
 
-                  <div class="software-row">
-                    <div class="software-name-wrap">
-                      <img src="assets/icons/blender.svg" alt="Blender 3D" width="24" height="24" loading="lazy"
-                        decoding="async" class="software-row-icon">
-                      <span class="software-name">Blender 3D</span>
-                    </div>
-                    <span class="software-level">Intermediate</span>
+                <div class="software-row">
+                  <div class="software-name-wrap">
+                    <img src="assets/icons/googleanalytics.svg" alt="Google Analytics" width="24" height="24"
+                      loading="lazy" decoding="async" class="software-row-icon">
+                    <span class="software-name">Google Analytics (GA4)</span>
                   </div>
+                  <span class="software-level">Intermediate</span>
+                </div>
+
+                <div class="software-row">
+                  <div class="software-name-wrap">
+                    <img src="assets/icons/blender.svg" alt="Blender 3D" width="24" height="24" loading="lazy"
+                      decoding="async" class="software-row-icon">
+                    <span class="software-name">Blender 3D</span>
+                  </div>
+                  <span class="software-level">Intermediate</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Block 4: Interactive Stack (Desktop: Left Bottom | Tablet/Mobile: 4th) -->
+            <div class="resume-block software-snake-card resume-area-stack reveal-from-left">
+              <div class="washi-tape tape-tl tape-pink"></div>
+              <div class="washi-tape tape-tr tape-yellow"></div>
+
+              <div class="software-snake-header">
+                <p class="software-snake-title">Interactive Stack</p>
+                <span class="snake-live-tag">● ACTIVE</span>
+              </div>
+
+              <!-- Stage with 4K Icons moving along track -->
+              <div class="snake-stage-container">
+                <!-- Winding Snake Spine SVG -->
+                <svg class="snake-path-svg-canvas" viewBox="0 0 460 250" fill="none"
+                  xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="snakeSpineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#3B82F6" />
+                      <stop offset="35%" stop-color="#A855F7" />
+                      <stop offset="70%" stop-color="#10B981" />
+                      <stop offset="100%" stop-color="#F59E0B" />
+                    </linearGradient>
+                    <filter id="glow-spine" x="-10%" y="-10%" width="120%" height="120%">
+                      <feGaussianBlur stdDeviation="3" result="blur" />
+                      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                    </filter>
+                  </defs>
+
+                  <!-- Outer subtle shadow path -->
+                  <path
+                    d="M 45 40 C 180 40, 310 40, 410 40 C 455 40, 455 125, 410 125 C 290 125, 170 125, 55 125 C 10 125, 10 210, 55 210 C 160 210, 270 210, 395 210"
+                    stroke="#E2E8F0" stroke-width="8" stroke-linecap="round" />
+
+                  <!-- Glowing Animated Dashed Snake Spine Path -->
+                  <path class="snake-spine-track"
+                    d="M 45 40 C 180 40, 310 40, 410 40 C 455 40, 455 125, 410 125 C 290 125, 170 125, 55 125 C 10 125, 10 210, 55 210 C 160 210, 270 210, 395 210"
+                    stroke="url(#snakeSpineGrad)" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 8"
+                    filter="url(#glow-spine)" />
+
+                  <!-- Direction Arrows along track -->
+                  <polygon points="220,36 232,40 220,44" fill="#3B82F6" />
+                  <polygon points="240,121 228,125 240,129" fill="#A855F7" />
+                  <polygon points="210,206 222,210 210,214" fill="#10B981" />
+                </svg>
+
+                <!-- 8 4K Software Icons moving along the snake path (Original Official Brand Icons) -->
+                <div class="snake-icon-node snake-node-1" data-label="Meta Ads">
+                  <img src="assets/icons/meta.svg" alt="Meta Ads Manager" width="44" height="44" loading="lazy"
+                    decoding="async" class="software-4k-brand-img">
+                </div>
+
+                <div class="snake-icon-node snake-node-2" data-label="Photoshop">
+                  <img src="assets/icons/adobephotoshop.svg" alt="Adobe Photoshop" width="44" height="44"
+                    loading="lazy" decoding="async" class="software-4k-brand-img">
+                </div>
+
+                <div class="snake-icon-node snake-node-3" data-label="Illustrator">
+                  <img src="assets/icons/adobeillustrator.svg" alt="Adobe Illustrator" width="44" height="44"
+                    loading="lazy" decoding="async" class="software-4k-brand-img">
+                </div>
+
+                <div class="snake-icon-node snake-node-4" data-label="Figma">
+                  <img src="assets/icons/figma.svg" alt="Figma" width="44" height="44" loading="lazy" decoding="async"
+                    class="software-4k-brand-img">
+                </div>
+
+                <div class="snake-icon-node snake-node-5" data-label="Higgsfield AI">
+                  <img src="assets/icons/higgsfield.svg" alt="Higgsfield AI" width="44" height="44" loading="lazy"
+                    decoding="async" class="software-4k-brand-img">
+                </div>
+
+                <div class="snake-icon-node snake-node-6" data-label="Google Analytics">
+                  <img src="assets/icons/googleanalytics.svg" alt="Google Analytics" width="44" height="44"
+                    loading="lazy" decoding="async" class="software-4k-brand-img">
+                </div>
+
+                <div class="snake-icon-node snake-node-7" data-label="After Effects">
+                  <img src="assets/icons/adobeaftereffects.svg" alt="Adobe After Effects" width="44" height="44"
+                    loading="lazy" decoding="async" class="software-4k-brand-img">
+                </div>
+
+                <div class="snake-icon-node snake-node-8" data-label="Blender 3D">
+                  <img src="assets/icons/blender.svg" alt="Blender 3D" width="44" height="44" loading="lazy"
+                    decoding="async" class="software-4k-brand-img">
+                </div>
+
+                <!-- Leading Playful Cartoon Snake Head with Flickering Tongue -->
+                <div class="snake-lead-head">
+                  <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="22" cy="24" rx="16" ry="12" fill="#10B981" stroke="#065F46" stroke-width="2.2" />
+                    <circle cx="16" cy="18" r="4.5" fill="#FFFFFF" />
+                    <circle cx="17" cy="18" r="2.2" fill="#18181B" />
+                    <circle cx="18" cy="17" r="0.8" fill="#FFFFFF" />
+
+                    <circle cx="27" cy="18" r="4.5" fill="#FFFFFF" />
+                    <circle cx="28" cy="18" r="2.2" fill="#18181B" />
+                    <circle cx="29" cy="17" r="0.8" fill="#FFFFFF" />
+
+                    <path class="snake-flicker-tongue" d="M 36 24 L 43 24 M 43 24 L 47 21 M 43 24 L 47 27"
+                      stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" />
+                  </svg>
                 </div>
               </div>
 
+              <div class="snake-track-footer">
+                <span>✦</span> Tap or hover any tool icon to inspect details.
+              </div>
             </div>
 
           </div>
@@ -1152,7 +1125,7 @@
           </p>
         </div>
 
-        <div class="projects-showcase-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+        <div class="projects-showcase-grid">
           <a class="scrapbook-project-card" href="/services/meta-ads/"
             style="padding: 1.8rem; display: flex; flex-direction: column; gap: 0.7rem;">
             <h3 style="font-family: var(--font-cutout); font-size: 1.35rem; color: var(--ink-primary);">Meta Ads</h3>
@@ -1202,7 +1175,7 @@
         </div>
 
         <h3 class="resume-block-title" style="margin: 2.5rem 0 1.2rem;">Design</h3>
-        <div class="projects-showcase-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+        <div class="projects-showcase-grid grid-balance-3">
           <a class="scrapbook-project-card" href="/services/ad-creatives/"
             style="padding: 1.8rem; display: flex; flex-direction: column; gap: 0.7rem;">
             <h4 style="font-family: var(--font-cutout); font-size: 1.35rem; color: var(--ink-primary);">Ad Creatives
@@ -1237,7 +1210,7 @@
               Client Projects</h2>
             <p style="color: var(--ink-secondary);">Hands-on paid social and lead generation campaigns for healthcare, medical training, and retail clients in Saudi Arabia.</p>
           </div>
-          <div class="projects-showcase-grid">
+          <div class="projects-showcase-grid grid-balance-3">
             <a class="scrapbook-project-card" href="/services/lead-generation/"
               style="padding: 1.8rem; display: flex; flex-direction: column; gap: 0.65rem;">
               <span class="contact-label" style="color: var(--color-pink);">Healthcare · Saudi Arabia</span>

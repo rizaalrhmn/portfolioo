@@ -874,7 +874,7 @@ function buildAboutPage() {
   const body = `
 <section class="page-section">
   <div class="wrap">
-    <div class="mp-hero-grid">
+    <div class="mp-hero-grid" style="align-items:start;">
       <div>
         <span class="eyebrow-pill pink">About Rizal Rahman</span>
         <h1>${esc(ABOUT.h1)}</h1>
@@ -887,12 +887,26 @@ function buildAboutPage() {
           <a href="/contact/" class="btn-scrapbook-secondary">Get in Touch ✎</a>
         </div>
       </div>
-      <div class="mp-hero-card">
-        <div class="washi-tape tape-tl tape-pink"></div>
-        ${portraitPictureHtml({ alt: 'Rizal Rahman – Digital Marketer & Graphic Designer' })}
-        <div class="mp-hero-caption">
-          <span>Kerala, India → Dammam, Saudi Arabia Remote</span>
-          <span>Monochrome FX</span>
+      <div style="display:grid;gap:1.35rem;">
+        <div class="mp-hero-card">
+          <div class="washi-tape tape-tl tape-pink"></div>
+          ${portraitPictureHtml({ alt: 'Rizal Rahman – Digital Marketer & Graphic Designer' })}
+          <div class="mp-hero-caption">
+            <span>Kerala, India → Dammam, Saudi Arabia Remote</span>
+            <span>Monochrome FX</span>
+          </div>
+        </div>
+        <div class="paper-card hide-filler-mobile" style="padding:1.25rem 1.35rem;">
+          <div class="card-top-row">
+            <span class="eyebrow-pill blue">How I Work</span>
+            <span class="card-doodle-badge blue">${doodleSvg('sparkle', 22)}</span>
+          </div>
+          <h2 class="card-h3-style">3-Step Collaboration</h2>
+          <ul class="checklist-ul" style="margin-top:0.45rem;font-size:0.9rem;">
+            <li><span class="check-dot">1</span><span><strong>Audit:</strong> Check offer, tracking &amp; current funnel.</span></li>
+            <li><span class="check-dot">2</span><span><strong>Launch:</strong> Build ad creatives &amp; clean campaigns.</span></li>
+            <li><span class="check-dot">3</span><span><strong>Optimise:</strong> Weekly updates during Sun–Thu AST hours.</span></li>
+          </ul>
         </div>
       </div>
     </div>
@@ -917,7 +931,17 @@ function buildAboutPage() {
       <h2>Brands I’ve Worked With</h2>
       <p class="lead">Trusted by healthcare, training, retail, and consumer brands across Saudi Arabia and India, serving businesses in Dammam and the Eastern Province.</p>
     </div>
-    <div class="brands-cards-grid">${brandCards}</div>
+    <div class="brands-cards-grid">${brandCards}<article class="brand-paper-card hide-filler-mobile">
+      <div class="washi-tape tape-center tape-yellow"></div>
+      <div class="card-top-row">
+        <span class="eyebrow-pill yellow">🇸🇦 Dammam &amp; KSA</span>
+        <span class="card-doodle-badge yellow">${doodleSvg('rocket', 24)}</span>
+      </div>
+      <h3>Your Business Next?</h3>
+      <p style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--color-pink);margin:0;">Direct Freelance Collaboration</p>
+      <p style="margin:0;font-size:0.94rem;color:var(--ink-secondary);line-height:1.55;">Looking for hands-on Meta, TikTok, Snapchat, or Google Ads paired with custom creative? Let’s review your goals directly.</p>
+      <a href="/contact/" class="paper-card-link-cta" style="margin-top:auto;">Start a Conversation →</a>
+    </article></div>
   </div>
 </section>
 
@@ -935,7 +959,7 @@ function buildAboutPage() {
   <div class="wrap" style="max-width:960px;">
     <span class="eyebrow-pill">Experience</span>
     <h2>Background</h2>
-    <div class="mp-grid-3" style="margin-top:1.1rem;">
+    <div class="mp-grid-2" style="margin-top:1.1rem;">
       ${ABOUT.timeline
       .map(
         ([yr, role]) => `<div class="paper-card">
@@ -983,7 +1007,7 @@ function buildServicesOverviewPage() {
   const gdCards = SERVICES.filter((s) => s.group === 'graphic-design');
 
   const renderCards = (list) =>
-    `<div class="mp-grid-3">${list
+    `<div class="mp-grid-3${list.length === 3 ? ' grid-balance-3' : ''}">${list
       .map(
         (s) => `<a href="/services/${s.slug}/" class="paper-card">
           <div class="washi-tape tape-tr ${esc(s.tapeClass)}"></div>
@@ -1067,7 +1091,7 @@ function buildServiceDetailPages() {
       ${s.included.map((item) => `<li><span class="check-dot">✓</span><span>${esc(item)}</span></li>`).join('')}
     </ul>`;
 
-    const whoForHtml = `<div class="mp-grid-3">
+    const whoForHtml = `<div class="mp-grid-3 grid-balance-3">
       ${s.whoFor
         .map(
           (w, idx) => `<div class="paper-card">
@@ -1098,6 +1122,25 @@ function buildServiceDetailPages() {
         .join('')}
     </div>`;
 
+    const relatedCompanionCard = related.length === 1
+      ? `<article class="paper-card hide-filler-mobile" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div class="washi-tape tape-tr ${esc(s.tapeClass)}"></div>
+          <div>
+            <div class="card-top-row">
+              <span class="eyebrow-pill ${esc(s.accent)}">How It Runs</span>
+              <span class="card-doodle-badge ${esc(s.accent)}">${doodleSvg(s.doodle, 24)}</span>
+            </div>
+            <h3>3-Step ${esc(s.shortName)} Rollout</h3>
+            <ul class="checklist-ul" style="margin-top:0.55rem;">
+              ${s.process.slice(0, 3).map((st, idx) => `<li><span class="check-dot">${idx + 1}</span><span><strong>${esc(st.title)}:</strong> ${esc(st.detail)}</span></li>`).join('')}
+            </ul>
+          </div>
+          <a href="/contact/" class="paper-card-link-cta" style="margin-top:1rem;">Discuss a ${esc(s.shortName)} brief →</a>
+        </article>`
+      : '';
+
+    const relatedGridClass = related.length === 3 ? 'mp-grid-3 grid-balance-3' : `mp-grid-${Math.min(3, Math.max(2, related.length))}`;
+
     const relatedHtml = related.length
       ? `<section class="page-section page-section-alt">
         <div class="wrap">
@@ -1108,7 +1151,7 @@ function buildServiceDetailPages() {
             </div>
             <a href="/projects/" class="btn-scrapbook-secondary">View All Projects →</a>
           </div>
-          <div class="mp-grid-${Math.min(3, Math.max(2, related.length))}">
+          <div class="${relatedGridClass}">
             ${related
         .map(
           (pr) => `<article class="paper-card">
@@ -1119,7 +1162,7 @@ function buildServiceDetailPages() {
               ${isRealValue(pr.result) ? `<div class="project-result-pill">Outcome: ${esc(pr.result)}</div>` : ''}
             </article>`
         )
-        .join('')}
+        .join('')}${relatedCompanionCard}
           </div>
         </div>
       </section>`
@@ -1150,7 +1193,7 @@ function buildServiceDetailPages() {
     const body = `
 <section class="page-section">
   <div class="wrap">
-    <div class="mp-hero-grid">
+    <div class="mp-hero-grid mp-hero-grid--stretch">
       <div>
         <span class="eyebrow-pill ${esc(s.accent)}">${esc(s.eyebrow)} · Dammam, Saudi Arabia</span>
         <h1>${esc(s.h1 || `${s.name} in Dammam, Saudi Arabia`)}</h1>
@@ -1160,15 +1203,20 @@ function buildServiceDetailPages() {
           <a href="/contact/" class="btn-scrapbook-secondary">Send Project Brief ✎</a>
         </div>
       </div>
-      <div class="paper-card" style="transform:rotate(1deg);">
+      <div class="paper-card" style="display:flex;flex-direction:column;justify-content:space-between;">
         <div class="washi-tape tape-tr ${esc(s.tapeClass)}"></div>
-        <div class="card-top-row">
-          <span class="eyebrow-pill">At a Glance</span>
-          <span class="card-doodle-badge ${esc(s.accent)}">${doodleSvg(s.doodle, 28)}</span>
+        <div>
+          <div class="card-top-row">
+            <span class="eyebrow-pill">At a Glance</span>
+            <span class="card-doodle-badge ${esc(s.accent)}">${doodleSvg(s.doodle, 28)}</span>
+          </div>
+          <h2 class="card-h3-style">${esc(s.cardHeading || s.name)}</h2>
+          <p>${esc(s.summary)}</p>
         </div>
-        <h2 class="card-h3-style">${esc(s.cardHeading || s.name)}</h2>
-        <p>${esc(s.summary)}</p>
-        <p style="margin-top:0.5rem;font-family:var(--font-mono);font-size:0.8rem;color:var(--ink-primary);">✓ ${esc(s.cardFootnote || 'Work direct with Rizal · Dammam, Saudi Arabia hours overlap')}</p>
+        <div style="margin-top:0.85rem;padding-top:0.75rem;border-top:1.5px dashed var(--grid-line);display:grid;gap:0.4rem;">
+          <p style="margin:0;font-family:var(--font-mono);font-size:0.76rem;color:var(--ink-secondary);"><strong>Stack:</strong> ${esc(s.tools.map((t) => t.label).join(' · '))}</p>
+          <p style="margin:0;font-family:var(--font-mono);font-size:0.8rem;color:var(--ink-primary);">✓ ${esc(s.cardFootnote || 'Work direct with Rizal · Sun–Thu 09:00–17:00 AST')}</p>
+        </div>
       </div>
     </div>
   </div>
@@ -1232,7 +1280,7 @@ ${ctaBandHtml(
 <section class="page-section page-section-alt">
   <div class="wrap">
     <h3>More ${esc(s.eyebrow)} Services</h3>
-    <div class="mp-grid-3" style="margin-top:1rem;">
+    <div class="mp-grid-${otherServices.length === 2 ? '2' : '3 grid-balance-3'}" style="margin-top:1rem;">
       ${otherServices
         .map(
           (o) => `<a href="/services/${o.slug}/" class="paper-card">
@@ -1317,6 +1365,29 @@ function filmProductionSectionHtml({
     )
     .join('');
 
+  const isArFilm = roleLabel === 'الدور';
+  const studioFillerCard = items.length % 3 !== 0
+    ? `<article class="paper-card hide-filler-mobile" style="display:flex;flex-direction:column;justify-content:space-between;">
+      <div class="washi-tape tape-tr tape-pink"></div>
+      <div>
+        <div class="card-top-row">
+          <span class="eyebrow-pill pink">${isArFilm ? 'إدارة الإنتاج الإبداعي' : 'Studio Pipeline'}</span>
+          <span class="card-doodle-badge pink">${doodleSvg('sparkle', 24)}</span>
+        </div>
+        <h3>${isArFilm ? 'استوديو Monochrome FX · تنسيق الإنتاج والمؤثرات' : 'Monochrome FX · Studio & VFX Supervision'}</h3>
+        <p class="film-role-line"><strong>${esc(roleLabel)}:</strong> ${isArFilm ? 'مدير الاستوديو (كيرالا، الهند)' : 'Manager (Kerala, India)'}</p>
+        <p>${isArFilm
+          ? 'إدارة سير العمل الإنتاجي من التخطيط وجدولة اللقطات إلى مراجعة المؤثرات البصرية (VFX) والموشن ديزاين والتسليم النهائي للأفلام والحملات الإعلانية.'
+          : 'Day-to-day studio management across feature films and commercial productions: shot breakdowns, artist scheduling, VFX reviews, motion graphics, and final master delivery.'}</p>
+      </div>
+      <div class="chips-row" style="margin-top:0.75rem;">
+        <span class="chip-tag">${isArFilm ? 'إدارة المشاريع' : 'Shot Planning'}</span>
+        <span class="chip-tag">${isArFilm ? 'مراجعة الجودة' : 'VFX Pipeline'}</span>
+        <span class="chip-tag">${isArFilm ? 'موشن ديزاين' : 'Motion & Delivery'}</span>
+      </div>
+    </article>`
+    : '';
+
   return `<section class="${esc(sectionClass)}" id="${esc(id)}">
   <div class="wrap">
     <div class="section-head-center">
@@ -1324,7 +1395,7 @@ function filmProductionSectionHtml({
       <h2>${esc(heading)}</h2>
       <p class="lead">${esc(subheading)}</p>
     </div>
-    <div class="mp-grid-3">${cards}</div>
+    <div class="mp-grid-3">${cards}${studioFillerCard}</div>
   </div>
 </section>`;
 }
@@ -1383,7 +1454,7 @@ function buildProjectsPage() {
     </div>
 
     <h2 class="sr-only">Digital Marketing &amp; Design Projects</h2>
-    <div class="mp-grid-3">${cards}</div>
+    <div class="mp-grid-3" id="projects-main-grid" data-visible-count="${PROJECTS.length}">${cards}</div>
   </div>
 </section>
 
@@ -1565,8 +1636,50 @@ ${ctaBandHtml('Want help growing your business?', 'Let’s review your ads, crea
     : '';
 
   const filterScript = cards.length
-    ? `<script>(function(){var s=document.getElementById('blog-search'),p=document.getElementById('blog-pills'),g=document.getElementById('blog-grid'),e=document.getElementById('blog-empty');if(!g)return;var cat='all',q='';function run(){var n=0;g.querySelectorAll('[data-cat]').forEach(function(c){var mc=cat==='all'||c.dataset.cat===cat;var mq=!q||(c.dataset.search||'').indexOf(q)!==-1;var show=mc&&mq;c.style.display=show?'':'none';if(show)n++;});if(e)e.style.display=n?'none':'block';}if(s)s.addEventListener('input',function(){q=s.value.trim().toLowerCase();run();});if(p)p.addEventListener('click',function(ev){var b=ev.target.closest('button[data-cat]');if(!b)return;p.querySelectorAll('button').forEach(function(x){x.classList.remove('active');});b.classList.add('active');cat=b.dataset.cat;run();});})();</script>`
+    ? `<script>(function(){var s=document.getElementById('blog-search'),p=document.getElementById('blog-pills'),g=document.getElementById('blog-grid'),e=document.getElementById('blog-empty');if(!g)return;var cat='all',q='';function run(){var n=0;g.querySelectorAll('[data-cat]').forEach(function(c){var mc=cat==='all'||c.dataset.cat===cat;var mq=!q||(c.dataset.search||'').indexOf(q)!==-1;var show=mc&&mq;c.style.display=show?'':'none';if(show)n++;});var showFillers=!q&&cat==='all';g.querySelectorAll('[data-blog-filler]').forEach(function(f){f.style.display=showFillers?'':'none';});if(e)e.style.display=n?'none':'block';}if(s)s.addEventListener('input',function(){q=s.value.trim().toLowerCase();run();});if(p)p.addEventListener('click',function(ev){var b=ev.target.closest('button[data-cat]');if(!b)return;p.querySelectorAll('button').forEach(function(x){x.classList.remove('active');});b.classList.add('active');cat=b.dataset.cat;run();});})();</script>`
     : '';
+
+  const blogPageFillers = [];
+  if (cards.length < 2) {
+    blogPageFillers.push(`<article class="paper-card hide-filler-mobile" data-blog-filler="true" style="display:flex;flex-direction:column;justify-content:space-between;">
+      <div class="washi-tape tape-tr tape-yellow"></div>
+      <div>
+        <div class="card-top-row">
+          <span class="eyebrow-pill yellow">Notebook Topics</span>
+          <span class="card-doodle-badge yellow">${doodleSvg('search', 24)}</span>
+        </div>
+        <h2 class="card-h3-style">What I Write About Here</h2>
+        <ul class="checklist-ul" style="margin-top:0.55rem;">
+          <li><span class="check-dot">✓</span><span>Meta, TikTok &amp; Snapchat creative testing angles</span></li>
+          <li><span class="check-dot">✓</span><span>Google Search &amp; Map Pack fixes for Dammam SMEs</span></li>
+          <li><span class="check-dot">✓</span><span>Landing pages, GA4 tracking &amp; fast WhatsApp follow-up</span></li>
+        </ul>
+      </div>
+      <a href="/services/" class="paper-card-link-cta" style="margin-top:1rem;">Explore all 9 services →</a>
+    </article>`);
+  }
+  if (cards.length < 3) {
+    blogPageFillers.push(`<article class="paper-card only-desktop-3col" data-blog-filler="true" style="display:flex;flex-direction:column;justify-content:space-between;">
+      <div class="washi-tape tape-tr tape-pink"></div>
+      <div>
+        <div class="card-top-row">
+          <span class="eyebrow-pill pink">Platforms &amp; Help</span>
+          <span class="card-doodle-badge pink">${doodleSvg('megaphone', 24)}</span>
+        </div>
+        <h2 class="card-h3-style">Platforms I Work With Daily</h2>
+        <div class="chips-row" style="margin-top:0.65rem;">
+          <span class="chip-tag">Meta Ads</span>
+          <span class="chip-tag">Google Ads</span>
+          <span class="chip-tag">TikTok Ads</span>
+          <span class="chip-tag">Snapchat Ads</span>
+          <span class="chip-tag">GA4 &amp; GTM</span>
+          <span class="chip-tag">Local SEO</span>
+        </div>
+        <p style="margin-top:0.85rem;">Need help applying any of these guides to your own ad account or website?</p>
+      </div>
+      <a href="${waLink()}" target="_blank" rel="noopener noreferrer" class="paper-card-link-cta" style="margin-top:1rem;">Ask a quick question on WhatsApp →</a>
+    </article>`);
+  }
 
   const listBody = `<section class="page-section">
   <div class="wrap">
@@ -1587,7 +1700,7 @@ ${ctaBandHtml('Want help growing your business?', 'Let’s review your ads, crea
             <span class="paper-card-link-cta">Read article →</span>
           </a>`
         )
-        .join('')}</div><div id="blog-empty" class="paper-card" style="display:none;text-align:center;">No matching articles found. Try clearing your search.</div>`
+        .join('')}${blogPageFillers.join('')}</div><div id="blog-empty" class="paper-card" style="display:none;text-align:center;">No matching articles found. Try clearing your search.</div>`
       : '<div class="paper-card" style="text-align:center;"><h2 class="card-h3-style">Articles Coming Soon</h2><p>New digital marketing and design breakdowns are on the way.</p></div>'
     }
   </div>
@@ -2105,9 +2218,49 @@ async function patchHomeHtml(cards) {
         <p style="color: var(--ink-muted); margin-top: 0.35rem;">Fresh notes on digital marketing, design, and creative strategy will appear here once published.</p>
       </div>`;
 
+  const homeBlogFillers = [];
+  if (latest3.length > 0 && latest3.length < 2) {
+    homeBlogFillers.push(`<aside class="blog-card hide-filler-mobile" style="cursor:var(--cursor-default, default);background:var(--bg-paper-aged);border:2px dashed var(--grid-line);">
+        <div class="washi-tape tape-tl tape-pink"></div>
+        <div class="blog-card-content" style="justify-content:space-between;">
+          <div>
+            <div class="blog-meta-row">
+              <span style="color:var(--color-pink);font-weight:700;">FIELD TIP</span>
+              <span class="blog-meta-dot">✦</span>
+              <span>Lead Response</span>
+            </div>
+            <h3 class="blog-card-title" style="font-size:1.3rem;">Reply to Every New Lead Within 5 Minutes</h3>
+            <p class="blog-card-excerpt" style="-webkit-line-clamp:none;">Even strong Meta or Google campaigns leak revenue when messages wait hours. Pair a qualifying form with instant WhatsApp routing and verified GA4 tracking so warm buyers hear back immediately.</p>
+          </div>
+          <div class="blog-card-footer">
+            <a class="btn-read-entry" href="/services/lead-generation/">See Lead Gen Systems <span>→</span></a>
+          </div>
+        </div>
+      </aside>`);
+  }
+  if (latest3.length > 0 && latest3.length < 3) {
+    homeBlogFillers.push(`<aside class="blog-card only-desktop-3col" style="cursor:var(--cursor-default, default);background:var(--bg-paper-aged);border:2px dashed var(--grid-line);">
+        <div class="washi-tape tape-tr tape-blue"></div>
+        <div class="blog-card-content" style="justify-content:space-between;">
+          <div>
+            <div class="blog-meta-row">
+              <span style="color:var(--color-blue);font-weight:700;">QUICK AUDIT</span>
+              <span class="blog-meta-dot">✦</span>
+              <span>Direct Advice</span>
+            </div>
+            <h3 class="blog-card-title" style="font-size:1.3rem;">Have a Campaign or SEO Question?</h3>
+            <p class="blog-card-excerpt" style="-webkit-line-clamp:none;">Not sure why ad spend isn’t converting or which local page to fix first? Send your website or ad account goal for a straightforward 15-minute review.</p>
+          </div>
+          <div class="blog-card-footer">
+            <a class="btn-read-entry" href="/contact/">Ask Rizal a Question <span>→</span></a>
+          </div>
+        </div>
+      </aside>`);
+  }
+
   s = s.replace(
     /<div class="blog-grid reveal-stagger" id="home-blog-grid">[\s\S]*?<\/div>\s*<!-- SEO:LATEST_POSTS -->/,
-    `<div class="blog-grid reveal-stagger" id="home-blog-grid" data-rendered-slugs="${esc(latest3.map((c) => c.slug).join(','))}">${staticCardsHtml}</div>\n        <!-- SEO:LATEST_POSTS -->`
+    `<div class="blog-grid reveal-stagger" id="home-blog-grid" data-rendered-slugs="${esc(latest3.map((c) => c.slug).join(','))}">${staticCardsHtml}${homeBlogFillers.join('')}</div>\n        <!-- SEO:LATEST_POSTS -->`
   );
 
   const list = `<ul class="seo-latest" style="list-style:none;padding:0;margin:1.75rem auto 0;max-width:780px;display:flex;flex-wrap:wrap;justify-content:center;gap:0.65rem 1.25rem;font-size:0.95rem;">${latest3

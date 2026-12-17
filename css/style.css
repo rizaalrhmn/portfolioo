@@ -927,6 +927,32 @@ button {
   color: var(--ink-primary);
 }
 
+.portrait-snapshot-note {
+  margin-top: 0.9rem;
+  padding: 0.55rem 0.95rem;
+  max-width: 310px;
+  background-color: var(--bg-paper-aged);
+  border: 1.5px dashed var(--ink-primary);
+  border-radius: 12px;
+  box-shadow: 2px 3px 0 var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-align: left;
+}
+
+.portrait-snapshot-dot {
+  color: var(--color-mint);
+  font-size: 0.85rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
 /* Right: Ruled notebook paper card (Slide 2 Top) */
 .about-notepad-card.ruled-paper {
   --rule-gap: 34px;
@@ -1087,21 +1113,46 @@ button {
 
 .resume-columns-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 3.5rem;
+  row-gap: 2.25rem;
+  align-items: stretch;
+}
+
+.resume-area-experience {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.resume-area-skills {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.resume-area-stack {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.resume-area-tools {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Resume Category Block */
 .resume-block {
-  margin-bottom: 2.8rem;
+  margin: 0;
 }
 
 .resume-block-title {
   font-family: var(--font-cutout);
   font-size: 1.75rem;
   font-weight: 700;
+  line-height: 1.2;
   color: var(--ink-primary);
-  margin-bottom: 1.2rem;
+  margin: 0 0 1.2rem 0;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -1118,13 +1169,17 @@ button {
   margin-left: 0.5rem;
 }
 
-/* Experience / Education items */
+/* Experience items */
 .resume-item {
-  margin-bottom: 1.6rem;
+  margin-bottom: 1.5rem;
   position: relative;
   padding-left: 1.2rem;
   border-left: 3px solid #E4E4E7;
-  transition: var(--transition);
+  transition: border-color 0.2s ease;
+}
+
+.resume-item:last-child {
+  margin-bottom: 0;
 }
 
 .resume-item:hover {
@@ -1161,7 +1216,11 @@ button {
 
 /* Skills Breakdown (Slide 2: Professional & Personal Skills) */
 .skills-subgroup {
-  margin-bottom: 1.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.skills-subgroup:last-child {
+  margin-bottom: 0;
 }
 
 .skills-subgroup-title {
@@ -1185,26 +1244,29 @@ button {
 .skills-chips-cloud {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.55rem;
 }
 
 .skill-chip {
+  display: inline-flex;
+  align-items: center;
   font-family: var(--font-mono);
   font-size: 0.84rem;
   font-weight: 600;
+  line-height: 1.3;
   background-color: #F4F4F5;
   color: var(--ink-secondary);
-  padding: 0.35rem 0.85rem;
+  padding: 0.38rem 0.85rem;
+  margin: 0;
   border-radius: 6px;
   border: 1px solid #E4E4E7;
-  transition: var(--transition);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .skill-chip:hover {
   background-color: var(--washi-yellow);
   color: var(--ink-primary);
   border-color: rgba(245, 158, 11, 0.4);
-  transform: translateY(-2px);
 }
 
 /* ==========================================================================
@@ -1213,40 +1275,46 @@ button {
 .software-list {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.6rem;
+  flex: 1;
 }
 
 .software-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  box-sizing: border-box;
   font-family: var(--font-mono);
   font-size: 0.88rem;
-  padding: 0.55rem 0.9rem;
+  padding: 0.55rem 0.95rem;
   background-color: #FAFAFA;
-  border: 1.5px solid #F0F0F0;
+  border: 1.5px solid #E4E4E7;
   border-radius: 8px;
   cursor: var(--cursor-pointer, pointer);
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
-  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transform: none !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .software-row:hover,
 .software-row.is-active {
   background-color: #EFF6FF !important;
   border-color: #3B82F6 !important;
-  transform: translateX(6px) !important;
-  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.16) !important;
+  transform: none !important;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.12) !important;
 }
 
 .software-row:active {
-  transform: translateX(3px) scale(0.99) !important;
+  transform: none !important;
 }
 
 .software-row-meta {
-  border-color: rgba(59, 130, 246, 0.35);
+  border-color: #E4E4E7;
 }
 
 .software-name-wrap {
@@ -1305,9 +1373,13 @@ button {
   background-size: 18px 18px;
   border: 2px solid var(--ink-primary);
   border-radius: 18px;
-  padding: 1.3rem;
+  padding: 1.35rem 1.35rem 1.2rem;
   box-shadow: 5px 5px 0px var(--ink-primary), 0 16px 24px -10px rgba(0, 0, 0, 0.06);
-  margin-top: 1.8rem;
+  margin: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   overflow: hidden;
 }
 
@@ -1315,9 +1387,18 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.5rem;
   flex-wrap: wrap;
   gap: 0.6rem;
+}
+
+.software-snake-title {
+  font-family: var(--font-cutout);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink-primary);
+  margin: 0;
 }
 
 .snake-badge-pill {
@@ -1350,7 +1431,8 @@ button {
 .snake-stage-container {
   position: relative;
   width: 100%;
-  height: 250px;
+  min-height: 250px;
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1520,12 +1602,11 @@ button {
 .snake-track-footer {
   margin-top: 0.75rem;
   font-family: var(--font-body);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
   color: var(--ink-secondary);
   font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  display: block;
   border-top: 1px dashed #E2E8F0;
   padding-top: 0.6rem;
 }
@@ -1554,7 +1635,7 @@ button {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
   gap: 3.5rem;
-  align-items: center;
+  align-items: stretch;
 }
 
 /* Bubbly Numbered Category List */
@@ -1562,7 +1643,8 @@ button {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 1.4rem;
+  justify-content: space-between;
+  gap: 1.25rem;
 }
 
 .category-bubbly-item {
@@ -1617,7 +1699,7 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: stretch;
   position: relative;
   padding: 0;
   width: 100%;
@@ -1630,6 +1712,10 @@ button {
   position: relative;
   width: 100%;
   max-width: 480px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   background-color: #FFFFFF;
   background-image: radial-gradient(#CBD5E1 1.2px, transparent 1.2px);
   background-size: 16px 16px;
@@ -2847,7 +2933,15 @@ button {
   
   .resume-columns-grid {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 2.25rem;
+  }
+
+  .resume-area-experience,
+  .resume-area-skills,
+  .resume-area-tools,
+  .resume-area-stack {
+    grid-column: auto;
+    grid-row: auto;
   }
   
   .categories-split {
@@ -4048,6 +4142,24 @@ textarea:focus-visible,
   .services-bottom-curly-arrow { width: 54px; height: 32px; margin-right: 0.35rem; }
 }
 
+@media (min-width: 641px) and (max-width: 992px) {
+  .projects-showcase-grid.grid-balance-3 > :nth-child(3):last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 992px) {
+  .only-desktop-3col {
+    display: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .hide-filler-mobile {
+    display: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .doodle-float,
   .doodle-float-slow,
@@ -4238,7 +4350,7 @@ textarea:focus-visible,
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .brands-cards-grid {
     grid-template-columns: 1fr;
   }
@@ -4526,6 +4638,24 @@ textarea {
   input[type="submit"],
   .clickable {
     cursor: auto;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 992px) {
+  .projects-showcase-grid.grid-balance-3 > :nth-child(3):last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 992px) {
+  .only-desktop-3col {
+    display: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .hide-filler-mobile {
+    display: none !important;
   }
 }
 
