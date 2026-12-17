@@ -355,13 +355,10 @@ function renderDynamicHomeBlogs() {
   const latestPosts = allPosts.slice(0, 3);
   if (latestPosts.length === 0) {
     if (grid.children.length > 0) return;
-    grid.innerHTML = `
-      <div style="grid-column: 1 / -1; text-align: center; padding: 3rem 1.25rem; border-radius: 16px; border: 2px dashed rgba(148, 163, 184, 0.45); background: var(--bg-paper);">
-        <div style="font-size: 2.2rem; margin-bottom: 0.4rem;">📓</div>
-        <h3 style="font-family: var(--font-cutout); font-size: 1.5rem; color: var(--ink-primary);">New articles coming soon.</h3>
-        <p style="color: var(--ink-muted); margin-top: 0.35rem;">Fresh notes on digital marketing, design, and creative strategy will appear here once published.</p>
-      </div>
-    `;
+    if (window.SectionDoodles && typeof window.SectionDoodles.renderHomeBlogUpcomingCards === 'function') {
+      grid.innerHTML = window.SectionDoodles.renderHomeBlogUpcomingCards(0);
+      window.SectionDoodles.initObservers(grid);
+    }
     return;
   }
 
@@ -384,14 +381,10 @@ function renderDynamicHomeBlogs() {
   }
   grid.setAttribute('data-rendered-slugs', nextSlugs);
   const tapeColors = ['tape-yellow', 'tape-pink', 'tape-blue', 'tape-cream'];
-  const homeFillerParts = [];
-  if (latestPosts.length < 2) {
-    homeFillerParts.push(`<aside class="blog-card hide-filler-mobile" style="cursor:var(--cursor-default, default);background:var(--bg-paper-aged);border:2px dashed var(--grid-line);"><div class="washi-tape tape-tl tape-pink"></div><div class="blog-card-content" style="justify-content:space-between;"><div><div class="blog-meta-row"><span style="color:var(--color-pink);font-weight:700;">FIELD TIP</span><span class="blog-meta-dot">✦</span><span>Lead Response</span></div><h3 class="blog-card-title" style="font-size:1.3rem;">Reply to Every New Lead Within 5 Minutes</h3><p class="blog-card-excerpt" style="-webkit-line-clamp:none;">Even strong Meta or Google campaigns leak revenue when messages wait hours. Pair a qualifying form with instant WhatsApp routing and verified GA4 tracking so warm buyers hear back immediately.</p></div><div class="blog-card-footer"><a class="btn-read-entry" href="/services/lead-generation/">See Lead Gen Systems <span>→</span></a></div></div></aside>`);
-  }
-  if (latestPosts.length < 3) {
-    homeFillerParts.push(`<aside class="blog-card only-desktop-3col" style="cursor:var(--cursor-default, default);background:var(--bg-paper-aged);border:2px dashed var(--grid-line);"><div class="washi-tape tape-tr tape-blue"></div><div class="blog-card-content" style="justify-content:space-between;"><div><div class="blog-meta-row"><span style="color:var(--color-blue);font-weight:700;">QUICK AUDIT</span><span class="blog-meta-dot">✦</span><span>Direct Advice</span></div><h3 class="blog-card-title" style="font-size:1.3rem;">Have a Campaign or SEO Question?</h3><p class="blog-card-excerpt" style="-webkit-line-clamp:none;">Not sure why ad spend isn’t converting or which local page to fix first? Send your website or ad account goal for a straightforward 15-minute review.</p></div><div class="blog-card-footer"><a class="btn-read-entry" href="/contact/">Ask Rizal a Question <span>→</span></a></div></div></aside>`);
-  }
-  const fillerHtml = homeFillerParts.join('');
+  const fillerHtml =
+    window.SectionDoodles && typeof window.SectionDoodles.renderHomeBlogUpcomingCards === 'function'
+      ? window.SectionDoodles.renderHomeBlogUpcomingCards(latestPosts.length)
+      : '';
 
   grid.innerHTML = latestPosts.map((post, idx) => {
     const tapeClass = tapeColors[idx % tapeColors.length];
@@ -423,6 +416,9 @@ function renderDynamicHomeBlogs() {
       </article>
     `;
   }).join('') + fillerHtml;
+  if (window.SectionDoodles && typeof window.SectionDoodles.initObservers === 'function') {
+    window.SectionDoodles.initObservers(grid);
+  }
 
   const modal = document.getElementById('article-modal');
 

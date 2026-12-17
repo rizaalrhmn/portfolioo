@@ -30,6 +30,7 @@ import {
   CONTACT_FAQS,
   ABOUT,
 } from '../content/pages.mjs';
+import SectionDoodles from '../assets/section-doodles.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -281,6 +282,11 @@ async function buildJsBundles() {
       .replace(/'\/css\/ai-pet\.min\.css'/g, `'/css/ai-pet.min.css?v=${ASSET_V}'`)
       .replace(/'\/js\/lenis\.min\.js'/g, `'/js/lenis.min.js?v=${ASSET_V}'`);
     await fs.writeFile(filePath, minifyJs(src));
+  }
+  const sdDist = path.join(DIST, 'assets', 'section-doodles.js');
+  if (fsSync.existsSync(sdDist)) {
+    const sdSrc = (await fs.readFile(sdDist, 'utf8')).replace(/\r\n/g, '\n');
+    await fs.writeFile(sdDist, minifyJs(sdSrc));
   }
 }
 
@@ -782,6 +788,7 @@ ${body}
 </main>
 ${footerHtml(dir === 'rtl')}
 ${extraScripts}
+<script src="/assets/section-doodles.js?v=${ASSET_V}" defer></script>
 <script src="/js/lenis-init.js?v=${ASSET_V}" defer></script>
 <script src="/js/site.js?v=${ASSET_V}" defer></script>
 </body>
@@ -2162,7 +2169,7 @@ async function patchHomeHtml(cards) {
     /<script src="\/js\/theme\.js(?:\?v=[^"]+)?"><\/script>/i,
     `<script>${themeInlineJs}</script>`
   );
-  s = s.replace(/(href|src)="(\/(?:css|js)\/[^"?]+)"/g, `$1="$2?v=${ASSET_V}"`);
+  s = s.replace(/(href|src)="(\/(?:css|js)\/[^"?]+|\/assets\/section-doodles\.js)"/g, `$1="$2?v=${ASSET_V}"`);
   const hreflangHead = [
     `<link rel="alternate" hreflang="en" href="${abs('/')}">`,
     `<link rel="alternate" hreflang="ar" href="${abs('/ar/')}">`,
@@ -2212,55 +2219,13 @@ async function patchHomeHtml(cards) {
       </article>`;
       })
       .join('')
-    : `<div style="grid-column: 1 / -1; text-align: center; padding: 3rem 1.25rem; border-radius: 16px; border: 2px dashed rgba(148, 163, 184, 0.45); background: var(--bg-paper);">
-        <div style="font-size: 2.2rem; margin-bottom: 0.4rem;">📓</div>
-        <h3 style="font-family: var(--font-cutout); font-size: 1.5rem; color: var(--ink-primary);">New articles coming soon.</h3>
-        <p style="color: var(--ink-muted); margin-top: 0.35rem;">Fresh notes on digital marketing, design, and creative strategy will appear here once published.</p>
-      </div>`;
+    : '';
 
-  const homeBlogFillers = [];
-  if (latest3.length > 0 && latest3.length < 2) {
-    homeBlogFillers.push(`<aside class="blog-card hide-filler-mobile" style="cursor:var(--cursor-default, default);background:var(--bg-paper-aged);border:2px dashed var(--grid-line);">
-        <div class="washi-tape tape-tl tape-pink"></div>
-        <div class="blog-card-content" style="justify-content:space-between;">
-          <div>
-            <div class="blog-meta-row">
-              <span style="color:var(--color-pink);font-weight:700;">FIELD TIP</span>
-              <span class="blog-meta-dot">✦</span>
-              <span>Lead Response</span>
-            </div>
-            <h3 class="blog-card-title" style="font-size:1.3rem;">Reply to Every New Lead Within 5 Minutes</h3>
-            <p class="blog-card-excerpt" style="-webkit-line-clamp:none;">Even strong Meta or Google campaigns leak revenue when messages wait hours. Pair a qualifying form with instant WhatsApp routing and verified GA4 tracking so warm buyers hear back immediately.</p>
-          </div>
-          <div class="blog-card-footer">
-            <a class="btn-read-entry" href="/services/lead-generation/">See Lead Gen Systems <span>→</span></a>
-          </div>
-        </div>
-      </aside>`);
-  }
-  if (latest3.length > 0 && latest3.length < 3) {
-    homeBlogFillers.push(`<aside class="blog-card only-desktop-3col" style="cursor:var(--cursor-default, default);background:var(--bg-paper-aged);border:2px dashed var(--grid-line);">
-        <div class="washi-tape tape-tr tape-blue"></div>
-        <div class="blog-card-content" style="justify-content:space-between;">
-          <div>
-            <div class="blog-meta-row">
-              <span style="color:var(--color-blue);font-weight:700;">QUICK AUDIT</span>
-              <span class="blog-meta-dot">✦</span>
-              <span>Direct Advice</span>
-            </div>
-            <h3 class="blog-card-title" style="font-size:1.3rem;">Have a Campaign or SEO Question?</h3>
-            <p class="blog-card-excerpt" style="-webkit-line-clamp:none;">Not sure why ad spend isn’t converting or which local page to fix first? Send your website or ad account goal for a straightforward 15-minute review.</p>
-          </div>
-          <div class="blog-card-footer">
-            <a class="btn-read-entry" href="/contact/">Ask Rizal a Question <span>→</span></a>
-          </div>
-        </div>
-      </aside>`);
-  }
+  const homeBlogUpcomingHtml = SectionDoodles.renderHomeBlogUpcomingCards(latest3.length, WA_NUMBER);
 
   s = s.replace(
     /<div class="blog-grid reveal-stagger" id="home-blog-grid">[\s\S]*?<\/div>\s*<!-- SEO:LATEST_POSTS -->/,
-    `<div class="blog-grid reveal-stagger" id="home-blog-grid" data-rendered-slugs="${esc(latest3.map((c) => c.slug).join(','))}">${staticCardsHtml}${homeBlogFillers.join('')}</div>\n        <!-- SEO:LATEST_POSTS -->`
+    `<div class="blog-grid reveal-stagger" id="home-blog-grid" data-rendered-slugs="${esc(latest3.map((c) => c.slug).join(','))}">${staticCardsHtml}${homeBlogUpcomingHtml}</div>\n        <!-- SEO:LATEST_POSTS -->`
   );
 
   const list = `<ul class="seo-latest" style="list-style:none;padding:0;margin:1.75rem auto 0;max-width:780px;display:flex;flex-wrap:wrap;justify-content:center;gap:0.65rem 1.25rem;font-size:0.95rem;">${latest3
