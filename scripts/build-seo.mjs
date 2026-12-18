@@ -31,6 +31,7 @@ import {
   ABOUT,
 } from '../content/pages.mjs';
 import SectionDoodles from '../assets/section-doodles.js';
+import DoodleGapFiller from '../js/doodle-gap-filler.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -1373,26 +1374,27 @@ function filmProductionSectionHtml({
     .join('');
 
   const isArFilm = roleLabel === 'الدور';
-  const studioFillerCard = items.length % 3 !== 0
+  const arStudioFillerCard = isArFilm && items.length % 3 !== 0
     ? `<article class="paper-card hide-filler-mobile" style="display:flex;flex-direction:column;justify-content:space-between;">
       <div class="washi-tape tape-tr tape-pink"></div>
       <div>
         <div class="card-top-row">
-          <span class="eyebrow-pill pink">${isArFilm ? 'إدارة الإنتاج الإبداعي' : 'Studio Pipeline'}</span>
+          <span class="eyebrow-pill pink">إدارة الإنتاج الإبداعي</span>
           <span class="card-doodle-badge pink">${doodleSvg('sparkle', 24)}</span>
         </div>
-        <h3>${isArFilm ? 'استوديو Monochrome FX · تنسيق الإنتاج والمؤثرات' : 'Monochrome FX · Studio & VFX Supervision'}</h3>
-        <p class="film-role-line"><strong>${esc(roleLabel)}:</strong> ${isArFilm ? 'مدير الاستوديو (كيرالا، الهند)' : 'Manager (Kerala, India)'}</p>
-        <p>${isArFilm
-          ? 'إدارة سير العمل الإنتاجي من التخطيط وجدولة اللقطات إلى مراجعة المؤثرات البصرية (VFX) والموشن ديزاين والتسليم النهائي للأفلام والحملات الإعلانية.'
-          : 'Day-to-day studio management across feature films and commercial productions: shot breakdowns, artist scheduling, VFX reviews, motion graphics, and final master delivery.'}</p>
+        <h3>استوديو Monochrome FX · تنسيق الإنتاج والمؤثرات</h3>
+        <p class="film-role-line"><strong>${esc(roleLabel)}:</strong> مدير الاستوديو (كيرالا، الهند)</p>
+        <p>إدارة سير العمل الإنتاجي من التخطيط وجدولة اللقطات إلى مراجعة المؤثرات البصرية (VFX) والموشن ديزاين والتسليم النهائي للأفلام والحملات الإعلانية.</p>
       </div>
       <div class="chips-row" style="margin-top:0.75rem;">
-        <span class="chip-tag">${isArFilm ? 'إدارة المشاريع' : 'Shot Planning'}</span>
-        <span class="chip-tag">${isArFilm ? 'مراجعة الجودة' : 'VFX Pipeline'}</span>
-        <span class="chip-tag">${isArFilm ? 'موشن ديزاين' : 'Motion & Delivery'}</span>
+        <span class="chip-tag">إدارة المشاريع</span>
+        <span class="chip-tag">مراجعة الجودة</span>
+        <span class="chip-tag">موشن ديزاين</span>
       </div>
     </article>`
+    : '';
+  const filmPlaceholders = !isArFilm
+    ? DoodleGapFiller.renderInitialPlaceholders('projects', items.length, (3 - (PROJECTS.length % 3)) % 3)
     : '';
 
   return `<section class="${esc(sectionClass)}" id="${esc(id)}">
@@ -1402,7 +1404,7 @@ function filmProductionSectionHtml({
       <h2>${esc(heading)}</h2>
       <p class="lead">${esc(subheading)}</p>
     </div>
-    <div class="mp-grid-3">${cards}${studioFillerCard}</div>
+    <div class="mp-grid-3"${!isArFilm ? ' data-doodle-set="projects"' : ''}>${cards}${arStudioFillerCard}${filmPlaceholders}</div>
   </div>
 </section>`;
 }
@@ -1461,7 +1463,7 @@ function buildProjectsPage() {
     </div>
 
     <h2 class="sr-only">Digital Marketing &amp; Design Projects</h2>
-    <div class="mp-grid-3" id="projects-main-grid" data-visible-count="${PROJECTS.length}">${cards}</div>
+    <div class="mp-grid-3" id="projects-main-grid" data-doodle-set="projects">${cards}${DoodleGapFiller.renderInitialPlaceholders('projects', PROJECTS.length, 0)}</div>
   </div>
 </section>
 
@@ -1489,6 +1491,7 @@ ${ctaBandHtml(
       crumbs: [['Home', '/'], ['Projects', '/projects/']],
       lastmod: fileLastmod('content/projects.mjs'),
       graph: [{ '@type': 'CollectionPage', url: abs('/projects/'), name: 'Projects & Case Studies — Rizal Rahman', author: { '@id': personId } }, personLd()],
+      extraScripts: `<script src="/js/doodle-gap-filler.js?v=${ASSET_V}" defer></script>`,
     })
   );
 }
@@ -1643,50 +1646,10 @@ ${ctaBandHtml('Want help growing your business?', 'Let’s review your ads, crea
     : '';
 
   const filterScript = cards.length
-    ? `<script>(function(){var s=document.getElementById('blog-search'),p=document.getElementById('blog-pills'),g=document.getElementById('blog-grid'),e=document.getElementById('blog-empty');if(!g)return;var cat='all',q='';function run(){var n=0;g.querySelectorAll('[data-cat]').forEach(function(c){var mc=cat==='all'||c.dataset.cat===cat;var mq=!q||(c.dataset.search||'').indexOf(q)!==-1;var show=mc&&mq;c.style.display=show?'':'none';if(show)n++;});var showFillers=!q&&cat==='all';g.querySelectorAll('[data-blog-filler]').forEach(function(f){f.style.display=showFillers?'':'none';});if(e)e.style.display=n?'none':'block';}if(s)s.addEventListener('input',function(){q=s.value.trim().toLowerCase();run();});if(p)p.addEventListener('click',function(ev){var b=ev.target.closest('button[data-cat]');if(!b)return;p.querySelectorAll('button').forEach(function(x){x.classList.remove('active');});b.classList.add('active');cat=b.dataset.cat;run();});})();</script>`
+    ? `<script>(function(){var s=document.getElementById('blog-search'),p=document.getElementById('blog-pills'),g=document.getElementById('blog-grid'),e=document.getElementById('blog-empty');if(!g)return;var cat='all',q='';function run(){var n=0;g.querySelectorAll('[data-cat]').forEach(function(c){var mc=cat==='all'||c.dataset.cat===cat;var mq=!q||(c.dataset.search||'').indexOf(q)!==-1;var show=mc&&mq;c.style.display=show?'':'none';if(show)n++;});if(e)e.style.display=n?'none':'block';if(window.DoodleGapFiller&&typeof window.DoodleGapFiller.refresh==='function')window.DoodleGapFiller.refresh();}if(s)s.addEventListener('input',function(){q=s.value.trim().toLowerCase();run();});if(p)p.addEventListener('click',function(ev){var b=ev.target.closest('button[data-cat]');if(!b)return;p.querySelectorAll('button').forEach(function(x){x.classList.remove('active');});b.classList.add('active');cat=b.dataset.cat;run();});})();</script>`
     : '';
 
-  const blogPageFillers = [];
-  if (cards.length < 2) {
-    blogPageFillers.push(`<article class="paper-card hide-filler-mobile" data-blog-filler="true" style="display:flex;flex-direction:column;justify-content:space-between;">
-      <div class="washi-tape tape-tr tape-yellow"></div>
-      <div>
-        <div class="card-top-row">
-          <span class="eyebrow-pill yellow">Notebook Topics</span>
-          <span class="card-doodle-badge yellow">${doodleSvg('search', 24)}</span>
-        </div>
-        <h2 class="card-h3-style">What I Write About Here</h2>
-        <ul class="checklist-ul" style="margin-top:0.55rem;">
-          <li><span class="check-dot">✓</span><span>Meta, TikTok &amp; Snapchat creative testing angles</span></li>
-          <li><span class="check-dot">✓</span><span>Google Search &amp; Map Pack fixes for Dammam SMEs</span></li>
-          <li><span class="check-dot">✓</span><span>Landing pages, GA4 tracking &amp; fast WhatsApp follow-up</span></li>
-        </ul>
-      </div>
-      <a href="/services/" class="paper-card-link-cta" style="margin-top:1rem;">Explore all 9 services →</a>
-    </article>`);
-  }
-  if (cards.length < 3) {
-    blogPageFillers.push(`<article class="paper-card only-desktop-3col" data-blog-filler="true" style="display:flex;flex-direction:column;justify-content:space-between;">
-      <div class="washi-tape tape-tr tape-pink"></div>
-      <div>
-        <div class="card-top-row">
-          <span class="eyebrow-pill pink">Platforms &amp; Help</span>
-          <span class="card-doodle-badge pink">${doodleSvg('megaphone', 24)}</span>
-        </div>
-        <h2 class="card-h3-style">Platforms I Work With Daily</h2>
-        <div class="chips-row" style="margin-top:0.65rem;">
-          <span class="chip-tag">Meta Ads</span>
-          <span class="chip-tag">Google Ads</span>
-          <span class="chip-tag">TikTok Ads</span>
-          <span class="chip-tag">Snapchat Ads</span>
-          <span class="chip-tag">GA4 &amp; GTM</span>
-          <span class="chip-tag">Local SEO</span>
-        </div>
-        <p style="margin-top:0.85rem;">Need help applying any of these guides to your own ad account or website?</p>
-      </div>
-      <a href="${waLink()}" target="_blank" rel="noopener noreferrer" class="paper-card-link-cta" style="margin-top:1rem;">Ask a quick question on WhatsApp →</a>
-    </article>`);
-  }
+  const blogInitialPlaceholders = DoodleGapFiller.renderInitialPlaceholders('blog', cards.length, 0);
 
   const listBody = `<section class="page-section">
   <div class="wrap">
@@ -1697,7 +1660,7 @@ ${ctaBandHtml('Want help growing your business?', 'Let’s review your ads, crea
     </div>
     ${controls}
     ${cards.length
-      ? `<div class="mp-grid-3" id="blog-grid">${cards
+      ? `<div class="mp-grid-3" id="blog-grid" data-doodle-set="blog">${cards
         .map(
           (c) => `<a href="/blog/${c.slug}/" class="paper-card" data-cat="${esc(c.category)}" data-search="${esc((c.title + ' ' + c.description + ' ' + c.category + ' ' + c.tags.join(' ')).toLowerCase())}">
             ${c.coverThumb || c.cover ? `<img src="${esc(c.coverThumb || c.cover)}" alt="${esc(c.title)}" class="project-thumb" width="600" height="315" loading="lazy" decoding="async">` : ''}
@@ -1707,7 +1670,7 @@ ${ctaBandHtml('Want help growing your business?', 'Let’s review your ads, crea
             <span class="paper-card-link-cta">Read article →</span>
           </a>`
         )
-        .join('')}${blogPageFillers.join('')}</div><div id="blog-empty" class="paper-card" style="display:none;text-align:center;">No matching articles found. Try clearing your search.</div>`
+        .join('')}${blogInitialPlaceholders}</div><div id="blog-empty" class="paper-card" style="display:none;text-align:center;">No matching articles found. Try clearing your search.</div>`
       : '<div class="paper-card" style="text-align:center;"><h2 class="card-h3-style">Articles Coming Soon</h2><p>New digital marketing and design breakdowns are on the way.</p></div>'
     }
   </div>
@@ -1728,6 +1691,7 @@ ${ctaBandHtml()}${filterScript}`;
       crumbs: [['Home', '/'], ['Blog', '/blog/']],
       lastmod: cards.length ? String(cards[0].modified || today).slice(0, 10) : fileLastmod('scripts/build-seo.mjs'),
       graph: [{ '@type': 'Blog', name: 'Rizal Rahman Blog', url: abs('/blog/'), author: { '@id': personId } }, personLd()],
+      extraScripts: `<script src="/js/doodle-gap-filler.js?v=${ASSET_V}" defer></script>`,
     })
   );
 

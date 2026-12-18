@@ -1282,20 +1282,72 @@
   align-items: stretch;
 }
 
-.seo-page .mp-grid-3[data-visible-count="2"] {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+/* ── Doodle Gap-Filler Placeholder Cards (/blog & /projects) ── */
+.seo-page .paper-card.doodle-gap-placeholder {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 280px;
+  gap: 0.75rem;
+  background-color: var(--bg-paper-aged);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 22px 22px;
+  pointer-events: none;
+  user-select: none;
+  cursor: var(--cursor-default, default);
 }
 
-.seo-page .mp-grid-3[data-visible-count="1"] {
-  grid-template-columns: minmax(0, 680px);
+.seo-page .paper-card.doodle-gap-placeholder:hover {
+  transform: none;
+  box-shadow: 4px 5px 0 var(--ink-primary);
+}
+
+.seo-page .doodle-gap-art {
+  display: flex;
+  align-items: center;
   justify-content: center;
+  width: 100%;
+  max-width: 196px;
+  color: var(--ink-primary);
+}
+
+.seo-page .doodle-gap-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.seo-page .doodle-gap-note {
+  font-family: var(--font-handwriting);
+  font-size: 1.08rem;
+  line-height: 1.25;
+  color: var(--ink-muted);
+  letter-spacing: 0.01em;
+}
+
+@keyframes doodleGapFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+
+@keyframes doodleGapWiggle {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.4deg); }
+  50% { transform: translate3d(0, -4px, 0) rotate(1.8deg); }
+}
+
+.seo-page .doodle-gap-float {
+  animation: doodleGapFloat 4.6s ease-in-out infinite;
+}
+
+.seo-page .doodle-gap-wiggle {
+  animation: doodleGapWiggle 4.2s ease-in-out infinite;
 }
 
 @media (min-width: 641px) and (max-width: 980px) {
   .seo-page .mp-grid-3.grid-balance-3 > :nth-child(3):last-child {
-    grid-column: 1 / -1;
-  }
-  .seo-page .mp-grid-3[data-visible-count="3"] > article:not([hidden]):last-of-type {
     grid-column: 1 / -1;
   }
 }
@@ -1307,10 +1359,7 @@
 }
 
 @media (max-width: 640px) {
-  .seo-page .mp-grid-3[data-visible-count="2"],
-  .seo-page .mp-grid-3[data-visible-count="1"] {
-    grid-template-columns: 1fr;
-  }
+  .seo-page .doodle-gap-placeholder,
   .seo-page .hide-filler-mobile {
     display: none !important;
   }

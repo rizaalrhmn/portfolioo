@@ -181,15 +181,14 @@
           b.classList.toggle('active', isActive);
           b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
         });
-        let visibleCount = 0;
         projectCards.forEach(function (card) {
           const cat = card.getAttribute('data-project-category');
           const show = filter === 'all' || cat === filter;
           card.hidden = !show;
-          if (show) visibleCount++;
         });
-        const gridEl = document.getElementById('projects-main-grid');
-        if (gridEl) gridEl.setAttribute('data-visible-count', String(visibleCount));
+        if (window.DoodleGapFiller && typeof window.DoodleGapFiller.refresh === 'function') {
+          window.DoodleGapFiller.refresh();
+        }
       });
     });
   }
