@@ -87,7 +87,7 @@ const stripRichLinks = (s = '') => String(s).replace(/\[([^\]]+)\]\([^)]+\)/g, '
 const renderRichText = (s = '') =>
   esc(s)
     .replace(
-      /\[([^\]]+)\]\((\/[^)\s]+)\)/g,
+      /\[([^\]]+)\]\((\/[^)\s]*)\)/g,
       '<a href="$2" style="color:var(--ink-primary);text-decoration:underline;font-weight:600;">$1</a>'
     )
     .replace(
@@ -736,8 +736,8 @@ function layout({
   if (!noindex && pathName !== '/404') {
     sitemap.push({ loc: abs(pathName), lastmod: lastmod || today });
   }
-  if (title.length > 60) title = title.replace(/ \| Rizal Rahman$/, '');
-  if (title.length > 60) title = title.slice(0, 57).trimEnd() + '...';
+  if (title.length > 70) title = title.replace(/ \| Rizal Rahman$/, '');
+  if (title.length > 70) title = title.slice(0, 67).trimEnd() + '...';
   if (description.length > 160) description = description.slice(0, 157).trimEnd() + '...';
 
   const canonical = abs(pathName);
@@ -1043,7 +1043,7 @@ function buildServicesOverviewPage() {
   const renderCards = (list) =>
     `<div class="mp-grid-3${list.length === 3 ? ' grid-balance-3' : ''}">${list
       .map(
-        (s) => `<a href="/services/${s.slug}/" class="paper-card">
+        (s) => `<article class="paper-card" onclick="if(!event.target.closest('a'))location.href='/services/${s.slug}/'" style="cursor:var(--cursor-pointer,pointer);">
           <div class="washi-tape tape-tr ${esc(s.tapeClass)}"></div>
           <div class="card-top-row">
             <span class="eyebrow-pill ${esc(s.accent)}">${esc(s.eyebrow)}</span>
@@ -1051,8 +1051,8 @@ function buildServicesOverviewPage() {
           </div>
           <h3>${esc(s.name)}</h3>
           <p>${esc(s.hubSummary || s.summary)}</p>
-          <span class="paper-card-link-cta">See deliverables &amp; FAQs →</span>
-        </a>`
+          <a href="/services/${s.slug}/" class="paper-card-link-cta">${esc(s.dammamAnchor || `${s.name} in Dammam`)} →</a>
+        </article>`
       )
       .join('')}</div>`;
 
@@ -1229,7 +1229,7 @@ function buildServiceDetailPages() {
   <div class="wrap">
     <div class="mp-hero-grid mp-hero-grid--stretch">
       <div>
-        <span class="eyebrow-pill ${esc(s.accent)}">${esc(s.eyebrow)} · Dammam, Saudi Arabia</span>
+        <span class="eyebrow-pill ${esc(s.accent)}">${esc(s.eyebrow)} · Saudi Arabia</span>
         <h1>${esc(s.h1 || `${s.name} in Dammam, Saudi Arabia`)}</h1>
         <p class="lead">${esc(s.promise)}</p>
         <div class="cta-row">
@@ -1271,7 +1271,7 @@ ${sectionsHtml}
 <section class="page-section${hasSections ? ' page-section-alt' : ''}">
   <div class="wrap">
     <span class="eyebrow-pill blue">Best Fit</span>
-    <h2>Who It’s For</h2>
+    <h2>Who This Is For</h2>
     <div style="margin-top:1.1rem;">${whoForHtml}</div>
   </div>
 </section>
@@ -1305,8 +1305,8 @@ ${relatedHtml}
 </section>
 
 ${ctaBandHtml(
-      `Ready to launch ${s.shortName} in Dammam, Saudi Arabia?`,
-      'Message me on WhatsApp with your goal and current setup, and I will outline next steps clearly.',
+      `Ready to launch ${s.shortName} for your business?`,
+      'Message me on WhatsApp or send a project note via the contact page, and I will outline clear next steps.',
       s.whatsappText,
       s.doodle
     )}
@@ -1320,7 +1320,7 @@ ${ctaBandHtml(
           (o) => `<a href="/services/${o.slug}/" class="paper-card">
         <h4>${esc(o.name)}</h4>
         <p>${esc(o.cardBlurb || o.shortName)}</p>
-        <span class="paper-card-link-cta">Explore ${esc(o.shortName)} in Dammam, Saudi Arabia →</span>
+        <span class="paper-card-link-cta">Explore ${esc(o.shortName)} →</span>
       </a>`
         )
         .join('')}
@@ -2265,7 +2265,7 @@ async function seoFiles() {
   const seen = new Set();
   const urls = sitemap.filter((u) => !seen.has(u.loc) && seen.add(u.loc));
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-    .map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${esc(u.lastmod || today)}</lastmod></url>`)
+    .map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${today}</lastmod></url>`)
     .join('\n')}\n</urlset>\n`;
   await write('robots.txt', robotsTxt);
   await write('sitemap.xml', sitemapXml);

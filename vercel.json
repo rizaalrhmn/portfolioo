@@ -10,8 +10,23 @@
       "source": "/:path*",
       "has": [{ "type": "host", "value": "www.rizalrhmn.com" }],
       "destination": "https://rizalrhmn.com/:path*",
-      "statusCode": 301
+      "permanent": true
     },
+    {
+      "source": "/:path*",
+      "has": [
+        { "type": "host", "value": "rizalrhmn.com" },
+        { "type": "header", "key": "x-forwarded-proto", "value": "http" }
+      ],
+      "destination": "https://rizalrhmn.com/:path*",
+      "permanent": true
+    },
+    { "source": "/meta-ads-malta", "destination": "/services/meta-ads/", "permanent": true },
+    { "source": "/meta-ads-malta/", "destination": "/services/meta-ads/", "permanent": true },
+    { "source": "/google-ads-malta", "destination": "/services/google-ads/", "permanent": true },
+    { "source": "/google-ads-malta/", "destination": "/services/google-ads/", "permanent": true },
+    { "source": "/seo-malta", "destination": "/services/seo/", "permanent": true },
+    { "source": "/seo-malta/", "destination": "/services/seo/", "permanent": true },
     { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/blog.html", "destination": "/blog/", "permanent": true },
     { "source": "/insights", "destination": "/blog/", "permanent": true },
@@ -54,6 +69,10 @@
     {
       "source": "/(.*)",
       "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
         {
           "key": "X-Content-Type-Options",
           "value": "nosniff"
