@@ -368,7 +368,7 @@
           return cb.parentElement ? cb.parentElement.textContent.trim() : cb.value;
         });
       const services = selectedServices.join(', ');
-      const APPS_SCRIPT_URL = document.body.getAttribute('data-apps-script-url') || '[PASTE YOUR APPS SCRIPT WEB APP URL]';
+      const APPS_SCRIPT_URL = document.body.getAttribute('data-apps-script-url') || 'https://script.google.com/macros/s/AKfycbzTRHfV6npW7CeiKmibge4yi6pCc0V26B0p7oRKRnk1LKg_bCt_2Mwna69KhICnr8e2Cg/exec';
       const isAr = document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl';
 
       try {

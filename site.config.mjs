@@ -32,15 +32,12 @@ export const SITE = {
 
   // Social profiles (footer links + Person/ProfessionalService sameAs schema)
   linkedin: 'https://www.linkedin.com/in/rizal-rahman-mk',
-  instagram: 'https://www.instagram.com/meet.rizal',
-  // Paste your Google Business Profile share link here (e.g. https://g.page/r/XXXX or
-  // https://maps.app.goo.gl/XXXX). While empty, the footer icon and sameAs entry are omitted.
-  googleBusinessProfile: '',
+  instagram: 'https://instagram.com/meet.rizal',
+  googleBusinessProfile: 'https://share.google/wR3BQLpAD31Zh6mZm',
   sameAs: [
     'https://www.linkedin.com/in/rizal-rahman-mk',
-    'https://www.instagram.com/meet.rizal',
-    'https://www.facebook.com/meet.rizal',
-    'https://x.com/rizalra96374963',
+    'https://instagram.com/meet.rizal',
+    'https://share.google/wR3BQLpAD31Zh6mZm',
   ],
 
   // Cities served (schema areaServed + homepage copy)
