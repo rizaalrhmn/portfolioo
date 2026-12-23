@@ -121,6 +121,8 @@ function minifyCss(css) {
     .replace(/\s*>\s*/g, '>')
     .replace(/\s*~\s*/g, '~')
     .replace(/and\(/g, 'and (')
+    // Drop leading zeros in decimals (0.55rem -> .55rem, rgba(0,0,0,0.08) -> rgba(0,0,0,.08)); strings are protected above.
+    .replace(/([:\s,(])0\.(\d)/g, '$1.$2')
     .trim();
   return out.replace(/__CSS_STR_(\d+)__/g, (_, i) => strings[Number(i)]);
 }
@@ -440,6 +442,17 @@ const personId = abs('/#person');
 const serviceId = abs('/#service');
 const websiteId = abs('/#website');
 
+// sameAs: LinkedIn, Instagram, Google Business Profile (when configured), then other profiles.
+const SAME_AS = [
+  ...new Set([SITE.linkedin, SITE.instagram, SITE.googleBusinessProfile, ...(SITE.sameAs || [])].filter(isRealValue)),
+];
+const AREA_SERVED_LD = (SITE.areaServed || ['Dammam', 'Riyadh', 'Al Kharj']).map((name) => ({
+  '@type': 'City',
+  name,
+  containedInPlace: { '@type': 'Country', name: 'Saudi Arabia' },
+}));
+const KNOWS_ABOUT = ['Meta Ads', 'Snapchat Ads', 'TikTok Ads', 'Social Media Marketing', 'Graphic Design'];
+
 const personLd = () => ({
   '@type': 'Person',
   '@id': personId,
@@ -456,31 +469,30 @@ const personLd = () => ({
     name: 'CDA Academy',
     url: 'https://cda.academy',
   },
-  knowsAbout: [
-    'Meta Ads',
-    'TikTok Ads',
-    'Snapchat Ads',
-    'Lead Generation',
-    'Healthcare Marketing',
-    'Google Ads',
-    'SEO',
-    'Social Media Management',
-    'Graphic Design',
-  ],
-  areaServed: [{ '@type': 'City', name: 'Dammam' }, { '@type': 'AdministrativeArea', name: 'Eastern Province' }, { '@type': 'Country', name: 'Saudi Arabia' }],
-  ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    name: 'Digital Marketing Certification',
+    credentialCategory: 'certificate',
+    recognizedBy: { '@type': 'EducationalOrganization', name: 'CDA Academy', url: 'https://cda.academy' },
+  },
+  knowsAbout: KNOWS_ABOUT,
+  areaServed: AREA_SERVED_LD,
+  ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),
 });
 
 const professionalServiceLd = (nameOverride = null) => ({
   '@type': 'ProfessionalService',
   '@id': serviceId,
   name: nameOverride || SITE.brand,
+  description: 'Freelance digital marketing consultant serving Dammam, Riyadh and Al Kharj, Saudi Arabia: Meta, Snapchat and TikTok ads, social media marketing and graphic design.',
   url: abs('/'),
   image: abs(SITE.portrait),
   email: SITE.email,
   ...(SITE.whatsapp ? { telephone: '+' + SITE.whatsapp } : {}),
   founder: { '@id': personId },
-  areaServed: ['Dammam', 'Eastern Province', 'Saudi Arabia'],
+  employee: { '@id': personId },
+  areaServed: AREA_SERVED_LD,
+  knowsAbout: KNOWS_ABOUT,
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Digital Marketing & Graphic Design Services',
@@ -493,7 +505,7 @@ const professionalServiceLd = (nameOverride = null) => ({
       },
     })),
   },
-  ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
+  ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),
 });
 
 const breadcrumbLd = (items) => ({
@@ -520,6 +532,11 @@ const ldScript = (graph) =>
   `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
 
 // ── Single Shared Header, Footer & Layout ────────────────────
+// Google Business Profile footer icon (rendered only once SITE.googleBusinessProfile is set).
+function gbpLinkHtml() {
+  if (!isRealValue(SITE.googleBusinessProfile)) return '';
+  return `<a href="${esc(SITE.googleBusinessProfile)}" target="_blank" rel="noopener noreferrer me" aria-label="Rizal Rahman on Google Business Profile" title="Google Business Profile" class="social-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"/></svg></a>`;
+}
 const NAV_LINKS = [
   ['/', 'Home'],
   ['/about/', 'About'],
@@ -659,6 +676,7 @@ function footerHtml(isArabic = false) {
             <a href="https://www.instagram.com/meet.rizal" target="_blank" rel="noopener noreferrer me" aria-label="Rizal Rahman on Instagram" class="social-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg></a>
             <a href="https://www.facebook.com/meet.rizal" target="_blank" rel="noopener noreferrer me" aria-label="Rizal Rahman on Facebook" class="social-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z"/></svg></a>
             <a href="https://x.com/rizalra96374963" target="_blank" rel="noopener noreferrer me" aria-label="Rizal Rahman on X" class="social-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            ${gbpLinkHtml()}
           </div>
         </div>
       </div>
@@ -1125,7 +1143,7 @@ function buildServiceDetailPages() {
     const toolsHtml = `<div class="tools-chip-row">
       ${s.tools
         .map(
-          (t) => `<span class="tool-chip"><img src="${esc(t.icon)}" alt="" aria-hidden="true" width="22" height="22" loading="lazy" decoding="async"><span>${esc(t.label)}</span></span>`
+          (t) => `<span class="tool-chip"><img src="${esc(t.icon)}" alt="${esc(t.label)} logo" aria-hidden="true" width="22" height="22" loading="lazy" decoding="async"><span>${esc(t.label)}</span></span>`
         )
         .join('')}
     </div>`;
@@ -1311,11 +1329,7 @@ ${ctaBandHtml(
         description: s.metaDescription,
         url: abs(p),
         provider: { '@id': personId },
-        areaServed: [
-          { '@type': 'City', name: 'Dammam' },
-          { '@type': 'AdministrativeArea', name: 'Eastern Province' },
-          { '@type': 'Country', name: 'Saudi Arabia' },
-        ],
+        areaServed: AREA_SERVED_LD,
       },
       personLd(),
       faqLd(p + '#faq', faqPairs),
@@ -1355,7 +1369,7 @@ function filmProductionSectionHtml({
       (item) => `<article class="paper-card" data-film-id="${esc(item.id)}">
       <div class="washi-tape tape-tr tape-yellow"></div>
       <div class="film-thumb-wrap">
-        <img src="${esc(item.imageBase)}.webp" alt="" aria-hidden="true" class="film-thumb-bg" width="${item.width}" height="${item.height}" loading="lazy" decoding="async">
+        <img src="${esc(item.imageBase)}.webp" alt="${esc(item.imageAlt)} (blurred backdrop)" aria-hidden="true" class="film-thumb-bg" width="${item.width}" height="${item.height}" loading="lazy" decoding="async">
         <img src="${esc(item.imageBase)}.webp" alt="${esc(item.imageAlt)}" class="film-thumb" width="${item.width}" height="${item.height}" loading="lazy" decoding="async">
         ${item.badge ? `<span class="film-status-badge">${esc(item.badge)}</span>` : ''}
       </div>
@@ -1569,7 +1583,7 @@ async function buildBlogPages(posts) {
     ${tags.length ? `<div class="chips-row" style="margin-top:1.5rem;">${tags.map((t) => `<span class="chip-tag">#${esc(t)}</span>`).join('')}</div>` : ''}
     <div class="paper-card" style="margin-top:2rem;">
       <h2>Need help applying this in Dammam, Saudi Arabia?</h2>
-      <p>Learn more from a <a href="/" style="color:var(--color-pink);font-weight:700;">Freelance Digital Marketing Consultant in Dammam, Saudi Arabia</a> or explore <a href="${svcHref}" style="color:var(--color-pink);font-weight:700;">${esc(svcLabel)}</a> or <a href="/contact/" style="color:var(--color-pink);font-weight:700;">send a quick note</a>.</p>
+      <p>Learn more from a <a href="/" style="color:var(--color-pink);font-weight:700;">freelance digital marketing consultant in Dammam</a> or explore <a href="${svcHref}" style="color:var(--color-pink);font-weight:700;">${esc(svcLabel)}</a> or <a href="/contact/" style="color:var(--color-pink);font-weight:700;">send a quick note</a>.</p>
     </div>
   </div>
 </article>
@@ -2143,13 +2157,26 @@ async function patchHomeHtml(cards) {
     s = s.replace(/<link\s+rel="canonical"\s+href="https:\/\/rizalrhmn\.com\/"\s*>/i, `<link rel="canonical" href="https://rizalrhmn.com/">\n  ${hreflangHead}`);
   }
   const graph = [
-    { '@type': 'WebSite', '@id': websiteId, url: abs('/'), name: SITE.brand, inLanguage: ['en', 'ar'], publisher: { '@id': personId } },
+    { '@type': 'WebSite', '@id': websiteId, url: abs('/'), name: SITE.brand, alternateName: SITE.tagline, inLanguage: ['en', 'ar'], publisher: { '@id': personId } },
     { '@type': 'ProfilePage', '@id': abs('/#profilepage'), url: abs('/'), name: 'Freelance Digital Marketing Consultant in Dammam, Saudi Arabia | Rizal Rahman', isPartOf: { '@id': websiteId }, mainEntity: { '@id': personId } },
     personLd(),
     professionalServiceLd(),
     faqLd('/#faq', HOME_FAQS),
   ];
   const ld = ldScript(graph);
+
+  // Guard: the visible homepage FAQ must match HOME_FAQS (the FAQPage JSON-LD) word for word.
+  const decode = (t) => t.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+  const faqRegion = (s.match(/<div role="region" id="faq"[\s\S]*?<\/div>\s*<\/div>/) || [''])[0];
+  const visibleFaqs = [...faqRegion.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>/g)].map((m) => [decode(m[1]), decode(m[2])]);
+  const faqMismatch =
+    visibleFaqs.length !== HOME_FAQS.length ||
+    HOME_FAQS.some(([q, a], i) => decode(q) !== visibleFaqs[i]?.[0] || decode(a) !== visibleFaqs[i]?.[1]);
+  if (faqMismatch) {
+    throw new Error('Homepage FAQ (index.html #faq) is out of sync with HOME_FAQS in content/pages.mjs. Update both so the visible FAQ matches the FAQPage schema.');
+  }
+
+  s = s.replace('<!-- SEO:GBP_LINK -->', gbpLinkHtml());
   s = /<script type="application\/ld\+json">[\s\S]*?<\/script>/i.test(s)
     ? s.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, ld)
     : s.replace('</head>', `${ld}\n</head>`);
@@ -2226,15 +2253,20 @@ async function patchCopiedAssets() {
 }
 
 async function seoFiles() {
-  await write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`);
+  const robotsTxt = `User-agent: *\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`;
   const seen = new Set();
   const urls = sitemap.filter((u) => !seen.has(u.loc) && seen.add(u.loc));
-  await write(
-    'sitemap.xml',
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-      .map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${today}</lastmod></url>`)
-      .join('\n')}\n</urlset>\n`
-  );
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+    .map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${esc(u.lastmod || today)}</lastmod></url>`)
+    .join('\n')}\n</urlset>\n`;
+  await write('robots.txt', robotsTxt);
+  await write('sitemap.xml', sitemapXml);
+  // Keep committed copies in the site root (the public folder of this static site) in sync.
+  // Skipped when the build could not fetch blog posts, so blog URLs are never dropped from the copy.
+  if (!warnings.some((w) => w.startsWith('Could not fetch blog posts'))) {
+    await fs.writeFile(path.join(ROOT, 'robots.txt'), robotsTxt);
+    await fs.writeFile(path.join(ROOT, 'sitemap.xml'), sitemapXml);
+  }
   await write(`${SITE.indexNowKey}.txt`, SITE.indexNowKey);
   return urls.length;
 }

@@ -164,31 +164,28 @@ export const HOW_I_WORK = [
   },
 ];
 
-// Synced word-for-word with visible homepage FAQ items
+// Synced word-for-word with the visible homepage FAQ (index.html #faq).
+// The build fails if the visible questions/answers drift from this list.
 export const HOME_FAQS = [
   [
-    'Why hire a Freelance Digital Marketing Consultant in Dammam, Saudi Arabia instead of an agency?',
-    'You work directly with the person planning your campaigns and designing your creatives, so decisions are faster and nothing is lost in hand-offs, with flexible month-to-month collaboration instead of rigid agency lock-ins.',
+    'What does a freelance digital marketing consultant in Dammam do?',
+    'A freelance digital marketing consultant plans, launches and manages your online marketing personally, with no agency layers in between. For my clients that means choosing the right platforms (Meta, Snapchat, TikTok or Google), setting up tracking, designing the ad creatives, running and optimising the campaigns, and reporting every month on leads, cost per lead and sales.',
   ],
   [
-    'You are based in India — how does working with Dammam and Saudi Arabia clients work?',
-    'I work remotely from Kerala, India and keep fixed overlap hours with Saudi Arabia — Sunday to Thursday, 09:00–17:00 AST (Saudi Arabia time). Calls run on Google Meet or Zoom, communication is by email or WhatsApp, and I reply within one business day.',
+    'How much does it cost to hire a freelance digital marketer in Saudi Arabia?',
+    'It depends on the platforms, the number of campaigns and how much creative you need. After a free consultation I quote a fixed monthly management fee in writing. Your ad budget is paid directly to Meta, Snapchat or TikTok from your own ad account, so you always see exactly where the money goes. With no agency overhead, a freelance retainer is usually more affordable than an agency one, and work runs month to month.',
   ],
   [
-    'How long until I see results from paid ads or SEO?',
-    'Paid campaigns on Meta, Google, TikTok, or Snapchat can start bringing enquiries within days of launch. SEO builds over time: most Saudi businesses see steady organic traction within 3 to 6 months. Every plan starts with clear milestones from day one.',
+    'Do you run Snapchat, TikTok and Meta ads for Saudi businesses?',
+    'Yes. I run Meta ads (Facebook and Instagram) for healthcare and training clients such as Saudi RPM and Prometheus Training Center KSA, and TikTok ads plus Snapchat lead ads for a furniture showroom. I also produce the 9:16 videos and static creatives each platform needs, so the ads look native to every app.',
   ],
   [
-    'Do you manage TikTok & Snapchat Ads as well as Meta and Google?',
-    'Yes. Alongside Meta Ads (Facebook and Instagram) and Google Ads, I manage end-to-end TikTok Ads strategy, 9:16 vertical motion and static creatives, and Snapchat lead generation campaigns.',
+    'Can you work remotely with businesses in Dammam?',
+    'Yes. All of my client work is remote. I keep fixed overlap with Saudi working hours (Sunday to Thursday, 09:00–17:00 AST), hold calls on Google Meet or Zoom, stay in touch on WhatsApp and email, and reply within one business day. Everything is set up inside ad accounts and analytics that you own.',
   ],
   [
-    'How do you handle data privacy and tracking compliance?',
-    'I set up Saudi PDPL-aware, privacy-compliant tracking in accounts you own — configuring GA4, Google Tag Manager, and Meta or Google conversion events directly inside your Business Manager and analytics properties so you retain full ownership of all accounts and data.',
-  ],
-  [
-    'Do you cover Al Khobar and Dhahran as well as Dammam?',
-    'Yes. I work remotely with businesses across Dammam, Al Khobar, Dhahran, Jubail, Qatif, Al Ahsa, and the wider Eastern Province, as well as clients in Riyadh and across Saudi Arabia.',
+    'How soon can I see leads from ads?',
+    'Paid campaigns often bring the first enquiries within a few days of launch, once tracking is live and the ads are approved. The first two to four weeks are a testing phase while the platforms learn and we find the best audiences and creatives. After that, cost per lead usually becomes steadier and easier to predict.',
   ],
 ];
 

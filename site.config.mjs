@@ -28,15 +28,23 @@ export const SITE = {
 
   // Portrait image & default Open Graph preview image
   portrait: '/images/freelance-digital-marketing-consultant-dammam.webp',
-  ogImage: '/images/og-freelance-digital-marketing-consultant-dammam.webp',
+  ogImage: '/images/og/home.jpg', // 1200x630 JPEG (best compatibility with WhatsApp/LinkedIn/X previews)
 
-  // Social profile URLs for Person.sameAs schema
+  // Social profiles (footer links + Person/ProfessionalService sameAs schema)
+  linkedin: 'https://www.linkedin.com/in/rizal-rahman-mk',
+  instagram: 'https://www.instagram.com/meet.rizal',
+  // Paste your Google Business Profile share link here (e.g. https://g.page/r/XXXX or
+  // https://maps.app.goo.gl/XXXX). While empty, the footer icon and sameAs entry are omitted.
+  googleBusinessProfile: '',
   sameAs: [
     'https://www.linkedin.com/in/rizal-rahman-mk',
     'https://www.instagram.com/meet.rizal',
     'https://www.facebook.com/meet.rizal',
     'https://x.com/rizalra96374963',
   ],
+
+  // Cities served (schema areaServed + homepage copy)
+  areaServed: ['Dammam', 'Riyadh', 'Al Kharj'],
 
   // Remote, serving Dammam & Eastern Province, Saudi Arabia. Never add a fake Dammam street address.
   basedIn: 'Kerala, India',
