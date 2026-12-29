@@ -18,10 +18,12 @@ import fsSync from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { SITE } from '../site.config.mjs';
 import { SERVICE_GROUPS, SERVICES } from '../content/services.mjs';
 import { ARABIC_HOME } from '../content/keyword-pages.mjs';
 import { PROJECTS, FILM_PRODUCTION, FILM_PRODUCTION_AR } from '../content/projects.mjs';
+import { BLOG_EXTRAS, DEFAULT_BLOG_SOURCES } from '../content/blog-extras.mjs';
 import {
   BRANDS,
   PLATFORMS,
@@ -64,12 +66,24 @@ const today = new Date().toISOString().slice(0, 10);
 const ASSET_V = Date.now().toString(36);
 
 function fileLastmod(...relPaths) {
+  // Real last-modified date: the last git commit that touched the file, or the file's
+  // mtime when it has uncommitted edits (or git is unavailable).
   let maxMs = 0;
   for (const rel of relPaths) {
+    let ms = 0;
     try {
-      const ms = fsSync.statSync(path.join(ROOT, rel)).mtimeMs;
-      if (ms > maxMs) maxMs = ms;
+      const dirty = execFileSync('git', ['status', '--porcelain', '--', rel], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+      if (!dirty) {
+        const iso = execFileSync('git', ['log', '-1', '--format=%cI', '--', rel], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+        if (iso) ms = Date.parse(iso);
+      }
     } catch { }
+    if (!ms) {
+      try {
+        ms = fsSync.statSync(path.join(ROOT, rel)).mtimeMs;
+      } catch { }
+    }
+    if (ms > maxMs) maxMs = ms;
   }
   return maxMs ? new Date(maxMs).toISOString().slice(0, 10) : today;
 }
@@ -446,12 +460,15 @@ const websiteId = abs('/#website');
 const SAME_AS = [
   ...new Set([SITE.linkedin, SITE.instagram, SITE.googleBusinessProfile, ...(SITE.sameAs || [])].filter(isRealValue)),
 ];
-const AREA_SERVED_LD = (SITE.areaServed || ['Dammam', 'Riyadh', 'Al Kharj']).map((name) => ({
-  '@type': 'City',
-  name,
-  containedInPlace: { '@type': 'Country', name: 'Saudi Arabia' },
-}));
-const KNOWS_ABOUT = ['Meta Ads', 'Snapchat Ads', 'TikTok Ads', 'Social Media Marketing', 'Graphic Design'];
+const AREA_SERVED_LD = [
+  ...(SITE.areaServed || ['Dammam', 'Riyadh', 'Al Kharj']).map((name) => ({
+    '@type': 'City',
+    name,
+    containedInPlace: { '@type': 'Country', name: 'Saudi Arabia' },
+  })),
+  { '@type': 'Country', name: 'Saudi Arabia' },
+];
+const KNOWS_ABOUT = ['Meta Ads', 'Snapchat Ads', 'TikTok Ads', 'Google Ads', 'SEO', 'Graphic Design'];
 
 const personLd = () => ({
   '@type': 'Person',
@@ -484,7 +501,7 @@ const professionalServiceLd = (nameOverride = null) => ({
   '@type': 'ProfessionalService',
   '@id': serviceId,
   name: nameOverride || SITE.brand,
-  description: 'Freelance digital marketing consultant serving Dammam, Riyadh and Al Kharj, Saudi Arabia: Meta, Snapchat and TikTok ads, social media marketing and graphic design.',
+  description: 'Rizal Rahman, Freelance Digital Marketing Consultant serving Dammam, Riyadh and Al Kharj, Saudi Arabia (working remotely from Kerala, India): Meta, Snapchat, TikTok and Google ads, SEO and graphic design.',
   url: abs('/'),
   image: abs(SITE.portrait),
   priceRange: '$$',
@@ -508,8 +525,10 @@ const professionalServiceLd = (nameOverride = null) => ({
       '@type': 'Offer',
       itemOffered: {
         '@type': 'Service',
+        '@id': abs(`/services/${s.slug}/#service`),
         name: s.name,
         url: abs(`/services/${s.slug}/`),
+        provider: { '@id': serviceId },
       },
     })),
   },
@@ -523,16 +542,6 @@ const breadcrumbLd = (items) => ({
     position: i + 1,
     name,
     item: abs(p),
-  })),
-});
-
-const faqLd = (idSuffix, faqs) => ({
-  '@type': 'FAQPage',
-  '@id': abs(idSuffix),
-  mainEntity: faqs.map(([q, a]) => ({
-    '@type': 'Question',
-    name: q,
-    acceptedAnswer: { '@type': 'Answer', text: stripRichLinks(a) },
   })),
 });
 
@@ -673,8 +682,8 @@ function footerHtml(isArabic = false) {
         <div class="footer-stamp-mark" style="margin-bottom:0.65rem;">
           <a href="/" class="footer-home-link" aria-label="Rizal Rahman Home">RIZAL RAHMAN</a>
         </div>
-        <p style="font-weight:700;color:var(--ink-primary);">${isArabic ? 'مستشار تسويق رقمي مستقل ومصمم جرافيك' : 'Freelance Digital Marketing Consultant &amp; Graphic Designer'}</p>
-        <p>${isArabic ? 'مقري في كيرالا، الهند · أخدم الشركات عن بُعد في الدمام، السعودية والهند.' : `Based in ${esc(SITE.basedIn)} · Serving businesses remotely in Dammam, Saudi Arabia and India.`}</p>
+        <p style="font-weight:700;color:var(--ink-primary);">${isArabic ? 'ريزال رحمن · مستشار تسويق رقمي مستقل' : 'Rizal Rahman · Freelance Digital Marketing Consultant'}</p>
+        <p>${isArabic ? 'أخدم الدمام والرياض والخرج في السعودية (أعمل عن بُعد من كيرالا، الهند).' : 'Serving Dammam, Riyadh and Al Kharj, Saudi Arabia (working remotely from Kerala, India).'}</p>
         <p>${isArabic ? 'ساعات العمل: الأحد إلى الخميس، 09:00–17:00 بتوقيت السعودية (AST)' : `Working hours: ${esc(SITE.workingOverlap)}`}</p>
         <p><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a> · <a href="${footWa}" target="_blank" rel="noopener noreferrer">${isArabic ? 'واتساب: +91 96337 10746' : 'WhatsApp: +91 96337 10746'}</a></p>
         <div class="social-media-wrap">
@@ -704,7 +713,7 @@ function footerHtml(isArabic = false) {
         </ul>
       </div>
     </div>
-    <p class="f-copy">© ${new Date().getFullYear()} ${esc(SITE.name)} · ${isArabic ? 'مستشار تسويق رقمي مستقل ومصمم جرافيك.' : 'Freelance Digital Marketing Consultant &amp; Graphic Designer.'}</p>
+    <p class="f-copy">© ${new Date().getFullYear()} ${esc(SITE.name)} · ${isArabic ? 'مستشار تسويق رقمي مستقل.' : 'Freelance Digital Marketing Consultant.'}</p>
   </div>
 </footer>`;
 }
@@ -736,8 +745,13 @@ function layout({
   if (!noindex && pathName !== '/404') {
     sitemap.push({ loc: abs(pathName), lastmod: lastmod || today });
   }
-  if (title.length > 70) title = title.replace(/ \| Rizal Rahman$/, '');
-  if (title.length > 70) title = title.slice(0, 67).trimEnd() + '...';
+  // Titles: max 60 characters. Drop ", Saudi Arabia" first, then " | Rizal Rahman".
+  if (title.length > 60) title = title.replace(', Saudi Arabia', '');
+  if (title.length > 60) title = title.replace(/ \| Rizal Rahman$/, '');
+  if (title.length > 60) {
+    warnings.push(`Title over 60 characters on ${pathName}: "${title}"`);
+    title = title.slice(0, 57).trimEnd() + '...';
+  }
   if (description.length > 160) description = description.slice(0, 157).trimEnd() + '...';
 
   const canonical = abs(pathName);
@@ -1213,7 +1227,7 @@ function buildServiceDetailPages() {
           .map(
             (sec) => `<article class="longform-block">
         <h2>${esc(sec.heading)}</h2>
-        ${sec.paragraphs.map((para) => `<p>${renderRichText(para)}</p>`).join('')}
+        ${sec.answer ? `<p>${renderRichText(sec.answer)}</p>` : ''}${sec.paragraphs.map((para) => `<p>${renderRichText(para)}</p>`).join('')}
       </article>`
           )
           .join('')}
@@ -1336,11 +1350,11 @@ ${ctaBandHtml(
         name: s.h1 || `${s.name} in Dammam, Saudi Arabia`,
         description: s.metaDescription,
         url: abs(p),
-        provider: { '@id': personId },
+        provider: { '@id': serviceId },
         areaServed: AREA_SERVED_LD,
       },
+      professionalServiceLd(),
       personLd(),
-      faqLd(p + '#faq', faqPairs),
     ];
 
     write(
@@ -1449,9 +1463,9 @@ function buildProjectsPage() {
         <span class="chip-tag">${esc(pr.categoryLabel)}</span>
       </div>
       <h3>${esc(pr.client)}</h3>
-      ${isRealValue(pr.challenge) ? `<p><strong>Challenge:</strong> ${esc(pr.challenge)}</p>` : ''}
+      ${isRealValue(pr.challenge) ? `<p><strong>Problem:</strong> ${esc(pr.challenge)}</p>` : ''}
       ${isRealValue(pr.whatIDid) ? `<p><strong>What I did:</strong> ${esc(pr.whatIDid)}</p>` : ''}
-      ${isRealValue(pr.result) ? `<div class="project-result-pill">Outcome: ${esc(pr.result)}</div>` : ''}
+      ${isRealValue(pr.result) ? `<div class="project-result-pill">Results: ${esc(pr.result)}</div>` : ''}
       <div class="chips-row">
         ${pr.tags.map((t) => `<span class="chip-tag">${esc(t)}</span>`).join('')}
       </div>
@@ -1556,6 +1570,17 @@ async function buildBlogPages(posts) {
     (r) => String(r?.status || '').toLowerCase() === 'published' && !r?.deleted_at
   );
   const cards = [];
+  const postIndex = publishedPosts.map((r) => {
+    const t = String(r.content || '').replace(/<[^>]+>/g, ' ');
+    return {
+      slug: slugify(r.slug || r.title),
+      title: r.title,
+      category: r.category || 'Digital Marketing',
+      tags: Array.isArray(r.tags) ? r.tags.map((x) => String(x).toLowerCase()) : [],
+      description: (r.excerpt || t).replace(/\s+/g, ' ').trim().slice(0, 140),
+    };
+  });
+  const fmtDate = (d) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d));
   for (const row of publishedPosts) {
     const slug = slugify(row.slug || row.title);
     const p = `/blog/${slug}/`;
@@ -1572,11 +1597,76 @@ async function buildBlogPages(posts) {
       new Date(published)
     );
 
-    const matchedSvc = SERVICES.find((sv) =>
+    const matchText = `${row.category || ''} ${row.title || ''} ${tags.join(' ')}`;
+    const extras = BLOG_EXTRAS[slug] || DEFAULT_BLOG_SOURCES.find((d) => d.match.test(matchText)) || { services: [], sources: [] };
+    const extraServices = (extras.services || []).map((sl) => SERVICES.find((sv) => sv.slug === sl)).filter(Boolean);
+    const matchedSvc = extraServices[0] || SERVICES.find((sv) =>
       `${row.category || ''} ${row.title || ''}`.toLowerCase().includes(sv.shortName.toLowerCase())
     );
     const svcHref = matchedSvc ? `/services/${matchedSvc.slug}/` : '/services/';
     const svcLabel = matchedSvc ? `${matchedSvc.h1 || matchedSvc.name}` : 'Digital Marketing & Design services in Dammam, Saudi Arabia';
+    const modLabel = fmtDate(modified);
+
+    const sourcesHtml = (extras.sources || []).length
+      ? `<div class="paper-card" style="margin-top:2rem;">
+      <h2 class="card-h3-style">Sources &amp; further reading</h2>
+      <p>For the official detail behind this article, see the ${extras.sources
+        .map((src) => `<a href="${esc(src.url)}" target="_blank" rel="noopener" style="color:var(--ink-primary);text-decoration:underline;font-weight:600;">${esc(src.label)}</a>`)
+        .reduce((acc, link, i, arr) => acc + (i === 0 ? '' : i === arr.length - 1 ? ' and ' : ', ') + link, '')}.</p>
+    </div>`
+      : '';
+
+    const authorHtml = `<div class="paper-card" style="margin-top:2rem;flex-direction:row;align-items:center;gap:1.1rem;flex-wrap:wrap;">
+      <img src="${esc(SITE.portrait.replace(/\.webp$/i, '-480w.webp'))}" alt="Rizal Rahman, Freelance Digital Marketing Consultant" width="96" height="96" loading="lazy" decoding="async" style="width:96px;height:96px;object-fit:cover;border-radius:50%;border:2px solid var(--ink-primary);flex-shrink:0;">
+      <div style="flex:1;min-width:220px;display:grid;gap:0.35rem;">
+        <span class="eyebrow-pill" style="justify-self:start;">About the author</span>
+        <h2 class="card-h3-style" style="margin:0;">${esc(SITE.name)}</h2>
+        <p style="font-family:var(--font-mono);font-size:0.8rem;color:var(--ink-primary);">${esc(SITE.jobTitle)}</p>
+        <p>Rizal Rahman is a freelance digital marketing consultant serving Dammam, Riyadh and Al Kharj, Saudi Arabia, working remotely from Kerala, India. He runs Meta, Snapchat and TikTok lead-generation campaigns and is the Manager at Monochrome FX.</p>
+        <p><a href="${esc(SITE.linkedin)}" target="_blank" rel="noopener" class="paper-card-link-cta" style="padding-top:0;">Connect on LinkedIn →</a></p>
+      </div>
+    </div>`;
+
+    const scorePost = (o) => {
+      const ownTags = tags.map((x) => String(x).toLowerCase());
+      return (o.category === (row.category || 'Digital Marketing') ? 2 : 0) + o.tags.filter((x) => ownTags.includes(x)).length;
+    };
+    const relatedPosts = postIndex
+      .filter((o) => o.slug !== slug)
+      .sort((a, b) => scorePost(b) - scorePost(a))
+      .slice(0, 3);
+    const fillerServices = [...extraServices, ...(matchedSvc ? [matchedSvc] : []), ...SERVICES.filter((sv) => sv.featuredOnHome)]
+      .filter((sv, i, arr) => arr.findIndex((x) => x.slug === sv.slug) === i)
+      .slice(0, Math.max(0, 3 - relatedPosts.length));
+    const relatedHtml = `<section class="page-section page-section-alt">
+  <div class="wrap">
+    <div class="section-head-center">
+      <span class="eyebrow-pill blue">Keep reading</span>
+      <h2>${relatedPosts.length ? 'Related articles' : 'Related services'}</h2>
+    </div>
+    <div class="mp-grid-3${relatedPosts.length + fillerServices.length === 3 ? ' grid-balance-3' : ''}">
+      ${relatedPosts
+        .map(
+          (o) => `<a href="/blog/${o.slug}/" class="paper-card">
+        <span class="eyebrow-pill">${esc(o.category)}</span>
+        <h3>${esc(o.title)}</h3>
+        <p>${esc(o.description)}</p>
+        <span class="paper-card-link-cta">Read article →</span>
+      </a>`
+        )
+        .join('')}${fillerServices
+        .map(
+          (sv) => `<a href="/services/${sv.slug}/" class="paper-card">
+        <span class="eyebrow-pill ${esc(sv.accent)}">Service</span>
+        <h3>${esc(sv.h1 || sv.name)}</h3>
+        <p>${esc(sv.hubSummary || sv.summary)}</p>
+        <span class="paper-card-link-cta">${esc(sv.dammamAnchor || sv.name)} →</span>
+      </a>`
+        )
+        .join('')}
+    </div>
+  </div>
+</section>`;
 
     const body = `<article class="page-section post">
   <div class="wrap post-article-wrap">
@@ -1584,17 +1674,21 @@ async function buildBlogPages(posts) {
     <span class="eyebrow-pill pink">${esc(row.category || 'Digital Marketing')}</span>
     <h1>${esc(row.title)}</h1>
     <p style="font-family:var(--font-mono);font-size:0.82rem;color:var(--ink-secondary);">
-      By <a href="/about/" rel="author" style="color:var(--ink-primary);font-weight:700;">${esc(row.author || SITE.name)}</a> · <time datetime="${published}">${dateLabel}</time> · ${Math.max(1, Math.round(words / 220))} min read
+      By <a href="/about/" rel="author" style="color:var(--ink-primary);font-weight:700;">${esc(row.author || SITE.name)}</a> · <time datetime="${published}">${dateLabel}</time> · ${Math.max(1, Math.round(words / 220))} min read<br>
+      Last updated: <time datetime="${modified}">${modLabel}</time>
     </p>
     ${cover ? `<img class="cover" src="${esc(cover)}"${coverThumb && coverThumb !== cover ? ` srcset="${esc(coverThumb)} 600w, ${esc(cover)} 1200w" sizes="(max-width: 768px) 100vw, 820px"` : ''} alt="${esc(row.title)}" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async">` : ''}
     <div class="prose">${row.content || ''}</div>
     ${tags.length ? `<div class="chips-row" style="margin-top:1.5rem;">${tags.map((t) => `<span class="chip-tag">#${esc(t)}</span>`).join('')}</div>` : ''}
+    ${sourcesHtml}
     <div class="paper-card" style="margin-top:2rem;">
       <h2>Need help applying this in Dammam, Saudi Arabia?</h2>
       <p>Learn more from a <a href="/" style="color:var(--color-pink);font-weight:700;">freelance digital marketing consultant in Dammam</a> or explore <a href="${svcHref}" style="color:var(--color-pink);font-weight:700;">${esc(svcLabel)}</a> or <a href="/contact/" style="color:var(--color-pink);font-weight:700;">send a quick note</a>.</p>
     </div>
+    ${authorHtml}
   </div>
 </article>
+${relatedHtml}
 ${ctaBandHtml('Want help growing your business?', 'Let’s review your ads, creative, or SEO together.', `Hi Rizal, I just read "${row.title}" and would like advice.`)}`;
 
     const graph = [
@@ -1762,7 +1856,7 @@ function buildContactPage() {
             <div class="contact-detail-row">
               <span class="contact-label">Location &amp; Saudi Working Hours</span>
               <span class="contact-val" style="flex-direction: column; align-items: flex-start; gap: 0.2rem;">
-                <span><strong>Remote, serving Dammam &amp; Eastern Province</strong></span>
+                <span><strong>Serving Dammam, Riyadh and Al Kharj, Saudi Arabia (working remotely from Kerala, India)</strong></span>
                 <span style="font-size: 0.84rem; font-weight: 500; color: var(--ink-secondary);">Live overlap: ${esc(SITE.workingOverlap)}</span>
                 <span style="font-size: 0.84rem;">Saudi Arabia time now: <span id="saudi-clock">—</span></span>
               </span>
@@ -1909,7 +2003,6 @@ function buildContactPage() {
         { '@type': 'ContactPage', url: abs('/contact/'), name: 'Contact Rizal Rahman', about: { '@id': serviceId } },
         personLd(),
         professionalServiceLd(),
-        faqLd('/contact/#faq', CONTACT_FAQS),
       ],
     })
   );
@@ -2111,7 +2204,6 @@ ${filmProductionSectionHtml({
     { '@type': 'WebSite', '@id': websiteId + '-ar', url: abs('/ar/'), name: 'ريزال رحمن — Rizal Rahman', inLanguage: 'ar', publisher: { '@id': personId } },
     personLd(),
     professionalServiceLd('Rizal Rahman'),
-    faqLd('/ar/#faq', ar.faqs),
   ];
 
   return write(
@@ -2166,10 +2258,9 @@ async function patchHomeHtml(cards) {
   }
   const graph = [
     { '@type': 'WebSite', '@id': websiteId, url: abs('/'), name: SITE.brand, alternateName: SITE.tagline, inLanguage: ['en', 'ar'], publisher: { '@id': personId } },
-    { '@type': 'ProfilePage', '@id': abs('/#profilepage'), url: abs('/'), name: 'Freelance Digital Marketing Consultant in Dammam, Saudi Arabia | Rizal Rahman', isPartOf: { '@id': websiteId }, mainEntity: { '@id': personId } },
+    { '@type': 'ProfilePage', '@id': abs('/#profilepage'), url: abs('/'), name: 'Freelance Digital Marketing Consultant in Dammam', isPartOf: { '@id': websiteId }, mainEntity: { '@id': personId } },
     personLd(),
     professionalServiceLd(),
-    faqLd('/#faq', HOME_FAQS),
   ];
   const ld = ldScript(graph);
 
@@ -2265,7 +2356,7 @@ async function seoFiles() {
   const seen = new Set();
   const urls = sitemap.filter((u) => !seen.has(u.loc) && seen.add(u.loc));
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-    .map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${today}</lastmod></url>`)
+    .map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${esc(u.lastmod || today)}</lastmod></url>`)
     .join('\n')}\n</urlset>\n`;
   await write('robots.txt', robotsTxt);
   await write('sitemap.xml', sitemapXml);

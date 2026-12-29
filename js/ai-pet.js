@@ -265,7 +265,7 @@ function initRizzyAIPet() {
 
     // Petting the AI Companion
     headPat.addEventListener('click', () => {
-      appendBotMessage(`*Purrs in 60fps!* 💖✨ Thanks for petting me! Did you know Rizal crafted over **100+ commercial visual assets** with a **4.8x average ROAS**?`, true);
+      appendBotMessage(`*Purrs in 60fps!* 💖✨ Thanks for petting me! Did you know Rizal has designed **100+ commercial visual assets** and runs Meta, Snapchat & TikTok lead campaigns for Saudi businesses?`, true);
     });
 
     // Clear Chat

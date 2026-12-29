@@ -855,7 +855,7 @@ function initCreativeStudioInteractivity() {
   const specialtyMap = {
     'digital-marketing': {
       tool: toolRocket,
-      msg: '🚀 Digital Marketing: Performance Meta Ads, Omnichannel Funnels & +300% Growth drives!'
+      msg: '🚀 Digital Marketing: Meta, Snapchat & TikTok lead campaigns, tracking & reporting!'
     },
     'graphic-design': {
       tool: toolPencil,
@@ -938,7 +938,7 @@ function initCreativeStudioInteractivity() {
   // Rocket Click: rocket boost effect
   bindToolInteraction(toolRocket, 'digital-marketing', () => {
     toolRocket.classList.add('active-focus');
-    setTicker("🚀 Whoosh! Ad campaign launched with 4.8x ROAS!");
+    setTicker("🚀 Whoosh! Ad campaign launched!");
     setTimeout(clearAllFocus, 1800);
   });
 

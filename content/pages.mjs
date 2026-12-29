@@ -169,23 +169,35 @@ export const HOW_I_WORK = [
 export const HOME_FAQS = [
   [
     'What does a freelance digital marketing consultant in Dammam do?',
-    'A freelance digital marketing consultant plans, launches and manages your online marketing personally, with no agency layers in between. For my clients that means choosing the right platforms (Meta, Snapchat, TikTok or Google), setting up tracking, designing the ad creatives, running and optimising the campaigns, and reporting every month on leads, cost per lead and sales.',
+    'A freelance digital marketing consultant plans, launches and manages your online marketing personally, with no agency layers in between. For my clients that means choosing the right platforms, setting up tracking, designing the ad creatives, running and optimising Meta, Snapchat, TikTok or Google campaigns, and reporting every month on leads, cost per lead and sales.',
   ],
   [
-    'How much does it cost to hire a freelance digital marketer in Saudi Arabia?',
-    'It depends on the platforms, the number of campaigns and how much creative you need. After a free consultation I quote a fixed monthly management fee in writing. Your ad budget is paid directly to Meta, Snapchat or TikTok from your own ad account, so you always see exactly where the money goes. With no agency overhead, a freelance retainer is usually more affordable than an agency one, and work runs month to month.',
+    'How much does a freelance digital marketer cost in Dammam?',
+    'It depends on the platforms, the number of campaigns and how much creative you need. After a free consultation I quote a fixed monthly management fee in writing. Your ad budget is paid directly to Meta, Snapchat, TikTok or Google from your own ad account, so you always see exactly where the money goes, and work runs month to month.',
   ],
   [
-    'Do you run Snapchat, TikTok and Meta ads for Saudi businesses?',
-    'Yes. I run Meta ads (Facebook and Instagram) for healthcare and training clients such as Saudi RPM and Prometheus Training Center KSA, and TikTok ads plus Snapchat lead ads for a furniture showroom. I also produce the 9:16 videos and static creatives each platform needs, so the ads look native to every app.',
+    'Is Snapchat or Meta better for lead generation in Saudi Arabia?',
+    'Neither wins every time. Meta (Facebook and Instagram) usually gives more control over audiences and Instant Form quality, which suits clinics, training centers and service businesses. Snapchat reaches a large, younger Saudi audience at efficient costs and works well for visual products and quick offers. Many businesses test both with small budgets, then scale whichever brings cheaper qualified leads.',
   ],
   [
-    'Can you work remotely with businesses in Dammam?',
-    'Yes. All of my client work is remote. I keep fixed overlap with Saudi working hours (Sunday to Thursday, 09:00–17:00 AST), hold calls on Google Meet or Zoom, stay in touch on WhatsApp and email, and reply within one business day. Everything is set up inside ad accounts and analytics that you own.',
+    'Can you run Arabic and English ads?',
+    'Yes. Campaigns can target Arabic-speaking and English-speaking audiences separately, each with its own ads and landing message. I handle the strategy, targeting, design and setup for both. Arabic ad copy is written or reviewed by a native Arabic speaker before launch, either from your team or a translator, so the wording sounds natural to Saudi customers.',
   ],
   [
-    'How soon can I see leads from ads?',
+    'How does working remotely from India with Saudi clients work?',
+    'I work from Kerala, India and keep fixed overlap with Saudi business hours, Sunday to Thursday, 09:00–17:00 AST. Day-to-day communication runs on WhatsApp and email, calls happen on Google Meet or Zoom, and I reply within one business day. All campaigns are built inside ad accounts and analytics that your business owns.',
+  ],
+  [
+    'How fast will I get leads?',
     'Paid campaigns often bring the first enquiries within a few days of launch, once tracking is live and the ads are approved. The first two to four weeks are a testing phase while the platforms learn and we find the best audiences and creatives. After that, cost per lead usually becomes steadier and easier to predict.',
+  ],
+  [
+    'Why is my website getting traffic but no leads?',
+    'Usually one of three problems. The traffic has the wrong intent, such as people researching rather than buying. The page is slow or confusing on mobile, so visitors leave before they understand the offer. Or the next step is hard: a long form, a hidden phone number or no WhatsApp button. Fixing intent, speed and the call to action normally lifts enquiries.',
+  ],
+  [
+    'Do you design the ad creatives too?',
+    'Yes. I design the static ads, carousels and 9:16 videos for Meta, Snapchat and TikTok myself, so strategy and creative stay aligned and new versions can be tested quickly. When a campaign needs a fresh angle, I can design and launch it the same week instead of waiting on a separate designer or agency.',
   ],
 ];
 
@@ -225,8 +237,9 @@ export const ABOUT = {
     'Background, skills and CDA Academy training of Rizal Rahman — hands-on paid ads, lead generation, social media and graphic design from strategy to delivery.',
   h1: 'About Rizal Rahman, Freelance Digital Marketing Consultant',
   lead:
-    'Freelance digital marketing consultant and graphic designer based in Kerala, India, serving businesses in Dammam, Eastern Province, and across Saudi Arabia.',
+    'Freelance Digital Marketing Consultant serving Dammam, Riyadh and Al Kharj, Saudi Arabia (working remotely from Kerala, India).',
   paragraphs: [
+    'Rizal Rahman is a freelance digital marketing consultant serving Dammam, Riyadh and Al Kharj, Saudi Arabia, working remotely from Kerala, India. Rizal runs Meta, Snapchat and TikTok lead-generation campaigns for Saudi healthcare, training and furniture businesses. Rizal is the Manager at Monochrome FX in Kerala, India, with 4+ years in creative project management and hands-on paid-ads management since 2025.',
     'Day to day, I work as Manager at Monochrome FX, a creative production studio in Kerala. My role covers the operational backbone of every project: scoping briefs with clients, organising schedules, and coordinating our VFX, motion, and graphic design artists so every deliverable leaves on time and on brand.',
     'For roughly the past year, I have also managed paid advertising and social media channels directly for Saudi and international clients—including Saudi RPM (Response Plus Medical), Prometheus Training Center KSA, and Al Kharj Furniture—spanning healthcare lead campaigns, medical training courses, furniture showrooms, and consumer packaging.',
     'I recently completed a professional digital marketing course at [CDA Academy](https://cda.academy), training on live agency-style projects covering paid acquisition, SEO, social planning, and GA4 analytics.',
