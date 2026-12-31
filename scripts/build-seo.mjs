@@ -1053,6 +1053,8 @@ ${ctaBandHtml(
 }
 
 // ── 2b. Dammam Landing Page (/freelance-digital-marketing-dammam/) ──
+// Pricing card: no SAR figures are published until Rizal confirms his rates.
+// Client cards: add a results line only with verified, client-approved numbers.
 function buildDammamLandingPage(blogCards = []) {
   const pathName = '/freelance-digital-marketing-dammam/';
   const pageH1 = 'Freelance Digital Marketing Consultant in Dammam';
@@ -1175,22 +1177,16 @@ function buildDammamLandingPage(blogCards = []) {
         <span class="eyebrow-pill pink">Healthcare · Meta Ads</span>
         <h3>Response Plus Medical (Saudi RPM)</h3>
         <p><strong>Work handled:</strong> Segmented Meta lead campaigns, homecare outreach, Instant Forms, ad creatives and SEO support.</p>
-        <!-- TODO: add verified client results for Response Plus Medical / Saudi RPM -->
-        <p style="font-family:var(--font-mono);font-size:0.82rem;color:var(--ink-secondary);"><strong>Results:</strong> Pending client confirmation.</p>
       </article>
       <article class="paper-card">
         <span class="eyebrow-pill blue">Medical Training · Meta Ads</span>
         <h3>Prometheus Training Center KSA</h3>
         <p><strong>Work handled:</strong> Meta lead ads for CPR and medical certification courses with qualifying forms and custom creatives.</p>
-        <!-- TODO: add verified client results for Prometheus Training Center KSA -->
-        <p style="font-family:var(--font-mono);font-size:0.82rem;color:var(--ink-secondary);"><strong>Results:</strong> Pending client confirmation.</p>
       </article>
       <article class="paper-card">
         <span class="eyebrow-pill purple">Furniture · TikTok &amp; Snapchat</span>
         <h3>Al Kharj Furniture</h3>
         <p><strong>Work handled:</strong> TikTok Ads strategy, 9:16 video hooks and campaign management plus Snapchat lead ads for showroom enquiries.</p>
-        <!-- TODO: add verified client results for Al Kharj Furniture -->
-        <p style="font-family:var(--font-mono);font-size:0.82rem;color:var(--ink-secondary);"><strong>Results:</strong> Pending client confirmation.</p>
       </article>
     </div>
   </div>
@@ -1208,7 +1204,6 @@ function buildDammamLandingPage(blogCards = []) {
         <span class="eyebrow-pill yellow" style="align-self:flex-start;">Transparent Retainers</span>
         <h2>Pricing in SAR</h2>
         <p>Monthly retainers are quoted as a fixed fee in SAR after a free 15-minute call, with ad spend paid directly to Meta, Snapchat, TikTok or Google from your own card.</p>
-        <!-- TODO: add confirmed SAR pricing ranges from Rizal before publishing -->
         <p>Work runs month to month. Message me on WhatsApp or via the <a href="/contact/" style="color:var(--color-pink);font-weight:700;text-decoration:underline;">contact page</a> for your SAR quote.</p>
       </div>
     </div>
