@@ -740,18 +740,21 @@ function layout({
   noindex = false,
   robots = null,
   lastmod = null,
+  preserveTitle = false,
   extraHead = '',
   extraScripts = '',
 }) {
   if (!noindex && pathName !== '/404') {
     sitemap.push({ loc: abs(pathName), lastmod: lastmod || today });
   }
-  // Titles: max 60 characters. Drop ", Saudi Arabia" first, then " | Rizal Rahman".
-  if (title.length > 60) title = title.replace(', Saudi Arabia', '');
-  if (title.length > 60) title = title.replace(/ \| Rizal Rahman$/, '');
-  if (title.length > 60) {
-    warnings.push(`Title over 60 characters on ${pathName}: "${title}"`);
-    title = title.slice(0, 57).trimEnd() + '...';
+  // Titles: max 60 characters unless explicitly preserved. Drop ", Saudi Arabia" first, then " | Rizal Rahman".
+  if (!preserveTitle) {
+    if (title.length > 60) title = title.replace(', Saudi Arabia', '');
+    if (title.length > 60) title = title.replace(/ \| Rizal Rahman$/, '');
+    if (title.length > 60) {
+      warnings.push(`Title over 60 characters on ${pathName}: "${title}"`);
+      title = title.slice(0, 57).trimEnd() + '...';
+    }
   }
   if (description.length > 160) description = description.slice(0, 157).trimEnd() + '...';
 
@@ -1046,6 +1049,285 @@ ${ctaBandHtml(
         { '@type': 'ProfilePage', '@id': abs('/about/#profilepage'), url: abs('/about/'), name: ABOUT.title, mainEntity: { '@id': personId } },
         personLd(),
       ],
+    })
+  );
+}
+
+// ── 2b. Dammam Landing Page (/freelance-digital-marketing-dammam/) ──
+function buildDammamLandingPage(blogCards = []) {
+  const pathName = '/freelance-digital-marketing-dammam/';
+  const pageH1 = 'Freelance Digital Marketing Consultant in Dammam';
+  const pageTitle = 'Freelance Digital Marketer in Dammam, Saudi Arabia | Rizal Rahman';
+  const pageDesc =
+    'Hire a freelance digital marketing consultant in Dammam, Saudi Arabia. Meta, Snapchat, TikTok & Google Ads, SEO and design for Saudi businesses.';
+
+  const dammamFaqs = [
+    [
+      'How much does a freelance digital marketer cost in Dammam?',
+      'Fees depend on the platforms, campaign count and creative volume you need. After a free 15-minute call, I quote a fixed monthly management fee in SAR in writing. Your ad budget goes directly to Meta, Snapchat, TikTok or Google from your own ad account, with no agency mark-up and month-to-month terms.',
+    ],
+    [
+      'Snapchat or Meta: which is better for leads in Saudi Arabia?',
+      'Both perform well depending on what you sell. Meta (Facebook and Instagram) offers strong audience control and qualifying Instant Forms for clinics, training centres and service firms. Snapchat reaches younger Saudi shoppers efficiently for visual retail and furniture offers. Many businesses test both with modest budgets before scaling the winner.',
+    ],
+    [
+      'Can you run ads in Arabic and English?',
+      'Yes. I structure separate Arabic and English ad sets with tailored creatives and landing journeys so each audience sees messaging in their preferred language. I manage targeting, design and tracking for both, while Arabic ad copy is written or reviewed by a native Arabic speaker from your team or a translator.',
+    ],
+    [
+      'How do you work with Dammam clients remotely?',
+      'I work remotely from Kerala, India and keep fixed overlap with Saudi working hours, Sunday to Thursday, 09:00–17:00 AST. Day-to-day updates happen on WhatsApp and email, strategy calls run on Google Meet or Zoom, and every ad account, pixel and GA4 property stays 100% owned by your business.',
+    ],
+    [
+      'How quickly will I get leads?',
+      'Paid social and Google Search campaigns often bring the first enquiries within a few days once tracking is verified and ads pass review. The first two to four weeks are a structured testing phase to identify winning audiences and creatives, after which cost per lead becomes steadier and easier to forecast.',
+    ],
+    [
+      'Do you design the ad creatives?',
+      'Yes. I design the static graphics, carousels and 9:16 vertical videos for Meta, Snapchat and TikTok myself alongside managing the media buying. Having strategy and design under one roof means fresh ad hooks can be designed, launched and tested the same week without waiting on an external designer.',
+    ],
+  ];
+
+  const blogLinksHtml = blogCards.length
+    ? blogCards
+        .slice(0, 3)
+        .map((c) => `<li><a href="/blog/${esc(c.slug)}/" style="color:var(--ink-primary);text-decoration:underline;font-weight:600;">${esc(c.title)}</a></li>`)
+        .join('')
+    : '<li><a href="/blog/" style="color:var(--ink-primary);text-decoration:underline;font-weight:600;">Read practical digital marketing guides on the blog</a></li>';
+
+  const body = `
+<section class="page-section">
+  <div class="wrap">
+    <div class="mp-hero-grid" style="align-items:start;">
+      <div>
+        <span class="eyebrow-pill pink">Dammam · Eastern Province · Saudi Arabia</span>
+        <h1>${esc(pageH1)}</h1>
+        <p class="lead">I'm Rizal Rahman, a freelance digital marketing consultant in Dammam, Saudi Arabia working remotely from Kerala, India during Saudi business hours (Sunday to Thursday, 09:00–17:00 AST). I plan and run Meta, Snapchat, TikTok and Google Ads, SEO and graphic design for Saudi businesses that want measurable enquiries rather than vanity metrics.</p>
+        <div class="cta-row">
+          <a href="https://wa.me/919633710746" target="_blank" rel="noopener noreferrer" class="btn-scrapbook-primary">WhatsApp +91 96337 10746 →</a>
+          <a href="/contact/" class="btn-scrapbook-secondary">Send a Quick Note ✎</a>
+        </div>
+      </div>
+      <div class="mp-hero-card">
+        <div class="washi-tape tape-tl tape-yellow"></div>
+        ${portraitPictureHtml({ alt: 'Rizal Rahman, freelance digital marketing consultant in Dammam' })}
+        <div class="mp-hero-caption">
+          <span>Remote · Sun–Thu 09:00–17:00 AST</span>
+          <span>Meta · Snap · TikTok · Google</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section page-section-alt">
+  <div class="wrap">
+    <div class="longform-prose">
+      <article class="longform-block">
+        <h2>Why Dammam businesses hire a freelance marketer</h2>
+        <p>Hiring a freelance digital marketing consultant in Dammam gives you direct access to the specialist who actually builds your campaigns, at a lower monthly fee than a traditional agency. You get fast WhatsApp communication during Saudi working hours and month-to-month flexibility with zero agency account-manager layers.</p>
+        <p>With an agency, junior staff often run your account while your fee covers office overhead. Working directly with me keeps strategy, media buying, tracking and creatives together, with replies within one business day (Sunday to Thursday, 09:00–17:00 AST). I bring four-plus years in creative project management at Monochrome FX and about one year of hands-on paid-ads management for Saudi clients.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="wrap">
+    <span class="eyebrow-pill blue">What I Handle</span>
+    <h2>Services</h2>
+    <p class="lead" style="max-width:780px;margin-bottom:1.5rem;">I provide paid social ads, Google Search PPC, SEO, lead-generation funnels and graphic design for clinics, training centres, retail and real estate across Saudi Arabia. Every campaign runs inside accounts your business owns.</p>
+    <div class="mp-grid-3">
+      <div class="paper-card">
+        <h3><a href="/services/meta-ads/" style="text-decoration:underline;">Meta Ads (Facebook &amp; Instagram)</a></h3>
+        <p>Prospecting, retargeting and Instant Form campaigns with Pixel and Conversions API tracking. Built for clinics and training centres needing steady WhatsApp chats and consultations.</p>
+      </div>
+      <div class="paper-card">
+        <h3><a href="/services/tiktok-snapchat-ads/" style="text-decoration:underline;">Snapchat Ads</a></h3>
+        <p>Mobile-first 9:16 campaigns and native Snapchat Lead Ads for Saudi shoppers. Well suited to furniture showrooms, retail promotions and local consumer offers.</p>
+      </div>
+      <div class="paper-card">
+        <h3><a href="/services/tiktok-snapchat-ads/" style="text-decoration:underline;">TikTok Ads</a></h3>
+        <p>Vertical video hooks, Pixel tracking and Instant Forms built to capture mobile enquiries. Creative angles rotate regularly so cost per lead stays controlled.</p>
+      </div>
+      <div class="paper-card">
+        <h3><a href="/services/google-ads/" style="text-decoration:underline;">Google Ads</a></h3>
+        <p>High-intent Search campaigns with tight ad groups, weekly negative keywords and GA4 tracking. Captures ready buyers searching for clinics, courses or real estate.</p>
+      </div>
+      <div class="paper-card">
+        <h3><a href="/services/seo/" style="text-decoration:underline;">SEO &amp; Local Search</a></h3>
+        <p>Technical fixes, structured service pages, JSON-LD schema and Google Business Profile tuning to earn steady organic enquiries without empty ranking promises.</p>
+      </div>
+      <div class="paper-card">
+        <h3><a href="/services/ad-creatives/" style="text-decoration:underline;">Graphic Design &amp; Ad Creatives</a></h3>
+        <p>Static ads, Instagram carousels, 9:16 cuts and reusable templates built for mobile screens. Pairing design with paid media lets us test new hooks fast.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section page-section-alt">
+  <div class="wrap">
+    <span class="eyebrow-pill yellow">Real Client Experience</span>
+    <h2>Saudi clients I've worked with</h2>
+    <p class="lead" style="max-width:780px;margin-bottom:1.5rem;">I have run paid social and lead-generation campaigns for Saudi brands in healthcare, training and furniture retail.</p>
+    <div class="mp-grid-3 grid-balance-3">
+      <article class="paper-card">
+        <span class="eyebrow-pill pink">Healthcare · Meta Ads</span>
+        <h3>Response Plus Medical (Saudi RPM)</h3>
+        <p><strong>Work handled:</strong> Segmented Meta lead campaigns, homecare outreach, Instant Forms, ad creatives and SEO support.</p>
+        <!-- TODO: add verified client results for Response Plus Medical / Saudi RPM -->
+        <p style="font-family:var(--font-mono);font-size:0.82rem;color:var(--ink-secondary);"><strong>Results:</strong> Pending client confirmation.</p>
+      </article>
+      <article class="paper-card">
+        <span class="eyebrow-pill blue">Medical Training · Meta Ads</span>
+        <h3>Prometheus Training Center KSA</h3>
+        <p><strong>Work handled:</strong> Meta lead ads for CPR and medical certification courses with qualifying forms and custom creatives.</p>
+        <!-- TODO: add verified client results for Prometheus Training Center KSA -->
+        <p style="font-family:var(--font-mono);font-size:0.82rem;color:var(--ink-secondary);"><strong>Results:</strong> Pending client confirmation.</p>
+      </article>
+      <article class="paper-card">
+        <span class="eyebrow-pill purple">Furniture · TikTok &amp; Snapchat</span>
+        <h3>Al Kharj Furniture</h3>
+        <p><strong>Work handled:</strong> TikTok Ads strategy, 9:16 video hooks and campaign management plus Snapchat lead ads for showroom enquiries.</p>
+        <!-- TODO: add verified client results for Al Kharj Furniture -->
+        <p style="font-family:var(--font-mono);font-size:0.82rem;color:var(--ink-secondary);"><strong>Results:</strong> Pending client confirmation.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="wrap">
+    <div class="mp-grid-2">
+      <div class="paper-card">
+        <span class="eyebrow-pill mint" style="align-self:flex-start;">Coverage</span>
+        <h2>Areas I serve</h2>
+        <p>I work remotely from Kerala, India with businesses across Dammam, Khobar, Dhahran, Jubail, Riyadh and Al Kharj, with no physical office in Saudi Arabia. Remote collaboration keeps retainers lean with live Sunday–Thursday, 09:00–17:00 AST overlap.</p>
+      </div>
+      <div class="paper-card">
+        <span class="eyebrow-pill yellow" style="align-self:flex-start;">Transparent Retainers</span>
+        <h2>Pricing in SAR</h2>
+        <p>Monthly retainers are quoted as a fixed fee in SAR after a free 15-minute call, with ad spend paid directly to Meta, Snapchat, TikTok or Google from your own card.</p>
+        <!-- TODO: add confirmed SAR pricing ranges from Rizal before publishing -->
+        <p>Work runs month to month. Message me on WhatsApp or via the <a href="/contact/" style="color:var(--color-pink);font-weight:700;text-decoration:underline;">contact page</a> for your SAR quote.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section page-section-alt">
+  <div class="wrap">
+    <span class="eyebrow-pill">Simple 5-Step Flow</span>
+    <h2>How working together works</h2>
+    <p class="lead" style="max-width:780px;margin-bottom:1.25rem;">Getting started takes five clear steps from your first WhatsApp message to your monthly performance report, with most campaigns launching within a few business days once account access is ready.</p>
+    <div class="process-steps-row">
+      <div class="process-step-card">
+        <span class="process-step-num pink">01</span>
+        <h3>WhatsApp</h3>
+        <p style="margin:0;color:var(--ink-secondary);font-size:0.92rem;line-height:1.55;">Share your business, target cities and goal on WhatsApp or via the contact form.</p>
+      </div>
+      <div class="process-step-card">
+        <span class="process-step-num blue">02</span>
+        <h3>Free 15-Min Call</h3>
+        <p style="margin:0;color:var(--ink-secondary);font-size:0.92rem;line-height:1.55;">We review your current ad accounts, tracking and offer on Google Meet or Zoom.</p>
+      </div>
+      <div class="process-step-card">
+        <span class="process-step-num yellow">03</span>
+        <h3>Plan</h3>
+        <p style="margin:0;color:var(--ink-secondary);font-size:0.92rem;line-height:1.55;">You receive a clear channel plan, creative outline and fixed monthly quote in SAR.</p>
+      </div>
+      <div class="process-step-card">
+        <span class="process-step-num mint">04</span>
+        <h3>Launch</h3>
+        <p style="margin:0;color:var(--ink-secondary);font-size:0.92rem;line-height:1.55;">Tracking, ad creatives and segmented campaigns go live inside accounts you own.</p>
+      </div>
+      <div class="process-step-card">
+        <span class="process-step-num pink">05</span>
+        <h3>Monthly Report</h3>
+        <p style="margin:0;color:var(--ink-secondary);font-size:0.92rem;line-height:1.55;">Plain-English reporting on leads, cost per lead and next month's creative tests.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="wrap">
+    <div class="section-head-center">
+      <span class="eyebrow-pill">Answers</span>
+      <h2>FAQ</h2>
+      <p class="lead">Straightforward answers to the most common questions Saudi business owners ask before hiring a freelance digital marketing consultant in Dammam.</p>
+    </div>
+    ${faqAccordionHtml(dammamFaqs)}
+  </div>
+</section>
+
+<section class="page-section page-section-alt">
+  <div class="wrap">
+    <div class="cta-band">
+      <div class="washi-tape tape-tr tape-pink"></div>
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;">
+        <div style="max-width:680px;">
+          <h2>Start with a free 15-minute consultation</h2>
+          <p class="lead">Message me directly on WhatsApp or send a quick project note through the contact form and I will reply within one business day with honest next steps.</p>
+          <div class="cta-row">
+            <a class="btn-scrapbook-primary" href="https://wa.me/919633710746" target="_blank" rel="noopener noreferrer">WhatsApp +91 96337 10746 →</a>
+            <a class="btn-scrapbook-secondary" href="/contact/">Open Contact Form ✎</a>
+          </div>
+        </div>
+        <div style="align-self:center;">${doodleSvg('rocket', 68)}</div>
+      </div>
+    </div>
+    <div class="paper-card" style="margin-top:1.75rem;">
+      <p style="margin:0;">Explore more: <a href="/" style="color:var(--color-pink);font-weight:700;text-decoration:underline;">Rizal Rahman Homepage</a> · <a href="/services/" style="color:var(--color-pink);font-weight:700;text-decoration:underline;">All Services</a> · <a href="/contact/" style="color:var(--color-pink);font-weight:700;text-decoration:underline;">Contact</a></p>
+      <ul style="margin:0.65rem 0 0 1.2rem;display:grid;gap:0.35rem;">${blogLinksHtml}</ul>
+    </div>
+  </div>
+</section>`;
+
+  const graph = [
+    {
+      '@type': 'WebPage',
+      '@id': abs(pathName + '#webpage'),
+      url: abs(pathName),
+      name: pageTitle,
+      description: pageDesc,
+      isPartOf: { '@id': websiteId },
+      about: { '@id': serviceId },
+    },
+    {
+      '@type': 'Service',
+      '@id': abs(pathName + '#service'),
+      name: pageH1,
+      description: pageDesc,
+      url: abs(pathName),
+      provider: { '@id': serviceId },
+      areaServed: [
+        { '@type': 'City', name: 'Dammam', containedInPlace: { '@type': 'Country', name: 'Saudi Arabia' } },
+        { '@type': 'Country', name: 'Saudi Arabia' },
+      ],
+    },
+  ];
+
+  return write(
+    'freelance-digital-marketing-dammam/index.html',
+    layout({
+      pathName,
+      activeNav: pathName,
+      title: pageTitle,
+      preserveTitle: true,
+      description: pageDesc,
+      ogDescription: pageDesc,
+      ogImage: abs('/images/og/home.jpg'),
+      ogImageAlt: 'Rizal Rahman, freelance digital marketing consultant in Dammam',
+      body,
+      crumbs: [
+        ['Home', '/'],
+        ['Freelance Digital Marketing in Dammam', pathName],
+      ],
+      lastmod: today,
+      extraHead: `<link rel="preload" as="image" type="image/webp" href="${esc(SITE.portrait)}" imagesrcset="${esc(SITE.portrait.replace(/\.webp$/i, '-480w.webp'))} 480w, ${esc(SITE.portrait)} 800w" imagesizes="(max-width: 860px) 92vw, 440px" fetchpriority="high">`,
+      graph,
     })
   );
 }
@@ -2380,6 +2662,7 @@ await buildJsBundles();
 const posts = await fetchPosts();
 const blogCards = await buildBlogPages(posts);
 await buildAboutPage();
+await buildDammamLandingPage(blogCards);
 await buildServicesOverviewPage();
 buildServiceDetailPages();
 await buildArabicHomePage();
