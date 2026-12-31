@@ -252,6 +252,8 @@
 
 .blog-card-media {
   position: relative;
+  width: 100%;
+  aspect-ratio: 1200 / 630;
   height: auto;
   overflow: hidden;
   background-color: var(--bg-paper-aged, #F4F4F5);
@@ -259,9 +261,9 @@
 
 .blog-card-media img {
   width: 100%;
-  height: auto;
+  height: 100%;
   display: block;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
   transform: none;
   transition: transform 0.4s ease;

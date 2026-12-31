@@ -2041,8 +2041,35 @@ ${ctaBandHtml('Want help growing your business?', 'Let’s review your ads, crea
       modified,
       category: row.category || 'Digital Marketing',
       tags,
+      excerpt: row.excerpt || description,
+      content: row.content || '',
+      author: row.author || SITE.name,
     });
   }
+
+  // Client-side feed for the homepage: same merged source as /blog/ (Supabase + local posts),
+  // newest first. js/content-store.js merges this with a fresh Supabase fetch on every load.
+  await write(
+    'blog/posts.json',
+    JSON.stringify(
+      cards.map((c) => ({
+        id: c.id,
+        slug: c.slug,
+        title: c.title,
+        category: c.category,
+        readTime: c.readTime,
+        date: c.dateLabel,
+        publishedAt: c.published,
+        status: 'published',
+        views: c.views,
+        coverImage: c.cover || '',
+        tags: c.tags,
+        excerpt: c.excerpt,
+        content: c.content,
+        author: c.author,
+      }))
+    )
+  );
 
   const categories = [...new Set(cards.map((c) => c.category).filter(Boolean))];
   const controls = cards.length
@@ -2073,7 +2100,7 @@ ${ctaBandHtml('Want help growing your business?', 'Let’s review your ads, crea
       ? `<div class="mp-grid-3" id="blog-grid" data-doodle-set="blog">${cards
         .map(
           (c) => `<a href="/blog/${c.slug}/" class="paper-card" data-cat="${esc(c.category)}" data-search="${esc((c.title + ' ' + c.description + ' ' + c.category + ' ' + c.tags.join(' ')).toLowerCase())}">
-            ${c.coverThumb || c.cover ? `<img src="${esc(c.coverThumb || c.cover)}" alt="${esc(c.title)}" class="project-thumb" width="600" height="315" loading="lazy" decoding="async">` : ''}
+            ${c.coverThumb || c.cover ? `<div class="blog-thumb-frame"><img src="${esc(c.coverThumb || c.cover)}" alt="${esc(c.title)}" width="1200" height="630" loading="lazy" decoding="async"></div>` : ''}
             <span class="eyebrow-pill">${esc(c.category)}</span>
             <h2 class="card-h3-style">${esc(c.title)}</h2>
             <p>${esc(c.description)}</p>
@@ -2585,7 +2612,7 @@ async function patchHomeHtml(cards) {
         <div class="blog-card-media">
           <span class="blog-badge-category">${esc(c.category)}</span>
           <div class="washi-tape tape-tr ${tapeClass}"></div>
-          <img src="${esc(coverImg)}" alt="${esc(c.title)}" width="600" height="315" loading="lazy" decoding="async">
+          <img src="${esc(coverImg)}" alt="${esc(c.title)}" width="1200" height="630" loading="lazy" decoding="async">
         </div>
         <div class="blog-card-content">
           <div class="blog-meta-row">

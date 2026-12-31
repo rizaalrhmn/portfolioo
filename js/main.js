@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const runNextDeferred = () => {
     if (taskIdx >= deferredTasks.length) return;
     const fn = deferredTasks[taskIdx++];
-    try { fn(); } catch (_) {}
+    try { fn(); } catch (_) { }
     if (taskIdx < deferredTasks.length) scheduleMainTask(runNextDeferred, 1200);
   };
   if (document.readyState === 'complete') {
@@ -53,7 +53,7 @@ function initLazyFeatureTriggers() {
         if (mod && typeof mod.mountAndOpenRizzAI === 'function') {
           await mod.mountAndOpenRizzAI();
         }
-      } catch (_) {}
+      } catch (_) { }
     }, { once: true });
   }
 
@@ -65,7 +65,7 @@ function initLazyFeatureTriggers() {
         if (mod && typeof mod.openSketchbookArcade === 'function') {
           mod.openSketchbookArcade();
         }
-      } catch (_) {}
+      } catch (_) { }
     }, { once: true });
   }
 }
@@ -341,7 +341,10 @@ function initProjectsSectionVisibility() {
    ========================================================================== */
 function initHomeBlogSync() {
   if (typeof getProjects !== 'function') return;
-  renderDynamicHomeBlogs();
+  // The build already renders the latest posts into #home-blog-grid. Only re-render from the
+  // cache when there is no build output; otherwise wait for the fresh sync (no stale overwrite).
+  const grid = document.getElementById('home-blog-grid');
+  if (!grid || !grid.querySelector('.blog-card[data-post-slug]')) renderDynamicHomeBlogs();
   window.addEventListener('rizal:blogs-synced', () => {
     renderDynamicHomeBlogs();
   });
@@ -391,11 +394,11 @@ function renderDynamicHomeBlogs() {
     const slug = post.slug || (typeof window.slugifyBlogTitle === 'function' ? window.slugifyBlogTitle(post.title) : post.id);
     const articleUrl = `/blog/${encodeURIComponent(slug)}/`;
     return `
-      <article class="blog-card" onclick="if(!event.target.closest('a,button')) window.openHomeBlogArticle('${post.id}')">
+      <article class="blog-card" data-post-slug="${slug}" onclick="if(!event.target.closest('a,button')) window.openHomeBlogArticle('${post.id}')">
         <div class="blog-card-media">
           <span class="blog-badge-category">${post.category}</span>
           <div class="washi-tape tape-tr ${tapeClass}"></div>
-          <img src="${post.coverImage || '/assets/images/mihdab-perfume-brand-identity-design.webp'}" alt="${post.title}" width="640" height="360" loading="lazy" decoding="async">
+          <img src="${post.coverImage || '/assets/images/mihdab-perfume-brand-identity-design.webp'}" alt="${post.title}" width="1200" height="630" loading="lazy" decoding="async">
         </div>
         <div class="blog-card-content">
           <div class="blog-meta-row">
@@ -811,7 +814,7 @@ function trackAnalyticsEvent(eventName, params = {}) {
     if (typeof window.gtag === 'function') {
       window.gtag('event', eventName, params);
     }
-  } catch {}
+  } catch { }
 }
 
 document.addEventListener('click', (e) => {

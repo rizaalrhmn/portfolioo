@@ -701,7 +701,19 @@ window.syncBlogPostsFromServer = async function (includeDrafts = false) {
     const visibleRows = useAuth
       ? rows
       : rows.filter((r) => String(r?.status || '').toLowerCase() === 'published' && !r?.deleted_at);
-    const posts = visibleRows.map(mapSupabaseRowToPost);
+    let posts = visibleRows.map(mapSupabaseRowToPost);
+    if (!useAuth) {
+      // Merge with the build-time feed (same source as /blog/), so posts that exist only in the
+      // repo still appear. Supabase rows win on slug conflicts. Newest first.
+      try {
+        const feedRes = await fetch('/blog/posts.json', { cache: 'no-store' });
+        const feed = feedRes.ok ? await feedRes.json() : [];
+        const bySlug = new Map();
+        (Array.isArray(feed) ? feed : []).forEach((p) => { if (p && p.slug) bySlug.set(p.slug, p); });
+        posts.forEach((p) => bySlug.set(p.slug || p.id, p));
+        posts = [...bySlug.values()].sort((a, b) => (Date.parse(b.publishedAt || 0) || 0) - (Date.parse(a.publishedAt || 0) || 0));
+      } catch (e) { /* feed unavailable: Supabase rows only */ }
+    }
     localStorage.setItem(BLOG_STORAGE_KEY, JSON.stringify(posts));
     window.dispatchEvent(new CustomEvent('rizal:blogs-synced', { detail: { posts } }));
     return { configured: true, posts };
