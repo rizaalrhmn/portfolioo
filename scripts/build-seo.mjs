@@ -479,7 +479,6 @@ const personLd = () => ({
   url: abs('/'),
   image: abs(SITE.portrait),
   email: SITE.email,
-  ...(SITE.whatsapp ? { telephone: '+' + SITE.whatsapp } : {}),
   worksFor: { '@type': 'Organization', name: 'Monochrome FX' },
   alumniOf: {
     '@type': 'EducationalOrganization',
@@ -513,7 +512,6 @@ const professionalServiceLd = (nameOverride = null) => ({
   },
   openingHours: 'Su-Th 09:00-18:00',
   email: SITE.email,
-  ...(SITE.whatsapp ? { telephone: '+' + SITE.whatsapp } : {}),
   founder: { '@id': personId },
   employee: { '@id': personId },
   areaServed: AREA_SERVED_LD,
@@ -684,7 +682,7 @@ function footerHtml(isArabic = false) {
           <a href="/" class="footer-home-link" aria-label="Rizal Rahman Home">RIZAL RAHMAN</a>
         </div>
         <p style="font-weight:700;color:var(--ink-primary);">${isArabic ? 'ريزال رحمن · مستشار تسويق رقمي مستقل' : 'Rizal Rahman · Freelance Digital Marketing Consultant'}</p>
-        <p>${isArabic ? 'أخدم الدمام والخبر والظهران والرياض في السعودية (أعمل عن بُعد من كيرالا، الهند) · ' : 'Freelance digital marketing consultant serving Dammam, Khobar, Dhahran and Riyadh, Saudi Arabia · '}<a href="${footWa}" target="_blank" rel="noopener noreferrer">${isArabic ? 'واتساب +91 96337 10746' : 'WhatsApp +91 96337 10746'}</a></p>
+        <p>${isArabic ? 'أخدم الدمام والخبر والظهران والرياض في السعودية (أعمل عن بُعد من كيرالا، الهند) · ' : 'Freelance digital marketing consultant serving Dammam, Khobar, Dhahran and Riyadh, Saudi Arabia · '}<a href="${footWa}" target="_blank" rel="noopener noreferrer">${isArabic ? 'تواصل عبر واتساب' : 'Chat on WhatsApp'}</a></p>
         <p>${isArabic ? 'ساعات العمل: الأحد إلى الخميس، 09:00–17:00 بتوقيت السعودية (AST)' : `Working hours: ${esc(SITE.workingOverlap)}`}</p>
         <p><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></p>
         <div class="social-media-wrap">
@@ -1104,7 +1102,7 @@ function buildDammamLandingPage(blogCards = []) {
         <h1>${esc(pageH1)}</h1>
         <p class="lead">I'm Rizal Rahman, a freelance digital marketing consultant in Dammam, Saudi Arabia working remotely from Kerala, India during Saudi business hours (Sunday to Thursday, 09:00–17:00 AST). I plan and run Meta, Snapchat, TikTok and Google Ads, SEO and graphic design for Saudi businesses that want measurable enquiries rather than vanity metrics.</p>
         <div class="cta-row">
-          <a href="https://wa.me/919633710746" target="_blank" rel="noopener noreferrer" class="btn-scrapbook-primary">WhatsApp +91 96337 10746 →</a>
+          <a href="${waLink()}" target="_blank" rel="noopener noreferrer" class="btn-scrapbook-primary">Message on WhatsApp →</a>
           <a href="/contact/" class="btn-scrapbook-secondary">Send a Quick Note ✎</a>
         </div>
       </div>
@@ -1271,7 +1269,7 @@ function buildDammamLandingPage(blogCards = []) {
           <h2>Start with a free 15-minute consultation</h2>
           <p class="lead">Message me directly on WhatsApp or send a quick project note through the contact form and I will reply within one business day with honest next steps.</p>
           <div class="cta-row">
-            <a class="btn-scrapbook-primary" href="https://wa.me/919633710746" target="_blank" rel="noopener noreferrer">WhatsApp +91 96337 10746 →</a>
+            <a class="btn-scrapbook-primary" href="${waLink()}" target="_blank" rel="noopener noreferrer">Message on WhatsApp →</a>
             <a class="btn-scrapbook-secondary" href="/contact/">Open Contact Form ✎</a>
           </div>
         </div>
@@ -2132,7 +2130,7 @@ function buildContactPage() {
             <div class="contact-detail-row">
               <span class="contact-label">WhatsApp</span>
               <span class="contact-val">
-                <a href="${waLink()}" target="_blank" rel="noopener noreferrer">+91 96337 10746 →</a>
+                <a href="${waLink()}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp →</a>
               </span>
             </div>
 

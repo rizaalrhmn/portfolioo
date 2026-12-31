@@ -33,7 +33,7 @@ const PAGES = [
   { slug: 'packaging-design', pill: 'GRAPHIC DESIGN', title: 'Packaging Design in Dammam', sub: 'Manufacturer dieline artwork for boxes, pouches & 3D mockups', accent: 'mint' },
   { slug: 'projects', pill: 'PORTFOLIO', title: 'Projects & Case Studies', sub: 'Saudi healthcare & retail paid social, packaging, brand design & VFX', accent: 'blue' },
   { slug: 'blog', pill: 'BLOG', title: 'Digital Marketing Blog for Dammam', sub: 'Plain-English guides on paid ads, lead follow-up, SEO & design', accent: 'pink' },
-  { slug: 'contact', pill: 'CONTACT', title: 'Contact Rizal Rahman', sub: 'WhatsApp +91 96337 10746 · Sun–Thu 09:00–17:00 AST Saudi hours', accent: 'mint' },
+  { slug: 'contact', pill: 'CONTACT', title: 'Contact Rizal Rahman', sub: 'WhatsApp & Quick Note · Sun–Thu 09:00–17:00 AST Saudi hours', accent: 'mint' },
   { slug: 'ar', pill: 'الدمام · السعودية', title: 'مستشار تسويق رقمي مستقل في الدمام، السعودية', sub: 'إعلانات ميتا وتيك توك وسناب شات وجوجل وتصاميم إبداعية للأعمال', accent: 'pink', rtl: true },
   { slug: '5-google-algorithms-that-quietly-decide-who-wins-page-one', pill: 'SEO GUIDE', title: '5 Google Algorithms That Quietly Decide Who Wins Page One', sub: 'How rankings work and what Dammam business owners should fix first', accent: 'purple' },
 ];
