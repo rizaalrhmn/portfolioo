@@ -558,6 +558,7 @@ const NAV_LINKS = [
   ['/', 'Home'],
   ['/about/', 'About'],
   ['/services/', 'Services'],
+  ['/freelance-digital-marketing-dammam/', 'Dammam'],
   ['/projects/', 'Projects'],
   ['/blog/', 'Blog'],
   ['/contact/', 'Contact'],
@@ -683,9 +684,9 @@ function footerHtml(isArabic = false) {
           <a href="/" class="footer-home-link" aria-label="Rizal Rahman Home">RIZAL RAHMAN</a>
         </div>
         <p style="font-weight:700;color:var(--ink-primary);">${isArabic ? 'ريزال رحمن · مستشار تسويق رقمي مستقل' : 'Rizal Rahman · Freelance Digital Marketing Consultant'}</p>
-        <p>${isArabic ? 'أخدم الدمام والرياض والخرج في السعودية (أعمل عن بُعد من كيرالا، الهند).' : 'Serving Dammam, Riyadh and Al Kharj, Saudi Arabia (working remotely from Kerala, India).'}</p>
+        <p>${isArabic ? 'أخدم الدمام والخبر والظهران والرياض في السعودية (أعمل عن بُعد من كيرالا، الهند) · ' : 'Freelance digital marketing consultant serving Dammam, Khobar, Dhahran and Riyadh, Saudi Arabia · '}<a href="${footWa}" target="_blank" rel="noopener noreferrer">${isArabic ? 'واتساب +91 96337 10746' : 'WhatsApp +91 96337 10746'}</a></p>
         <p>${isArabic ? 'ساعات العمل: الأحد إلى الخميس، 09:00–17:00 بتوقيت السعودية (AST)' : `Working hours: ${esc(SITE.workingOverlap)}`}</p>
-        <p><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a> · <a href="${footWa}" target="_blank" rel="noopener noreferrer">${isArabic ? 'واتساب: +91 96337 10746' : 'WhatsApp: +91 96337 10746'}</a></p>
+        <p><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></p>
         <div class="social-media-wrap">
           <p class="social-media-heading">${isArabic ? 'وسائل التواصل الاجتماعي' : 'Social Media'}</p>
           <div class="social-media-row">
