@@ -24,6 +24,7 @@ import { SERVICE_GROUPS, SERVICES } from '../content/services.mjs';
 import { ARABIC_HOME } from '../content/keyword-pages.mjs';
 import { PROJECTS, FILM_PRODUCTION, FILM_PRODUCTION_AR } from '../content/projects.mjs';
 import { BLOG_EXTRAS, DEFAULT_BLOG_SOURCES } from '../content/blog-extras.mjs';
+import { LOCAL_BLOG_POSTS } from '../content/local-blog-posts.mjs';
 import {
   BRANDS,
   PLATFORMS,
@@ -1816,17 +1817,27 @@ ${ctaBandHtml(
 // ── 6. Blog Pages (/blog/ and /blog/<slug>/) ──────────────────
 async function fetchPosts() {
   const { url, key, table } = SITE.supabase;
+  let remoteRows = [];
   try {
     const res = await fetch(`${url}/rest/v1/${table}?status=eq.published&order=published_at.desc&select=*`, {
       headers: { apikey: key },
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const rows = await res.json();
-    return Array.isArray(rows) ? rows : [];
+    remoteRows = Array.isArray(rows) ? rows : [];
   } catch (e) {
     warnings.push(`Could not fetch blog posts from Supabase (${e.message}). Blog built without remote posts.`);
-    return [];
   }
+  const bySlug = new Map();
+  for (const row of LOCAL_BLOG_POSTS) {
+    bySlug.set(slugify(row.slug || row.title), row);
+  }
+  for (const row of remoteRows) {
+    bySlug.set(slugify(row.slug || row.title), row);
+  }
+  return [...bySlug.values()].sort(
+    (a, b) => Date.parse(b.published_at || 0) - Date.parse(a.published_at || 0)
+  );
 }
 
 async function saveCover(slug, cover) {
@@ -1872,7 +1883,6 @@ async function buildBlogPages(posts) {
     const words = text.split(/\s+/).filter(Boolean).length;
     const published = row.published_at || new Date().toISOString();
     const modified = row.updated_at || published;
-    const description = (row.excerpt || text).replace(/\s+/g, ' ').trim().slice(0, 155);
     const tags = Array.isArray(row.tags) ? row.tags : [];
     const dateLabel = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(
       new Date(published)
@@ -1880,6 +1890,9 @@ async function buildBlogPages(posts) {
 
     const matchText = `${row.category || ''} ${row.title || ''} ${tags.join(' ')}`;
     const extras = BLOG_EXTRAS[slug] || DEFAULT_BLOG_SOURCES.find((d) => d.match.test(matchText)) || { services: [], sources: [] };
+    const description = (extras.metaDescription || row.excerpt || text).replace(/\s+/g, ' ').trim().slice(0, 155);
+    const pageTitle = extras.seoTitle || `${row.title} | Rizal Rahman`;
+    const coverAlt = extras.coverAlt || row.title;
     const extraServices = (extras.services || []).map((sl) => SERVICES.find((sv) => sv.slug === sl)).filter(Boolean);
     const matchedSvc = extraServices[0] || SERVICES.find((sv) =>
       `${row.category || ''} ${row.title || ''}`.toLowerCase().includes(sv.shortName.toLowerCase())
@@ -1955,10 +1968,10 @@ async function buildBlogPages(posts) {
     <span class="eyebrow-pill pink">${esc(row.category || 'Digital Marketing')}</span>
     <h1>${esc(row.title)}</h1>
     <p style="font-family:var(--font-mono);font-size:0.82rem;color:var(--ink-secondary);">
-      By <a href="/about/" rel="author" style="color:var(--ink-primary);font-weight:700;">${esc(row.author || SITE.name)}</a> · <time datetime="${published}">${dateLabel}</time> · ${Math.max(1, Math.round(words / 220))} min read<br>
+      By <a href="/about/" rel="author" style="color:var(--ink-primary);font-weight:700;">${esc(row.author || SITE.name)}</a> · Published: <time datetime="${published}">${dateLabel}</time> · ${Math.max(1, Math.round(words / 220))} min read<br>
       Last updated: <time datetime="${modified}">${modLabel}</time>
     </p>
-    ${cover ? `<img class="cover" src="${esc(cover)}"${coverThumb && coverThumb !== cover ? ` srcset="${esc(coverThumb)} 600w, ${esc(cover)} 1200w" sizes="(max-width: 768px) 100vw, 820px"` : ''} alt="${esc(row.title)}" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async">` : ''}
+    ${cover ? `<img class="cover" src="${esc(cover)}"${coverThumb && coverThumb !== cover ? ` srcset="${esc(coverThumb)} 600w, ${esc(cover)} 1200w" sizes="(max-width: 768px) 100vw, 820px"` : ''} alt="${esc(coverAlt)}" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async">` : ''}
     <div class="prose">${row.content || ''}</div>
     ${tags.length ? `<div class="chips-row" style="margin-top:1.5rem;">${tags.map((t) => `<span class="chip-tag">#${esc(t)}</span>`).join('')}</div>` : ''}
     ${sourcesHtml}
@@ -2001,13 +2014,13 @@ ${ctaBandHtml('Want help growing your business?', 'Let’s review your ads, crea
       layout({
         pathName: p,
         activeNav: '/blog/',
-        title: `${row.title} | Rizal Rahman`,
+        title: pageTitle,
         description,
-        ogDescription: `Read "${row.title}" by Rizal Rahman — practical digital marketing and design insights for Dammam, Saudi Arabia businesses.`.slice(0, 195),
+        ogDescription: description,
         body,
         graph,
         ogImage: ogFileRel ? abs(ogFileRel) : coverAbs,
-        ogImageAlt: `${row.title} — Rizal Rahman`,
+        ogImageAlt: coverAlt,
         ogType: 'article',
         crumbs: [['Home', '/'], ['Blog', '/blog/'], [row.title, p]],
         extraHead: `<meta property="article:published_time" content="${published}"><meta property="article:modified_time" content="${modified}">`,

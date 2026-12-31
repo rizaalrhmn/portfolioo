@@ -23,6 +23,20 @@ export const BLOG_EXTRAS = {
       },
     ],
   },
+  'snapchat-ads-for-dammam-businesses': {
+    seoTitle: 'Snapchat Ads for Dammam Businesses | Rizal Rahman',
+    metaDescription:
+      'Snapchat ads for Dammam businesses: targeting, creative and tracking that turn Snapchat into a steady source of leads in Saudi Arabia.',
+    coverAlt:
+      'Snapchat ads playbook for Dammam businesses: phone showing a lead ad with a WhatsApp booking button',
+    services: ['tiktok-snapchat-ads', 'lead-generation'],
+    sources: [
+      {
+        label: 'Snapchat Business Help Center',
+        url: 'https://businesshelp.snapchat.com/',
+      },
+    ],
+  },
 };
 
 // Fallback sources for new posts that are not listed above, matched on the
