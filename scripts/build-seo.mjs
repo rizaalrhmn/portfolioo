@@ -2635,14 +2635,9 @@ async function patchHomeHtml(cards) {
   const homeBlogUpcomingHtml = SectionDoodles.renderHomeBlogUpcomingCards(latest3.length, WA_NUMBER);
 
   s = s.replace(
-    /<div class="blog-grid reveal-stagger" id="home-blog-grid">[\s\S]*?<\/div>\s*<!-- SEO:LATEST_POSTS -->/,
-    `<div class="blog-grid reveal-stagger" id="home-blog-grid" data-rendered-slugs="${esc(latest3.map((c) => c.slug).join(','))}">${staticCardsHtml}${homeBlogUpcomingHtml}</div>\n        <!-- SEO:LATEST_POSTS -->`
+    /<div class="blog-grid reveal-stagger" id="home-blog-grid">[\s\S]*?<\/div>/,
+    `<div class="blog-grid reveal-stagger" id="home-blog-grid" data-rendered-slugs="${esc(latest3.map((c) => c.slug).join(','))}">${staticCardsHtml}${homeBlogUpcomingHtml}</div>`
   );
-
-  const list = `<ul class="seo-latest" style="list-style:none;padding:0;margin:1.75rem auto 0;max-width:780px;display:flex;flex-wrap:wrap;justify-content:center;gap:0.65rem 1.25rem;font-size:0.95rem;">${latest3
-    .map((c) => `<li><a href="/blog/${c.slug}/" style="color:var(--ink-primary);text-decoration:underline;font-weight:600;">${esc(c.title)}</a></li>`)
-    .join('')}<li><a href="/blog/" style="color:var(--color-pink);text-decoration:underline;font-weight:700;">All digital marketing blog posts →</a></li></ul>`;
-  s = s.replace('<!-- SEO:LATEST_POSTS -->', list);
   if (SITE.googleVerification && !s.includes('google-site-verification')) {
     s = s.replace('</head>', `<meta name="google-site-verification" content="${esc(SITE.googleVerification)}">\n</head>`);
   }
